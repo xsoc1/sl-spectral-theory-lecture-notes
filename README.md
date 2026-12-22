@@ -20,6 +20,10 @@ BVE research / Sturm–Liouville theory
 - **经典谱理论**：读第 1–9 章和[专题一](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S1%20奇异端点的选解?at=S1.6%20习题)。§S1.6 的两道题分别讨论 Bessel 方程的有限能量分支和 Legendre 零通量问题，解答见附录 A.S1。
 - **左定空间与多项式逼近**：速览第 4–7 章后读第 10–20 章。[习题 13.5](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/正交多项式与Krein-Sobolev系?at=习题%2013.5)从 Krein 边界条件出发，不要求先读专题一。第 17 章之后可直接读第 18 章，专题二供选读。
 
+## 相关原始文献
+
+[左定理论文献选录](literature/README.md)：奠基论文、算子域与经典正交多项式、Krein–Sobolev 研究、分数阶插值及已确认开放许可的原始 PDF。
+
 ## 编译
 
 在仓库根目录运行（TeX Live 2026 / XeLaTeX）：

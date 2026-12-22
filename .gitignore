@@ -35,3 +35,13 @@
 !/figures/*.pdf
 /tools/*
 !/tools/*.py
+# 精确列出已核实允许再分发的第三方 PDF。
+!/literature/
+/literature/*
+!/literature/README.md
+!/literature/PDF-MANIFEST.md
+!/literature/papers/
+/literature/papers/*
+!/literature/papers/Frymark-Liaw-2020-Perspectives-arXiv-2012.01014v1.pdf
+!/literature/papers/Fischbacher-Gesztesy-Hagelstein-Littlejohn-2024-arXiv-2408.01514v1.pdf
+!/literature/papers/Jones-Littlejohn-QuinteroRoba-2025-Krein-Sobolev-II.pdf
