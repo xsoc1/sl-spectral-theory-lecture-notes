@@ -491,18 +491,13 @@
 	有了逼近阶, 仍不知道坐标是否稳定. 如果把每个 $E_M$ 都保留下来, 只更换生成它的多项式, 能否让所有 Gram 矩阵同时满足 \eqref{eq:ch17-riesz-bounds}? \hyperref[ch:stable-polynomials]{第 18 章}从 $p_4$ 出发, 在第二左定空间中给出构造. 另一条路是把离散谱中的求和改为积分, 见\hyperref[sec:modern-entry]{专题二}.
 
 \section{习题}
-\noindent 本节习题解答见附录~\ref{app:answers-ch17}. 习题~\ref{ex:power-multiplier}--\ref{ex:noncompact-multiplier} 可配合\hyperref[sec:modern-entry]{专题二}选做.
+\noindent 本节习题解答见附录~\ref{app:answers-ch17}.
 \begin{enumerate}[label=\slquestionnumber{17.\arabic*},ref=17.\arabic*]
 	\slquestion{gram-constant-example} \textbf{[基础]} 在 $\Ksp[1]{2}$ 中求 $p_4$ 到常数空间的最佳逼近及误差平方. 再解释为什么把试探空间扩大为 $\operatorname{span}\{1,p_4\}$ 后, 应求解 Gram 方程而不是逐项套用正交系公式.
 	\slquestion{moving-gram-coordinates} \textbf{[主线]} 在 $\ell^2$ 中取 $v_1=e_1$, $v_n=e_1+e_n$ ($n\ge2$), 写出 $f=\sum_{n\ge2}n^{-1}e_n$ 到前 $N$ 个 $v_n$ 的最佳逼近, 并写出它在 $v_1,\ldots,v_N$ 中的系数. 哪个系数不收敛? 为什么向量仍然收敛?
 	\slquestion{schauder-rescaling} \textbf{[主线]} 证明 $v_n=ne_n$ 是 $\ell^2$ 的 Schauder 基, 但不满足 Riesz 上界. 对 $e_n/n$ 则是哪一侧统一界失败? 这两个例子说明归一化之前的尺度检查有什么作用?
 	\slquestion{corrected-approximation-rate} \textbf{[主线]} 设 $f\in\Ksp{4}$, 即 $f\in \Sob{4}(-1,1)$ 且 $Tf=0$. 在\hyperref[eq:ch17-corrected-error]{四迹修正构造}中, 若对某个 $\rho>0$ 可选次数不超过 $M$ 的 $h_M$ 使 $\Ltwonorm{h_M-f^{(4)}}\le C_fM^{-\rho}$, 证明可构造次数不超过 $\max\{M+4,5\}$ 的相容多项式 $q_M\in\Ksp{4}$, 且 $\Knorm{q_M-f}{4}\le C'_cC_fM^{-\rho}$. 指出这里新增的假设, 以及为何它不是完备性的直接推论.
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
-	\slquestion{power-multiplier} \textbf{[拓展]} 取 $p\in\mathbb R$. 对 $(Tf)(x)=xf(x)$, $x\ge1$, 求 $f(x)=x^{-p}$ 属于 $\LDsp{s}$ 的充要条件.
-	\slquestion{weighted-interpolation} \textbf{[拓展]} 在离散尺度中取 $s\ge0$, $0\ne f\in\LDsp{s+2}$. 写出 $\LDnorm{f}{s+1}^2\le\LDnorm{f}{s}\LDnorm{f}{s+2}$ 的全部取等条件. 若特征值有重数, 等号是否要求只有一个非零谱系数?
-	\slquestion{constant-critical-domain} \textbf{[拓展]} 在 $(0,\pi)$ 上取仿射函数 $f(x)=a+bx$. 按奇偶性分别计算它的正弦系数, 并用 $f(0),f(\pi)$ 表示. 哪些仿射函数属于 $D(A_D^{1/8})$? 哪些属于 $D(A_D^{1/4})$? 特别考察常数 $1$.
-	\slquestion{noncompact-multiplier} \textbf{[拓展]} 在乘法模型 $L^2([1,\infty))$ 中, 取 $[1,2]$ 内一列两两不交的正长度区间,
-	证明 $T^{-1}$ 不是紧算子. 这说明第 11 章离散谱的哪一性质不能自动保留?
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
 	\slquestion{partial-sum-test} \textbf{[拓展]} 设 $(v_j)$ 是 Banach 空间 $X$ 中线性无关的完备族. 证明它按给定顺序构成 Schauder 基的充要条件是存在常数 $C$, 使对所有 $1\le m\le n$ 和任意标量 $z_1,\ldots,z_n$ 都有
 	\[
 		\left\|\sum_{j=1}^m z_jv_j\right\|\le C\left\|\sum_{j=1}^n z_jv_j\right\|.

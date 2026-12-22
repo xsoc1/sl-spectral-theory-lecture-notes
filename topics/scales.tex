@@ -160,38 +160,28 @@
 	这里所有算子都先放在同一个 $H$ 中比较.
 \end{definition}
 \begin{example}[unbreakable]{同一个常数函数, 两种边界条件}{two-extension-scales}
-	在 $L^2(0,\pi)$ 中, 从 $S=-d^2/dx^2+1$, $D(S)=C_c^\infty(0,\pi)$ 出发,
-	Dirichlet 与 Neumann 条件给出两个不同自伴扩张.
-	它们的第一左定空间分别为 $\Sobzero{1}$ 与 $\Sob{1}$:
-	前者由第 10 章及正移位范数等价得到,
-	后者由\hyperref[lem:fourier-derivative-switch]{正余弦系数的微分关系}得到: 若 $f_n$ 为归一化余弦系数, 则 $f^\prime$ 的正弦系数为 $-nf_n$. 反过来, 若 $\sum n^2|f_n|^2<\infty$, 余弦部分和及其导数分别在 $L^2$ 中收敛, 故 $f\in \Sob{1}$.
-	同一个常数 $1$ 在 Neumann 实现下是特征值为 $1$ 的本征向量, 因而属于每一阶.
-	在 Dirichlet 实现下, 正移位只把谱权重从 $(n^2)^s$ 换成 $(n^2+1)^s$,
-	二者相差有界倍数, 所以临界阶仍是 $1/2$.
-	扩张理论决定边界实现; 左定理论为选定的实现建立一族空间.
+	在 $L^2(0,\pi)$ 中令 $S=-d^2/dx^2+1$, $D(S)=C_c^\infty(0,\pi)$.
+	Dirichlet 扩张的第一左定空间是 $\Sobzero{1}$ (第 10 章, 正移位给出等价范数), Neumann 扩张的则是 $\Sob{1}$.
+	事实上, 由\hyperref[lem:fourier-derivative-switch]{正余弦系数的微分关系}, 若 $f\in\Sob{1}$ 的归一化余弦系数为 $f_n$, 则 $f'$ 的正弦系数为 $-nf_n$. 反之, 若 $\sum n^2|f_n|^2<\infty$, 余弦部分和及其导数分别在 $L^2$ 中收敛, 故 $f\in\Sob{1}$.
+	常数 $1$ 是 Neumann 扩张的本征向量, 对应特征值 $1$, 故属于每一阶. 对 Dirichlet 扩张, 正移位前后的谱权重 $(n^2)^s$ 与 $(n^2+1)^s$ 等价, 因而 \eqref{eq:modern-critical-constant} 中的临界阶仍为 $1/2$.
 \end{example}
-	闭半有界型与自伴算子的表示定理把这两个视角联系起来.
-	Friedrichs 扩张从初始能量型的闭包构造;
-	例如 $C_c^\infty(0,\pi)$ 在范数 $(\int_0^\pi(|f'|^2+|f|^2)\,dx)^{1/2}$ 下的闭包是 $\Sobzero{1}$,
-	对应 Dirichlet 实现.
-	一般的型表示定理及 Birman--Krein--Vishik 扩张理论不在本讲义中证明.
-	可参阅\hyperref[src:frymark-liaw]{Frymark--Liaw} 第 4 节, 特别是式 (9)--(10) 与命题 1;
-	第 5--6 节继续讨论负指标空间和奇异扰动.
+	由闭半有界型的表示定理, 初始能量型的闭包给出 Friedrichs 扩张. 本例中 $C_c^\infty(0,\pi)$ 在范数 $(\int_0^\pi(|f'|^2+|f|^2)\,dx)^{1/2}$ 下的闭包为 $\Sobzero{1}$, 对应 Dirichlet 实现.
+	Birman--Krein--Vishik 扩张理论可参阅\hyperref[src:frymark-liaw]{Frymark--Liaw} 第 4 节式 (9)--(10) 与命题 1; 第 5--6 节讨论负指标空间和奇异扰动.
 
 \begin{remark}{移位的次序}{}
-	第 12 章的 $A_c$ 是未移位 Krein 算子 $A_0$ 加上 $cI$.
-	也就是说, 我们先选定边界条件, 再平移特征值. 若先移位最小算子再取 Krein 扩张, 就需要重新确定扩张的定义域. 本书始终采用 \eqref{eq:krein-domain} 中的实现.
+	第 12 章先取 Krein 扩张 $A_0$, 再移位为 $A_c=A_0+cI$, 因而保留 \eqref{eq:krein-domain} 的边界条件. 若先移位最小算子再取 Krein 扩张, 则须重新确定定义域.
 \end{remark}
 
+\section{习题}\label{sec:scale-exercises}
+\noindent 本节习题解答见附录~\ref{app:answers-s2}.
+\begin{enumerate}[label=\slquestionnumber{S2.\arabic*},ref=S2.\arabic*,leftmargin=3.3em]
+	\slquestion{power-multiplier} \textbf{[拓展]} 设 $s\ge0$. 对 $L^2([1,\infty),dx)$ 上的\hyperref[eq:modern-multiplication]{乘法算子} $Tf=xf$, 求使 $x^{-p}\in\LDsp{s}$ 的实数 $p$.
+	\slquestion{weighted-interpolation} \textbf{[拓展]} 在\hyperref[eq:leftdef-scale]{离散尺度}中取 $s\ge0$, $0\ne f\in\LDsp{s+2}$. 写出\hyperref[eq:modern-holder]{插值不等式} $\LDnorm{f}{s+1}^2\le\LDnorm{f}{s}\LDnorm{f}{s+2}$ 的全部取等条件. 若特征值有重数, 等号是否要求只有一个非零谱系数?
+	\slquestion{constant-critical-domain} \textbf{[拓展]} 设 $f(x)=a+bx$, $0<x<\pi$. 按 $n$ 的奇偶性, 用 $f(0),f(\pi)$ 表示正弦系数 $f_n$. 对\hyperref[eq:modern-critical-constant]{Dirichlet 算子} $A_D$, 哪些 $f$ 属于 $D(A_D^{1/8})$? 哪些属于 $D(A_D^{1/4})$? 常数 $1$ 呢?
+	\slquestion{noncompact-multiplier} \textbf{[拓展]} 对习题~\ref{ex:power-multiplier} 中的 $T$, 利用 $[1,2]$ 内一列两两不交的正长度区间, 证明 $T^{-1}$ 不紧. 与习题~\ref{ex:compact-scale-embedding} 比较, 此时嵌入 $\LDsp{2}\hookrightarrow L^2([1,\infty))$ 是否紧?
+\end{enumerate}
+
 \slsectionstar{从算例到一般理论}
-	带着\hyperref[defn:leftdef-operator]{第 11 章的系数模型}读\hyperref[src:fg-hl]{Fischbacher 等}的定理 1.1, 1.3,
-	再对照本专题的乘法模型读第 2 节的定理 2.4, 2.6.
-	随后读第 3 节的具体模型, 再读附录 A--B 的分数域与插值,
-	最后进入第 4 节的 Hermite 与谐振子例子.
-	Frymark--Liaw 的第 3 节可用于复习左定空间,
-	第 4--6 节则要用到闭型, 自伴扩张和负指标空间.
-	比较两篇文章时, 先对照环境空间, 算子定义域和所用范数.
-	例如\hyperref[src:frymark-liaw]{2020 年预印本}第 3 节提出的重数猜想,
-	可对照\hyperref[src:fg-hl]{2024 年预印本}注 2.5(iii) 关于酉等价的讨论.
-	习题~\ref{ex:power-multiplier}--\ref{ex:noncompact-multiplier} 分别从乘法模型、插值与临界域检验这些区别.
+	读\hyperref[src:fg-hl]{Fischbacher 等}时, 可将定理 1.1, 1.3 与\hyperref[defn:leftdef-operator]{第 11 章的系数模型}对照, 将定理 2.4, 2.6 与本专题的乘法模型对照. 再读第 3 节的算例、附录 A--B 的分数域与插值、第 4 节的 Hermite 多项式与谐振子.
+	\hyperref[src:frymark-liaw]{Frymark--Liaw} 第 3 节的猜想 3 问左定算子是否保留本征值的重数. 酉等价使两个算子在同一本征值处的本征空间等距同构, 因而重数相同. 可将\hyperref[thm:leftdef-spectrum]{第 11 章的证明}与\hyperref[src:fg-hl]{Fischbacher 等}注 2.5(iii) 对照.
 \end{slreading}
