@@ -1,0 +1,22 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=1.9cm,>=stealth,font=\small]
+	\draw[->,slRem!65] (-.25,0)--(1.55,0) node[right] {$z_0$};
+	\draw[->,slRem!65] (0,-.18)--(0,2.5) node[above] {$z_1$};
+	\draw[slThm,thick] (-.12,-.24)--(1.2,2.4) node[right] {$V=\mathbb R(1,2)$};
+	\draw[->,slDef,very thick] (0,0)--(1,0) node[below] {$e_0$};
+	\draw[->,slDef,very thick] (0,0)--(0,1) node[left] {$e_1$};
+	\draw[densely dashed,slEx] (1,0)--(.2,.4);
+	\draw[densely dashed,slEx] (0,1)--(.4,.8);
+	\fill[slEx] (.2,.4) circle(1.6pt) node[left=3pt] {$\frac15v$};
+	\fill[slEx] (.4,.8) circle(1.6pt) node[right=3pt] {$\frac25v$};
+	\draw[->,slProp,thick] (0,0)--(1,2);
+	\fill[slProp] (1,2) circle(1.6pt) node[right=3pt] {$v=e_0+2e_1$};
+	\fill[slWarn] (0,0) circle(2pt) node[below left] {$0$};
+	\node[anchor=west,align=left,text width=6.4cm] at (2.05,1.7) {\textcolor{slWarn}{逐项筛选}: 两个原方向均不在 $V$,\\所得空间为 $\{0\}$.};
+	\node[anchor=west,align=left,text width=6.4cm] at (2.05,.9) {\textcolor{slProp}{先组合再约束}: $e_0+2e_1=v$,\\所得空间为 $\mathbb Rv=V$.};
+	\node[anchor=west,align=left,text width=6.4cm] at (2.05,.1) {\textcolor{slEx}{正交投影}: $P_Ve_0=v/5$, $P_Ve_1=2v/5$,\\两个投影仍张成 $V$. 虚线垂直于 $V$.};
+\end{tikzpicture}
+\caption{三种约束操作的实二维几何. 图取正文复二维例子的实截面, 用同一个约束直线与同一对原生成元比较操作. Krein 两迹分类也有类似的坐标关系, 但正交投影要用左定内积计算.}
+\label{fig:constraint-operations}
+\end{figure}

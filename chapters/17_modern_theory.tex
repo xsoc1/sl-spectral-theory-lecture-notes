@@ -1,0 +1,518 @@
+\chapter{从完备性到构造与近似}\label{ch:approximation-stability}
+\chapterintro{从唯一的级数展开推出坐标的连续性, 比较部分和与最佳逼近, 再估计高阶单位球上的逼近误差.}{近似向量越来越接近目标函数时, 表示这些向量的系数也一定收敛吗?}
+
+	\hyperref[thm:cofinite-two-traces]{第 16 章}证明, 在第二左定空间中, 删去 $p_4$ 后仍能逼近 $p_4$ 本身. 可是在任何一个含 $p_4$ 的有限初段中, 又没有别的成员能代替它. 这两个事实如何相容? 先从两个多项式的投影算起.
+
+\section{怎样选取最佳近似式}
+	固定 $c>0$ 和 $0\le s<7/2$. 按 $\nu_1=0,\nu_2=1,\nu_3=4,\nu_4=5,\ldots$ 排列\hyperref[eq:poly-sparse-family]{原稀疏族}, 令
+	\[
+		E_M=\operatorname{span}\{p_{\nu_1},\ldots,p_{\nu_M}\}\subset\Ksp{s}.
+	\]
+	由\hyperref[eq:ch15-density-window]{第 15 章的完备性定理}, $\bigcup_ME_M$ 稠密. 由\hyperref[thm:orthogonal-projection]{第 4 章的投影定理}, $f$ 在 $E_M$ 中的最佳近似就是正交投影. 如果生成元本身并不正交, 怎样求这个投影?
+
+\begin{example}[unbreakable]{两个方向的投影系数为什么要联立求解}{gram-p4}
+	在 $c=1$ 的第二左定空间中, 取 $v_1=1,v_2=p_4=x^4-2x^2$. 因为
+	\[
+		A_1v_1=1,\qquad A_1v_2=x^4-14x^2+4,
+	\]
+	直接积分给出下列数值, 其中交叉项也可与\hyperref[exa:sparse-first-pair]{第 14 章的计算}对照:
+	\[
+		(v_1,v_1)_{2,1}=2,\quad (v_2,v_1)_{2,1}=-\frac{14}{15},\quad
+		(v_2,v_2)_{2,1}=\frac{1402}{45}.
+	\]
+	取 $f=v_2$. 只用常数时, 最佳近似为 $-7/15$. 加入 $v_2$ 后, 最佳近似就是 $f$ 本身, 常数项应当变为零.
+	但若误用正交系的逐项公式, 会得到
+	\[
+		\frac{(f,v_1)}{\|v_1\|^2}v_1+\frac{(f,v_2)}{\|v_2\|^2}v_2
+		=-\frac7{15}+v_2\ne f.
+	\]
+	因为 $(v_2,v_1)_{2,1}\ne0$, 沿 $v_2$ 加上一项会改变余项与 $v_1$ 的内积.
+\end{example}
+
+\begin{definition}[unbreakable]{有限 Gram 矩阵}{finite-gram}
+	设 $H$ 是 Hilbert 空间, $f\in H$, $v_1,\ldots,v_M\in H$. 记
+	\begin{equation}\label{eq:ch17-gram}
+		G_{ij}=(v_j,v_i)_H,\qquad b_i=(f,v_i)_H,\qquad 1\le i,j\le M.
+	\end{equation}
+	这个下标顺序配合内积对第一变量线性的约定. 对列向量 $a$, 记 $a^*$ 为共轭转置, 则
+	$a^*Ga=\|\sum_ja_jv_j\|_{H}^2$. 所以 $G$ 是 Hermitian 半正定矩阵. 它正定当且仅当 $v_1,\ldots,v_M$ 线性无关, 此时 $G$ 可逆.
+\end{definition}
+\begin{theorem}[unbreakable]{非正交坐标下的最佳逼近}{gram-best}
+	设 $v_1,\ldots,v_M$ 线性无关. 令 $a=G^{-1}b$, $Q_Mf=\sum_{j=1}^Ma_jv_j$. 则 $Q_Mf$ 是 $f$ 到 $E_M=\operatorname{span}\{v_1,\ldots,v_M\}$ 的正交投影. 对每个 $q\in E_M$,
+	\begin{align}
+		\|f-q\|_{H}^2&=\|f-Q_Mf\|_{H}^2+\|Q_Mf-q\|_{H}^2,\label{eq:ch17-best-error}\\
+		\|f-Q_Mf\|_{H}^2&=\|f\|_{H}^2-b^*G^{-1}b.\label{eq:ch17-gram-error}
+	\end{align}
+	若 $E_M$ 递增且其并稠密, 则 $Q_Mf\to f$.
+\end{theorem}
+\begin{proof}
+	方程 $Ga=b$ 逐行表示 $(f-Q_Mf,v_i)=0$, 因而余项正交于整个 $E_M$. 勾股恒等式给出 \eqref{eq:ch17-best-error}, 并说明等号 $\|f-q\|=\|f-Q_Mf\|$ 仅在 $q=Q_Mf$ 时成立. 又
+	\[
+		\|Q_Mf\|^2=a^*Ga=b^*G^{-1}b,
+	\]
+	与 $f=Q_Mf+(f-Q_Mf)$ 的正交分解合用, 得 \eqref{eq:ch17-gram-error}.
+	给定 $\varepsilon>0$, 由 $\bigcup_M E_M$ 稠密, 可选 $q\in E_{M_0}$ 使 $\|f-q\|<\varepsilon$.
+	对 $M\ge M_0$, 最佳性给出 $\|f-Q_Mf\|\le\|f-q\|<\varepsilon$.
+\end{proof}
+	代入\hyperref[exa:gram-p4]{上一例}的积分值, 得
+	\[
+		G=\begin{pmatrix}2&-14/15\\-14/15&1402/45\end{pmatrix},
+		\qquad\det G=\frac{1536}{25}>0.
+	\]
+	对 $f=v_2$, $b$ 就是 $G$ 的第二列, 所以 $a=(0,1)^{\mathsf T}$.
+
+\subsection{补回一个方向, 怎样更新最佳近似}\label{sec:restore-affine}
+	回到\hyperref[sec:trace-distance]{上一章的约束} $f'(0)=2f(0)$. 固定 $c>0$, 在 $\Ksp{2}$ 中取 $M\ge3$.
+	前 $M$ 个原成员是 $1,x,p_4,\ldots,p_{M+1}$. 逐项筛选和先组合再约束分别给出
+	\[
+		S_M=\operatorname{span}\{p_4,\ldots,p_{M+1}\},\qquad
+		E_M\cap V=S_M\mathbin{\dotplus}\mathbb C u,\qquad u=1+2x.
+	\]
+	设 $B_M$ 是到 $S_M$ 的正交投影. 已经求出 $B_Mf$ 后, 能否只加上 $u$ 的一个倍数?
+	一般还要调整原来的系数, 因为 $u$ 与 $S_M$ 未必正交.
+
+	例如 $c=1,M=3$ 时, 只有一个方向 $p_4$. 由奇偶性 $(x,p_4)_{2,1}=0$.
+	用本节开头的积分值, 得
+	\[
+		B_3u=\frac{(u,p_4)_{2,1}}{(p_4,p_4)_{2,1}}p_4
+		=\frac{-14/15}{1402/45}p_4=-\frac{21}{701}p_4.
+	\]
+	扩大空间后, $u$ 自身就是最佳近似, $p_4$ 的系数应改为零. 所以从 $B_3u$ 出发, 要补上的是 $u-B_3u$.
+
+	一般地, 令 $h_M=u-B_Mu$. 它正交于 $S_M$, 且 $h_M(0)=1$, 所以非零.
+	把 $u$ 换成 $h_M$ 不改变扩大的空间, 却使直和正交. 于是到 $E_M\cap V$ 的正交投影为
+	\[
+		C_Mf=B_Mf+\frac{(f,h_M)_{2,c}}{\Knorm{h_M}{2}^2}h_M.
+	\]
+	取 $f=u$ 就得到 $C_Mu=u$. 这对每个 $M$ 都成立, 而\hyperref[sec:trace-distance]{筛选误差} $\Knorm{u-B_Mu}{2}$ 却有与 $M$ 无关的正下界.
+
+	随着 $M$ 增大, $\bigcup_M S_M=\mathcal T_2$ 在 $V_*$ 中稠密. 因 $f-P_*f\perp S_M$,
+	由\hyperref[thm:gram-best]{最佳逼近的收敛性}得 $B_Mf=B_MP_*f\to P_*f$. 特别地, $h_M\to h=u-P_*u\ne0$.
+	若 $f\in V$, 则 $f-f(0)u\in V_*$. 对它作用 $I-P_*$, 得 $f-P_*f=f(0)h$. 因而新增方向的系数趋于
+	$(f,h)_{2,c}/\Knorm{h}{2}^2=f(0)$, 从而 $C_Mf\to f$.
+
+\section{从完备族到稳定的基}
+	记\hyperref[thm:gram-best]{Gram 方程}给出的最佳近似为 $Q_Mf=\sum_{j=1}^M a_j^{(M)}v_j$. 若这些 $Q_M f$ 是同一个级数 $\sum_{j\ge1}a_jv_j$ 的前 $M$ 项之和, 由每个初段的线性无关性, 必有
+	\[
+		a_j^{(M+1)}=a_j^{(M)}\qquad(1\le j\le M).
+	\]
+	章首的例子中, 加入 $p_4$ 后常数项从 $-7/15$ 变为 $0$. 如果不要求每一步都是最佳逼近, 能否一次选定全部系数, 使部分和收敛到 $f$?
+\begin{definition}[unbreakable]{完备族, 正交基, Schauder 基与 Riesz 基}{four-families}
+	设 $H$ 是可分的无限维 Hilbert 空间, 所有级数按给定的顺序取部分和.
+	\begin{enumerate}
+		\item $\{v_j\}$ 是完备族, 指其有限线性包稠密. 成员之间可以线性相关.
+		\item 完备正交规范系称为正交规范基. 若完备正交系中的向量都非零, 逐项归一化便得到这样的基.
+		\item 若对每个 $f\in H$, 存在唯一的标量列 $(a_j(f))_{j\ge1}$ 使 $f=\sum_{j\ge1}a_j(f)v_j$ 在范数中收敛, 就称 $(v_j)$ 为 Schauder 基.
+		\item Riesz 基形如 $v_j=Ue_j$, 其中 $(e_j)$ 是正交规范基, $U:H\to H$ 是线性双射, $U$ 与 $U^{-1}$ 都有界.
+	\end{enumerate}
+\end{definition}
+	对\hyperref[thm:orthogonal-completeness]{正交规范基}, 部分和就是正交投影. 对一般的完备族, 即使所有有限初段上的坐标都唯一, 也未必存在这样一列系数.
+
+\begin{example}[unbreakable]{完备且线性无关, 仍未必有级数展开}{moving-coordinates}
+	在 $\ell^2$ 中取 $v_1=e_1$, $v_n=e_1+e_n$ ($n\ge2$). 每个有限初段线性无关, 并且当 $n\ge2$ 时 $e_n=v_n-v_1$, 所以全族完备.
+	可是对 $f=\sum_{n=2}^\infty n^{-1}e_n\in\ell^2$, 若 $f=\sum a_nv_n$, 由标准基下第 $n$ 个坐标的连续性得 $a_n=1/n$ ($n\ge2$).
+	部分和的第一坐标为 $a_1+\sum_{n=2}^N1/n$, 无法趋于 $f$ 的第一坐标 $0$. 所以这个 $f$ 没有这样的展开.
+	尽管如此, $\operatorname{span}\{v_1,\ldots,v_N\}=\operatorname{span}\{e_1,\ldots,e_N\}$, 所以最佳有限逼近仍然收敛.
+\end{example}
+	假定每个向量都有唯一展开. 若 $f_k\to f$, 第 $j$ 个系数 $a_j(f_k)$ 是否一定趋于 $a_j(f)$? 单看级数的和, 很难估计其中某一项. 改看两个相邻的部分和, 作差就能取出这一项.
+
+\begin{lemma}[unbreakable]{Schauder 基的坐标与部分和投影}{schauder-projections}
+	设 $X$ 为 Banach 空间, $(v_j)$ 为 $X$ 的 Schauder 基, 即每个 $f\in X$ 都有按此顺序唯一的范数收敛展开. 则 $a_j\in X^*$, 且
+	\[
+		P_0=0,\qquad P_Nf=\sum_{j=1}^N a_j(f)v_j,\qquad B=\sup_{N\ge1}\|P_N\|<\infty.
+	\]
+	$P_N$ 是到前 $N$ 项线性包的投影, 并且 $\|a_j\|\,\|v_j\|=\|P_j-P_{j-1}\|\le 2B$.
+\end{lemma}
+\begin{proof}
+	\slproofstep{series-completion}{(i) 用全部部分和度量系数列.}
+	对标量列 $z$ 记 $s_0(z)=0$, $s_N(z)=\sum_{j=1}^N z_jv_j$. 取
+	\[
+		\mathcal C_v=\{z:(s_N(z))_{N\ge1}\text{ 在 }X\text{ 中收敛}\},\qquad
+		\|z\|_{\mathcal C_v}=\sup_N\|s_N(z)\|.
+	\]
+	这是线性空间, 上确界由收敛性保证有限. 若有 $v_j=0$, 零向量的展开就不唯一, 故每个 $v_j\ne0$. 由相邻部分和之差,
+	\[
+		|z_j|\,\|v_j\|=\|s_j(z)-s_{j-1}(z)\|\le 2\|z\|_{\mathcal C_v}.
+	\]
+	因此上确界为零时 $z=0$, 齐次性和三角不等式由各部分和直接得到.
+
+	设 $(z^{(k)})$ 在此范数下是 Cauchy 列. 将上式用于 $z^{(k)}-z^{(l)}$, 得每个坐标都是 Cauchy 列, 记 $z_j=\lim_k z_j^{(k)}$. 要证明 $z=(z_j)$ 属于 $\mathcal C_v$, 还要证明它的部分和收敛.
+	给定 $\varepsilon>0$, 取 $k_0$ 使对 $k,l\ge k_0$ 和所有 $N$ 都有
+	$\|s_N(z^{(k)})-s_N(z^{(l)})\|\le\varepsilon$.
+	固定 $N$ 令 $l\to\infty$, 有限和逐项收敛, 而 $k_0$ 与 $N$ 无关, 故
+	\[
+		\sup_N\|s_N(z^{(k)})-s_N(z)\|\le\varepsilon\qquad(k\ge k_0).
+	\]
+	固定一个这样的 $k$. 当 $m,n$ 充分大时, $\|s_m(z^{(k)})-s_n(z^{(k)})\|\le\varepsilon$, 从而 $\|s_m(z)-s_n(z)\|\le3\varepsilon$. 由 $X$ 完备, $z\in\mathcal C_v$. 这时对全部 $N$ 的估计就是 $\|z^{(k)}-z\|_{\mathcal C_v}\le\varepsilon$ ($k\ge k_0$), 所以 $\mathcal C_v$ 完备.
+
+	\slproofstep{coefficient-inverse}{(ii) 由求和映射的逆读出坐标.}
+	令 $T:\mathcal C_v\to X$, $Tz=\lim_N s_N(z)$. 这是线性映射, $\|Tz\|\le\|z\|_{\mathcal C_v}$. 展开的存在性给出满射, 唯一性给出单射. 两端都是 Banach 空间, 由有界逆定理, $T^{-1}$ 有界. 因 $a_j(f)=(T^{-1}f)_j$, \hyperref[proof:series-completion]{第 (i) 步的坐标估计}给出
+	\[
+		|a_j(f)|\le\frac{2\|T^{-1}\|}{\|v_j\|}\|f\|.
+	\]
+	故每个 $a_j$ 都是连续线性泛函.
+
+	\slproofstep{uniform-sections}{(iii) 从逐个收敛到一致有界.}
+	每个 $P_N$ 现在都是有界线性算子. 它在前 $N$ 项的线性包上是恒等映射, 因为有限展开补零后就是唯一展开. 对每个固定的 $f$, $P_Nf\to f$, 故 $\sup_N\|P_N f\|<\infty$. 在 $X$ 上应用一致有界原理即得 $B<\infty$.
+	从 $\|T^{-1}f\|_{\mathcal C_v}=\sup_N\|P_Nf\|$ 还看出 $B=\|T^{-1}\|$.
+	最后, 对 $(P_j-P_{j-1})f=a_j(f)v_j$ 在单位球上取范数的上确界, 即得所述乘积公式.
+\end{proof}
+
+	回到 Hilbert 空间. $P_N$ 一般不是到同一子空间的正交投影 $Q_N$, 但 $P_N Q_N=Q_N$, 因此
+	\[
+		\|f-P_N f\|=\|(I-P_N)(f-Q_N f)\|\le(1+B)\|f-Q_N f\|.
+	\]
+	所以固定系数的部分和误差至多是最佳误差的一个常数倍.
+
+	引理中的乘积估计给出 $\|a_j(f)v_j\|\le2B\|f\|$. 单独的系数 $a_j(f)$ 未必有这样的统一界. 把 $v_j$ 乘以非零常数, 其系数要除以同一个常数, 所有 $P_N$ 都不变.
+
+\begin{example}[unbreakable]{每个坐标都连续, 范数却没有共同上界}{schauder-coordinates}
+	$v_n=e_n/n$ 是 $\ell^2$ 的 Schauder 基: 每个 $f=(f_n)$ 唯一写成 $\sum (nf_n)v_n$, 部分和就是通常坐标截断, $\|P_N\|=1$ ($N\ge1$). 第 $n$ 个坐标泛函的范数为 $n$, 对每个固定 $n$ 仍有限.
+	它不是 Riesz 基. 否则存在正交规范基 $(u_n)$ 和有界可逆的 $U$ 使 $v_n=Uu_n$, 从而
+	$1=\|u_n\|\le\|U^{-1}\|\|v_n\|=\|U^{-1}\|/n$, 矛盾.
+\end{example}
+
+	只用有限和也能检验部分和是否一致有界, 见习题~\ref{ex:partial-sum-test}. 对 Riesz 基, 还可以把全部系数的平方和与向量的范数平方比较.
+
+\begin{theorem}[unbreakable]{统一 Gram 界与 Riesz 稳定性}{riesz-gram}
+	完备族 $\{v_j\}$ 是 Riesz 基, 当且仅当存在与 $M$ 无关的常数 $0<\alpha\le\beta<\infty$, 使所有有限系数满足
+	\begin{equation}\label{eq:ch17-riesz-bounds}
+		\alpha\sum_{j=1}^M|a_j|^2\le
+		\left\|\sum_{j=1}^Ma_jv_j\right\|_{H}^2
+		\le\beta\sum_{j=1}^M|a_j|^2.
+	\end{equation}
+	等价地, 每个有限 Gram 矩阵的全部特征值都落在同一个区间 $[\alpha,\beta]$ 内. 在此条件下, 每个 $f$ 的展开系数属于 $\ell^2$, 展开唯一且收敛, 坐标映射连续.
+\end{theorem}
+\begin{proof}
+	\slproofstep{riesz-uniform-bounds}{(i) Riesz 基给出两个统一界.}
+	若 $v_j=Ue_j$, 将 $\|Uu\|\le\|U\|\|u\|$ 与 $\|u\|\le\|U^{-1}\|\|Uu\|$ 用于有限正交和, 得上下界, 可取 $\beta=\|U\|^2$, $\alpha=\|U^{-1}\|^{-2}$.
+
+	\slproofstep{riesz-extend-synthesis}{(ii) 从有限线性组合构造有界可逆算子.}
+	反之, 先定义 $S_0:c_{00}\to H$, $S_0a=\sum_j a_jv_j$, 其中 $c_{00}$ 是有限支撑序列空间.
+	对 $a\in\ell^2$, 记 $a^{[M]}=(a_1,\ldots,a_M,0,\ldots)$.
+	上界给出 $\|S_0a^{[M]}-S_0a^{[N]}\|\le\sqrt{\beta}\|a^{[M]}-a^{[N]}\|_{\ell^2}$,
+	故在 $H$ 中得到极限 $Sa=\lim_M S_0a^{[M]}$. 这个有界线性映射 $S:\ell^2\to H$ 在 $c_{00}$ 上等于 $S_0$.
+	对截断取极限保留下界, 所以 $S$ 单射.
+
+	若 $Sa^{(k)}\to f$, 下界又使 $(a^{(k)})$ 成为 $\ell^2$ 中的 Cauchy 列. 设其极限为 $a$, 则 $Sa=f$. 因此 $S$ 的值域闭, 又包含稠密的有限线性包, 故 $S$ 满射, 且 $\|S^{-1}f\|_{\ell^2}\le\alpha^{-1/2}\|f\|$.
+	任选 $H$ 的正交规范基 $\{e_j\}$, 记满等距坐标映射为 $J:H\to\ell^2$, $Ju=((u,e_j)_H)_j$.
+	则 $U=SJ:H\to H$ 有界可逆, 且 $Ue_j=v_j$.
+
+	\slproofstep{riesz-unique-coordinates}{(iii) 唯一展开与连续坐标.}
+	若任意标量级数 $\sum a_jv_j$ 收敛, 对其尾段使用下界, 得 $a\in\ell^2$. 因 $S$ 单射, 该系数只能是 $S^{-1}f$. 坐标连续性也由 $S^{-1}$ 的有界性直接得到. 矩阵特征值的等价表述来自有限维 Hermitian 矩阵的正交对角化.
+\end{proof}
+	每个 $G_M$ 单独可逆, 只保证各个有限问题有唯一解. 对原稀疏族, 我们甚至不必先算出 $G_M$ 的最小特征值, 就能判断它在第二左定空间中是否构成基.
+
+\subsection{删去一项仍稠密: 原稀疏族的冗余性}
+\begin{theorem}[unbreakable]{第二左定空间中原稀疏族不构成基}{sparse-not-basis}
+	对每个固定 $c>0$, 族 $\{p_n:n\in\mathcal D\}$ 在 $\Ksp{2}$ 中既不是 Schauder 基, 也不是 Riesz 基. 任取非零复数 $d_n$ 并将各项换成 $d_np_n$, 结论仍然成立. 这包括逐项归一化, 也与各项的排列顺序无关.
+\end{theorem}
+\begin{proof}
+	将\hyperref[thm:cofinite-two-traces]{两迹分类}用于 $N=\mathcal D\setminus\{4\}$. 因为 $0,1\in N$, 它给出
+	\begin{equation}\label{eq:ch17-delete-p4}
+		\overline{\operatorname{span}\{p_n:n\in\mathcal D,\ n\ne4\}}^{\,\Ksp{2}}
+		=\Ksp{2}.
+	\end{equation}
+	假设原族按某个顺序构成 Schauder 基, 令 $\ell_4$ 提取其中 $p_4$ 的系数. 每个成员本身都有只含一项的展开, 展开的唯一性使
+	\[
+		\ell_4(p_4)=1,\qquad \ell_4(p_n)=0\quad(n\ne4).
+	\]
+	由\hyperref[lem:schauder-projections]{坐标连续性引理}, $\ell_4$ 是连续线性泛函. 由前式, 它在删项后的线性包上恒为零. 对任意 $f\in\Ksp{2}$, 由 \eqref{eq:ch17-delete-p4} 选该线性包中的 $f_j\to f$. 坐标泛函连续, 故 $\ell_4(f)=\lim_j\ell_4(f_j)=0$. 取 $f=p_4$ 与前式矛盾.
+
+	若每个 $d_n\ne0$, 删去 $d_4p_4$ 后的线性包仍是 \eqref{eq:ch17-delete-p4} 中的线性包. 所以提取 $d_4p_4$ 系数的泛函同样不可能连续. 无须对 $d_n$ 或 $d_n^{-1}$ 作统一有界假设. 由\hyperref[thm:riesz-gram]{统一 Gram 界定理}, Riesz 基必是 Schauder 基, 故两种基都已排除.
+\end{proof}
+
+\subsection{从删项距离读出坐标的稳定性}\label{sec:coordinate-distance}
+	为什么每个有限 Gram 方程都有唯一解, 极限却没有连续的 $p_4$ 坐标?
+	仍在 $\Ksp{2}$ 中, 比较从同一初段 $E_M$ 中删去 $p_0$ 和删去 $p_4$ 的结果.
+	对 $M\ge3$, $k\in\{0,4\}$, 记
+	\[
+		F_{M,k}=\operatorname{span}\{p_{\nu_j}:1\le j\le M,\ \nu_j\ne k\},\qquad
+		w_{M,k}=p_k-P_{F_{M,k}}p_k,\qquad d_{M,k}=\Knorm{w_{M,k}}{2}.
+	\]
+	这里 $d_{M,k}$ 是用其余成员逼近 $p_k$ 的最小误差. 由于各项最高次数不同, $p_k\notin F_{M,k}$, 故 $d_{M,k}>0$. 设 $\ell_{M,k}:E_M\to\mathbb C$ 提取 $p_k$ 的系数.
+	将 $q\in E_M$ 写成 $q=a p_k+t$, $t\in F_{M,k}$. 由 $w_{M,k}\perp F_{M,k}$,
+	\[
+		(q,w_{M,k})_{2,c}=a d_{M,k}^2,\qquad
+		\ell_{M,k}(q)=\frac{(q,w_{M,k})_{2,c}}{d_{M,k}^2},\qquad
+		\|\ell_{M,k}\|=\frac1{d_{M,k}}.
+	\]
+	最后一个等式的上界来自 Cauchy--Schwarz; 取单位向量 $w_{M,k}/d_{M,k}$ 即达此界.
+
+	\textbf{删去常数.} 所有其余成员在 $0$ 处为零, 所以 $\ell_{M,0}(q)=q(0)$.
+	由\hyperref[thm:cofinite-two-traces]{两迹分类}, $\bigcup_M F_{M,0}$ 的闭包是 $\{f:f(0)=0\}=r_0^\perp$. 这里 $r_0$ 是\hyperref[prop:trace-projection]{值迹的表示向量}, $\Knorm{r_0}{2}^2=\sigma_0$.
+	由于空间递增, 距离递减到 $p_0$ 与这个闭包的距离: 对并取下确界与对闭包取下确界相同. 因而
+	\[
+		d_{M,0}\longrightarrow\frac{|(1,r_0)_{2,c}|}{\Knorm{r_0}{2}}
+		=\frac1{\sqrt{\sigma_0}},\qquad
+		\|\ell_{M,0}\|\longrightarrow\sqrt{\sigma_0}.
+	\]
+
+	\textbf{删去 $p_4$.} 由 \eqref{eq:ch17-delete-p4}, 这一次闭包是整个空间. 因此 $d_{M,4}\to0$,
+	$\|\ell_{M,4}\|\to\infty$. 具体地, $w_{M,4}$ 的范数趋于零, 它的 $p_4$ 系数却始终为 $1$.
+
+	对固定的 $k$, 各 $\ell_{M,k}$ 在重叠的初段上相同, 因而在稠密子空间 $D=\bigcup_{M\ge3}E_M$ 上定义了一个线性泛函, 其核是 $\bigcup_{M\ge3}F_{M,k}$. 这正是\hyperref[thm:kernel-dichotomy]{第 4 章单个线性条件的两种情形}: 常数坐标有连续延拓, 而 $p_4$ 坐标无界, 核却稠密.
+
+	上面使 $\ell_{M,4}$ 达到范数的单位向量随 $M$ 改变. 能否找到一个固定的 $f$, 使 $Q_M f$ 的 $p_4$ 系数无界?
+
+\begin{lemma}[unbreakable]{投影收敛时的无界坐标}{moving-p4}
+	对 $M\ge3$, 令 $\Lambda_M=\ell_{M,4}Q_M:\Ksp{2}\to\mathbb C$. 存在 $f\in\Ksp{2}$ 使
+	\[
+		Q_M f\longrightarrow f,\qquad \sup_{M\ge3}|\Lambda_M f|=\infty.
+	\]
+	不过对每个固定的 $f$, 都有 $\Lambda_M f/\|\Lambda_M\|\to0$.
+\end{lemma}
+\begin{proof}
+	各 $\ell_{M,4}$ 的定义域不同. 先作正交投影, 得到定义在同一个 Banach 空间上的连续线性泛函 $\Lambda_M$. 因 $Q_M$ 的范数为 $1$ 且在 $E_M$ 上为恒等映射, 有
+	$\|\Lambda_M\|=\|\ell_{M,4}\|\to\infty$.
+	若对每个 $f$ 都有 $\sup_M|\Lambda_M f|<\infty$, 就与一致有界原理矛盾. 而\hyperref[thm:gram-best]{最佳逼近的收敛性}对每个 $f$ 都成立.
+
+	若 $q\in E_m$, 则对 $M\ge\max\{m,3\}$, $Q_Mq=q$, 由有限展开的唯一性, $\Lambda_M q$ 不再改变. 将 $f$ 写成 $q+(f-q)$, 用 $|\Lambda_M(f-q)|\le\|\Lambda_M\|\,\Knorm{f-q}{2}$, 得
+	\[
+		\limsup_{M\to\infty}\frac{|\Lambda_M f|}{\|\Lambda_M\|}
+		\le\Knorm{f-q}{2}.
+	\]
+	由 $\bigcup_m E_m$ 稠密即得结论.
+\end{proof}
+
+	相反, $\ell_{M,0}(Q_M f)=(Q_M f)(0)\to f(0)$, 因为\hyperref[prop:trace-projection]{值迹连续}. \hyperref[exa:coordinate-divergence]{第 18 章的例子}将写出一个使 $p_4$ 系数无界的具体函数.
+
+	删去 $p_4$ 所得的残量还给出原族有限 Gram 矩阵 $G_M$ 的一个估计. 令 $a^{(M)}$ 为 $w_{M,4}$ 在原族前 $M$ 项中的系数列,
+	则 $\|a^{(M)}\|_{\ell^2}\ge1$. 由最小特征值的变分刻画,
+	\[
+		0<\lambda_{\min}(G_M)\le
+		\frac{(a^{(M)})^*G_Ma^{(M)}}{\|a^{(M)}\|_{\ell^2}^2}
+		=\frac{d_{M,4}^2}{\|a^{(M)}\|_{\ell^2}^2}\longrightarrow0.
+	\]
+	有限初段始终线性无关, 但\hyperref[eq:ch17-riesz-bounds]{统一下界}已经失效. \hyperref[thm:coordinate-growth]{第 18 章}会算出发散和衰减的速度: 在第二左定空间中, $\|\ell_{M,4}\|\asymp\sqrt M$, $d_{M,4}\asymp M^{-1/2}$.
+
+	若改变阶数, 证明中删去的项也要重新考虑. \hyperref[thm:fractional-cofinite]{第 20 章}将证明, 在 $5/2<s<7/2$ 时删去 $p_4$ 会失去稠密性, 而删去 $p_5$ 后仍然稠密. 到那时便能用同一个坐标泛函反证法处理整个 $0\le s<7/2$.
+
+\section{坐标不稳定, 最佳近似仍可稳定}
+\begin{example}[unbreakable]{两个几乎平行的单位向量}{near-parallel}
+	在二维子空间中取正交规范基 $e_1,e_2$, 令 $v_1=e_1$, $v_2=(e_1+\varepsilon e_2)/\sqrt{1+\varepsilon^2}$, $\varepsilon>0$.
+	其 Gram 矩阵的特征值是
+	\[
+		\gamma_\pm=1\pm\frac1{\sqrt{1+\varepsilon^2}}.
+	\]
+	两个向量始终张成该子空间, 但 $\gamma_-\to0$; 用它们表示 $e_2$ 需要
+	\[
+		e_2=-\varepsilon^{-1}v_1+\varepsilon^{-1}\sqrt{1+\varepsilon^2}\,v_2.
+	\]
+	当 $\varepsilon\to0$ 时, 两个系数的绝对值趋于无穷, 合成的向量却始终是单位向量.
+\end{example}
+	一般地, 固定 $G$, 只把 Gram 方程的右端 $b$ 改为 $b+\delta b$. 记 $\delta a=G^{-1}\delta b$, $\delta q=\sum_j\delta a_jv_j$, 则
+	\[
+		\|\delta a\|_{\ell^2}\le\gamma_-^{-1}\|\delta b\|_{\ell^2},\qquad
+		\|\delta q\|_{H}^2=(\delta b)^*G^{-1}\delta b
+		\le\gamma_-^{-1}\|\delta b\|_{\ell^2}^2,
+	\]
+	其中 $\gamma_-$ 是 $G$ 的最小特征值. 这些估计只用有限维谱分解.
+	另一方面, 作为 $H$ 中的映射, 正交投影始终满足
+	$\|Q_Mf-Q_Mg\|\le\|f-g\|$.
+	区别在于扰动加在哪里. 如果给出的是 $f$ 和 $g$, 各个矩的变化都来自同一个向量 $f-g$, 就可直接用投影的压缩性. 如果只知道右端的误差 $\delta b$, 则还要考虑 $G$ 的最小特征值.
+
+\subsection{正交化保留各个有限逼近空间}
+	对阶数 $0\le s<7/2$, 在 $\Ksp{s}$ 中对 $p_{\nu_j}$ 逐次 Gram--Schmidt 并归一化, 得 $\psi_j$. 不同最高次数保证有限线性无关, 所以每步分母非零. 有限张成不变与\hyperref[eq:ch15-density-window]{第 15 章的完备性定理}说明 $\{\psi_j\}$ 是完备正交规范基. 于是
+	\begin{equation}\label{eq:ch17-orthogonal-error}
+		Q_Mf=\sum_{j=1}^M(f,\psi_j)_{s,c}\psi_j,\qquad
+		\Knorm{f-Q_Mf}{s}^2=\sum_{j>M}|(f,\psi_j)_{s,c}|^2.
+	\end{equation}
+	在新基中, $Q_M$ 同时也是\hyperref[lem:schauder-projections]{部分和投影}. 同一个 $\psi_j$ 的系数不随 $M$ 改变. 若把 $Q_Mf$ 写回原族坐标, 新加的 $\psi_M$ 往往含有先前的 $p_{\nu_j}$, 所以旧系数可能跟着改变. 两种写法给出的最佳近似向量完全相同.
+
+\subsection{逐个收敛与一致收敛}
+	对任意 $M$, 取单位向量 $f=\psi_{M+1}$, 则 $\|f-Q_Mf\|=1$. 因而在整个单位球上, 误差不能由一个趋于零且与 $f$ 无关的数列控制. 这里的反例随 $M$ 而变, 与每个固定 $f$ 都有 $Q_Mf\to f$ 相容. 若把目标限制在高一阶空间的单位球中, 结果会怎样?
+
+\section{从谱截断估计到多项式逼近阶}
+\begin{theorem}[unbreakable]{谱截断的高阶误差估计}{spectral-tail}
+	按\hyperref[eq:ch15-modes]{第 15 章的顺序}排列 $A_c$ 的正交规范本征基 $(e_j)_{j\ge1}$, 对应特征值按重数计为 $c=\lambda_1=\lambda_2<\lambda_3<\cdots$. 令
+	$S_Nf=\sum_{j=1}^N(f,e_j)_{L^2}e_j$. 若 $f\in\Ksp{s+\delta}$, $s\ge0,\delta>0$, 则
+	\begin{equation}\label{eq:ch17-spectral-rate}
+		\Knorm{f-S_Nf}{s}\le\lambda_{N+1}^{-\delta/2}\Knorm{f}{s+\delta}.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	记 $f_j=(f,e_j)_{L^2}$. 因 $j>N$ 时 $\lambda_j^{-\delta}\le\lambda_{N+1}^{-\delta}$,
+	\[
+		\sum_{j>N}\lambda_j^s|f_j|^2
+		\le\lambda_{N+1}^{-\delta}\sum_{j>N}\lambda_j^{s+\delta}|f_j|^2.
+	\]
+	取平方根即得. 对本模型, \hyperref[eq:krein-spectrum-table]{第 12 章两支根的区间}给出 $\lambda_j\asymp j^2$, 所以固定 $c,s,\delta$ 时这是高阶单位球上的 $O(N^{-\delta})$ 界.
+\end{proof}
+	改用按次数选取的多项式空间后, 还要估计前 $N$ 个本征函数各自的多项式逼近误差.
+\begin{proposition}[unbreakable]{连接谱逼近与指定多项式空间}{two-errors}
+	固定 $0\le s<7/2$ 与 $\delta>0$, 令 $\phi_j=\lambda_j^{-s/2}e_j$, 它们在 $\Ksp{s}$ 中正交规范. 令 $Q_M$ 为到前述多项式空间 $E_M$ 的正交投影, 记
+	\[
+		\eta_{M,j}=\Knorm{\phi_j-Q_M\phi_j}{s}.
+	\]
+	对 $f\in\Ksp{s+\delta}$ 有
+	\begin{equation}\label{eq:ch17-two-errors}
+		\Knorm{f-Q_Mf}{s}\le
+		\lambda_{N+1}^{-\delta/2}\Knorm{f}{s+\delta}
+		+\Knorm{f}{s}\left(\sum_{j=1}^N\eta_{M,j}^2\right)^{1/2}.
+	\end{equation}
+	固定 $N$ 时, 第二项随 $M\to\infty$ 趋于零.
+\end{proposition}
+\begin{proof}
+	用 $Q_MS_Nf\in E_M$ 作候选, 最佳性与三角不等式给出
+	\[
+		\|f-Q_Mf\|\le\|f-S_Nf\|+\|S_Nf-Q_MS_Nf\|.
+	\]
+	写 $S_Nf=\sum_{j\le N}b_j\phi_j$, 其中 $b_j=\lambda_j^{s/2}(f,e_j)_{L^2}$, 所以 $\sum_{j\le N}|b_j|^2\le\Knorm{f}{s}^2$. 对后项先用三角不等式, 再用 Cauchy--Schwarz, 得
+	$\sum_{j\le N}|b_j|\eta_{M,j}\le\Knorm{f}{s}(\sum_{j\le N}\eta_{M,j}^2)^{1/2}$.
+	前项由 \eqref{eq:ch17-spectral-rate} 控制. 对固定的 $j$, 稠密性给出 $\eta_{M,j}\to0$.
+\end{proof}
+
+	\slproofstep{uniform-on-smoother-balls}{先选谱截断, 再选多项式空间.} 式 \eqref{eq:ch17-two-errors} 实际上给出了比逐个函数收敛更强的结论:
+	\[
+		\sup_{\Knorm{f}{s+\delta}\le1}\Knorm{f-Q_Mf}{s}\longrightarrow0.
+	\]
+	因为 $\lambda_j\ge c$, 逐项比较谱权得 $\Knorm{f}{s}\le c^{-\delta/2}\Knorm{f}{s+\delta}$.
+	给定 $\varepsilon>0$, 先取 $N$ 使 $\lambda_{N+1}^{-\delta/2}<\varepsilon/2$.
+	此后只需逼近固定的 $N$ 个向量. 取 $M_0$ 使 $M\ge M_0$ 时每个 $j\le N$ 都满足
+	$\eta_{M,j}<c^{\delta/2}\varepsilon/(2\sqrt N)$. 两项之和便小于 $\varepsilon$, 而 $N,M_0$ 都与 $f$ 无关.
+	这里受较强范数约束的是目标函数 $f$.
+	试探多项式只要属于 $\Ksp{s}$ 即可, 所以要求 $s<7/2$, 不必要求 $s+\delta<7/2$. 要得到用 $M$ 表示的误差界, 还得让 $N$ 随 $M$ 增长.
+
+\subsection{四迹修正怎样影响误差}
+	为什么这时要回到四阶? 每个本征函数都属于 $\Ksp{4}$, 而四阶误差控制这里所需的全部低阶误差. 沿用\hyperref[thm:krein-core-four]{第 15 章的构造}, 令 $T f=(\mathcal Bf,\mathcal B(f''))$ 为四迹映射, $R:\mathbb C^4\to\mathbb C[x]$ 是\hyperref[lem:trace-right-inverse]{那里构造的右逆}, $TR=I$.
+	给定 $f\in\ker T\subset \Sob{4}$, 先选多项式 $h$ 逼近 $f^{(4)}$, 再令
+	\[
+		r(x)=\sum_{j=0}^3\frac{f^{(j)}(-1)}{j!}(x+1)^j+
+		\int_{-1}^x\frac{(x-t)^3}{6}h(t)\,dt,\qquad q=r-RTr.
+	\]
+	四次积分的有界核给出 $\Sobnorm{r-f}{4}\le C\Ltwonorm{h-f^{(4)}}$.
+	由 $Tf=0$ 得 $q-f=(I-RT)(r-f)$. 又 $Tq=Tf=0$, 故
+	\begin{equation}\label{eq:ch17-corrected-error}
+		\begin{split}
+		\Knorm{q-f}{4}&=\Ltwonorm{A_c^2(q-f)}\\
+		&\le C_c(1+\|R\|\|T\|)\Sobnorm{r-f}{4}
+		\le C'_c\Ltwonorm{h-f^{(4)}}.
+		\end{split}
+	\end{equation}
+	上式先用 $q-f\in D(A_c^2)$ 展开 $A_c^2(q-f)$, 再利用 $R$ 和 $T$ 在普通 $\Sob{4}$ 范数与欧氏范数下的有界性. 因此常数与多项式次数无关.
+	这样, $f^{(4)}$ 的普通 $L^2$ 逼近误差就控制了四阶误差. 如何把次数也计入估计, 见习题~\ref{ex:corrected-approximation-rate}.
+
+\subsection{原稀疏族的精确逼近阶}\label{sec:polynomial-rate}
+	在第三左定单位球上, 用第二左定范数衡量误差, 前 $M$ 个原成员能否把每个函数都逼近到 $C/M$ 以内?
+	这里要同时选择谱截断项数 $N$ 和多项式空间的维数 $M$. 关键是让 $N$ 随 $M$ 成比例增长, 又使前 $N$ 个模态都能用次数不超过 $M+1$ 的相容多项式逼近.
+
+\begin{proposition}[unbreakable]{高阶单位球上的双边误差界}{polynomial-rate}
+	固定 $c>0$, $0\le s<7/2$, $\delta>0$. 令 $E_M$ 为前 $M$ 个原稀疏多项式的线性包, $Q_M$ 为 $\Ksp{s}$ 到 $E_M$ 的正交投影. 则
+	\[
+		\mathcal E_M(s,\delta):=\sup_{\Knorm{f}{s+\delta}\le1}
+		\Knorm{f-Q_Mf}{s}\asymp M^{-\delta}.
+	\]
+	即存在与 $M$ 无关的常数 $0<C_1\le C_2$, 使对充分大的 $M$ 有
+	$C_1M^{-\delta}\le\mathcal E_M(s,\delta)\le C_2M^{-\delta}$.
+\end{proposition}
+\begin{proof}
+	\slproofstep[subsubsection]{rate-dimension}{(i) 用维数给出下界.}
+	在 $\operatorname{span}\{e_1,\ldots,e_{M+1}\}$ 中, 要求 $g$ 关于内积 $(\cdot,\cdot)_{s,c}$ 与 $E_M$ 正交, 只给出 $M$ 个齐次线性方程. 取一个非零解 $g$, 使 $\Knorm{g}{s}=1$. 由谱权比较,
+	\[
+		\Knorm{g}{s+\delta}^2
+		=\sum_{j\le M+1}\lambda_j^{s+\delta}|(g,e_j)_{L^2}|^2
+		\le\lambda_{M+1}^{\delta}.
+	\]
+	于是 $f=\lambda_{M+1}^{-\delta/2}g$ 属于所考察的单位球, 而 $Q_Mf=0$.
+	故 $\mathcal E_M(s,\delta)\ge\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$.
+	这一论证适用于任意 $M$ 维试探空间.
+
+	\slproofstep[subsubsection]{rate-modes}{(ii) 同时逼近前若干个模态.}
+	仍用命题~\ref{prop:two-errors} 中的 $\phi_j=\lambda_j^{-s/2}e_j$ 和 $\eta_{M,j}$.
+	仿射模态已在 $E_M$ 中. 其余模态由\hyperref[eq:ch15-modes]{第 15 章的规范化公式}给出, 振幅有共同上界. 由\hyperref[eq:krein-spectrum-table]{第 12 章的频率区间}, 前 $N$ 个模态的频率均不超过 $BN$, 其中 $B$ 是固定常数.
+	每求一次导数, 估计中就多出一个频率因子. 因此对任意整数 $k\ge 2$,
+	\[
+		\max_{j\le N}\|\phi_j^{(k)}\|_\infty\le C(BN)^k.
+	\]
+	这里 $C$ 可取为规范化振幅上界乘 $c^{-s/2}$, 与 $k,N$ 无关.
+
+	设 $M\ge4$. 对 $\phi_j^{(4)}$ 在 $x=0$ 处取 $M-3$ 次 Taylor 多项式 $h_j$.
+	因为 $|x|\le1$, 余项中用到的最高导数是 $\phi_j^{(M+2)}$, 故
+	\[
+		\Ltwonorm{\phi_j^{(4)}-h_j}
+		\le\sqrt2\,\frac{\|\phi_j^{(M+2)}\|_\infty}{(M-2)!}
+		\le C'\frac{(BN)^{M+2}}{(M-2)!}.
+	\]
+	每个 $\phi_j$ 都在 $\Ksp{4}$ 中. 按 \eqref{eq:ch17-corrected-error} 前的构造, 将 $h_j$ 积分四次并修正四个迹, 得到 $q_j\in D(A_c^2)$.
+	积分后次数至多 $M+1$, \hyperref[lem:trace-right-inverse]{修正项}次数至多 $5$, 故 $\deg q_j\le M+1$.
+	由\hyperref[thm:poly-degree-basis]{第 13 章逐次消去首项的证明}, 这样的多项式都在 $E_M$ 中.
+	于是由最佳性, \hyperref[thm:scale-properties]{尺度嵌入}和四迹修正估计,
+	\[
+		\eta_{M,j}\le\Knorm{\phi_j-q_j}{s}
+		\le c^{(s-4)/2}\Knorm{\phi_j-q_j}{4}
+		\le C''\frac{(BN)^{M+2}}{(M-2)!}\qquad(j\le N).
+	\]
+
+	\slproofstep[subsubsection]{rate-balance}{(iii) 让截断项数随次数增长.}
+	取固定的 $0<\tau<1$ 使 $\rho=2eB\tau<1$, 令 $N=\lfloor\tau M\rfloor$, 并取 $M$ 充分大使 $N\ge1$.
+	由 $\sum_{k=1}^m\log k\ge\int_1^m\log t\,dt$ 得 $m!\ge(m/e)^m$. 因 $M-2\ge M/2$,
+	\[
+		\frac{(BN)^{M+2}}{(M-2)!}
+		\le (BN)^4\left(\frac{eBN}{M-2}\right)^{M-2}
+		\le (B\tau M)^4\rho^{M-2}.
+	\]
+	在高阶单位球上 $\Knorm{f}{s}\le c^{-\delta/2}$. 把上界代入 \eqref{eq:ch17-two-errors}, 并用 $\lambda_{N+1}\asymp (N+1)^2$, 得
+	\[
+		\mathcal E_M(s,\delta)
+		\le C_3(N+1)^{-\delta}+C_4\sqrt N\,M^4\rho^{M-2}
+		\le C_2 M^{-\delta}.
+	\]
+	第一项利用了 $N+1>\tau M$, 第二项中指数衰减快于任意固定幂次. 上下界合在一起即得结论.
+\end{proof}
+
+	例如 $s=2$, $\delta=1$ 时, 在第三左定单位球上用第二左定范数衡量误差, 最坏误差与 $1/M$ 同阶.
+	尽管\hyperref[sec:coordinate-distance]{$p_4$ 的坐标越来越敏感}, 上下界衡量的是近似向量与目标的距离. \hyperref[sec:width-order]{第 19 章}将把这个误差与任选 $M$ 维空间所能达到的最小误差相比. 两者同阶, 数值却未必相等.
+
+\subsection{先组合再加有限个约束}\label{sec:constrained-rate}
+	在第二左定空间中, 逐项保留满足 $f'(0)=2f(0)$ 的成员, 连 $1+2x$ 都\hyperref[sec:trace-distance]{无法任意逼近}.
+	若改用 $E_M\cap V$, 同一个约束是否会降低逼近阶?
+
+\begin{corollary}[unbreakable]{固定有限个连续约束保持逼近阶}{constrained-rate}
+	沿用命题~\ref{prop:polynomial-rate} 的假设. 设 $d\ge1$, $L:\Ksp{s}\to\mathbb C^d$ 是固定的有界线性满射, $V=\ker L$. 则
+	\[
+		\sup_{\substack{f\in V\cap\Ksp{s+\delta}\\\Knorm{f}{s+\delta}\le1}}
+		\ \inf_{q\in E_M\cap V}\Knorm{f-q}{s}\asymp M^{-\delta}.
+	\]
+	比较常数还可依赖于 $L$.
+\end{corollary}
+\begin{proof}
+	由\hyperref[thm:finite-recombination]{第 16 章的有限约束修正}, 可取有界右逆 $R_L$ 使其像包含在 $\bigcup_M E_M$ 中. $\mathbb C^d$ 的每个基向量的像只用有限个原成员, 因此存在同一个 $M_0$ 使 $\operatorname{ran}R_L\subset E_{M_0}$.
+	对 $M\ge M_0$ 和 $f\in V$, 取 $q=Q_Mf-R_L(LQ_Mf)\in E_M\cap V$. 由 $Lf=0$,
+	\[
+		\Knorm{f-q}{s}\le (1+\|R_L\|\|L\|)\Knorm{f-Q_Mf}{s}.
+	\]
+	这就给出了上界. 为证下界, 在前 $M+d+1$ 个谱模态中同时要求 $g\perp_{s,c} E_M$ 和 $Lg=0$. 至多 $M+d$ 个齐次方程仍有非零解. 按\hyperref[proof:rate-dimension]{前面的维数论证}归一化并缩放, 得下界
+	$\lambda_{M+d+1}^{-\delta/2}\asymp M^{-\delta}$, 因为 $d$ 固定.
+\end{proof}
+
+	对充分大的 $M$, $LR_L=I$ 且 $\operatorname{ran}R_L\subset E_M$, 所以 $L(E_M)=\mathbb C^d$. 由秩与零度公式, $\dim(E_M\cap V)=M-d$. \hyperref[sec:constrained-width]{第 19 章}将按这 $M-d$ 个自由度比较误差. 若约束随 $M$ 变化, $\|R_L\|\|L\|$ 未必一致有界.
+
+	有了逼近阶, 仍不知道坐标是否稳定. 如果把每个 $E_M$ 都保留下来, 只更换生成它的多项式, 能否让所有 Gram 矩阵同时满足 \eqref{eq:ch17-riesz-bounds}? \hyperref[ch:stable-polynomials]{第 18 章}从 $p_4$ 出发, 在第二左定空间中给出构造. 另一条路是把离散谱中的求和改为积分, 见\hyperref[sec:modern-entry]{专题二}.
+
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch17}. 习题~\ref{ex:power-multiplier}--\ref{ex:noncompact-multiplier} 可配合\hyperref[sec:modern-entry]{专题二}选做.
+\begin{enumerate}[label=\slquestionnumber{17.\arabic*},ref=17.\arabic*]
+	\slquestion{gram-constant-example} \textbf{[基础]} 在 $\Ksp[1]{2}$ 中求 $p_4$ 到常数空间的最佳逼近及误差平方. 再解释为什么把试探空间扩大为 $\operatorname{span}\{1,p_4\}$ 后, 应求解 Gram 方程而不是逐项套用正交系公式.
+	\slquestion{moving-gram-coordinates} \textbf{[主线]} 在 $\ell^2$ 中取 $v_1=e_1$, $v_n=e_1+e_n$ ($n\ge2$), 写出 $f=\sum_{n\ge2}n^{-1}e_n$ 到前 $N$ 个 $v_n$ 的最佳逼近, 并写出它在 $v_1,\ldots,v_N$ 中的系数. 哪个系数不收敛? 为什么向量仍然收敛?
+	\slquestion{schauder-rescaling} \textbf{[主线]} 证明 $v_n=ne_n$ 是 $\ell^2$ 的 Schauder 基, 但不满足 Riesz 上界. 对 $e_n/n$ 则是哪一侧统一界失败? 这两个例子说明归一化之前的尺度检查有什么作用?
+	\slquestion{corrected-approximation-rate} \textbf{[主线]} 设 $f\in\Ksp{4}$, 即 $f\in \Sob{4}(-1,1)$ 且 $Tf=0$. 在\hyperref[eq:ch17-corrected-error]{四迹修正构造}中, 若对某个 $\rho>0$ 可选次数不超过 $M$ 的 $h_M$ 使 $\Ltwonorm{h_M-f^{(4)}}\le C_fM^{-\rho}$, 证明可构造次数不超过 $\max\{M+4,5\}$ 的相容多项式 $q_M\in\Ksp{4}$, 且 $\Knorm{q_M-f}{4}\le C'_cC_fM^{-\rho}$. 指出这里新增的假设, 以及为何它不是完备性的直接推论.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
+	\slquestion{power-multiplier} \textbf{[拓展]} 取 $p\in\mathbb R$. 对 $(Tf)(x)=xf(x)$, $x\ge1$, 求 $f(x)=x^{-p}$ 属于 $\LDsp{s}$ 的充要条件.
+	\slquestion{weighted-interpolation} \textbf{[拓展]} 在离散尺度中取 $s\ge0$, $0\ne f\in\LDsp{s+2}$. 写出 $\LDnorm{f}{s+1}^2\le\LDnorm{f}{s}\LDnorm{f}{s+2}$ 的全部取等条件. 若特征值有重数, 等号是否要求只有一个非零谱系数?
+	\slquestion{constant-critical-domain} \textbf{[拓展]} 在 $(0,\pi)$ 上取仿射函数 $f(x)=a+bx$. 按奇偶性分别计算它的正弦系数, 并用 $f(0),f(\pi)$ 表示. 哪些仿射函数属于 $D(A_D^{1/8})$? 哪些属于 $D(A_D^{1/4})$? 特别考察常数 $1$.
+	\slquestion{noncompact-multiplier} \textbf{[拓展]} 在乘法模型 $L^2([1,\infty))$ 中, 取 $[1,2]$ 内一列两两不交的正长度区间,
+	证明 $T^{-1}$ 不是紧算子. 这说明第 11 章离散谱的哪一性质不能自动保留?
+	\slquestion{partial-sum-test} \textbf{[拓展]} 设 $(v_j)$ 是 Banach 空间 $X$ 中线性无关的完备族. 证明它按给定顺序构成 Schauder 基的充要条件是存在常数 $C$, 使对所有 $1\le m\le n$ 和任意标量 $z_1,\ldots,z_n$ 都有
+	\[
+		\left\|\sum_{j=1}^m z_jv_j\right\|\le C\left\|\sum_{j=1}^n z_jv_j\right\|.
+	\]
+	在 $\ell^2$ 中取 $v_{2k-1}=e_{2k-1}$, $v_{2k}=e_{2k-1}+e_{2k}/k$ ($k\ge1$). 证明只检验偶数 $m$ 会误判.
+\end{enumerate}
+
+\chaptersummary{
+	Schauder 基的唯一范数展开保证\hyperref[lem:schauder-projections]{坐标连续, 部分和投影一致有界}. 在第二左定空间中, 到 $E_M$ 的正交投影虽逐个收敛, 写回原族时却可能有\hyperref[lem:moving-p4]{无界的坐标}. 原族及其任意逐项非零缩放都不是 Schauder 基或 Riesz 基. 正交化保留每个 $E_M$, 并给出新的正交规范基. 对 $f'(0)=2f(0)$, 给筛选族补回 $1+2x$ 即可恢复逼近.
+
+	对 $0\le s<7/2$, $\delta>0$, 用 $E_M$ 逼近 $\Ksp{s+\delta}$ 单位球中的函数, 在 $\Ksp{s}$ 中的\hyperref[prop:polynomial-rate]{最坏误差与 $M^{-\delta}$ 同阶}. 先组合再加\hyperref[cor:constrained-rate]{固定有限个连续线性齐次约束}仍保持这个阶. 接下来先保持 $E_M$ 不变, 看能否用一组容易写出的多项式获得稳定坐标.
+}
+\chapterref{基与坐标连续性见 \hyperref[src:heil]{Heil} 定义 4.2(a) 与定理 4.11, Riesz 基判据见定理 11.9(a), (d).}

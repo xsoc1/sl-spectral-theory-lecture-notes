@@ -1,0 +1,231 @@
+\chapter{Sturm 比较定理与零点交错}\label{ch:sturm-comparison}
+\chapterintro{用 Wronskian 比较两个解的零点, 证明同一方程的线性无关解零点交错, 再估计相邻零点的间距.}{一个解的两个相邻零点之间, 另一个解一定有零点吗? 若有, 是否唯一?}
+
+除\hyperref[ex:separation-interlacing]{习题 3.4}外, 本章的方程系数为实连续函数, 解取实值. 例如 $e^{ix}$ 也解 $y''+y=0$,
+却没有零点, 所以下面的比较结论不能直接用于复解.
+讨论无穷远处的振动时, 方程在整个 $[a,\infty)$ 上成立.
+
+\section{Sturm 比较定理与零点交错}
+
+\begin{remark}{物理动机: 模态序号与零点}{}
+	两端固定的均匀弦和一维无限深势阱, 第 $n$ 个模态都有 $n-1$ 个内部零点.
+	比较不同频率的解时, 要看方程中哪个系数增大了.
+	例如 $p=r=1$ 时 SL 方程为 $y''+(\lambda-q)y=0$,
+	增大 $\lambda$ 和增大原势 $q$ 对括号内系数的作用恰好相反.
+\end{remark}
+
+\subsection{零点的简单性}\label{sec:ode-simple-zeros}
+
+\begin{lemma}{非零解零点的简单性}{ode-simple-zero}
+	设 $y$ 是 $y''+p(x)y'+q(x)y=0$ 的非零解, 系数在所论区间上连续.
+	若 $y(x_0)=0$, 则 $y'(x_0)\ne0$, 即非零解的零点都是简单零点.
+\end{lemma}
+
+\begin{proof}
+	若 $y(x_0)=y'(x_0)=0$, 则 $y$ 与零解有相同的初值. 由初值唯一性得 $y\equiv0$, 矛盾.
+\end{proof}
+
+\begin{corollary}{零点的孤立性与有限性}{}
+	非零解的零点是孤立的. 在系数连续且方程成立的任意紧子区间上, 零点只有有限个.
+\end{corollary}
+\begin{proof}
+	在每个零点附近, $y'$ 连续且不为零, 故 $y$ 严格单调, 零点孤立. 若紧子区间内有无穷多个零点,
+	它们有聚点, 由连续性该聚点也是零点, 与孤立性矛盾.
+\end{proof}
+
+\begin{definition}{振动与非振动}{}
+	在 $[a,\infty)$ 上, 若非零实解有趋于 $+\infty$ 的零点列, 称它在无穷远振动;
+	若零点有限, 称它非振动.
+\end{definition}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<14\baselineskip\newpage\fi
+\subsection{Sturm 比较定理}
+
+\begin{theorem}[unbreakable]{Sturm 比较定理}{sturm-comparison}
+	考虑两个具有相同一阶项的方程
+	\begin{align}
+		y''+p(x)y'+q_1(x)y&=0, \label{eq:cmp1}\\
+		y''+p(x)y'+q_2(x)y&=0, \label{eq:cmp2}
+	\end{align}
+	其中 $p,q_1,q_2$ 在 $[a,b]$ 上连续, 且
+	\begin{equation}
+		q_2(x)\ge q_1(x),\qquad x\in[a,b].
+	\end{equation}
+	设 $\varphi$ 是方程~\eqref{eq:cmp1} 的非零解, $x_1<x_2$ 是它在 $[a,b]$ 上的两个相邻零点.
+	则方程~\eqref{eq:cmp2} 的任意非零解 $\psi$ 在闭区间 $[x_1,x_2]$ 上至少有一个零点.
+\end{theorem}
+
+这里 $p$ 是一阶导数的系数, 不要求为正. 例如固定正则系数 $p_0,q_0,r$, 对两个实参数 $\mu_1,\mu_2$, 将 SL 方程
+$-(p_0y')'+q_0y=\mu_j r y$ 除以 $-p_0$, 得 $p=p_0'/p_0$, $q_j=(\mu_jr-q_0)/p_0$.
+因 $r/p_0>0$, 此时 $q_2\ge q_1$ 等价于 $\mu_2\ge\mu_1$.
+
+\begin{proof}
+	用反证法, 假设 $\psi$ 在闭区间 $[x_1,x_2]$ 没有零点.
+	改变符号后可设 $\varphi>0$ 于 $(x_1,x_2)$, $\psi>0$ 于 $[x_1,x_2]$.
+	为比较 $\varphi$ 在两端的导数, 取如下次序的 Wronskian:
+	\begin{equation}
+		W(x)=\varphi'(x)\psi(x)-\varphi(x)\psi'(x).
+	\end{equation}
+	求导得 $W'=\varphi''\psi-\varphi\psi''$. 代入两个方程, 利用一阶项的系数相同, 得
+	\begin{equation}
+		W'+pW=(q_2-q_1)\varphi\psi\ge 0.
+	\end{equation}
+	乘以正积分因子, 得
+	\begin{equation}
+		\left(\exp\!\left(\int_{x_1}^x p(t)\,dt\right)W(x)\right)'\ge0.
+	\end{equation}
+	另一方面, $\varphi$ 在两零点之间为正, 且\hyperref[lem:ode-simple-zero]{零点简单},
+	故 $\varphi'(x_1)>0$, $\varphi'(x_2)<0$.
+	于是 $W(x_i)=\varphi'(x_i)\psi(x_i)$ 在左端为正, 右端为负.
+	正积分因子不改变符号, 这与上式的单调性矛盾.
+\end{proof}
+
+闭区间不能一概换成开区间: 若 $q_1=q_2$ 且 $\psi=\varphi$, 就只有两端的零点.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=0.85]
+		\draw[->] (0,0) -- (7,0) node[right]{$x$};
+		\draw[thick,blue,domain=0:6.4,samples=200] plot (\x,{0.9*sin(90*\x)});
+		\draw[thick,red,dashed,domain=0:6.4,samples=200] plot (\x,{0.6*sin(180*\x)});
+		\foreach \x in {0,2,4,6} { \draw[dashed,blue] (\x,-0.9) -- (\x,0.9); }
+		\foreach \x in {1,3,5} { \draw[dashed,red] (\x,-0.6) -- (\x,0.6); }
+		\node[blue] at (0.4,1.1) {$\varphi$};
+		\node[red] at (0.4,-1.1) {$\psi$};
+	\end{tikzpicture}
+	\caption{蓝实线 $\varphi$ 的相邻零点也是红虚线 $\psi$ 的零点, 中间还有 $\psi$ 的一个零点.}
+\end{figure}
+
+\phantomsection\label{sec:sturm-form}
+\textbf{从二次型再看比较定理.}
+	仍假设 $\psi$ 在闭区间 $[x_1,x_2]$ 上无零点, 令 $P(x)=\exp(\int_{x_1}^x p(t)\,dt)$, $h=\varphi/\psi$. 则 $h$ 在两端取零值. 由 $(P\psi')'=-Pq_2\psi$, 展开 $\varphi'=\psi'h+\psi h'$ 得
+	\[
+		P\bigl((\varphi')^2-q_2\varphi^2\bigr)
+		=P\psi^2(h')^2+(P\psi\psi'h^2)' .
+	\]
+	积分后, 右端只剩严格为正的 $\int_{x_1}^{x_2}P\psi^2(h')^2\,dx$, 因为 $h$ 非零而两端取零. 但由 $\varphi$ 的方程分部积分, 左端的积分等于
+	\[
+		\int_{x_1}^{x_2}P(q_1-q_2)\varphi^2\,dx\le0,
+	\]
+	矛盾. 这里把第一个方程的解放进第二个方程的二次型中作比较. \hyperref[thm:courant-fischer]{第 8 章}将把一个试探函数换成一个试探子空间.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
+\subsection{零点交错}
+
+\begin{theorem}[unbreakable]{Sturm 分离定理}{sturm-separation}
+	设 $\varphi_1,\varphi_2$ 是同一方程 $y''+p(x)y'+q(x)y=0$ 的两个线性无关实解.
+	则 $\varphi_1$ 的任意两个相邻零点之间恰有 $\varphi_2$ 的一个零点;
+	反之, $\varphi_2$ 的任意两个相邻零点之间也恰有 $\varphi_1$ 的一个零点.
+\end{theorem}
+
+\begin{proof}
+	记 $W=\varphi_1'\varphi_2-\varphi_1\varphi_2'$. 若 $W(x_0)=0$, 两个初值向量就线性相关,
+	由初值唯一性知两解线性相关, 矛盾. 对同一方程的两解有 $W'+pW=0$, 即
+	$W(x)=W(x_0)\exp(-\int_{x_0}^x p(t)\,dt)$, 故 $W$ 处处非零, 两解没有公共零点.
+
+	设 $x_1<x_2$ 是 $\varphi_1$ 的相邻零点.
+	在\hyperref[thm:sturm-comparison]{比较定理}中取 $q_1=q_2=q$,
+	得 $\varphi_2$ 在 $[x_1,x_2]$ 上至少有一个零点. 排除端点后, 这个零点必在开区间内.
+
+	若开区间内有两个或更多零点, 取其中相邻的两个 $z_1<z_2$.
+	交换两解, 在 $[z_1,z_2]$ 上再用一次比较定理, 就得到 $\varphi_1$ 在 $(x_1,x_2)$ 内的零点,
+	与相邻性矛盾. 所以零点恰有一个. 交换两解即得反向结论.
+\end{proof}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
+\begin{theorem}[unbreakable]{$q\le0$ 时的非振动性}{ode-nonoscillation}
+	设 $q(x)\le0$ 于 $[a,\infty)$, $y$ 是 $y''+q(x)y=0$ 的非零解.
+	则 $y$ 在 $[a,\infty)$ 上至多有一个零点, 因而非振动.
+\end{theorem}
+
+\begin{proof}
+	若 $y(x_1)=y(x_2)=0$, $x_1<x_2$, 将方程乘以 $y$ 并在 $[x_1,x_2]$ 上积分, 得
+	\begin{equation}
+		\int_{x_1}^{x_2}yy''\,dx+\int_{x_1}^{x_2}qy^2\,dx=0.
+	\end{equation}
+	分部积分时 $[yy']_{x_1}^{x_2}=0$, 因而
+	\begin{equation}
+		\int_{x_1}^{x_2}(y')^2\,dx=\int_{x_1}^{x_2}qy^2\,dx\le0.
+	\end{equation}
+	故 $y'$ 在 $[x_1,x_2]$ 上恒为零. 于是 $y(x_1)=y'(x_1)=0$, 与零点简单矛盾.
+\end{proof}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
+\subsection{判别法: 一致正下界与零点间距}
+
+\begin{theorem}[unbreakable]{一致正下界与零点间距}{ode-positive-gap}
+	在半直线 $[a,\infty)$ 或整个实轴上考虑
+	\begin{equation}
+		y''+q(x)y=0,
+	\end{equation}
+	若存在常数 $m>0$, 使得在整个区间上
+	\begin{equation}
+		q(x)\ge m,
+	\end{equation}
+	则任意非零解都有趋于 $+\infty$ 的零点列, 且任意两个相邻零点的间距满足
+	\begin{equation}
+		\Delta x\le \frac{\pi}{\sqrt{m}}.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	令 $d=\pi/\sqrt m$. 在所论区间内任取 $[b,b+d]$. 常系数方程
+	\begin{equation}
+		y''+m y=0
+	\end{equation}
+	有解 $\sin(\sqrt m(x-b))$, 它以 $b,b+d$ 为相邻零点.
+	因 $q\ge m$, \hyperref[thm:sturm-comparison]{比较定理}保证原解在 $[b,b+d]$ 上至少有一个零点.
+	依次把左端点向右移 $2d$, 得到互不相交且趋于无穷远的闭区间, 故有无穷多个不同零点.
+	若原解的两个相邻零点相距大于 $d$, 则可在两者之间放入这样的闭区间, 矛盾.
+\end{proof}
+
+\begin{example}{间距上界与一致正性}{}
+	对 $y''+\lambda y=0$, $\lambda>0$, 非零解可写成 $A\sin(\sqrt\lambda x+\gamma)$,
+	故相邻零点相距 $\pi/\sqrt\lambda$, 正好取到 $m=\lambda$ 时的上界.
+	仅有 $q(x)>0$ 不够: 在 $[1,\infty)$ 上, $q(x)=1/(4x^2)$ 时 $y=\sqrt x$ 是没有零点的解.
+\end{example}
+
+\begin{example}{开区间与闭区间不可混用}{}
+	取 $\varphi=\psi=\sin x$. 两者都解 $y''+y=0$,
+	但 $\psi$ 在 $\varphi$ 的相邻零点 $0,\pi$ 之间没有零点.
+	若取线性无关的 $\psi=\cos x$, 则在 $(0,\pi)$ 恰有一个零点.
+	这里用的是\hyperref[thm:sturm-separation]{分离定理}, 它要求两解线性无关.
+\end{example}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<19\baselineskip\newpage\fi
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch3}.
+
+\begin{enumerate}[label=\slquestionnumber{3.\arabic*},ref=3.\arabic*]
+	\slquestion{constant-zero-gaps} \textbf{[主线]} 用 Sturm 比较定理说明 $y''+2y=0$ 的实解在任意长度为
+	$\pi/\sqrt2$ 的闭区间内必有零点.
+	\slquestion{simple-zero} \textbf{[主线]} 设 $y$ 是 $[a,b]$ 上本章二阶齐次线性方程的非零实解. 先证明 $y(x_0)=0$ 时必有 $y'(x_0)\ne0$. 再设 $y(a)=y(b)=0$. 若实函数 $v_k\in C^1[a,b]$ 也满足这两个端点条件, 且 $v_k\to y$ 于 $C^1[a,b]$, 证明充分大的 $k$ 对应的 $v_k$ 与 $y$ 有相同数目的内部零点. 这里不要求 $v_k$ 满足微分方程.
+	\slquestion{lower-oscillation} \textbf{[基础]} 在 $[1,\infty)$ 上考虑 $y''+(\eta/x^2)y=0$, $\eta>0$. 求使所有非零实解都非振动的 $\eta$ 的范围. 特别说明 $\eta=1/4$ 时的情形. 逐点正的系数能否代替一致正下界?
+	\slquestion{separation-interlacing} \textbf{[拓展]} 本题允许复系数和复值解. 在 $[0,\pi]$ 上令 $D(x)=1+i\sin^2x$, 平方根取实部为正的一支. 设
+	\[
+		u=\frac{\sin x}{\sqrt{D(x)}},\qquad v=\frac{\cos x-ix\sin x}{\sqrt{D(x)}}.
+	\]
+	求连续的复系数 $q$, 使 $u,v$ 都解 $y''+qy=0$. 计算 $u'v-uv'$ 并比较两解的零点. 分离定理的哪一步需要实值性?
+	\slquestion{nonoscillation} \textbf{[主线]} 对 $[1,\infty)$ 上的 $y''+q(x)y=0$, 若只知 $q>0$ 连续且 $\int_1^\infty q(x)\,dx=\infty$, 相邻零点间距还有统一上界吗? 取 $q(x)=1/x$, 证明每个非零实解都振动, 但其相邻零点 $a<b$ 满足 $b-a\ge\pi\sqrt a$.
+	\slquestion{steeper-first-zero} \textbf{[拓展]} 设 $q_1\le q_2$, $y_j''+q_jy_j=0$, 且
+	$y_1(a)=y_2(a)=0$, $y_1'(a)=y_2'(a)>0$.
+	再假设 $y_1$ 存在 $a$ 右侧的首个零点 $x_1$.
+	证明 $y_2$ 也存在 $a$ 右侧的首个零点, 且它不超过 $x_1$.
+\end{enumerate}
+
+
+\begin{slhints}
+	\ref{ex:constant-zero-gaps} 选取正弦解, 使给定区间的两端恰为它的相邻零点.
+	\ref{ex:simple-zero} 分别考察内部零点附近、两个端点附近和远离零点的部分.
+	\ref{ex:lower-oscillation} 置 $x=e^t$, $y(x)=\sqrt x\,w(t)$.
+	\ref{ex:separation-interlacing} 在 $(0,\pi)$ 上先算 $(v/u)'$ 并与 $1/u^2$ 比较.
+	\ref{ex:nonoscillation} 在 $[R,2R]$ 上用 $1/(2R)$ 从下方比较; 在 $[a,b]$ 上用 $1/a$ 从上方比较.
+	\ref{ex:steeper-first-zero} 两解已有共同零点 $a$, 闭区间上的比较结论还不够.
+	若 $y_2$ 在 $(a,x_1]$ 无零点, 比较 $W=y_1'y_2-y_1y_2'$ 在两端的值与 $W'$ 的符号.
+\end{slhints}
+
+\chaptersummary{比较定理保证闭区间上至少有一个零点. 对同一方程的线性无关解, 分离定理给出开区间内恰有一个零点.
+习题~\ref{ex:steeper-first-zero}比较从同一零点出发的两解.
+对固定系数的 SL 方程, \hyperref[thm:moving-dirichlet-zero-speed]{第 9 章}还将求出零点随谱参数移动的速度.}
+
+\chapterref{参阅 \hyperref[src:zettl]{Zettl} 第 2.6 节定理 2.6.2--2.6.3 (分离与比较), 第 6.2--6.4 节 (主解与振动判别) 及第 4.3, 4.6 节 (第 $n$ 个特征函数的结点计数).}

@@ -1,0 +1,382 @@
+\chapter{Krein 边界条件与移位模型}\label{ch:krein-model}
+\chapterintro{从最小域与仿射零解构造未移位的 Krein 实现. 再作正移位, 求出谱和第一左定空间, 比较端点插值与正交投影.}{若要保留 $-f''=0$ 的全部解, 自伴边界条件还有多少选择? 先移位再求零解会给出同一个域吗?}
+
+\section{先看两个仿射模态}
+	在 $L^2(-1,1)$ 中考察 $-f''$. 取 $p=r=1$, $q=0$, 由\hyperref[prop:min-max-adjoints]{第 5 章最小与最大算子的伴随关系},
+	\[
+		\begin{aligned}
+			D(S_{\min})&=\{h\in \Sob{2}(-1,1):h(\pm1)=h'(\pm1)=0\},\\
+			S_{\min}^*&=S_{\max},\qquad D(S_{\max})=\Sob{2}(-1,1).
+		\end{aligned}
+	\]
+	两个算子都按 $f\mapsto-f^{\prime\prime}$ 作用. 这里的 $\Sob{k}$ 是普通 Sobolev 空间, $\Ltwonorm{\cdot}$ 表示 $L^2$ 范数. 最大算子的核是 $\AffSpace=\operatorname{span}\{1,x\}$. 最小算子的核却为零: 两端都取零值的仿射函数只能是零函数.
+
+	由\hyperref[prop:min-max-adjoints]{边界配对判据}, 每个自伴扩张都由一个二维边界数据空间决定. 仿射零解已经有两个自由参数. 它们的边界数据能否直接给出这样一个空间?
+
+\begin{example}{常数与直线同时满足边界条件}{}
+	记 $\Delta f=f(1)-f(-1)$. 每条直线 $f(x)=a+bx$ 都满足
+	\[
+		f'(-1)=f'(1)=b=\frac{\Delta f}{2}.
+	\]
+	给它加上任意 $h\in D(S_{\min})$, 两端的函数值和斜率都不变. 因此 $D(S_{\min})+\AffSpace$ 中每个函数都满足上面的耦合条件.
+\end{example}
+
+\begin{corollary}{保留全部仿射零解的自伴实现}{krein-direct-sum}
+	$S_{\min}$ 只有一个自伴扩张以 $\AffSpace$ 为核. 它是 $S_{\max}$ 在下列域上的限制:
+	\[
+		D(S_{\min})\dotplus \AffSpace
+		=\{f\in \Sob{2}(-1,1):f'(-1)=f'(1)=\Delta f/2\}.
+	\]
+	这是代数直和, 不要求两部分在 $L^2$ 中正交.
+\end{corollary}
+\begin{proof}
+	对 $f\in \Sob{1}(-1,1)$, 记连接两个端点的直线为
+	\[
+		(P_{\partial}f)(x)=\frac{f(1)+f(-1)}2+\frac{\Delta f}2x.
+	\]
+	若 $f\in \Sob{2}(-1,1)$ 满足上述边界条件, 则 $f-P_{\partial}f$ 的四个端点迹都为零, 故属于 $D(S_{\min})$. 反向包含已由上例证明. 又 $D(S_{\min})\cap\AffSpace=\{0\}$, 所以分解唯一.
+
+	本题的四个端点迹是 $\bdytrace f=(f(-1),f'(-1),f(1),f'(1))$, 令 $E=\bdytrace\AffSpace$. 仿射函数由两个可任意指定的端值唯一确定, 故 $\dim E=2$. 由于 $S_{\max}$ 在 $\AffSpace$ 上为零, \hyperref[eq:lagrange-boundary]{边界配对}在 $E$ 上恒为零. 由\hyperref[prop:min-max-adjoints]{第 5 章的自伴判据}, 将 $S_{\max}$ 限制在满足 $\bdytrace f\in E$ 的函数上就得到一个自伴算子. 这正是上述域, 其核为 $\AffSpace$.
+
+	再证唯一性. 只要扩张 $T$ 对称, 就有 $S_{\min}\subseteq T\subseteq T^*\subseteq S_{\max}$. 若它保留 $1,x$ 为零解, 则对 $f\in D(T)$ 用这两个函数测试对称性, 得
+	\[
+		\begin{aligned}
+			0&=(Tf,1)_{L^2}=f'(-1)-f'(1),\\
+			0&=(Tf,x)_{L^2}=\Delta f-f'(1)-f'(-1).
+		\end{aligned}
+	\]
+	这两式迫使 $f'(\pm1)=\Delta f/2$, 而 $D(T)$ 已包含整个直和, 故只能取上述域.
+\end{proof}
+
+\begin{definition}{移位 Krein 算子}{}
+	把\hyperref[cor:krein-direct-sum]{刚构造的未移位实现}记为 $A_0$, 称为本区间上的 Krein 算子. 固定 $c>0$, 令 $A_c=A_0+cI$, 即
+	\begin{equation}\label{eq:krein-domain}
+		A_cf=-f''+cf,\qquad
+		D(A_c)=\{f\in \Sob{2}(-1,1):f'(-1)=f'(1)=\Delta f/2\}.
+	\end{equation}
+	\hyperref[src:jones-ii]{Jones 等人 (2025)} 记作 $\mathcal{K}_c$. 下标 $c$ 表示移位量, 左定空间的阶数另用 $s$ 表示.
+\end{definition}
+
+	顺序在这里很重要. 先选 $A_0$ 再加 $cI$, 定义域不变, $A_c$ 在 $\AffSpace$ 上等于 $cI$. 若先把最小算子改成 $S_{\min}+cI$, 它的伴随是 $S_{\max}+cI$, 对应的零解空间变成
+	\[
+		\ker(S_{\max}+cI)=
+		\operatorname{span}\{\cosh(\sqrt c\,x),\sinh(\sqrt c\,x)\}.
+	\]
+	若在最小域上加进这些零解, 新域将包含 $\cosh(\sqrt c\,x)$. 它的两端函数值相同, 右端导数却为 $\sqrt c\,\sinh\sqrt c>0$, 不满足 \eqref{eq:krein-domain}. 这样得到的域与本章的 $D(A_c)$ 不同.
+
+\section{同一个区间上的三种实现}
+	在 $L^2(-1,1)$ 中, 同一个微分表达式 $-f''$ 配上不同的边界条件, 就得到不同的算子.
+	下表中 $T$ 指各列未移位的算子. 算子域由第一行的条件从 $\Sob{2}(-1,1)$ 中选出;
+	末行是能量型的定义域, 也是 $T+cI$ 的第一左定空间.
+
+	先解 $Tf=0$. 代入 $f=a+bx$, Dirichlet 条件给出 $a=b=0$, Neumann 条件只要求 $b=0$, Krein 条件则对 $a,b$ 都没有限制.
+	移位后, 原来核中的非零向量都成为本征值 $c$ 的本征向量. 例如 $x$ 在 Neumann 和 Krein 两列的型域中都出现, 却只在后一列的算子域中出现.
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}
+		>{\raggedright\arraybackslash}p{.23\linewidth}
+		>{\raggedright\arraybackslash}p{.23\linewidth}
+		>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+		\hline
+		 & Dirichlet & Neumann & Krein\\
+		\hline
+		算子域条件
+		& $f(-1)=f(1)=0$
+		& $f'(-1)=f'(1)=0$
+		& $f'(-1)=f'(1)$,\newline $f'(1)=\Delta f/2$\\
+		未移位核 $\ker T$
+		& $\{0\}$ & $\operatorname{span}\{1\}$ & $\operatorname{span}\{1,x\}$\\
+		未移位型 $\mathfrak t[f]$
+		& $\displaystyle\int_{-1}^1|f'|^2$
+		& $\displaystyle\int_{-1}^1|f'|^2$
+		& $\displaystyle\int_{-1}^1|f'|^2-\frac{|\Delta f|^2}{2}$\\
+		型域
+		& $\Sobzero{1}(-1,1)$ & $\Sob{1}(-1,1)$ & $\Sob{1}(-1,1)$\\
+		\hline
+	\end{tabular}
+	\caption{三种边界条件下的核与能量型. 移位后, 型变为 $\mathfrak t[f]+c\Ltwonorm{f}^2$, 型域不变.}
+\end{table}
+
+	Dirichlet 一列由\hyperref[eq:energy-domain-id]{第 10 章的正弦展开}平移缩放得到.
+	对 Neumann 一列, 取\hyperref[exa:sine-cosine-bases]{含常数的余弦基}
+	$h_0=1/\sqrt2$, $h_n(x)=\cos(k_n(x+1))$, $k_n=n\pi/2$ ($n\ge1$).
+	记 $f_n=(f,h_n)_{L^2}$, $s_n(x)=\sin(k_n(x+1))$. 因 $s_n(\pm1)=0$, 对 $f\in \Sob{1}$ 分部积分得
+	$(f',s_n)_{L^2}=-k_nf_n$. 由 Parseval 等式,
+	\[
+		c|f_0|^2+\sum_{n\ge1}(c+k_n^2)|f_n|^2
+		=c\Ltwonorm{f}^2+\Ltwonorm{f'}^2.
+	\]
+	反过来, 若左边有限, 对余弦部分和之差用此式, 可知部分和在 $\Sob{1}$ 中是 Cauchy 列.
+	它们在 $L^2$ 中的极限是 $f$, 故 $f\in \Sob{1}$. Krein 一列多出的负边界项来自割线斜率, 其型域将在\hyperref[thm:krein-first-scale]{第一左定空间定理}中确定.
+
+\section{正性与自伴性来自哪里}
+\begin{lemma}{Krein 算子的能量恒等式}{}
+	若 $f\in D(A_c)$, 则
+	\begin{equation}\label{eq:krein-energy}
+		(A_cf,f)_{L^2}=\int_{-1}^1|f'|^2\,dx
+		-\frac{|\Delta f|^2}{2}+c\int_{-1}^1|f|^2\,dx
+		\ge c\Ltwonorm{f}^2.
+	\end{equation}
+	$A_0$ 的核恰为 $\operatorname{span}\{1,x\}$.
+\end{lemma}
+\begin{proof}
+	由边界条件, 分部积分产生的边界项为 $-[f'\overline f]_{-1}^1=-\Delta f\overline{\Delta f}/2$.
+	又 $\Delta f=\int_{-1}^1f'(x)\,dx$, 由 Cauchy--Schwarz 不等式得 $|\Delta f|^2\le2\Ltwonorm{f'}^2$, 即得所需下界.
+	若 $A_0f=0$, 则弱意义下 $f''=0$, 所以 $f$ 是仿射函数; 反过来, 所有仿射函数都满足边界条件.
+\end{proof}
+\begin{example}[unbreakable]{负边界项扣除了什么}{}
+	对任意 $f\in \Sob{1}(-1,1)$, 令 $b=\Delta f/2$, 即 $f'$ 的平均值. 展开平方得到
+	\begin{equation}\label{eq:krein-derivative-variance}
+		\int_{-1}^1|f'|^2-\frac{|\Delta f|^2}{2}
+		=\int_{-1}^1|f'-b|^2.
+	\end{equation}
+	这就是 $f'$ 到常数子空间的距离平方, 也等于 $\Ltwonorm{(f-P_{\partial}f)'}^2$. 负的边界项恰好扣除了平均斜率的能量. 右端为零当且仅当 $f'=b$ 几乎处处成立, 即 $f=a+bx$.
+	这一计算只用了 $f$ 的端点值, 不要求 $f'$ 有端点值.
+
+	例如 $f=x$ 时, $\Ltwonorm{f'}^2=2$ 被边界项全部抵消; $f=x^2$ 时, 平均斜率为零, 导数能量 $8/3$ 全部保留.
+	加上 $c\Ltwonorm{f}^2$ 后, 非零仿射函数的能量也严格为正.
+\end{example}
+
+\begin{theorem}{自伴性, 可逆性与离散谱}{krein-resolvent}
+	设 $c>0$. 算子 $A_c$ 在 $L^2(-1,1)$ 中稠定且自伴, $A_c\ge cI$. 它有处处定义的紧逆 $B=A_c^{-1}$, 且
+	\[
+		\|B\|_{L^2\to L^2}=1/c,\qquad \Sobnorm{Bh}{2}\le C_c\Ltwonorm{h}.
+	\]
+	$A_c$ 的谱是离散的, 其本征函数构成完备系.
+\end{theorem}
+\begin{proof}
+	由推论~\ref{cor:krein-direct-sum}, $A_0$ 稠定且自伴. 实移位 $cI$ 有界自伴, 不改变定义域和伴随域, 故 $A_c$ 仍自伴. 下界由 \eqref{eq:krein-energy} 给出.
+
+	给定 $h\in L^2(-1,1)$, 记 $\kappa=\sqrt c$. 由变参数公式, $-f''+cf=h$ 的通解为
+	\[
+		\begin{aligned}
+			f(x)&=F_h(x)+a\cosh(\kappa x)+b\sinh(\kappa x),\\
+			F_h(x)&=-\int_{-1}^x\frac{\sinh(\kappa(x-t))}{\kappa}h(t)\,dt.
+		\end{aligned}
+	\]
+	积分核在对角线上为零, 故 $F_h'(x)=-\int_{-1}^x\cosh(\kappa(x-t))h(t)\,dt$. 两个核在 $-1\le t\le x\le1$ 上都有界, 且 $F_h''=cF_h-h$ 几乎处处成立, 因而 $\Sobnorm{F_h}{2}\le C_c\Ltwonorm{h}$.
+
+	把通解代入 \eqref{eq:krein-domain}, 得到关于 $a,b$ 的二元线性方程组. 由正下界, 齐次问题只有零解, 所以系数矩阵可逆. 它只依赖于 $c$, 右端只含 $F_h$ 的\hyperref[thm:sobolev-traces]{端点迹}, 故 $|a|+|b|\le C_c\Ltwonorm{h}$. 于是 $Bh=f$ 定义了有界映射 $B:L^2\to \Sob{2}$. 再用\hyperref[thm:sobolev-compact]{紧嵌入} $\Sob{1}\hookrightarrow L^2$, 得 $B$ 在 $L^2$ 上紧.
+
+	由 $c\Ltwonorm{f}^2\le(h,f)_{L^2}\le\Ltwonorm{h}\Ltwonorm{f}$ 及 $B1=1/c$, 得 $\|B\|_{L^2\to L^2}=1/c$. 作为自伴算子的有界逆, $B$ 自伴且单射.
+
+	由\hyperref[thm:compact-spectral]{紧自伴谱定理}, $L^2$ 有完备正交规范基 $(e_j)_{j\ge1}$, 满足 $Be_j=\eta_je_j$, 其中 $\eta_j\ne0$, 每个本征值的重数有限, 且 $\eta_j\to0$. 于是 $e_j=\eta_j^{-1}Be_j\in D(A_c)$, $A_ce_j=\eta_j^{-1}e_j$. 这些倒数都不小于 $c$, 按重数排列后趋于正无穷. 在\hyperref[proof:leftdef-resolvent-points]{第 11 章的预解点判定}中取 $s=0$, 可知这些倒数就是全部谱点.
+\end{proof}
+
+\section{显式谱与奇偶分解}
+\begin{proposition}[unbreakable]{完整本征函数表}{}
+	$A_c$ 的一组完备正交本征函数为
+	\begin{equation}\label{eq:krein-spectrum-table}
+		\{1,x\}\ \cup\ \{\cos(n\pi x):n\ge1\}
+		\ \cup\ \{\sin(\mu_nx):n\ge1\},
+	\end{equation}
+	其中对每个 $n\ge1$, $\mu_n$ 是 $\tan\mu=\mu$ 在 $(n\pi,n\pi+\pi/2)$ 内的唯一根.
+	按重数列出全谱, 前两项对应仿射函数, 以后余弦支与正弦支交替出现:
+	\[
+		\lambda_1=\lambda_2=c,\qquad
+		\lambda_{2n+1}=c+n^2\pi^2,\qquad
+		\lambda_{2n+2}=c+\mu_n^2\quad(n\ge1).
+	\]
+\end{proposition}
+\begin{proof}
+	由 $A_c\ge cI$, 写本征值为 $c+\mu^2$, $\mu\ge0$. 当 $\mu=0$ 时, 方程退化为 $-f''=0$, 恰得两个方向 $1,x$. 当 $\mu>0$ 时, 令 $f(x)=a\cos(\mu x)+b\sin(\mu x)$, 则 $\Delta f/2=b\sin\mu$. 将两端条件相减和相加, 分别得到
+	\[
+		a\mu\sin\mu=0,\qquad b(\mu\cos\mu-\sin\mu)=0.
+	\]
+	偶部非零时, $\mu=n\pi$ ($n\ge1$) 且 $b=0$. 奇部非零时, $\cos\mu\ne0$, $\tan\mu=\mu$, 此时 $a=0$.
+
+	对 $n\ge1$, $\tan\mu-\mu$ 在 $(n\pi,n\pi+\pi/2)$ 上的导数为 $\tan^2\mu>0$, 函数值从 $-n\pi$ 趋向正无穷, 故恰有一根 $\mu_n$. 在 $(0,\pi/2)$ 上该函数从零严格增加, 在每个 $((n-1/2)\pi,n\pi)$ 上 $\tan\mu<0$. 这就列出了全部正根, 且 $n\pi<\mu_n<(n+1)\pi$. 不同本征值的本征函数由自伴性相互正交, $1$ 与 $x$ 也正交. 完备性由\hyperref[thm:krein-resolvent]{紧逆的谱分解}保证.
+\end{proof}
+	图~\ref{fig:krein-roots} 中, 原点也是两条曲线的交点. 直接把 $\mu=0$ 代入 $\sin(\mu x)$ 只得到零函数. 改用 $\sin(\mu x)/\mu$, 令 $\mu\to0$ 就得到奇模态 $x$. 虽然 $\tan\mu-\mu=\mu^3/3+O(\mu^5)$, 特征值 $c$ 的重数却由仿射解空间的维数给出, 等于二.
+
+\begin{figure}[H]
+	\centering
+	\input{figures/krein_roots}
+	\caption{上图的横轴是频率 $\mu$, 虚线为正切函数的三条渐近线. 下图按 $\lambda=c+\mu^2$ 标出特征值, 方块表示偶支, 圆点表示奇支. 两个符号在 $c$ 处重合, 此特征值的重数为二.}
+	\label{fig:krein-roots}
+\end{figure}
+
+
+\begin{example}{重数二不是两个不同的特征值}{}
+	$1/\sqrt2$ 与 $\sqrt{3/2}\,x$ 是本征值 $c$ 的两个正交规范向量.
+	按\hyperref[eq:counting]{计数函数的定义}, $N(c)=2$, 下一项是 $\lambda_3=c+\pi^2$.
+	这两个方向在\hyperref[exa:two-long-axes]{第 19 章的逼近问题}中给出两条等长的最长半轴.
+	分离边界条件下的单重性在这里不再成立.
+\end{example}
+	式 \eqref{eq:krein-spectrum-table} 中的 $n$ 是分支下标. 按全谱序号 $j$ 计, 上述频率区间给出 $\lambda_j\asymp j^2$ (固定 $c>0$).
+	\hyperref[eq:ch15-modes]{第 15 章}将先把各模态归一化, 再用它们计算谱系数.
+\section{第一左定空间为什么没有导数边界条件}
+\begin{definition}{Krein 能量型}{}
+	在整个 $\Sob{1}(-1,1)$ 上定义
+	\begin{equation}\label{eq:krein-form}
+		q_c(f,g)=\int_{-1}^1(f'\overline{g'}+cf\overline g)\,dx
+		-\frac{\Delta f\overline{\Delta g}}2.
+	\end{equation}
+	由\hyperref[thm:sobolev-traces]{迹定理}, $\Delta f,\Delta g$ 均有意义.
+	对 $s\ge0$, 记 $\Ksp{s}=D(A_c^{s/2})$, 相应的内积和范数分别记为 $(\cdot,\cdot)_{s,c}$ 和 $\Knorm{\cdot}{s}$.
+\end{definition}
+\begin{theorem}{第一左定空间与普通 $\Sob{1}$}{krein-first-scale}
+	$q_c$ 是 $\Sob{1}(-1,1)$ 上的内积, 其范数与普通 $\Sob{1}$ 范数等价, 且
+	\[
+		\Ksp{1}=\Sob{1}(-1,1),\qquad
+		(f,g)_{1,c}=q_c(f,g).
+	\]
+	这个空间不要求 $f'(-1)$ 或 $f'(1)$ 存在.
+\end{theorem}
+\begin{proof}
+	由 \eqref{eq:krein-derivative-variance}, $c\Ltwonorm{f}^2\le q_c(f,f)\le\Ltwonorm{f'}^2+c\Ltwonorm{f}^2$.
+	要反过来控制 $\Ltwonorm{f'}$, 还得估计被扣掉的平均斜率.
+	取\hyperref[cor:krein-direct-sum]{端点插值} $\ell=P_{\partial}f=a+bx$, $h=f-\ell\in \Sobzero{1}(-1,1)$.
+	因 $b=\Delta f/2$, $h'=f'-b$, 有
+	\[
+		q_c(f,f)=\Ltwonorm{h'}^2+c\Ltwonorm{f}^2.
+	\]
+	由 $h(x)=\int_{-1}^x h'(t)\,dt$ 得 $\Ltwonorm{h}\le2\Ltwonorm{h'}$.
+	又 $\int_{-1}^1x\ell(x)\,dx=2b/3$ 且 $\int_{-1}^1 h'=0$, 故
+	\[
+		|b|\le\sqrt{3/2}(\Ltwonorm{f}+\Ltwonorm{h}),\qquad
+		\Ltwonorm{f'}^2=2|b|^2+\Ltwonorm{h'}^2.
+	\]
+	代入 $\Ltwonorm{h'}^2\le q_c(f,f)$ 和 $\Ltwonorm{f}^2\le q_c(f,f)/c$, 得 $\Sobnorm{f}{1}^2\le C_c q_c(f,f)$.
+	故两种范数等价, $\Sob{1}$ 在 $q_c$ 下也完备.
+
+	下面仿照\hyperref[thm:form-parseval]{型 Parseval 恒等式}的证明, 但须重新处理耦合边界项. 取 $A_c$ 的 $L^2$ 完备正交规范本征系 $(e_j)_{j\ge1}$, 对应本征值为 $\lambda_j$.
+	对 $f\in \Sob{1}$ 分部积分时, 只用 $e_j$ 的边界条件:
+	\[
+		[f\overline{e_j'}]_{-1}^1=\tfrac12\Delta f\overline{\Delta e_j},\qquad
+		q_c(f,e_j)=(f,A_ce_j)_{L^2}=\lambda_j(f,e_j)_{L^2}.
+	\]
+	第一式中的边界贡献恰与 \eqref{eq:krein-form} 中的边界项抵消. 由第二式, $e_j/\sqrt{\lambda_j}$ 在 $q_c$ 下正交规范.
+	若 $f$ 与它们全都 $q_c$ 正交, 则 $f$ 与全部 $e_j$ 都 $L^2$ 正交, 所以 $f=0$.
+	由\hyperref[thm:orthogonal-completeness]{正交补判据}, 这组向量在 $\Sob{1}$ 中完备. Parseval 等式给出
+	\[
+		q_c(f,f)=\sum_j\lambda_j|(f,e_j)_{L^2}|^2.
+	\]
+	反之, 若 $f\in L^2$ 使右边有限, 将此式用于本征部分和之差, 可知部分和在 $q_c$ 范数下是 Cauchy 列, 从而收敛到某个 $\Sob{1}$ 函数.
+	由 $\Sob{1}\hookrightarrow L^2$ 的连续性, 该极限就是 $f$.
+	这证明了空间等式; 内积等式由极化得到.
+\end{proof}
+\begin{remark}{型域与算子域}{}
+	$\Ksp{1}=\Sob{1}$ 中两端函数值可任取, 而 $\Ksp{2}=D(A_c)$ 中的函数还要满足两条导数边界条件.
+	当 $c=0$ 时, $q_0(f,f)^{1/2}$ 只是半范数, 它在整个仿射函数空间上为零.
+\end{remark}
+
+\subsection{从能量配对恢复两条边界条件}\label{sec:krein-form-recovery}
+	固定 $f\in \Sob{1}$. 与\hyperref[cor:energy-representation]{正弦模型}一样, $f\in D(A_c)$ 当且仅当存在 $w\in L^2$ 使 $q_c(f,g)=(w,g)_{L^2}$ 对所有 $g\in \Sob{1}$ 成立. 这里的测试空间没有零端值限制, 所以还能从配对中恢复端点斜率.
+
+	事实上, 若存在这样的 $w$, 先取 $g\in C_c^\infty(-1,1)$, 得 $f''=cf-w\in L^2$ (弱导数), 故 $f\in \Sob{2}$. 现在对任意 $g\in \Sob{1}$ 分部积分:
+	\[
+		\begin{aligned}
+			q_c(f,g)-(-f''+cf,g)_{L^2}
+			&=\bigl(f'(1)-\Delta f/2\bigr)\overline{g(1)}\\
+			&\quad-\bigl(f'(-1)-\Delta f/2\bigr)\overline{g(-1)}.
+		\end{aligned}
+	\]
+	左边为零. 只取仿射测试函数已可独立指定两个端值, 所以右边的两个系数都为零. 这就是\hyperref[defn:krein-residual]{第 15 章的两项边界残差}. 反之若 $f\in D(A_c)$, 同一公式给出 $q_c(f,g)=(A_cf,g)_{L^2}$.
+
+\subsection{同一最小算子的非负自伴扩张怎样比较}
+	仿射零解还决定了一个极值性质. 要比较不同定义域上的非负算子, 可先把它们都加上同一个 $cI$, 再比较定义在整个 $L^2$ 上的逆.
+
+\begin{proposition}{移位后的逆算子比较}{krein-inverse-order}
+	设 $T$ 是 $S_{\min}$ 的任一非负自伴扩张. 则对每个 $c>0$,
+	\[
+		0\le (T+cI)^{-1}\le A_c^{-1}.
+	\]
+	这里按二次型比较, 即对同一个 $h\in L^2$ 比较两个逆作用于 $h$ 后再与 $h$ 的内积.
+\end{proposition}
+\begin{proof}
+	先证 $q_c(f,f)\le((T+cI)f,f)_{L^2}$ 对 $f\in D(T)$ 成立. 由\hyperref[prop:min-max-adjoints]{伴随关系}, $T\subseteq S_{\max}$, 故 $f\in \Sob{2}$. 令 $z=f-P_{\partial}f\in \Sobzero{1}$. 用\hyperref[prop:zero-trace-closure]{零迹逼近}选 $z_j\in C_c^\infty(-1,1)$ 使 $z_j\to z$ 于 $\Sob{1}$. 各 $z_j$ 都属于 $D(S_{\min})$. 因为 $T\ge0$, 分部积分得
+	\[
+		\begin{aligned}
+			0&\le (T(f-z_j),f-z_j)_{L^2}\\
+			&=(Tf,f)_{L^2}-2\operatorname{Re}(f',z_j')_{L^2}+\Ltwonorm{z_j'}^2\\
+			&\longrightarrow (Tf,f)_{L^2}-\Ltwonorm{z'}^2.
+		\end{aligned}
+	\]
+	最后一步用到 $f'-z'$ 是常数而 $\int_{-1}^1z'=0$. 由 \eqref{eq:krein-derivative-variance}, 加上 $c\Ltwonorm{f}^2$ 即得所需比较.
+
+	令 $L=T+cI$. 由 $\Ltwonorm{Lf}\ge c\Ltwonorm{f}$ 和\hyperref[lem:selfadjoint-closed]{闭性}, 若 $Lf_j$ 收敛, 则 $f_j$ 也收敛且极限仍在 $D(L)$ 中, 所以 $\operatorname{ran}L$ 闭. 又由\hyperref[thm:real-surjectivity]{实满射点判据证明中的正交关系}, $(\operatorname{ran}L)^\perp=\ker L^*=\ker L=\{0\}$, 故 $L$ 满射且逆有界. 把 $L^{-1}h,L^{-1}k$ 代入 $L$ 的对称性等式, 得 $(L^{-1}h,k)=(h,L^{-1}k)$, 所以 $L^{-1}$ 自伴.
+
+	给定 $h\in L^2$, 取 $v=L^{-1}h$, $u=A_c^{-1}h$. 由\hyperref[sec:krein-form-recovery]{能量配对公式},
+	\[
+		q_c(u,v)=(h,v)_{L^2}=(Lv,v)_{L^2}\ge q_c(v,v)\ge0.
+	\]
+	于是
+	\[
+		0\le q_c(u-v,u-v)\le q_c(u,u)-(h,v)_{L^2}
+		=(h,u)_{L^2}-(h,v)_{L^2},
+	\]
+	这就证明了逆算子的次序.
+\end{proof}
+
+\section{在左定空间中重新实现算子}
+
+	固定移位 $c>0$. 对 $s\ge0$, 由\hyperref[defn:leftdef-operator]{左定算子的定义}, $A_c$ 在 $\Ksp{s}$ 中的实现为
+	\[
+		D(A_{c,s})=\Ksp{s+2},\qquad A_{c,s}f=A_cf.
+	\]
+	事实上, 设 $f=\sum_j f_je_j\in\Ksp{s}$. 要使 $A_cf$ 有定义且仍属于这一层, 充要条件是
+	$\sum_j\lambda_j^s|\lambda_j f_j|^2=\sum_j\lambda_j^{s+2}|f_j|^2<\infty$.
+	由\hyperref[thm:leftdef-spectrum]{第 11 章的酉等价}, $f\mapsto A_c^{s/2}f$ 将 $A_{c,s}$ 送回 $L^2$ 中的 $A_c$, 故 $A_{c,s}$ 自伴且下界为 $c$.
+
+	例如 $s=1$ 时, 要求 $f\in D(A_c)$ 且 $-f''+cf\in \Sob{1}$, 由 $f\in \Sob{2}$ 知后一条等价于 $f''\in \Sob{1}$. 因此
+	\[
+		D(A_{c,1})=\Ksp{3}=\{f\in \Sob{3}(-1,1):f'(-1)=f'(1)=\Delta f/2\}.
+	\]
+	比第二层多出一阶弱导数, 没有多出一组边界条件.
+
+	到 $s=2$ 时, 除了 $f$ 本身, $A_cf$ 也须满足 Krein 条件.
+	所以 $D(A_{c,2})=\Ksp{4}=D(A_c^2)$, 而非整个 $\Ksp{2}$.
+	\hyperref[eq:ch15-square-domain]{第 15 章的平方域判据}将把第二组条件写成对 $f''$ 的要求.
+
+\begin{example}[unbreakable]{同一个多项式的端点插值与正交投影}{two-affine-maps}
+	取 $f(x)=(1-x^2)^2$. 因为 $f(\pm1)=f'(\pm1)=0$, 所以 $f\in\Ksp{2}$.
+	\hyperref[lem:affine-second-data]{第 18 章}用一条直线连接两个端点, 得到 $P_{\partial}f=0$.
+	\hyperref[sec:repeat-primitive]{第 20 章}则要求减去仿射函数后, 余项与 $1,x$ 都正交. 记\hyperref[eq:projection-affine-example]{到仿射函数空间的正交投影}为 $\Pi$. 因为 $f$ 为偶函数, 它在 $x$ 方向的分量为零, 从而
+	\[
+		\Pi f=\frac{(f,1)_{L^2}}{(1,1)_{L^2}}\,1
+		=\frac12\int_{-1}^1(1-2x^2+x^4)\,dx
+		=1-\frac23+\frac15=\frac8{15}.
+	\]
+	改用左定内积会改变投影吗? 对 $g\in\Ksp{s}$ 和仿射函数 $v$, 由\hyperref[eq:leftdef-scale]{谱权公式}和 $A_cv=cv$ 得
+	\[
+		(g,v)_{s,c}=c^s(g,v)_{L^2}.
+	\]
+	令 $\AffPerp=\AffSpace^{\perp_{L^2}}$. 在每一层上, 到 $\AffSpace$ 的正交投影仍是 $\Pi$ 在该层的限制, 因而有正交直和
+	\[
+		\Ksp{s}=\AffSpace\oplus(\AffPerp\cap\Ksp{s}).
+	\]
+	对本例, $f-P_{\partial}f$ 的四个端点迹为零, 但平均值为 $8/15$; $f-\Pi f$ 的两个矩为零, 但两端的值均为 $-8/15$.
+\end{example}
+
+	\hyperref[exa:two-affine-maps]{这个多项式}也能区分 $\Ksp{2}$ 和 $D(A_{c,2})$. 因为 $f''=12x^2-4$, 有 $\Delta(f'')=0$ 而 $f'''(\pm1)=\pm24$. 所以 $f''$ 不满足 Krein 条件, $f\notin D(A_{c,2})$. 反过来把阶数降低, 端点插值和正交投影是否仍然连续?
+
+\begin{proposition}{端点插值与正交投影的连续范围}{krein-affine-continuity}
+	对 $s\ge0$, $\Pi$ 在 $\Ksp{s}$ 上的算子范数为 $1$. 有限谱和上的 $P_{\partial}$ 能连续延拓为 $\Ksp{s}$ 到自身的算子当且仅当 $s>1/2$, 此时仍由连续代表的两个端值给出.
+\end{proposition}
+\begin{proof}
+	$\Pi$ 是到非零子空间 $\AffSpace$ 的正交投影, 故范数为 $1$. 映射 $v\mapsto(v(-1),v(1))$ 把 $\AffSpace$ 线性双射到 $\mathbb C^2$, 它与其逆在有限维空间上均有界. 因而 $P_{\partial}$ 有界当且仅当两个端点值泛函都有界.
+
+	由\hyperref[eq:krein-spectrum-table]{本征函数表}, 归一化的余弦模态在两端的绝对值均为 $1$. 仅这一支就要求 $\sum_{n\ge1}n^{-2s}<\infty$, 即 $s>1/2$, 这是\hyperref[prop:scale-functional]{有界泛函的谱判据}给出的必要条件.
+
+	为证充分性, 只须控制奇模态的归一化因子. 由 $n\pi<\mu_n<(n+1/2)\pi$, 有
+	\[
+		\Ltwonorm{\sin(\mu_n x)}^2\ge\frac1{\mu_n}\int_{-n\pi}^{n\pi}\sin^2 y\,dy
+		=\frac{n\pi}{\mu_n}>\frac23.
+	\]
+	因此所有归一化模态的上确界范数一致有界. 当 $s>1/2$ 时, 由 $\lambda_j\asymp j^2$ 得 $\sum_j\lambda_j^{-s}\|e_j\|_\infty^2<\infty$. 再用 Cauchy--Schwarz 估计谱尾, 即知每个 $f\in\Ksp{s}$ 的谱级数绝对一致收敛, 且 $\|f\|_\infty\le C_{s,c}\Knorm{f}{s}$. 两个端点值都连续, 延拓后的插值仍由连续代表给出.
+\end{proof}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<20\baselineskip\newpage\fi
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch12}.
+\begin{enumerate}[label=\slquestionnumber{12.\arabic*},ref=12.\arabic*]
+	\slquestion{krein-x2-membership} \textbf{[基础]} 验证 $x^2\in\Ksp{1}$ 但 $x^2\notin\Ksp{2}$. 加上仿射函数能否使它进入第二层? 若改加 $t x^4$, 应取什么 $t$?
+	\slquestion{affine-energy} \textbf{[基础]} 求 $q_c(1,1)$, $q_c(x,x)$ 和 $q_c(1,x)$, 并把 $1,x$ 在第一左定内积下归一化.
+	\slquestion{odd-mode-normalization} \textbf{[主线]} 对 $\tan\mu=\mu$ 的第 $n$ 个正根 $\mu_n$ ($n\ge1$, 见图~\ref{fig:krein-roots}), 求 $\Ltwonorm{\sin(\mu_n x)}^2$ 和归一化后在 $x=1$ 处的值. 再将 $\sin(tx)$ 按 $L^2$ 范数归一化, 求实参数 $t\downarrow0$ 时的一致极限. 为什么不能直接套用正根处的范数公式?
+	\slquestion{second-leftdef-form} \textbf{[主线]} 对 $f,g\in D(A_c)$ 展开 $(A_cf,A_cg)_{L^2}$, 写出第二左定内积的导数与边界表达式.
+\end{enumerate}
+\chaptersummary{在最小域中加进两个仿射零解, 就确定了未移位的 Krein 边界条件. 再作正移位, 得到同一域上的 $A_c$. 负边界项扣除平均斜率的能量, 移位则给仿射方向正的权重. 第一左定空间允许全部 $\Sob{1}$ 函数, 第二左定空间则要求两条斜率条件. 因而\hyperref[prop:polynomials-first-scale]{第 13 章}可先在第一层正交化全部多项式, 到第二层则须先检验边界相容性.}
+\chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba}, \emph{Krein--Sobolev Orthogonal Polynomials II}, Axioms 14 (2025), 115. 第 1--2 节式 (2)--(4), (7)--(10) 给出能量型, 边界条件和谱表; 第 6 节式 (25) 及其后的内积可与习题~\ref{ex:second-leftdef-form} 对照.}

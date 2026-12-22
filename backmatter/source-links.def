@@ -1,0 +1,8 @@
+% Links to the cited versions. These are the targets of the titles in the bibliography.
+\newcommand{\slPaperSecond}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_h2_completeness_proof.tex}{#1}}
+\newcommand{\slPaperThird}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_h3_completeness_proof.tex}{#1}}
+\newcommand{\slPaperFractional}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_fractional_left_definite.tex}{#1}}
+\newcommand{\slPaperCofinite}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_cofinite_left_definite.tex}{#1}}
+\newcommand{\slPaperProjection}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_projection_moment_repairs.tex}{#1}}
+\newcommand{\slPaperMoments}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_denseness_criteria.tex}{#1}}
+\newcommand{\slPaperRatio}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_inf_ratio_proof.tex}{#1}}

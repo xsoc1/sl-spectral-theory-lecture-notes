@@ -1,0 +1,302 @@
+\chapter{从物理问题到正则 SL 问题}\label{ch:regular-sl}
+\chapterintro{从简支压杆的弯矩平衡推导屈曲方程, 引出正则 SL 问题与分离型边界条件.}{直杆在任何压力下都是平衡解. 在什么压力下还会出现弯曲的平衡解?}
+
+\section{引言}
+
+在有限区间 $[a,b]$ 上, 给二阶线性微分方程
+\begin{equation}
+	-\frac{d}{dx}\left(p(x)\frac{dy}{dx}\right)+q(x)y=\lambda r(x)y
+\end{equation}
+配上齐次边界条件, 哪些 $\lambda$ 能使它有非零解? 这是 Sturm--Liouville (SL) 理论的基本问题.
+在压杆屈曲, 弦振动和热传导中, 谱参数可以分别表示载荷, 角频率的平方和衰减率.
+量子力学与正交多项式理论中也会遇到这种方程.
+
+取最简单的情形 $p=r=1$, $q=0$. 在 $[0,L]$ 上解 $-y''=0$, 得 $y=a+bx$. 两端取 Dirichlet 条件时只剩零解, 两端取 Neumann 条件时却留下所有常数. 微分表达式相同, 核已经不同.
+
+一般地, 在带权空间 $L^2_r(a,b)$ 中, 令
+\[
+	Ly=-(py')'+qy,\qquad Ay=r^{-1}Ly.
+\]
+这样选择环境空间, 是因为 $(Ay,v)_r=\int_a^b(Ly)\bar v\,dx$. 分部积分后出现的边界项将决定哪些定义域能使 $A$ 自伴. 从这个角度看, 求解一个谱问题要做两件事: 先由模型确定系数和边界条件, 再把它们实现为 Hilbert 空间中的算子.
+
+	在本章的压杆模型中, 两端支承选出临界载荷. \hyperref[thm:liouville-explicit]{第 2 章}将变系数方程化为 $z''+[\lambda+Q(s)]z=0$, 用 Pr\"ufer 相位读出右端条件; \hyperref[thm:sturm-separation]{第 3 章}比较零点. 由此得到的本征函数为什么能展开任意 $L^2_r$ 函数? 这个问题要用到\hyperref[thm:sl-spectral]{第 7 章的谱分解}.
+
+\section{从杆的弯曲问题出发}
+
+\subsection{问题描述}
+
+设均匀细杆长为 $l$, 以未变形的轴线为 $x$ 轴, 记向上的横向位移为 $y(x)$.
+杆的两端简支, 即不许横向移动, 但允许转动, 支座不传递弯矩.
+两端沿原轴线各受大小为 $P$ 的压力, 杆上没有横向分布载荷.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=0.9]
+		\draw[thick] (0,0) -- (6,0);
+		\draw[thick,blue,domain=0:6,samples=100] plot (\x,{0.85*sin(30*\x)});
+		\draw[fill=gray!25] (0,-0.15) -- (0,0.15) -- (-0.25,0.15) -- (-0.25,-0.15) -- cycle;
+		\draw[fill=gray!25] (6,-0.15) -- (6,0.15) -- (6.25,0.15) -- (6.25,-0.15) -- cycle;
+		\draw[->,thick,red] (-1.2,0) -- (-0.3,0) node[midway,above] {$P$};
+		\draw[->,thick,red] (7.2,0) -- (6.3,0) node[midway,above] {$P$};
+		\draw[->] (3,0) -- (3,0.85) node[midway,right] {$y(x)$};
+		\node[below] at (3,0) {$x$};
+		\node[below] at (0,-0.15) {$0$};
+		\node[below] at (6,-0.15) {$l$};
+	\end{tikzpicture}
+	\caption{简支压杆的第一阶屈曲模态.}
+\end{figure}
+
+\subsection{小挠度近似与曲率}
+
+挠曲线的曲率 $\kappa$ 是非负量. 以 $\rho$ 表示曲率半径, 则
+\begin{equation}
+	\kappa=\frac{1}{\rho}=\frac{|y''|}{\bigl(1+(y')^2\bigr)^{3/2}}.
+\end{equation}
+弯矩还要区分弯曲方向. 约定 $y''<0$ 时有向曲率 $\kappa_{\mathrm b}$ 为正.
+在小斜率 $|y'|\ll1$ 下, 分母近似为 $1$, 因而
+\begin{equation}
+	\kappa_{\mathrm b}=-\frac{y''}{\bigl(1+(y')^2\bigr)^{3/2}}\approx-y'',
+	\qquad \kappa=|\kappa_{\mathrm b}|\approx |y''|.
+\end{equation}
+
+\subsection{Euler--Bernoulli 梁的应变, 应力与弯矩}
+
+Euler--Bernoulli 梁弯曲时, 各横截面仍为平面并垂直于弯曲后的轴线.
+先单看弯曲引起的伸缩. 从中性层沿截面向上量有向距离 $\eta$, 它不同于挠度 $y(x)$.
+当 $\kappa_{\mathrm b}>0$ 时, 取圆心角为 $\Delta\gamma$ 的微段.
+中性层长为 $\rho\Delta\gamma$, 距中性层 $\eta$ 的纤维长为 $(\rho+\eta)\Delta\gamma$, 故
+\begin{equation}
+	\varepsilon_{\mathrm b}=\frac{(\rho+\eta)\Delta\gamma-\rho\Delta\gamma}{\rho\Delta\gamma}
+	=\frac{\eta}{\rho}=\eta\kappa_{\mathrm b}.
+\end{equation}
+反向弯曲时上侧受压, 末式仍成立. 由胡克定律, 弯曲正应力为
+\begin{equation}
+	\sigma_{\mathrm b}=E\varepsilon_{\mathrm b}=E\eta\kappa_{\mathrm b},
+\end{equation}
+其中 $E$ 是杨氏模量. 取过截面形心的中性轴为矩轴. 在左段的右截面上, 上侧受拉产生顺时针弯矩, 约定为正.
+面积元 $dA$ 上的力 $dF=\sigma_{\mathrm b}\,dA$ 贡献弯矩
+\begin{equation}
+	dM=\eta\,dF=\eta\sigma_{\mathrm b}\,dA.
+\end{equation}
+轴向压力产生的均匀正应力对形心轴的合矩为零, 因为 $\int_A\eta\,dA=0$.
+因此截面总弯矩为
+\begin{equation}
+	M=\int_A\eta\,\sigma_{\mathrm b}\,dA=E\kappa_{\mathrm b}\int_A\eta^2\,dA.
+\end{equation}
+记截面对中性轴的惯性矩为
+\begin{equation}
+	I=\int_A\eta^2\,dA,
+\end{equation}
+便得到弯矩与曲率的关系
+\begin{equation}
+	M=EI\kappa_{\mathrm b}.
+\end{equation}
+在线性化的小挠度模型中, 它写成
+\begin{equation}
+	-EI\,y''=M.
+\end{equation}
+
+\subsection{受压杆的平衡方程}
+
+在 $x$ 处截开杆, 对左段取截面形心为矩心. 左端压力沿原轴线,
+对截面形心的力矩为 $-P y(x)$. 力矩平衡给出 $M(x)=P y(x)$, 于是
+\begin{equation}
+	-EI\,y''=Py.
+\end{equation}
+对常数 $EI>0$ 和压力 $P\ge0$, 取非负波数 $k$, 令
+\begin{equation}
+	k^2=\frac{P}{EI},
+\end{equation}
+得到常系数二阶方程
+\begin{equation}
+	y''+k^2 y=0.
+\end{equation}
+两端简支给出
+\begin{equation}
+	y(0)=0,\qquad y(l)=0.
+\end{equation}
+两端的弯矩由 $M=Py$ 自动为零. 当 $k=0$ 时, 满足两端条件的仿射函数只有零函数.
+当 $k>0$ 时, 左端条件给出 $y(x)=A\sin(kx)$, 要使 $A\ne0$, 右端就要求 $\sin(kl)=0$.
+故以 $\lambda=k^2$ 为谱参数时,
+\begin{equation}
+	\lambda_n=\left(\frac{n\pi}{l}\right)^2,\qquad
+	P_n=EI\lambda_n,\qquad n=1,2,\dots.
+\end{equation}
+这里 $P_n$ 才是对应的临界压力, 挠曲线的形状由 $\sin(n\pi x/l)$ 给出.
+
+\subsection{从常系数到变系数: SL 问题}
+
+若抗弯刚度随位置改变, 同一力矩平衡给出 $-y''=P(EI)^{-1}y$, 刚度的倒数成了载荷的权.
+对变张力的弦, 张力则出现在导数项中 (见\hyperref[ex:string-separation]{习题~\ref*{ex:string-separation}}).
+两种情形都可以写成
+\begin{equation}
+	-(py')'+qy=\lambda ry.
+\end{equation}
+等价地, $(py')'+(\lambda r-q)y=0$. 特别地, $p=r=1$ 时有 $y''+(\lambda-q)y=0$.
+与\hyperref[thm:liouville-explicit]{第 2 章的标准形} $z''+[\lambda+Q(s)]z=0$ 对照,
+此时 $s=x-a$, $Q(s)=-q(x(s))$.
+
+\begin{remark}{物理动机: 屈曲与临界载荷}{}
+	对常刚度的简支杆, 从四阶平衡方程 $EIy''''+Py''=0$ 出发也能得到同一结果.
+	积分两次得 $EIy''+Py=C_0+C_1x$. 两端的位移与弯矩都为零, 即
+	$y(0)=y(l)=y''(0)=y''(l)=0$, 故右边的仿射函数两端为零, 只能恒为零.
+	当 $0\le P<P_1$ 时只有直杆平衡解. 在 $P_1=\pi^2EI/l^2$ 处首次出现非零挠度解,
+	这就是线性模型给出的屈曲临界载荷.
+\end{remark}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
+\section{正则 Sturm--Liouville 问题}
+
+\subsection{方程与边界条件}
+
+\begin{definition}{正则 SL 问题}{regular-separated}
+	在有限区间 $[a,b]$ 上给定实系数 $p\in C^1[a,b]$, $q,r\in C[a,b]$,
+	且 $p,r$ 处处为正. 给定实数 $K,L,M,N$.
+	正则 Sturm--Liouville 问题是求 $\lambda\in\mathbb C$ 与非零函数 $y\in C^2[a,b]$, 使得
+	\begin{equation}
+		-\bigl(p(x)y'(x)\bigr)'+q(x)y(x)=\lambda r(x)y(x),
+		\qquad x\in(a,b),
+	\end{equation}
+	且满足用通量 $py'$ 表示的分离型边界条件
+	\begin{equation}
+		K y(a)-L(py')(a)=0,\qquad M y(b)+N(py')(b)=0,
+	\end{equation}
+	其中每个端点的两个系数不同时为零, 即
+	\begin{equation}
+		K^2+L^2>0,\qquad M^2+N^2>0.
+	\end{equation}
+	满足上述条件的 $\lambda$ 称为特征值, 对应的非零解 $y$ 称为特征函数.
+\end{definition}
+
+\begin{remark}{分离条件的角度表示}{}
+	每一端的两个系数同时变号不改变条件. 先分别选取符号, 使 $(K,L)$ 和 $(M,-N)$ 的第二分量非负;
+	第二分量为零时, 令第一分量为正. 再归一化, 取 $\alpha,\beta\in[0,\pi)$ 使
+	\begin{equation}
+		\cos\alpha=\frac{K}{\sqrt{K^2+L^2}},\qquad
+		\sin\alpha=\frac{L}{\sqrt{K^2+L^2}},
+	\end{equation}
+	以及
+	\begin{equation}
+		\cos\beta=\frac{M}{\sqrt{M^2+N^2}},\qquad
+		\sin\beta=-\frac{N}{\sqrt{M^2+N^2}},
+	\end{equation}
+	则边界条件等价于
+	\begin{equation}
+		y(a)\cos\alpha-(py')(a)\sin\alpha=0,
+		\qquad
+		y(b)\cos\beta-(py')(b)\sin\beta=0.
+	\end{equation}
+	在任一端点 $e$, 角 $\gamma$ 为 $0$ 时有 $y(e)=0$; 否则 $(py')(e)=y(e)\cot\gamma$.
+	这里 $\gamma$ 在左端为 $\alpha$, 在右端为 $\beta$.
+\end{remark}
+
+\begin{remark}{物理动机: 边界条件的含义}{}
+	以小振幅弦振动为例, $p$ 是张力, $py'$ 表示张力的横向分量.
+	固定端取 $y=0$ (Dirichlet), 自由端取 $py'=0$ (Neumann).
+	若两端各接一根弹簧, 两端的外法向相反, 故有\hyperref[eq:robin-convention]{Robin 条件}
+	$(py')(a)=h_a y(a)$, $(py')(b)=-h_b y(b)$, 其中 $h_a,h_b$ 为弹簧刚度. 因而 $h_a=\cot\alpha$, $h_b=-\cot\beta$.
+	周期条件 $y(a)=y(b)$, $(py')(a)=(py')(b)$ 则把两端连在一起, 不属于分离条件.
+	只有当 $p(a)=p(b)$ 时, 通量相等才可等价地写成 $y'(a)=y'(b)$.
+
+	振动方程中, 正特征值 $\lambda$ 对应角频率 $\sqrt\lambda$, 零特征值对应零频率.
+	\hyperref[thm:sl-simple-separated]{特征值实性与不同特征值的模态正交性}来自分部积分.
+	对于有唯一静态响应的保守弦, 交换施力点和测量点不改变位移响应,
+	这就是\hyperref[eq:green-formula]{Green 核的对称性}所表达的互易性.
+\end{remark}
+
+% Reserve room for the subsection title and the opening example.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\subsection{例子}
+
+\begin{example}{Dirichlet 问题}{}
+	取 $[a,b]=[0,l]$, $p=r=1$, $q=0$, 从 $n=1$ 起给特征值编号. 两端都令位移为零:
+	\begin{equation}
+		-y''=\lambda y,\qquad y(0)=y(l)=0.
+	\end{equation}
+	分部积分得 $\lambda\int_0^l|y|^2\,dx=\int_0^l|y'|^2\,dx$. 等号右端若为零,
+	则 $y$ 为常数, 两端为零迫使 $y\equiv0$. 故 $\lambda>0$, 由压杆的计算知
+	\begin{equation}
+		\lambda_n=\left(\frac{n\pi}{l}\right)^2,\qquad n=1,2,\dots,
+	\end{equation}
+	相应的特征函数可取
+	\begin{equation}
+		y_n(x)=\sin\frac{n\pi x}{l}.
+	\end{equation}
+	用积化和差公式积分可知, 这些函数在 $[0,l]$ 上关于权 $1$ 两两正交.
+\end{example}
+
+\begin{example}{自由端的零模态}{}
+	在 $[0,\pi]$ 上, 谱序号仍从 $n=1$ 起, 但自由端允许频率 $k=0$. 考察
+	$-y''=\lambda y$, $y'(0)=y'(\pi)=0$.
+	分部积分仍给出 $\lambda\int_0^\pi|y|^2\,dx=\int_0^\pi|y'|^2\,dx\ge0$.
+	这次非零常数也满足边界条件, 所以 $\lambda_1=0$.
+	若 $\lambda=k^2$, $k>0$, 左端条件只留下 $\cos(kx)$ 的倍数, 右端要求 $\sin(k\pi)=0$.
+	连同常数模态, 全部特征值及一组对应的特征函数为
+	\[
+		\lambda_{k+1}=k^2,\qquad y_{k+1}(x)=\cos(kx),\qquad k=0,1,2,\ldots.
+	\]
+	因而频率 $k$ 的谱序号是 $n=k+1$.
+\end{example}
+
+\begin{theorem}{实分离条件下的经典特征值为实数}{}
+	在本章的正则假设与实分离边界条件下, 每个特征值 $\lambda$ 都是实数.
+\end{theorem}
+\begin{proof}
+	将方程乘以 $\overline y$ 后分部积分, 得
+	\[
+		\lambda\int_a^b r|y|^2\,dx
+		=\int_a^b(p|y'|^2+q|y|^2)\,dx-[py'\overline y]_a^b.
+	\]
+	在角为 $\gamma$ 的端点, 若 $\gamma=0$ 则 $y=0$; 否则 $py'\overline y=|y|^2\cot\gamma$.
+	因此边界项为实数. 由 $r>0$ 和 $y\not\equiv0$ 知 $\int_a^b r|y|^2\,dx>0$, 故 $\lambda$ 为实数.
+\end{proof}
+
+实性不保证非负性. 例如在自由端的例子中把 $q=0$ 改成 $q=-1$, 常数特征函数的特征值就从 $0$ 变为 $-1$.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<26\baselineskip\newpage\fi
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch1}.
+
+\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
+	\slquestion{beam-buckling} \textbf{[基础]} 设 $k\ge0$. 证明简支压杆问题有非零解当且仅当
+	$k=n\pi/l$ ($n=1,2,\ldots$), 并写出对应的挠曲线形状.
+	\slquestion{bending-units} \textbf{[基础]} 用截面惯性矩的量纲说明 $EIy''$ 与弯矩同量纲.
+	\slquestion{exact-curvature} \textbf{[基础]} 写出精确曲率公式, 并说明小挠度近似何时失效.
+	\slquestion{string-separation} \textbf{[主线]} 一维弹性体的自由振动满足
+	$r(x)u_{tt}=(p(x)u_x)_x-q(x)u$.
+	令 $u(x,t)=T(t)y(x)$ 为非零解, 分离变量并推出 SL 特征值问题
+	$-(py')'+qy=\lambda ry$.
+	\slquestion{dirichlet-rescale} \textbf{[主线]} 设 $L>0$, $y$ 在 $[0,L]$ 上满足 $-y''=\lambda y$. 作尺度变换
+	$x=Lt$, $Y(t)=y(Lt)$, 证明 $-Y''=\lambda L^2Y$,
+	并说明 Dirichlet 特征值如何随区间长度缩放.
+	\slquestion{neumann-frequency} \textbf{[主线]} 求 Neumann 问题 $-y''=\lambda y$, $y'(0)=y'(\pi)=0$
+	的特征值与特征函数, 并验证不同特征值的特征函数正交.
+	\slquestion{separated-wronskian} \textbf{[主线]} 设 $u,v$ 满足同一组分离边界条件
+	$Ky(a)-L(py')(a)=0$, $My(b)+N(py')(b)=0$, 两端的系数对均非零.
+	记 $[u,v]=u(pv')-(pu')v$, 证明 $[u,v](b)-[u,v](a)=0$.
+	\slquestion{dirichlet-neumann} \textbf{[基础]} 求混合边界问题 $-y''=\lambda y$, $y(0)=0$, $y'(\pi)=0$ 的
+	特征值与特征函数.
+\end{enumerate}
+
+
+\begin{slhints}
+	\ref{ex:string-separation} 先取 $T(t_0)\ne0$, 再取 $y(x_0)\ne0$, 避免在零点相除.
+	\ref{ex:dirichlet-rescale} 计算 $Y''(t)=L^2y''(Lt)$, 再看两端的零值条件.
+	\ref{ex:neumann-frequency} 先检查常数解, 再求正频率, 用积化和差公式验证正交性.
+
+	\ref{ex:separated-wronskian} 在 $x=a$ 处, 两对数据 $(u,pu')$, $(v,pv')$ 落在同一条直线上. 右端同理.
+	\ref{ex:dirichlet-neumann} 先用分部积分排除 $\lambda\le0$. 再设 $\lambda=\mu^2$, $\mu>0$,
+	由左端条件得 $y=A\sin(\mu x)$, 右端要求 $\cos(\mu\pi)=0$.
+\end{slhints}
+
+\chaptersummary{简支条件从所有压力中选出允许非零挠度的临界载荷. 对同一个 $-y''$, 两端固定时最低特征值为正, 两端自由时则有常数零模态. 对一般正则 SL 方程, 实分离条件使分部积分的边界项为实数, 从而保证特征值为实数.}
+
+\chapterref{%
+\begin{itemize}
+	\item A. Zettl, \emph{Sturm--Liouville Theory}, AMS, 2005, Ch.~1 \S1.2--\S1.5, Ch.~2 \S2.2--\S2.5:
+	一阶系统与标量方程解的存在唯一性, 端点延拓, 对数据的连续与可微依赖.
+	\item A. Zettl, Ch.~3 \S3.1, Ch.~4 \S4.1: 正则 SL 问题与边界条件的标准框架.
+	本书\hyperref[eq:lagrange-boundary]{第 5 章}讨论边界形式, \hyperref[cor:sl-self-adjoint]{第 6 章}证明自伴性.
+	\item 各章与 Zettl 专著的对应关系见书末对照表.
+\end{itemize}%
+}

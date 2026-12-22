@@ -1,0 +1,59 @@
+\chapter*{前言}
+\markboth{前言}{前言}
+\addcontentsline{toc}{chapter}{前言}
+
+	一根弦的振动模态能否逼近任意初始位形? 若还要逼近斜率, 应当怎样衡量误差? 如果不用本征函数, 而是先给定一列多项式, 又怎样判断它们能逼近哪些函数?
+
+	对于第一个问题, 我们会把边值问题化为紧自伴算子的谱分解. 对于第二个问题, 要从微分方程中读出能量, 再辨认相应的算子幂域. 第三个问题则要求我们离开谱定理给出的那组坐标, 直接研究指定函数族的闭线性包.
+
+\slsectionstar{读者与先修知识}
+
+	本书面向已经系统学过泛函分析的读者, 并假定熟悉数学分析、线性代数、实变函数和常微分方程. 我们直接使用 Banach 空间和 Hilbert 空间的基本理论, 包括对偶与弱收敛、正交投影、Riesz 表示、一致有界原理、开映射与闭图像定理, 以及有界算子的初等谱论和紧自伴谱定理.
+
+	微分算子的定义域如何确定, 求伴随时端点条件如何变化, 这些都是本书要解决的问题. 一维 Sobolev 空间与迹、无界算子的闭性和自伴性、离散谱演算将在使用时讲授. 阅读主线无需预修偏微分方程、一般谱测度理论或插值理论.
+
+\slsectionstar{两条阅读路线}
+	目录和正文中带星号 $*$ 的内容可以单独选读. 专题一、二的节号分别以 S1、S2 开头.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{5.30cm}>{\raggedright\arraybackslash}p{6.00cm}@{}}
+	\hline
+	读法 & 阅读顺序 & 要回答的问题 \\
+	\hline
+	\textbf{A\quad 经典正则 SL 谱理论}\par 一学期研究生课程 &
+	\hyperref[ch:regular-sl]{第 1--3 章}看方程和零点, \hyperref[sec:point-loss]{第 4--7 章}看自伴实现与展开, 再读\hyperref[ch:variational]{第 8--9 章}和\hyperref[sec:bessel-legendre-endpoints]{专题一}. &
+	边界条件怎样决定谱? 如何从\hyperref[thm:dirichlet-oscillation]{零点数}辨认谱序号, 又从\hyperref[eq:weyl-count]{计数函数}读出渐近分布? 端点退化后怎样选解? \\
+	\hline
+	\textbf{B\quad 左定空间与指定多项式逼近}\par 研究专题研读 &
+	速览\hyperref[sec:annihilator-test]{第 4--7 章}, 依次读\hyperref[ch:energy-powers]{第 10--11 章}、\hyperref[ch:krein-model]{第 12--16 章}和\hyperref[ch:approximation-stability]{第 17--20 章}. \hyperref[sec:modern-entry]{专题二}可另读. &
+	如何检验\hyperref[thm:sparse-threshold]{成员性}与\hyperref[thm:sparse-density-two]{完备性}? 加上约束或删项后还缺什么? 怎样\hyperref[thm:integrated-basis]{构造稳定基}, 并与\hyperref[eq:exact-width]{最优误差}比较? \\
+	\hline
+\end{tabular}
+\end{center}
+
+	两条路线都要用到第 4--7 章. 第 5 章用\hyperref[prop:min-max-adjoints]{边界配对}求伴随域, 第 6 章从型域的紧嵌入和 Green 核得到同一个预解算子. 熟悉紧自伴谱定理的读者可从\hyperref[thm:sl-spectral]{第 7.3 节}直接读出谱和算子域.
+
+\clearpage
+\slsectionstar{沿一个问题回读}
+
+	给定一个稠密的函数子空间, 加上条件 $f(0)=0$ 会失去哪一个方向? 先看\hyperref[sec:point-loss]{第 4 章}的同一列多项式
+	\[
+		q_n(x)=1-(1-x^2)^n,\qquad -1<x<1.
+	\]
+	它们在原点都取零, 却在平方平均意义下逼近 $1$. 计入导数后情形不同: 原点取值变成连续泛函, 它的\hyperref[prop:energy-point-kernel]{表示向量}给出一个不可消去的误差.
+
+	现在可以沿三条线索继续读.
+\begin{enumerate}
+	\item \textbf{表示向量从哪里来?} 在原点两侧分别积分, 就能看出\hyperref[fig:trace-kernels]{值迹与导数迹分别要求哪里发生跳跃}. \hyperref[thm:green-inverse]{第 6 章}由跳跃构造 Green 核, \hyperref[lem:green-evaluation]{第 8 章}从点值表示回到核展开. \hyperref[sec:krein-evaluation]{第 16 章}再用这个方法计算第一左定范数下的距离.
+	\item \textbf{换一个范数, 哪些条件仍然连续?} \hyperref[prop:scale-functional]{第 11 章}把连续性化成一个加权级数的收敛性. 多个条件同时出现时, 还要检查它们的\hyperref[lem:finite-dual]{线性组合}. \hyperref[lem:tail-functional]{第 20 章}用这个办法确定有限删项后留下的全部限制.
+	\item \textbf{能任意逼近, 还要不要换基?} 若删去某个成员后仍然稠密, 就没有连续泛函能单独提取它的系数. 从\hyperref[lem:schauder-projections]{第 17 章的部分和投影}到\hyperref[thm:coordinate-growth]{第 18 章的删项距离}, 可以看出有限维坐标怎样逐渐失去稳定性. 用\hyperref[ex:four-orders-deletion]{习题 20.6}比较一种显式构造与最佳逼近. 若还想知道一组稳定的坐标究竟要用多少个原成员, 可对照\hyperref[thm:no-bounded-support]{不限制初段}和\hyperref[thm:section-support]{逐步保留初段}两种情形.
+\end{enumerate}
+
+\slsectionstar{习题与选读}
+
+	习题按“章号.题号”编号. “基础”练习定义和计算, “主线”训练后文所用的方法, “拓展”讨论进一步的问题. 点击题号可在原题与\hyperref[app:answers]{附录 A 的解答}之间往返.
+
+	沿路线 B 初读时, 在第 16 章读完\hyperref[sec:krein-evaluation]{两种范数下的距离}即可进入第 17 章. 读完\hyperref[sec:constrained-rate]{固定有限个约束下的逼近阶}可直达\hyperref[ch:stable-polynomials]{第 18 章}. 若要从正交条件反求一个向量, 回读\hyperref[sec:moment-entry]{第 16.8--16.12 节}. 若要把离散谱换成乘法模型, 再读\hyperref[sec:modern-entry]{专题二}. 路线 A 中的\hyperref[sec:interlacing-moving-zeros]{第 9.8 节}单独讨论端点和零点的运动.
+
+	正文区分书内证明与引用结果. 第 14--16 章选取的研究案例来自六份未刊文稿. 它们与经典理论、已发表论文中的问题各有出处, 见\hyperref[guide:sources]{来源说明}.

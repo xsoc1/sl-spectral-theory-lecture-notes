@@ -1,0 +1,45 @@
+\chapter*{从具体模型到一般问题}
+\markboth{从具体模型到一般问题}{从具体模型到一般问题}
+\addcontentsline{toc}{chapter}{从具体模型到一般问题}
+
+\slsectionstar{从一个函数族出发}
+	给定一列多项式, 它们都很光滑. 为什么换一个范数, 完备性问题就可能有不同的答案? 回看 $p_4=x^4-2x^2$, 可以把全书后半部的三层问题连起来.
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,font=\small}]
+	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (a) at (0,0) {具体模型\\边界与算子幂域\\谱系数与成员门槛};
+	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (b) at (4.6,0) {一般判据\\矩表示与正交障碍\\筛选, 组合与投影};
+	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (d) at (9.2,0) {构造与近似\\有限投影与迹修正\\稳定性与误差};
+	\draw[->] (a)--(b);\draw[->] (b)--(d);
+\end{tikzpicture}
+\end{center}
+	\textbf{具体模型.} $p_4$ 满足 Krein 边界条件, $A_cp_4$ 却不满足. 因此 $p_4$ 属于 $\Ksp{2}$, 不属于 $\Ksp{4}$. 把 $p_6$ 与 $p_4$ 按什么比例组合, 才能消去下一层残差? \hyperref[exa:q6-cancellation]{第 15 章}算出了系数 $7/2$, \hyperref[thm:residual-threshold]{第 20 章}则给出了组合 $q_6$ 的分数阶门槛 $11/2$.
+
+	\textbf{一般判据.} 在第二左定空间中, 能否用其余成员逼近 $p_4$? 可以考察与其余成员都正交的向量. 若要把正交条件写成矩递推, 先要找到能取矩的空间, 再检验\hyperref[thm:moment-functional]{递推的解能否由向量表示}. 删去有限项时, 若直接求剩余族的闭包, 由\hyperref[lem:finite-dual]{有限个条件的对偶判据}, 只须找出能连续延拓的线性组合. 在这一阶, 它们都由\hyperref[thm:cofinite-two-traces]{原点处的两个迹}给出.
+
+	\textbf{构造与近似.} 删去 $p_4$ 后仍然稠密, 意味着它的坐标不可能连续. 可是每个有限初段 $E_M$ 上的坐标都连续. 两者之间的联系是一个定量等式: \hyperref[sec:coordinate-distance]{坐标泛函的范数恰好是删项距离的倒数}.
+
+\slsectionstar{改变阶数, 改变坐标, 改变空间}
+	固定 $c>0$. 原稀疏族在 $0\le s<7/2$ 时完备. 其中 \hyperref[eq:ch15-density-window]{$3<s<7/2$ 的稠密性}由四阶图核心经谱截断得到. 对 $s\ge7/2$, 原族的非仿射成员都已出域, 但\hyperref[thm:all-order-rate]{按阶数选择相容组合}仍能得到稠密的多项式族.
+
+	用 $\Ksp{2}$ 范数时, $p_4$ 的\hyperref[thm:coordinate-growth]{有限坐标泛函范数}与 $\sqrt M$ 同阶. 改用 $\Ksp{3}$ 范数, $f\mapsto f''(0)$ 已连续, 删去 $p_4$ 就会留下超平面 $f''(0)=0$. 相比之下, \hyperref[thm:fractional-cofinite]{删去 $p_5$} 在整个 $0\le s<7/2$ 范围内都保持稠密性. 因而在这个范围内, 原族及其任意逐项非零缩放都不是 Schauder 基或 Riesz 基.
+
+	在第二左定空间中, \hyperref[thm:integrated-basis]{积分 Legendre 基}保留每个 $E_M$, 却有稳定的坐标. 若允许另选 $M$ 维子空间, \hyperref[eq:exact-width]{宽度公式}给出了可达到的最小最坏误差. 对任意 $s\ge0$, 在高出 $\delta>0$ 阶的单位球上, 适当的相容多项式空间可以达到与宽度相同的阶 $M^{-\delta}$. \hyperref[thm:integer-riesz]{稳定基的逐次积分构造}则给到了每个非负整数阶.
+
+	在\hyperref[ex:four-orders-deletion]{习题 20.6}中, 同一个 $p_4$ 把这几步连了起来: 二阶能用其余成员逼近, 但具体构造未必达到最佳阶; 到三阶留下一个连续约束; 到 $7/2$ 阶, 则要区分单项筛选与相容组合.
+
+	对只加一个条件的情形也可这样问: 逐项筛选后还差几个方向? \hyperref[cor:finite-codim-selection]{有限余维筛选分类}表明, 在第二左定空间中, 约束 $f(0)=0$ 恰好允许筛选, $f'(0)=2f(0)$ 还差一个方向, 而零均值条件下则差无穷多个方向.
+
+\clearpage
+\slsectionstar{三个值得继续追问的问题}
+\begin{enumerate}
+	\item \textbf{隔项保留以后, 整个高阶单位球的误差有多大?} 在 $\Ksp{2}$ 中, 用 $U_N$ 逼近 $p_6$ 和 $p_7$ 的误差由\hyperref[exa:two-rates]{两支倒数和}给出, 分别与 $N^{-5/4}$ 和 $N^{-7/4}$ 同阶. 对 $2+\delta$ 阶单位球, \hyperref[cor:retained-ball]{相容修正给出的下界}已经排除了 $\delta>5/4$ 时的阶最优性. 这个下界能否达到? 若沿用谱截断法, 就要同时逼近随 $N$ 增多的谱模态, 而\hyperref[thm:retained-distance]{乘积估计}的常数依赖于固定的目标次数.
+	\item \textbf{保留每个初段时, 还能省去多少个原成员?} 对第二左定空间中的 Riesz 基, 每项只用固定个数的原成员\hyperref[thm:no-bounded-support]{已被排除}. 若逐步保留 $E_M$, 则在次数不超过 $M+1$ 且与 $M+1$ 同奇偶的原成员中, 第 $M$ 个向量\hyperref[thm:section-support]{省去的项数}为 $O(\sqrt{M\log M})$. 这个余项能否改小? 证明中把区间缩到 $1-1/(M-3)$, 换来了一个随 $M$ 增长的范数上界. 要判断损失是否必要, 还须直接估计端点附近的贡献, 或构造确实能省去这么多项的稳定基.
+	\item \textbf{同样多的零点只铺满左半区间, 会怎样?} 仍取 $k=\lfloor M/2\rfloor$ 个互异零点. \hyperref[thm:half-sampling]{两种采样}都留下 $M-k$ 个自由度, 但均匀覆盖 $[-1,1]$ 时有 $b_M\asymp M^{-\delta}$, 全部集中到 $[-1,-0.99]$ 时则有 $b_M\asymp1$. 若改为在 $[-1,0]$ 上等距取点, 右半区间上仍有固定的非零目标, 而\hyperref[eq:half-sampling-decay]{集中采样的指数估计}也不再适用. 关键是这些目标到剩余试探空间的距离, 而不只是目标集的半径.
+\end{enumerate}
+
+\slsectionstar{文献归属与可选专题}\phantomsection\label{guide:extensions}
+	\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba 的论文}提出了第二左定空间中的稀疏多项式问题. 第 14--16 章的证明改写自\hyperref[guide:manuscripts]{书末所列的未刊研究手稿}. 第 17--20 章把删项与坐标, 稳定构造与宽度联系起来, 相应论证直接在书内展开.
+
+	一般谱测度, 插值空间的识别和扩张理论可沿\hyperref[sec:modern-entry]{专题二的阅读路线}继续学习. 换一种取矩方法可能得到三阶递推, 这时要另行考察最小解的可表示性. 若令 $c\downarrow0$, 仿射模态的特征值趋于零, 必须先决定保留核, 限制到核的正交补, 还是改用图范数.
+
+	谱极值从\hyperref[ch:variational]{第 8 章}的变分问题出发, 讨论密度优化, bang--bang 候选, Keller 条件, Mahar--Willner 方法和开关数约化. 形式化证明也可单独选读. 这些专题不影响本书主线的阅读.

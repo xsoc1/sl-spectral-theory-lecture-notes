@@ -1,0 +1,92 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/sl-lecture}[2026/12/21 SL lecture style]
+
+\RequirePackage{xcolor}
+\RequirePackage[many]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{microtype}
+\RequirePackage{enumitem}
+
+% ---- colour palette -----------------------------------------------------
+\definecolor{slDef}{RGB}{45,110,200}
+\definecolor{slThm}{RGB}{170,40,60}
+\definecolor{slProp}{RGB}{105,70,160}
+\definecolor{slEx}{RGB}{40,140,90}
+\definecolor{slRem}{RGB}{105,105,105}
+\definecolor{slWarn}{RGB}{220,130,30}
+\definecolor{slExercise}{RGB}{40,90,160}
+
+% ---- common box style ---------------------------------------------------
+\tcbset{
+  slbase/.style={
+    enhanced,
+    breakable,
+    lines before break=2,
+    pad at break*=3pt,
+    boxrule=0.6pt,
+    left=5pt, right=5pt, top=3pt, bottom=3pt,
+    before skip=7pt, after skip=7pt,
+    fonttitle=\bfseries,
+    coltitle=white
+  }
+}
+
+% ---- theorem-like environments -----------------------------------------
+\newtcbtheorem[number within=chapter]{theorem}{定理}{slbase,colback=slThm!4!white,colframe=slThm}{thm}
+\newtcbtheorem[number within=chapter]{lemma}{引理}{slbase,colback=slProp!4!white,colframe=slProp}{lem}
+\newtcbtheorem[number within=chapter]{proposition}{命题}{slbase,colback=slProp!4!white,colframe=slProp}{prop}
+\newtcbtheorem[number within=chapter]{corollary}{推论}{slbase,colback=slProp!4!white,colframe=slProp}{cor}
+\newtcbtheorem[number within=chapter]{definition}{定义}{slbase,colback=slDef!4!white,colframe=slDef}{defn}
+\newtcbtheorem[number within=chapter]{example}{例}{slbase,colback=slEx!4!white,colframe=slEx}{exa}
+\newtcbtheorem[number within=chapter]{remark}{注}{slbase,colback=slRem!4!white,colframe=slRem}{rem}
+
+% ---- headers and footers ------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\itshape\leftmark}
+\fancyhead[RO]{\small\itshape\rightmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---- lists --------------------------------------------------------------
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+
+% ---- chapter intro and summary -----------------------------------------
+\newcommand{\chapterintro}[2]{%
+	\begin{tcolorbox}[
+		enhanced,
+		breakable,
+		colback=black!2,
+		colframe=black!25,
+		boxrule=0.4pt,
+		left=6pt, right=6pt, top=5pt, bottom=5pt,
+		before skip=10pt, after skip=10pt
+	]
+		\textbf{本章目标.} #1\par\smallskip
+		\textbf{基本问题.} #2
+	\end{tcolorbox}
+}
+
+\newcommand{\slsectionstar}[1]{\section*{#1}}
+
+\newcommand{\chaptersummary}[1]{%
+	\slsectionstar{本章小结}
+	#1
+}
+
+% ---- chapter references ------------------------------------------------
+\newcommand{\chapterref}[1]{%
+	\slsectionstar{标准参考与延伸阅读}
+	{\small
+	#1}
+}
+
+% ---- display skips ------------------------------------------------------
+% 短行后的公式默认使用 abovedisplayshortskip（接近 0），在框内会贴住上一行；
+% 统一成正常公式间距，避免“其中”这类短行后公式过于拥挤。
+\AtBeginDocument{%
+	\setlength{\abovedisplayshortskip}{\abovedisplayskip}%
+	\setlength{\belowdisplayshortskip}{\belowdisplayskip}%
+}

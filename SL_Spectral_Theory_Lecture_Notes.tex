@@ -1,0 +1,155 @@
+% 编译方式: xelatex SL_Spectral_Theory_Lecture_Notes.tex (建议连续编译两次)
+\documentclass[UTF8,openany]{ctexbook}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage[numbered,depth=paragraph]{bookmark}
+\usepackage{styles/sl-lecture}
+\input{styles/sl-notation}
+\input{backmatter/source-links.def}
+\definecolor{slLink}{RGB}{29,66,106}
+\hypersetup{colorlinks,linkcolor=slLink,urlcolor=slLink}
+\DeclareRobustCommand{\slquestionnumber}[1]{\hyperref[ans:\slpairkey]{#1}}
+\DeclareRobustCommand{\slsolutionnumber}[1]{\hyperref[ex:\slpairkey]{#1}}
+\newcommand{\slquestion}[1]{\def\slpairkey{#1}\item\label{ex:#1}}
+\newcommand{\slsolution}[1]{\def\slpairkey{#1}\item\label{ans:#1}}
+\makeatletter
+\newcommand{\slmanualsolution}[2]{%
+	\par\medskip\noindent\phantomsection
+	\begingroup\def\@currentlabel{#2}\label{ans:#1}\endgroup
+	\hyperref[ex:#1]{\textbf{#2}}\quad
+}
+\makeatother
+% Hints are short reading aids, not proofs.
+\newenvironment{slhints}{%
+	\par\smallskip\noindent\phantomsection
+	\bookmark[level=subsection,dest=\hyperget{currentanchor}{}]{第 \thechapter 章习题提示}%
+	\textbf{习题提示.}\enspace\ignorespaces
+}{\par}
+% Proof steps are children of their section (or subsection when specified).
+\newcommand{\slproofstep}[3][subsection]{%
+	\leavevmode\phantomsection\label{proof:#2}%
+	\textbf{#3}\bookmark[level=#1,dest=\hyperget{currentanchor}{}]{#3}%
+}
+% Bookmark starred headings without adding them to the printed contents.
+\renewcommand{\slsectionstar}[1]{%
+	\section*{\texorpdfstring{%
+		#1\bookmark[level=section,dest=\hyperget{currentanchor}{}]{#1}%
+	}{#1}}%
+}
+\renewcommand{\proofname}{\textnormal{\bfseries 证明:}\nopunct}
+\emergencystretch 3em
+
+\hypersetup{%
+	pdftitle={Sturm–Liouville 谱理论与左定空间},
+	pdfsubject={自伴实现、函数系完备性与多项式逼近},
+	pdfauthor={BVE research / Sturm–Liouville theory},
+	pdfdisplaydoctitle=true}
+\title{Sturm--Liouville 谱理论与左定空间\\[.7em]
+	{\Large 自伴实现、函数系完备性与多项式逼近}}
+\author{BVE research / Sturm--Liouville theory}
+\date{2026-12-21 泛函分析先修版\quad 修订本}
+
+% The two optional readings have independent counters and PDF destinations.
+\newenvironment{slreading}[3]{%
+	\chapter*{\texorpdfstring{* #2\quad #3}{* #2 #3}}%
+	\markboth{#2\quad #3}{#2\quad #3}%
+	\addcontentsline{toc}{chapter}{* #2\texorpdfstring{\quad}{ }#3}%
+	\renewcommand{\thechapter}{S#1}%
+	\renewcommand{\theHchapter}{S#1}%
+	\renewcommand{\thesection}{\thechapter.\arabic{section}}%
+	\renewcommand{\theHsection}{\theHchapter.\arabic{section}}%
+	\setcounter{section}{0}\setcounter{equation}{0}%
+	\setcounter{tcb@cnt@theorem}{0}\setcounter{tcb@cnt@lemma}{0}%
+	\setcounter{tcb@cnt@proposition}{0}\setcounter{tcb@cnt@corollary}{0}%
+	\setcounter{tcb@cnt@definition}{0}\setcounter{tcb@cnt@example}{0}%
+	\setcounter{tcb@cnt@remark}{0}%
+}{\clearpage}
+
+\raggedbottom
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\hypersetup{linkcolor=black}
+\AddToHookNext{cmd/@starttoc/before}{%
+	\bookmark[level=part,dest=\hyperget{currentanchor}{}]{目录}%
+}
+\begingroup
+	\linespread{1.155}\selectfont
+	\tableofcontents
+\endgroup
+\hypersetup{linkcolor=slLink}
+\bookmarksetup{startatroot}
+\input{frontmatter/preface}
+\bookmarksetup{startatroot}
+\begingroup
+\ctexset{chapter={beforeskip=7pt,afterskip=15pt}}
+\input{frontmatter/notation}
+\bookmarksetup{startatroot}
+\input{frontmatter/index}
+\clearpage
+\endgroup
+
+\let\cleardoublepage\clearpage
+\mainmatter
+
+\part{基础与经典谱理论}
+\input{chapters/01_physics_to_sl}
+\input{chapters/02_standard_prufer}
+
+\addtocontents{toc}{\protect\clearpage}
+\part{振荡与展开}
+\input{chapters/03_oscillation}
+\input{chapters/04_fourier}
+
+\part{算子、完备性与变分}
+\input{chapters/05_self_adjoint}
+\input{chapters/06_green}
+\input{chapters/07_completeness}
+\input{chapters/08_variational}
+\input{chapters/09_asymptotics}
+\addtocontents{toc}{\protect\clearpage}
+\input{topics/singular}
+
+\AddToHookNext{cmd/@endpart/before}{\input{frontmatter/part-four}}
+\part{左定空间与指定多项式族的完备性}
+\input{chapters/10_energy}
+\input{chapters/11_left_definite}
+\input{chapters/12_krein}
+\addtocontents{toc}{\protect\clearpage}
+\input{chapters/13_polynomials}
+\input{chapters/14_completeness}
+\input{chapters/15_fractional}
+\addtocontents{toc}{\protect\clearpage}
+\input{chapters/16_constraints}
+\input{chapters/17_modern_theory}
+\input{topics/scales}
+
+\addtocontents{toc}{\protect\clearpage}
+\part{稳定构造与最优逼近}
+\input{chapters/18_stable_polynomials}
+\input{chapters/19_widths}
+\input{chapters/20_higher_structure}
+
+\addtocontents{toc}{\protect\clearpage}
+\appendix
+% These entries are peers of the parts in the PDF outline only.
+\bookmarksetup{startatroot}
+\input{appendix/exercise_answers}
+
+\backmatter
+\bookmarksetup{startatroot}
+\input{backmatter/reading_guide}
+\bookmarksetup{startatroot}
+\input{backmatter/references}
+
+\end{document}

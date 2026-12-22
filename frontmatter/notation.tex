@@ -1,0 +1,42 @@
+\chapter*{符号表}
+\markboth{符号表}{符号表}
+\addcontentsline{toc}{chapter}{符号表}
+
+	内积对第一变量线性. $\Ltwonorm{f}$ 指 $L^2$ 范数, 迹取连续代表的值. 正交直和记为 $\oplus$, 一般直和记为 $\dotplus$. 全谱从 $1$ 起按重数编号, 自然频率和多项式次数可以从 $0$ 起.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{8.25cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+	\hline
+	符号 & 含义 & 查阅位置 \\
+	\hline
+	$p,q,r$ & $-(py')'+qy=\lambda ry$ 的实系数; $p,r>0$ & \hyperref[defn:regular-separated]{第 1 章} \\
+	$L,A$ & $Lf=-(pf')'+qf$, $A=r^{-1}L$ 给定定义域 & \hyperref[defn:regular-separated]{第 1 章}, \hyperref[eq:operator-domain]{第 5 章} \\
+	$(f,g)_r$ & $\int_a^b rf\overline g\,dx$ & \hyperref[sec:weighted-projection]{第 4 章} \\
+	$\lambda_n,e_n$ & 全谱按重数非降排列 ($n\ge1$), $e_n$ 为单位本征函数 & \hyperref[prop:prufer-phase]{第 2 章}, \hyperref[thm:sl-spectral]{第 7 章} \\
+	$\theta,\rho$ & Prüfer 相位与振幅; 第 7 章取 $(pu',u)$ 的辐角 & \hyperref[prop:prufer-phase]{第 2 章}, \hyperref[lem:dirichlet-phase-crossing]{第 7 章} \\
+	$s,F,Q$ & Liouville 变量、因子与势 $Q=-(q/r)(x(s))-F_{ss}/F$ & \hyperref[thm:liouville-explicit]{第 2 章}, \hyperref[eq:liouville]{第 9 章} \\
+	$\LiouLen$ & Liouville 长度 $\int_a^b\sqrt{r/p}\,dx$ & \hyperref[lem:liouville-operators]{第 2, 9 章} \\
+	$V_E,k$ & 能量空间及原点取值的表示向量 & \hyperref[prop:energy-point-kernel]{第 4 章} \\
+	$\Sob{k}$ & 普通 Sobolev 空间, 弱导数至 $k$ 阶属于 $L^2$ & \hyperref[thm:sobolev-traces]{第 5 章} \\
+	$\bdytrace u$ & 两端各一对数据 $(u,pu^\prime)$, 先左后右 & \hyperref[sec:endpoint-data]{第 5 章} \\
+	$\Sobzero{1}(a,b)$ & $\Sob{1}$ 中两端迹为零的空间 & \hyperref[thm:sobolev-traces]{第 5 章} \\
+	$S_{\min},S_{\max}$ & 最小与最大算子; $S_{\min}^*=S_{\max}$ & \hyperref[prop:min-max-adjoints]{第 5 章}, \hyperref[cor:krein-direct-sum]{第 12 章} \\
+	$D(A),V$ & 算子域与型域; Robin 导数条件只施于算子域 & \hyperref[eq:mixed-domain-example]{第 5 章}, \hyperref[thm:form-parseval]{第 8 章} \\
+	$\mathfrak a,\mathfrak q$ & 能量型及其二次型 $\qform{u}=\mathfrak a(u,u)$ & \hyperref[eq:sl-form]{第 5, 8 章} \\
+	$G,R_\zeta$ & Green 核与 $(A-\zeta I)^{-1}$, 积分用 $r(t)dt$ & \hyperref[eq:green-resolvent]{第 6 章}, \hyperref[prop:form-resolvent]{型域分解} \\
+	$N(\lambda)$ & 不超过 $\lambda$ 的特征值个数, 按重数计 & \hyperref[eq:counting]{第 9 章} \\
+	$\LDsp{s}$ & $D(A^{s/2})$, $\LDnorm{f}{s}=\|A^{s/2}f\|_H$, $A\ge cI>0$ & \hyperref[eq:leftdef-scale]{第 11 章}, \hyperref[prop:scale-functional]{对偶判据} \\
+	$A_s$ & 在 $\LDsp{s}$ 中作用为 $A$, 定义域 $\LDsp{s+2}$ & \hyperref[defn:leftdef-operator]{第 11 章} \\
+	$A_c,\Ksp{s}$ & 移位 Krein 算子与 $D(A_c^{s/2})$, $c>0$ & \hyperref[eq:krein-domain]{第 12--20 章} \\
+	$\Knorm{f}{s}$ & $\Ltwonorm{A_c^{s/2}f}$, $s$ 是阶数, $c$ 是移位量 & \hyperref[lem:shift-down]{第 12, 14 章} \\
+	$\AffSpace,\AffPerp$ & 仿射空间 $\operatorname{span}\{1,x\}$ 及 $\AffSpace^{\perp_{L^2}}$ & \hyperref[lem:affine-second-data]{第 12, 18, 20 章} \\
+	$\mathcal D,p_n,\mathcal P_K$ & 次数集, 原稀疏族成员与它们的线性包 & \hyperref[eq:ch14-family]{第 13--16 章} \\
+	$\mathcal B,T,R$ & Krein 边界残差, 四迹映射与其有界右逆 & \hyperref[lem:trace-right-inverse]{第 15 章} \\
+	$\origtrace,V_*$ & 原点两迹 $\origtrace f=(f(0),f^\prime(0))$, $V_*=\ker\origtrace$ & \hyperref[eq:ch16-gamma]{第 16 章}, \hyperref[eq:interior-jet]{第 20 章} \\
+	$E_M,Q_M,G$ & 试探空间, 正交投影与 Gram 阵 $(v_j,v_i)$ & \hyperref[lem:finite-moment-gram]{第 16 章}, \hyperref[eq:ch17-gram]{第 17 章} \\
+	$d_{M,k},\ell_{M,k}$ & 删去 $p_k$ 的距离与提取该坐标的泛函 & \hyperref[sec:coordinate-distance]{第 17 章}, \hyperref[thm:coordinate-growth]{第 18 章} \\
+	$L_n,u_n$ & 单位 Legendre 多项式与\hyperref[eq:integrated-polynomials]{二次积分基} & \hyperref[eq:integrated-sections]{第 18 章} \\
+	$d_M(K;H)$ & 集合 $K$ 在 $H$ 中的\hyperref[defn:kolmogorov-width]{Kolmogorov 宽度} & \hyperref[eq:exact-width]{第 19 章} \\
+	$\mathcal C_{2m},W_M(s)$ & 相容多项式空间, \hyperref[thm:all-order-rate]{按阶数选出的试探空间} & \hyperref[eq:all-poly-members]{第 20 章} \\
+	$F_S,U_N,\kappa_M$ & 按次数选出的试探空间, 换基所需的项数 & \hyperref[thm:retained-distance]{第 20 章}, \hyperref[thm:section-support]{项数下界} \\
+	\hline
+\end{longtable}

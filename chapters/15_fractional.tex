@@ -1,0 +1,399 @@
+\chapter{分数阶门槛与相容多项式组合}\label{ch:fractional-membership}
+\chapterintro{用边界残差判定原稀疏族的成员性, 证明它恰在 $0\le s<7/2$ 时完备.}{为什么 $p_4,p_6$ 都不属于 $\Ksp{4}$, 它们的一个组合却属于这个空间?}
+
+	\hyperref[cor:sparse-low-orders]{第 14 章}把完备性证明到了 $s=3$. 再提高一阶, 要先看 $A_cp_n$ 是否也满足边界条件. 仍取 $c>0$, $I=(-1,1)$, $\Delta f=f(1)-f(-1)$.
+
+\section{算子平方域中的一个障碍}
+
+\begin{definition}[unbreakable]{Krein 边界残差}{krein-residual}
+	定义线性映射 $\mathcal B:\Sob{2}(I)\to\mathbb C^2$ 为
+	\[
+		\mathcal Bf=
+		\begin{pmatrix}f'(1)-\Delta f/2\\f'(-1)-\Delta f/2\end{pmatrix}.
+	\]
+	$\mathcal Bf=0$ 就是 Krein 边界条件.
+\end{definition}
+
+\begin{lemma}{算子平方域的两层边界条件}{}
+	\begin{equation}\label{eq:ch15-square-domain}
+		D(A_c^2)=\left\{f\in \Sob{4}(I):\mathcal Bf=0,
+		\ \mathcal B(f'')=0\right\}.
+	\end{equation}
+	在这个定义域上, $A_c^2f=f^{(4)}-2cf''+c^2f$.
+\end{lemma}
+\begin{proof}
+	按照无界算子乘积的定义, $f\in D(A_c^2)$ 当且仅当 $f\in D(A_c)$ 且 $A_cf\in D(A_c)$. 这时
+	$f''=cf-A_cf\in \Sob{2}$, 故 $f\in \Sob{4}$. 又
+	$\mathcal B(A_cf)=c\mathcal Bf-\mathcal B(f'')$, 得到两层迹条件.
+	反之, 若右侧条件成立, 则 $A_cf\in \Sob{2}$ 且 $\mathcal B(A_cf)=0$, 所以 $A_cf\in D(A_c)$. 在这个域上展开 $A_c(A_cf)$ 即得所列公式.
+\end{proof}
+
+\begin{example}[unbreakable]{为什么不能对 $p_4$ 再作用一次 $A_c$}{p4-square}
+	$p_4=x^4-2x^2$ 满足 $\mathcal Bp_4=0$. 但 $A_cp_4=cx^4-(2c+12)x^2+4$ 是偶函数, 两端导数为 $-24,24$. 故
+	\begin{equation}\label{eq:ch15-p4-obstruction}
+		\mathcal B(A_cp_4)=-\mathcal B(p_4'')=\binom{-24}{24}\ne0,
+		\qquad p_4\notin D(A_c^2)=\Ksp{4}.
+	\end{equation}
+	四阶导数存在, 缺少的是第二层边界条件.
+\end{example}
+
+\section{两个边界残差怎样抵消}
+
+\begin{example}[unbreakable]{系数 $7/2$ 从哪里来}{q6-cancellation}
+	对 $p_6=x^6-(3/2)x^4$ 也有 $\mathcal Bp_6=0$. 它和 $p_4$ 都是偶函数, 因此第二层只需看三阶导数在 $1$ 处的值. 直接计算得
+	\[
+		\mathcal B(p_6'')=\binom{84}{-84}
+		=\frac72\binom{24}{-24}=\frac72\mathcal B(p_4'').
+	\]
+	所以 $p_6\notin\Ksp{4}$. 但若取
+	\[
+		q_6=p_6-\frac72p_4=x^6-5x^4+7x^2,
+	\]
+	则 $\mathcal Bq_6=\mathcal B(q_6'')=0$, 即 $q_6\in\Ksp{4}$. 我们先在 $\mathbb C[x]$ 中作线性组合, 再检验所得多项式是否属于目标空间.
+\end{example}
+
+	若手头已有一列多项式在普通 $\Sob{4}$ 范数下逼近 $f\in D(A_c^2)$, 怎样使每一项也满足两层边界条件? 这次有四个标量残差需要消去. 我们希望用四个固定的多项式来修正, 并且让修正量随残差一起趋于零.
+
+\section{用四个固定方向修正四个迹}
+
+	定义 $T:\Sob{4}(I)\to\mathbb C^4$,
+	$Tf=(\mathcal Bf,\mathcal B(f''))$, 按顺序收集两组边界残差. 一维迹估计
+	\[
+		|u(t)|\le2^{-1/2}\Ltwonorm{u}+\sqrt2\Ltwonorm{u'},\qquad u\in \Sob{1},\quad -1\le t\le1,
+	\]
+	分别用于 $f,f',f'',f'''$, 可知 $T$ 连续. 这里第一项估计 $u$ 的平均值, 第二项估计 $u(t)$ 与平均值之差: 对任意 $y\in I$, $|u(t)-u(y)|\le\sqrt2\Ltwonorm{u'}$.
+
+\begin{lemma}{四迹修正的多项式右逆}{trace-right-inverse}
+	存在连续线性映射 $R:\mathbb C^4\to \Sob{4}$, 其值域包含于 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$, 且 $TR=I$.
+\end{lemma}
+\begin{proof}
+	仿射函数的残差为零, 所以从 $x^2$ 开始试算. 按次数排列四个像向量, 得
+	\begin{equation}\label{eq:ch15-trace-matrix}
+		\begin{pmatrix}Tx^2&Tx^3&Tx^4&Tx^5\end{pmatrix}
+		=B=\begin{pmatrix}
+			2&2&4&4\\
+			-2&2&-4&4\\
+			0&0&24&40\\
+			0&0&-24&40
+		\end{pmatrix},\qquad \det B=15360\ne0.
+	\end{equation}
+	令 $Rz=(x^2,x^3,x^4,x^5)B^{-1}z$, 即有 $TRz=z$. 由 Cauchy--Schwarz 不等式,
+	\[
+		\Sobnorm{Rz}{4}
+		\le\left(\sum_{j=2}^5\Sobnorm{x^j}{4}^2\right)^{1/2}
+		\|B^{-1}\|\,\|z\|_{\mathbb C^4}.
+	\]
+	这个界的常数由四个固定多项式与迹矩阵决定, 与待修正的多项式次数无关.
+\end{proof}
+
+\begin{example}[unbreakable]{用四迹修正重新算出 $q_6$}{trace-projection}
+	令 $\Pi_{\mathrm{tr}}=I-RT$. 由 $TR=I$, 对每个 $f\in \Sob{4}$ 都有 $T\Pi_{\mathrm{tr}} f=0$, 而 $Tf=0$ 时 $\Pi_{\mathrm{tr}} f=f$. 因此 $\Pi_{\mathrm{tr}}^2=\Pi_{\mathrm{tr}}$, 这是从 $\Sob{4}$ 到 $D(A_c^2)$ 的连续投影, 且把多项式映为多项式. 这里不要求投影正交.
+
+	对前面的两个原族成员,
+	\[
+		Tp_4=(0,0,24,-24)^{\mathsf T},\qquad
+		Tp_6=(0,0,84,-84)^{\mathsf T}.
+	\]
+	由于 $p_4$ 在修正空间 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$ 中, 且 $T$ 在该空间上单射,
+	\[
+		RTp_4=p_4,\qquad RTp_6=\frac72p_4,
+		\qquad \Pi_{\mathrm{tr}} p_4=0,\quad \Pi_{\mathrm{tr}} p_6=p_6-\frac72p_4=q_6.
+	\]
+	更一般地, 若 $r_j\to f$ 于 $\Sob{4}$ 且 $Tf=0$, 则 $RTr_j=RT(r_j-f)\to0$. 因而修正后的多项式仍趋于 $f$.
+\end{example}
+
+\section{相容多项式怎样逼近平方域中的函数}
+
+\begin{definition}{图核心}{}
+	设 $L$ 是 $L^2$ 中的闭算子. 若线性子空间 $\mathcal C\subset D(L)$ 在图范数
+	$(\Ltwonorm{f}^2+\Ltwonorm{Lf}^2)^{1/2}$ 下稠密于 $D(L)$, 就称 $\mathcal C$ 是 $L$ 的图核心. 本节取 $L=A_c^2$. 由于 $A_c\ge cI$, 它的图范数与 $\Ltwonorm{A_c^2f}=\Knorm{f}{4}$ 等价.
+\end{definition}
+
+\begin{lemma}{普通四阶 Sobolev 空间中的多项式逼近}{}
+	对任意 $f\in \Sob{4}(I)$, 存在多项式列 $(r_j)$ 使 $\Sobnorm{r_j-f}{4}\to0$.
+\end{lemma}
+\begin{proof}
+	先在 $L^2$ 中选多项式 $h_j\to f^{(4)}$, 再积分四次, 用 $f$ 在左端点的迹确定积分常数. 令
+	\[
+		r_j(x)=\sum_{\ell=0}^3\frac{f^{(\ell)}(-1)}{\ell!}(x+1)^\ell
+		+\int_{-1}^x\frac{(x-t)^3}{6}h_j(t)\,dt.
+	\]
+	这是多项式. 一维 Sobolev 代表使 $f,f',f'',f'''$ 绝对连续, 因而反复用微积分基本定理, $f$ 也有同样表达式, 只是把 $h_j$ 换成 $f^{(4)}$.
+	设 $w_j=r_j-f$. 则 $w_j^{(4)}=h_j-f^{(4)}$, 其余导数为该误差的有限次积分. 对 $0\le r\le3$,
+	\[
+		w_j^{(r)}(x)=\int_{-1}^x\frac{(x-t)^{3-r}}{(3-r)!}
+		\bigl(h_j(t)-f^{(4)}(t)\bigr)\,dt.
+	\]
+	区间长度有限, 对积分核用 Cauchy--Schwarz, 再对 $x$ 积分, 得
+	$\Ltwonorm{w_j^{(r)}}\le C_r\Ltwonorm{h_j-f^{(4)}}$, 常数只依赖 $r$. 连同四阶导数的收敛性, 得到 $\Sobnorm{w_j}{4}\to0$.
+\end{proof}
+
+\begin{theorem}{四阶相容多项式图核心}{krein-core-four}
+	令 $\mathcal C_4=\mathbb C[x]\cap D(A_c^2)$. 则
+	\[
+		\mathcal C_4\subset\mathcal P_K,\qquad
+		\overline{\mathcal C_4}^{\,\Ksp{4}}=\Ksp{4}.
+	\]
+	因此 $\mathcal C_4$ 是 $A_c^2$ 的图核心.
+\end{theorem}
+\begin{proof}
+	\slproofstep{graph-core-correct-sobolev}{(i) 修正普通 Sobolev 逼近.}
+	因为 $D(A_c^2)\subset D(A_c)$, 由 \eqref{eq:ch14-algebra} 得 $\mathcal C_4\subset\mathcal P_K$.
+	给定 $f\in D(A_c^2)$, 先取多项式 $r_j\to f$ 于 $\Sob{4}(I)$.
+	用引理~\ref{lem:trace-right-inverse} 的同一个右逆 $R$ 定义
+	\[
+		q_j=r_j-RTr_j.
+	\]
+	因为 $Tf=0$ 且 $TR=I$, 有 $Tq_j=0$, 所以 $q_j\in\mathcal C_4$. 又
+	\[
+		\Sobnorm{q_j-f}{4}
+		\le(1+\|R\|\|T\|)\Sobnorm{r_j-f}{4}\longrightarrow0.
+	\]
+	\slproofstep{graph-core-bound-operator-error}{(ii) 在平方域内估计算子误差.}
+	此时 $q_j-f\in D(A_c^2)$, 所以可以使用四阶微分表达式:
+	\[
+		\Ltwonorm{A_c^2(q_j-f)}
+		\le\Ltwonorm{(q_j-f)^{(4)}}+2c\Ltwonorm{(q_j-f)''}+c^2\Ltwonorm{q_j-f}
+		\longrightarrow0.
+	\]
+	这就是 $\Knorm{q_j-f}{4}\to0$. 再由 $\Ltwonorm{u}\le c^{-2}\Ltwonorm{A_c^2u}$ 得图范数下的收敛.
+\end{proof}
+
+\section{形式逆为何不能代替边界修正}
+
+	四迹修正会改变方程的右端. 如果固定右端 $h$, 能否直接用多项式解出 $A_cy=h$?
+
+\begin{example}{同一个右端的代数解和算子解}{inverse-polynomial}
+	在 $\mathbb C[x]$ 上, $L_{\mathrm{poly}}=c-D^2$ 保持非零多项式的次数, 故是单射. 若非零 $h$ 的次数为 $d$, 则
+	\[
+		L_{\mathrm{poly}}^{-1}h
+		=\frac1c\sum_{j=0}^{\lfloor d/2\rfloor}\frac{h^{(2j)}}{c^j}.
+	\]
+	作用 $c-D^2$ 后相邻项逐项抵消, 末项的下一次二阶导数为零, 所以结果恰为 $h$. 这就证明它也是满射, 上式给出了它的逆.
+
+	取 $h=x^2$, 得到代数解
+	\[
+		y_{\mathrm{poly}}=c^{-1}x^2+2c^{-2},\qquad
+		\mathcal By_{\mathrm{poly}}=(2/c,-2/c)^{\mathsf T}\ne0.
+	\]
+	因而它不是 $A_c^{-1}x^2$. 要消掉 $y_{\mathrm{poly}}'(1)=2/c$, 加上偶的齐次解 $a\cosh(\sqrt c\,x)$, 令 $a\sqrt c\sinh\sqrt c=-2/c$. 这样便得到
+	\begin{equation}\label{eq:ch15-true-inverse}
+		A_c^{-1}x^2=\frac{x^2}{c}+\frac2{c^2}
+		-\frac{2\cosh(\sqrt c\,x)}{c\sqrt c\,\sinh\sqrt c}.
+	\end{equation}
+	右边是偶函数, 导数在 $\pm1$ 都为零, 所以属于 $D(A_c)$. 最后一项满足齐次方程, 故右端仍为 $x^2$. \hyperref[thm:krein-resolvent]{第 12 章的可逆性}保证解唯一.
+
+	两种逆也可以一致. 例如取 $h=A_cq_6$, 则多项式解 $q_6$ 已满足边界条件. 由唯一性, $L_{\mathrm{poly}}^{-1}h=A_c^{-1}h=q_6$.
+\end{example}
+
+	现在回到 $p_4$. 它属于第三左定空间, 却不属于第四左定空间. 在 $3$ 与 $4$ 之间, 从哪一阶开始失去成员性? 为了回答这个问题, 我们要看边界残差怎样影响高频系数.
+
+\section{谱系数怎样检测边界条件}
+
+	回顾\hyperref[eq:krein-spectrum-table]{第 12 章的正交本征系}. 除特征值 $c$ 的两个模态 $1,x$ 外, 偶支与奇支分别为
+	\[
+		\cos(k\pi x),\qquad \sin(\mu_kx),\qquad
+		k\pi<\mu_k<(k+\tfrac12)\pi,\quad \tan\mu_k=\mu_k,\quad k\ge1.
+	\]
+	对应特征值为 $(k\pi)^2+c$ 与 $\mu_k^2+c$. 归一化形式是
+	\begin{equation}\label{eq:ch15-modes}
+		e_1=\frac1{\sqrt2},\quad e_2=\sqrt{\frac32}x,\quad
+		e_k^{\mathrm e}=\cos(k\pi x),\quad
+		e_k^{\mathrm o}=\frac{\sin(\mu_kx)}{N_k},\qquad
+		N_k=\frac{\mu_k}{\sqrt{1+\mu_k^2}}.
+	\end{equation}
+	确实, $\Ltwonorm{\cos(k\pi x)}^2=1$, 而
+	\[
+		\Ltwonorm{\sin(\mu_kx)}^2=1-\frac{\sin(2\mu_k)}{2\mu_k}
+		=\frac{\mu_k^2}{1+\mu_k^2}.
+	\]
+	由根所在区间, $\sin\mu_k=(-1)^kN_k$, 且 $N_k\ge N_1>0$. 根满足 $\mu_k\asymp k$, 所以两支特征值均与 $k^2$ 可比. 按重数从 $1$ 开始排序, $e_{2k+1}=e_k^{\mathrm e}$, $e_{2k+2}=e_k^{\mathrm o}$ ($k\ge1$).
+
+\begin{definition}[unbreakable]{谱门槛}{spectral-threshold}
+	固定 $f\in L^2$. 由幂域定义, 对 $s\ge0$ 有
+	\begin{equation}\label{eq:ch15-domain-series}
+		f\in \Ksp{s}\quad\Longleftrightarrow\quad
+		\sum_{j\ge1}\lambda_j^s|(f,e_j)_{L^2}|^2<\infty.
+	\end{equation}
+	把使级数收敛的 $s$ 的上确界称为 $f$ 的谱门槛, 允许为 $+\infty$. 若门槛有限, 临界值本身要另行检验.
+\end{definition}
+
+\begin{lemma}[unbreakable]{两次分部积分留下的边界项}{two-integrations}
+	记 $a_k=k\pi$, 并对多项式 $g$ 记
+	$C_k(g)=\int_{-1}^1g(x)\cos(a_kx)\,dx$, $S_k(g)=\int_{-1}^1g(x)\sin(\mu_kx)\,dx$. 则
+	\begin{align}
+		C_k(g)&=\frac{(-1)^k(g'(1)-g'(-1))}{a_k^2}
+		-\frac{C_k(g'')}{a_k^2},\label{eq:ch15-cos-parts}\\
+		S_k(g)&=\frac{\sin\mu_k}{\mu_k^2}
+		\bigl(g'(1)+g'(-1)-\Delta g\bigr)
+		-\frac{S_k(g'')}{\mu_k^2}.\label{eq:ch15-sin-parts}
+	\end{align}
+	因此任意固定多项式的两支归一化谱系数都是 $O_g(k^{-2})$. 若还满足 $\mathcal Bg=0$, 则改进为 $O_g(k^{-4})$.
+\end{lemma}
+\begin{proof}
+	对余弦连续分部积分两次, 第一项因 $\sin(\pm k\pi)=0$ 消失, 第二项就是 \eqref{eq:ch15-cos-parts}. 对正弦同样操作, 先得到
+	\[
+		S_k(g)=-\frac{\Delta g\cos\mu_k}{\mu_k}
+		+\frac{(g'(1)+g'(-1))\sin\mu_k}{\mu_k^2}
+		-\frac{S_k(g'')}{\mu_k^2}.
+	\]
+	代入 $\mu_k\cos\mu_k=\sin\mu_k$, 即为 \eqref{eq:ch15-sin-parts}. 余积分 $C_k(g^{\prime\prime}),S_k(g^{\prime\prime})$ 的绝对值均不超过 $\|g''\|_{L^1}$. 乘回各自的因子, 得 $C_k(g),S_k(g)=O_g(k^{-2})$. 除以 $N_k\ge N_1$ 不改变奇支的估计阶数.
+
+	若 $\mathcal Bg=0$, 则两个显式边界首项都为零. 将已经证明的一般多项式估计用于 $g''$, 得到 $C_k(g''),S_k(g'')=O_g(k^{-2})$, 所以 $g$ 的系数是 $O_g(k^{-4})$. 注意, 我们计算的是 $g''$ 的 $L^2$ 系数, 所以无需假设 $g''\in D(A_c)$.
+\end{proof}
+
+\section{原稀疏族非仿射成员的精确阈值}
+
+\begin{theorem}[unbreakable]{原稀疏族的成员判别}{sparse-threshold}
+	对每个 $n\in\mathcal D\setminus\{0,1\}$ 及 $s\ge0$,
+	\begin{equation}\label{eq:ch15-threshold}
+		p_n\in \Ksp{s}\quad\Longleftrightarrow\quad s<\frac72.
+	\end{equation}
+	$p_0,p_1$ 则属于所有非负阶幂域. 对所有 $m\ge2$, 更精确地有
+	\begin{align}
+		(p_{2m},e_k^{\mathrm e})_{L^2}
+		&=-\frac{8m(4m-5)(-1)^k}{(k\pi)^4}+O_m(k^{-6}),\label{eq:ch15-even-leading}\\
+		(p_{2m+1},e_k^{\mathrm o})_{L^2}
+		&=-\frac{8m(4m-3)(-1)^k}{\mu_k^4}+O_m(k^{-6}).\label{eq:ch15-odd-leading}
+	\end{align}
+	相反奇偶性的系数为零.
+\end{theorem}
+\begin{proof}
+	\hyperref[eq:ch14-family]{第 14 章}已逐项验证 $\mathcal Bp_n=0$. 前一引理给出所有高频系数的 $O(k^{-4})$ 上界, 因而 \eqref{eq:ch15-domain-series} 的高频部分由常数倍的
+	\[
+		\sum_{k\ge1}k^{2s-8}
+	\]
+	控制. 这证明 $s<7/2$ 时的成员性. 要判断其余阶数, 还需要系数的下界. 为此再用一次分部积分, 找出第一个不为零的边界项.
+
+	对奇多项式 $g=p_{2m+1}^{(2)}$, 端点差的一半为 $g(1)$, 两端的导数同为 $g'(1)$. 因此要计算的残差是 $g'(1)-g(1)$. 分别对偶支和奇支求导, 对 $m\ge2$ 得
+	\begin{align*}
+		p_{2m}^{(3)}(1)
+		&=2m\bigl[(2m-1)(2m-2)-(2m-3)(2m-4)\bigr]
+		=4m(4m-5),\\
+		p_{2m+1}^{(3)}(1)-p_{2m+1}^{(2)}(1)
+		&=2m\bigl[(2m+1)(2m-2)-(2m-1)(2m-4)\bigr]
+		=4m(4m-3).
+	\end{align*}
+	二者都严格为正. 例如 $m=2$ 时, 这两个数分别是 $24$ 和 $40$.
+
+	对偶项连续两次使用 \eqref{eq:ch15-cos-parts}, 第一次的边界项为零, 第二次得到
+	\[
+		C_k(p_{2m})=-\frac{2(-1)^kp_{2m}^{(3)}(1)}{a_k^4}
+		+\frac{C_k(p_{2m}^{(4)})}{a_k^4}.
+	\]
+	最后一项是 $O_m(k^{-6})$, 给出 \eqref{eq:ch15-even-leading}. 对奇项连续两次使用 \eqref{eq:ch15-sin-parts}, 注意 $p_{2m+1}^{(2)}$ 是奇函数, 得
+	\[
+		S_k(p_{2m+1})=-\frac{2\sin\mu_k}{\mu_k^4}
+		\bigl(p_{2m+1}^{(3)}(1)-p_{2m+1}^{(2)}(1)\bigr)
+		+\frac{S_k(p_{2m+1}^{(4)})}{\mu_k^4}.
+	\]
+	除以 $N_k$, 使用 $\sin\mu_k/N_k=(-1)^k$, 得到 \eqref{eq:ch15-odd-leading}.
+
+	每个固定 $m$ 的首项系数不为零, 且余项与首项之比为 $O_m(k^{-2})$. 所以从充分大的 $k$ 起, 对应归一化系数绝对值至少为某个 $b_mk^{-4}$, 其中 $b_m>0$. 因此 \eqref{eq:ch15-domain-series} 的尾和不小于某个正常数乘以 $\sum k^{2s-8}$. 当 $s=7/2$ 时这是调和级数; 更大的 $s$ 也发散. 最后 $A_c1=c,A_cx=cx$, 两个仿射模态只有有限个非零谱系数, 所以属于所有幂域.
+\end{proof}
+
+\begin{example}[unbreakable]{比较 $x^2$ 与 $p_4$}{x2-p4-thresholds}
+	由分部积分可直接算得
+	\[
+		(x^2,e_k^{\mathrm e})_{L^2}=\frac{4(-1)^k}{(k\pi)^2},\qquad
+		(p_4,e_k^{\mathrm e})_{L^2}=-\frac{48(-1)^k}{(k\pi)^4}.
+	\]
+	它们的奇支系数都为零, 常数模态系数分别为 $\sqrt2/3$ 和 $-14/(15\sqrt2)$. 代入 \eqref{eq:ch15-domain-series}, 两个判别级数为
+	\begin{align*}
+		\sum_{j\ge1}\lambda_j^t |(x^2,e_j)_{L^2}|^2&=\frac{2c^t}{9}
+		+16\sum_{k\ge1}\frac{((k\pi)^2+c)^t}{(k\pi)^4},\\
+		\sum_{j\ge1}\lambda_j^s |(p_4,e_j)_{L^2}|^2&=\frac{98c^s}{225}
+		+2304\sum_{k\ge1}\frac{((k\pi)^2+c)^s}{(k\pi)^8},
+	\end{align*}
+	各级数收敛时, 其和就是相应的左定范数平方. 比较幂次可知, $x^2$ 的门槛是 $3/2$, $p_4$ 的门槛是 $7/2$. 第一层边界相容性消去 $k^{-2}$ 项, 正好多获得两阶谱正则性.
+\end{example}
+
+\section{原稀疏族在哪些阶数上完备}
+
+	\textbf{为什么要经过四阶图核心?}
+	已经知道原族在三阶稠密, 而且每个成员在 $3<s<7/2$ 时仍属于目标空间. 单凭这两件事实能否推出稠密性? 看同一谱尺度上的另一个子空间. 设 $D$ 为所有有限谱和组成的空间, 在 $D$ 上定义
+	\[
+		\ell\Bigl(\sum_j a_je_j\Bigr)=\sum_j j^{5/2}a_j,\qquad M=\ker\ell.
+	\]
+	每个 $M$ 中的向量都属于任意非负阶空间. 但由\hyperref[prop:scale-functional]{谱尺度上的对偶判据}和 $\lambda_j\asymp j^2$, 有
+	\[
+		\sum_{j=1}^N\lambda_j^{-s}|\ell(e_j)|^2
+		\asymp\sum_{j=1}^N j^{5-2s}.
+	\]
+	右端恰在 $s>3$ 时关于 $N$ 有界. $D$ 在每一阶都稠密, 故由\hyperref[thm:kernel-dichotomy]{核的闭包定理}, $M$ 在 $0\le s\le3$ 时稠密, 在 $s>3$ 时的闭包却是一个超平面. 对原稀疏族, 使证明越过三阶的关键是它的线性包已经包含一个在四阶稠密的子空间.
+
+\begin{theorem}[unbreakable]{原稀疏族完备的阶数范围}{sparse-window}
+	对每个固定 $c>0$ 和每个 $0\le s<7/2$,
+	\begin{equation}\label{eq:ch15-density-window}
+		\overline{\operatorname{span}\{p_n:n\in\mathcal D\}}^{\,\Ksp{s}}=\Ksp{s}.
+	\end{equation}
+	当 $s\ge7/2$ 时, 原稀疏族已不是 $\Ksp{s}$ 的子集; 逐个筛选属于 $\Ksp{s}$ 的原族成员, 只剩 $1,x$.
+\end{theorem}
+\begin{proof}
+	\hyperref[thm:sparse-threshold]{成员判别}已经证明 $s<7/2$ 时全部 $p_n$ 都属于目标空间. 由谱下界, 对 $u\in \Ksp{4}$ 有
+	\[
+		\Knorm{u}{s}\le c^{(s-4)/2}\Knorm{u}{4}.
+	\]
+	给定 $f\in \Ksp{s}$ 及 $\varepsilon>0$, 选有限谱和 $f_N$ 使 $\Knorm{f-f_N}{s}<\varepsilon/2$. 有限谱和属于 $\Ksp{4}$. 由图核心定理选 $q\in\mathcal C_4$ 使
+	$\Knorm{f_N-q}{4}<\varepsilon/(2c^{(s-4)/2})$.
+	于是 $q\in\mathcal P_K$ 且 $\Knorm{f-q}{s}<\varepsilon$. 这证明稠密性. 当 $s\ge7/2$ 时, 再用 \eqref{eq:ch15-threshold} 即得最后的断言.
+\end{proof}
+
+	证明中选取的 $q$ 实际上都来自 $\mathcal C_4$. 只看这一步逼近, 所需条件是 $0\le s\le4$. 因而在 $7/2\le s\le4$ 时, 有两种截然不同的结果:
+	\[
+		\operatorname{span}\{p_n:p_n\in\Ksp{s}\}=\operatorname{span}\{1,x\},
+		\qquad
+		\mathcal P_K\cap\Ksp{s}\supseteq\mathcal C_4.
+	\]
+	左边先筛选, 只得到二维空间; 右边先组合, 得到的空间仍然稠密. \hyperref[eq:all-poly-members]{第 20 章的多项式判别式}还将说明, 这里的包含关系其实是等式. \hyperref[ch:constraints]{第 16 章}将把这两种操作与正交投影放在一起比较.
+
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{从四阶条件看整数幂域}
+
+\begin{proposition}{整数高阶的相容条件}{}
+	对整数 $r\ge1$,
+	\begin{equation}\label{eq:ch15-integer-domain}
+		D(A_c^r)=\left\{f\in \Sob{2r}(I):
+		\mathcal B(f^{(2j)})=0,\quad j=0,\ldots,r-1\right\}.
+	\end{equation}
+	在这个域内, $A_c^rf=(c-D^2)^rf$.
+\end{proposition}
+\begin{proof}
+	$r=1$ 是定义. 假设结论对 $r$ 成立. 若 $f\in D(A_c^{r+1})$, 则 $f\in D(A_c^r)$ 且 $A_cf\in D(A_c^r)$. 由 $f''=cf-A_cf\in \Sob{2r}$, 得 $f\in \Sob{2r+2}$. 对 $j=0,\ldots,r-1$,
+	\[
+		0=\mathcal B((A_cf)^{(2j)})
+		=c\mathcal B(f^{(2j)})-\mathcal B(f^{(2j+2)}).
+	\]
+	已知较低层迹为零, 逐层得到直到 $j=r$ 的全部相容条件.
+	反之, 若右侧对 $r+1$ 成立, 则 $f\in D(A_c)$, 且 $A_cf\in \Sob{2r}$ 满足 $r$ 层相容条件, 由归纳假设 $A_cf\in D(A_c^r)$. 故 $f\in D(A_c^{r+1})$. 微分表达式按乘积展开即可, 此时每次作用的域都已确认.
+\end{proof}
+
+	每多作用一次 $A_c$, 就要多检查一层边界条件. 例如在 $D(A_c^3)$ 中, 除了 $Tf=0$ 以外, 还要检验 $\mathcal B(f^{(4)})=0$.
+
+\subsection{在阶数轴上比较三个多项式}
+	记前面的相容组合为 $q_6=x^6-5x^4+7x^2$. 已证 $q_6\in\Ksp{4}$. 因
+	\[
+		q_6^{(4)}=360x^2-120,\qquad
+		\mathcal B(q_6^{(4)})=(720,-720)^{\mathsf T},
+	\]
+	整数域判据 \eqref{eq:ch15-integer-domain} 给出 $q_6\notin\Ksp{6}$. 尺度的连续包含因此给出 $0\le s\le4$ 时的成员性和 $s\ge6$ 时的出域结论. 图~\ref{fig:fractional-membership} 只画出这些计算能判定的范围. 灰色点线表示仅凭整数阶检验还分不清的部分. \hyperref[thm:residual-threshold]{第 20 章}将继续追踪分部积分的首项, 求出这段中的准确分界.
+\input{figures/fractional_membership}
+
+\section{习题}
+	\noindent 本节习题解答见附录~\ref{app:answers-ch15}.
+	\begin{enumerate}[label=\slquestionnumber{15.\arabic*},ref=15.\arabic*]
+		\slquestion{p5-fractional-coefficient} \textbf{[主线]} 对 $p_5=x^5-2x^3$, 求 $(p_5,e_k^{\mathrm o})_{L^2}$ 的精确表达式, 并独立判断 $s=7/2$ 时的成员性.
+		\slquestion{trace-right-inverse-column} \textbf{[基础]} 求 \eqref{eq:ch15-trace-matrix} 中 $B^{-1}(1,0,0,0)^{\mathsf T}$, 写出其对应的修正多项式. 若 $r_j$ 是多项式, 说明 $r_j-RTr_j$ 为什么仍是多项式.
+		\slquestion{even-polynomial-traces} \textbf{[主线]} 设 $h=ax^6+bx^4+dx^2+e$ 为偶多项式. 求 $h\in\Ksp{4}$ 的全部系数条件, 再求其中属于 $\Ksp{6}$ 的多项式. 用结果解释图~\ref{fig:fractional-membership} 中 $q_6$ 的两项整数阶信息.
+		\slquestion{corrected-x6} \textbf{[主线]} 对四迹修正 $\Pi_{\mathrm{tr}}=I-RT$, 计算 $Tx^6$, $RTx^6$ 与 $\Pi_{\mathrm{tr}} x^6$. 再求所有次数不超过 $5$ 的平方域相容多项式.
+		\slquestion{inverse-x2-threshold} \textbf{[拓展]} 令 $y=A_c^{-1}x^2$ 为 \eqref{eq:ch15-true-inverse} 中的函数. 证明当 $s\ge0$ 时, $y\in\Ksp{s}$ 当且仅当 $s<7/2$. 特别判断它是否在 $D(A_c^2)$ 中.
+	\end{enumerate}
+\begin{slhints}
+	习题~\ref{ex:p5-fractional-coefficient} 可用 $p_5^{(4)}=120x$ 与正频奇模态正交. 习题~\ref{ex:trace-right-inverse-column} 先看矩阵后两行. 习题~\ref{ex:even-polynomial-traces} 逐层检查 $\mathcal Bh,\mathcal B(h''),\mathcal B(h^{(4)})$. 习题~\ref{ex:corrected-x6} 用四迹矩阵的可逆性. 习题~\ref{ex:inverse-x2-threshold} 在 $s\ge2$ 时下降两阶, 再用 $x^2$ 的门槛.
+\end{slhints}
+\chaptersummary{
+	非仿射的原族成员满足第一层边界条件, 第二层残差非零. 同奇偶分支上的谱系数绝对值与 $k^{-4}$ 同阶, 故从 $s=7/2$ 起出域. 在此阶数以下, 由谱截断和四迹修正得到完备性.
+
+	\hyperref[prop:polynomial-rate]{第 17 章}将估计这种逼近的误差. 若要越过 $7/2$, \hyperref[thm:all-order-rate]{第 20 章}会根据阶数选择需要消去的残差, 用相容的多项式组合继续逼近.
+}
+\chapterref{由正算子的谱演算定义左定空间, 参阅\hyperref[src:fg-hl]{Fischbacher 等}, arXiv:2408.01514v1, 第 2 节. 关于分数阶空间的不同刻画, 参阅\hyperref[src:chm]{Chandler-Wilde--Hewett--Moiola} 第 2.1 节.}

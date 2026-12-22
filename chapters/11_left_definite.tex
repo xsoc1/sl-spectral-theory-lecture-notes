@@ -1,0 +1,344 @@
+\chapter{左定空间与左定算子}\label{ch:left-definite}
+\chapterintro{在离散谱上定义算子的函数, 用酉映射比较各层的算子域和谱, 再由一个加权级数判定线性泛函的连续性.}{逐项相乘得到的公式何时是算子等式? 同一列本征函数在每层都完备, 为什么一个点值泛函只在某些层上连续?}
+
+\section{从正弦权重推广}
+	\phantomsection\label{sec:left-definite-terminology}
+	\textbf{这里的左定指什么?} 在经典 Sturm--Liouville 问题中, 右端的权 $r>0$ 使 $(f,g)_r=\int_a^b f\overline g\,r\,dx$ 成为正定内积, 这称为右定. 传统的左定问题强调方程左端的能量为正, 右端的权甚至可以变号. 这时上述积分不再给出正定内积.
+
+	本书采用算子论中的约定: 先给定 Hilbert 空间 $H$ 及其中的自伴算子 $A\ge cI$, $c>0$, 再用 $A$ 的幂定义新的内积. 例如在 $L^2(0,\pi)$ 中, 两端 Dirichlet 的 $-u''$ 右端权为 $1$, 同时又能用 $\int_0^\pi |u'|^2\,dx$ 度量能量. 两种看法可以用在同一问题上. 关于术语, 参阅\hyperref[src:fg-hl]{Fischbacher 等}第 1 节注 1.2.
+
+\begin{example}{同一组模态在各层的长度}{}
+	在\hyperref[eq:energy-domain-id]{第 10 章的正弦模型}中, 写 $e_n(x)=\sqrt{2/\pi}\sin nx$, $u_n=(u,e_n)_{L^2}$. 让 $s$ 依次取 $0,1,2$, 要求 $\sum n^{2s}|u_n|^2<\infty$, 就依次选出 $L^2(0,\pi)$, $\Sobzero{1}(0,\pi)$ 和 $D(A_D)$. 和式分别是 $\Ltwonorm[L^2]{u}^2$, $\Ltwonorm[L^2]{u'}^2$ 和 $\Ltwonorm[L^2]{A_Du}^2$. 每一层中 $e_n$ 仍两两正交, 长度却变为 $n^s$, 故单位向量是 $n^{-s}e_n$.
+\end{example}
+	权重 $n^{2s}$ 就是本征值的 $s$ 次幂. 以下固定复 Hilbert 空间 $H$ 和其中的自伴算子 $A\ge cI$, $c>0$. 假定 $A$ 有完备正交规范本征系 $(e_n)_{n\ge1}$, 且按重数排列时
+	\[
+		Ae_n=\lambda_ne_n,\qquad c\le\lambda_1\le\lambda_2\le\cdots,\qquad\lambda_n\to\infty.
+	\]
+	\hyperref[thm:sl-spectral]{正则 SL 谱定理}保证第 6--7 章的正则问题经适当移位后满足这些条件. 记 $u_n=(u,e_n)_H$, $P_Nu=\sum_{n=1}^Nu_ne_n$, $\mathcal E=\operatorname{span}\{e_n:n\ge1\}$. $\mathcal E$ 的元素称为有限谱和.
+
+\subsection{从有限谱和恢复算子域}
+	在 $\mathcal E$ 上知道 $Ae_n=\lambda_ne_n$ 还不够. 要由此恢复 $A$, 必须同时控制 $P_Nu$ 和 $AP_Nu$ 的极限.
+\begin{lemma}{自伴算子是闭算子}{selfadjoint-closed}
+	若 $A=A^*$, $v_j\in D(A)$, $v_j\to v$ 且 $Av_j\to w$ 于 $H$, 则 $v\in D(A)$ 且 $Av=w$.
+\end{lemma}
+\begin{proof}
+	要在取极限后辨认定义域, 用任意 $z\in D(A)$ 测试:
+	\[
+		(Az,v)=\lim_j(Az,v_j)=\lim_j(z,Av_j)=(z,w).
+	\]
+	由\hyperref[defn:adjoint-operator]{伴随的定义}, $v\in D(A^*)$ 且 $A^*v=w$. 自伴性即给出结论.
+\end{proof}
+
+	由此可在当前假设下恢复\hyperref[eq:spectral-domain]{第 7 章的谱系数域}:
+	\[
+		D(A)=\left\{u\in H:\sum_n\lambda_n^2|u_n|^2<\infty\right\},
+		\qquad Au=\sum_n\lambda_nu_ne_n.
+	\]
+	确实, 若 $u\in D(A)$, 则 $(Au,e_n)_H=(u,Ae_n)_H=\lambda_nu_n$, 对 $Au$ 用 Parseval 等式即得必要性. 反之若加权平方和有限, 则 $P_Nu\to u$, $AP_Nu\to\sum_n\lambda_nu_ne_n$ 于 $H$, 由\hyperref[lem:selfadjoint-closed]{闭性}得到充分性. 因而只把 $A$ 限制到 $\mathcal E$, 再在 $H\oplus H$ 中取图的闭包, 就得到 $A$ 的图.
+
+\subsection{离散谱演算与乘积的定义域}
+
+\begin{definition}{离散谱演算, 谱幂与第 $s$ 左定空间}{discrete-calculus}
+	给定函数 $m\colon\{\lambda_n:n\ge1\}\to\mathbb C$, 记 $m_n=m(\lambda_n)$. 在 $H$ 中定义
+	\[
+		D(m(A))=\left\{u\in H:\sum_n|m_n|^2|u_n|^2<\infty\right\},
+		\qquad m(A)u=\sum_n m_nu_ne_n.
+	\]
+	取 $m(\lambda)=\lambda^\alpha$, $\alpha\in\mathbb R$, 得到谱幂 $A^\alpha$. 对 $s\ge0$, 定义第 $s$ 左定空间及其内积为
+	\begin{equation}\label{eq:leftdef-scale}
+		\LDsp{s}=D(A^{s/2}),\qquad
+		(u,v)_{\LDsp{s}}=\sum\lambda_n^su_n\overline{v_n}
+		=(A^{s/2}u,A^{s/2}v)_H.
+	\end{equation}
+	记 $\LDnorm{u}{s}=\|A^{s/2}u\|_H$. 特别地, $\LDsp{0}=H$, $\LDsp{2}=D(A)$. 第二层的范数是 $\LDnorm{u}{2}=\|Au\|_H$. 当 $H=L^2$ 时, $\Ltwonorm{u}$ 表示 $u$ 本身的 $L^2$ 范数.
+\end{definition}
+	这里取使级数在 $H$ 中收敛的全部向量为定义域. 在每个本征子空间上, $m(A)$ 只是乘以一个数, 因而不依赖于这个子空间内的选基. 若 $N$ 截断在重本征值的中间, $P_N$ 却会依赖选基, 此时它不能写成只依赖本征值的 $m(A)$.
+
+\begin{lemma}{谱乘子的伴随与复合}{spectral-product}
+	$m(A)$ 稠定且闭, $m(A)^*=\overline{m}(A)$, 其中 $\overline{m}(\lambda)=\overline{m(\lambda)}$. 它是 $H$ 上的有界算子当且仅当 $\sup_n|m_n|<\infty$, 此时范数等于该上确界.
+
+	若 $g$ 也是本征值集合上的复值函数, 则
+	\[
+		\begin{aligned}
+			D(m(A)g(A))&=D(g(A))\cap D((mg)(A)),\\
+			m(A)g(A)u&=(mg)(A)u\qquad(u\in D(m(A)g(A))).
+		\end{aligned}
+	\]
+\end{lemma}
+\begin{proof}
+	定义域含 $\mathcal E$. 若 $u^{(j)}\to u$, $m(A)u^{(j)}\to w$ 于 $H$, 则逐个坐标取极限得 $w_n=m_nu_n$. 因为 $w\in H$, 这就保证 $u\in D(m(A))$ 且 $m(A)u=w$.
+
+	若 $v\in D(m(A)^*)$, $m(A)^*v=w$, 将 $e_n$ 代入\hyperref[defn:adjoint-operator]{伴随的定义}, 得 $m_n\overline{v_n}=\overline{w_n}$. 故 $(\overline{m_n}v_n)_n\in\ell^2$. 反之若此条件成立, 则对每个 $u\in D(m(A))$ 都有
+	\[
+		(m(A)u,v)_H=\sum_n m_nu_n\overline{v_n}
+		=(u,\overline{m}(A)v)_H.
+	\]
+	两端都是 $H$ 中的内积, 级数由 Cauchy--Schwarz 不等式绝对收敛. 这就认出了整个伴随域. 若乘子有界, 由 Parseval 等式得 $\|m(A)u\|_H\le(\sup_n|m_n|)\|u\|_H$ 对所有 $u\in H$ 成立. 反之, 在 $e_n$ 上检验便有 $|m_n|\le\|m(A)\|$.
+
+	复合时先要有 $u\in D(g(A))$. 此时 $g(A)u\in D(m(A))$ 等价于 $\sum_n|m_ng(\lambda_n)u_n|^2<\infty$. 这就给出了复合的定义域, 作用公式由逐项相乘得到.
+\end{proof}
+	例如 $A^{-1}$ 在 $H$ 上有界, 范数为 $\lambda_1^{-1}$. 虽然 $\lambda\lambda^{-1}=\lambda^{-1}\lambda=1$, 两个复合却是
+	\[
+		AA^{-1}=I_H,\qquad A^{-1}A=I_H\big|_{D(A)}.
+	\]
+	第二式的右边只定义在 $D(A)$ 上. 例如\hyperref[exa:energy-form-only]{第 10 章的有限能量位移}就不能先作用 $A_D$. 两个算子相等要求定义域相等且在该域上作用相同.
+
+	若 $\alpha,\beta\ge0$, 则 $\lambda_n^{2\beta}\le c^{-2\alpha}\lambda_n^{2(\alpha+\beta)}$. 此时较高的权重已保证中间向量存在, 所以
+	\[
+		A^\alpha A^\beta=A^{\alpha+\beta},\qquad
+		D(A^\alpha A^\beta)=D(A^{\alpha+\beta}).
+	\]
+	特别地, 对正整数 $k$, 谱幂 $A^k$ 与 $A$ 连续作用 $k$ 次所得的算子有相同的定义域和作用. 零次幂是恒等算子. 对实数 $\alpha$, 谱幂的乘子实值, 故由\hyperref[lem:spectral-product]{伴随公式}知 $A^\alpha$ 自伴.
+
+\subsection{同一个函数能上到哪一层}
+\begin{example}{固定一个函数, 改变所在的层}{}
+	仍取 $A=A_D$, $A_De_n=n^2e_n$. 固定函数
+	\begin{equation}\label{eq:sine-same-vector}
+		f=\sum_{n\ge1}\frac1{n^3}e_n.
+	\end{equation}
+	由于 $\sum n^{-6}<\infty$, 此式先在 $L^2$ 中定义了 $f$.
+	判定 $f\in\LDsp{s}$ 要检验 $\sum_{n\ge1}n^{2s-6}$; 级数收敛时, 它的和才是 $\LDnorm{f}{s}^2$.
+	由正项级数的收敛判据 $\sum n^\alpha<\infty\iff\alpha<-1$, 得
+	\[
+		f\in\LDsp{s}\quad\Longleftrightarrow\quad 0\le s<\frac52.
+	\]
+	特别地, $f\in\LDsp{2}=D(A_D)$, 所以 $A_Df$ 有定义. 在 $s=5/2$ 时, 所检验的是调和级数, 故 $f\notin\LDsp{5/2}$.
+	若还要求 $A_Df$ 与 $f$ 同属 $\LDsp{s}$, 就得对 $A_Df$ 的系数再作一次检验.
+\end{example}
+
+	式 \eqref{eq:leftdef-scale} 中只对 $u,v$ 各作用一次 $A^{s/2}$. 例如对式 \eqref{eq:sine-same-vector} 中的 $f$, $(f,f)_{\LDsp{2}}$ 有意义, 但 $(A_D^2f,f)_{L^2}$ 没有意义, 因为 $f\notin\LDsp{4}$. 这与\hyperref[cor:energy-representation]{能量配对的表示问题}相同.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
+\section{完备性, 嵌入与传输}
+	由式 \eqref{eq:leftdef-scale} 得到一族嵌套的 Hilbert 空间, 称为 $A$ 生成的 Hilbert 尺度的非负阶部分. 比较两层时有两个不同的映射: 恒等嵌入保留向量, 酉映射保留内积.
+
+\begin{theorem}[unbreakable]{离散左定尺度的基本性质}{scale-properties}
+	对 $s,t\ge0$, 有以下结论.
+	\begin{enumerate}[label=(\roman*)]
+		\item $\LDsp{s}$ 是 Hilbert 空间, 有限谱和在其中稠密.
+		\item 若 $t\ge s$, 则 $\LDsp{t}\subseteq\LDsp{s}$ 且 $\LDnorm{u}{s}\le c^{(s-t)/2}\LDnorm{u}{t}$.
+		\item $U_s\colon\LDsp{s}\to H$, $U_su=A^{s/2}u$ 是酉映射, 即保持内积的线性满射. 其逆把 $y\in H$ 送到 $\LDsp{s}$ 中的 $A^{-s/2}y$.
+		\item $U_t^{-1}U_s\colon\LDsp{s}\to\LDsp{t}$ 是酉映射, 在 $\LDsp{s}$ 上按 $A^{(s-t)/2}$ 作用. 特别地, $A\colon\LDsp{s+2}\to\LDsp{s}$ 等距且满射.
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	先证 (iii). 由定义, $U_s$ 保持内积. 任给 $y\in H$, 取 $u_n=\lambda_n^{-s/2}y_n$. 因为
+	\[
+		\sum_n|u_n|^2\le c^{-s}\|y\|_{H}^2,\qquad
+		\sum_n\lambda_n^s|u_n|^2=\|y\|_{H}^2,
+	\]
+	这些系数定义 $u\in H$, 且 $u\in\LDsp{s}$, $U_su=y$. 于是 $\LDsp{s}$ 完备. 又 $U_s\mathcal E=\mathcal E$, 所以 $\mathcal E$ 在 $\LDsp{s}$ 中稠密, 得到 (i).
+
+	若 $t\ge s$, 将 $\lambda_n^{s-t}\le c^{s-t}$ 乘以 $\lambda_n^t|u_n|^2$ 后求和, 即得 (ii). 因为 $\mathcal E\subset\LDsp{t}$, 这个嵌入的像也稠密.
+
+	对 (iv), 先用 $U_s$ 进入 $H$, 再用 $U_t^{-1}$ 进入 $\LDsp{t}$. 复合映射仍是酉映射, 且
+	\[
+		(U_t^{-1}U_su,e_n)_H=\lambda_n^{-t/2}\lambda_n^{s/2}u_n=\lambda_n^{(s-t)/2}u_n.
+	\]
+	这给出了在指定两层之间的作用公式. 若把 $A^{(s-t)/2}$ 看成 $H$ 中的算子, 它的最大定义域是 $\LDsp{\max\{s-t,0\}}$, 未必就是这里的出发空间 $\LDsp{s}$.
+\end{proof}
+\begin{remark}{同一个向量与同一个长度}{}
+	若 $t>s$, 第 $t$ 层的单位向量 $\lambda_n^{-t/2}e_n$ 经 $U_s^{-1}U_t$ 变为第 $s$ 层的单位向量 $\lambda_n^{-s/2}e_n$. 经恒等嵌入则仍是原向量, 长度变为 $\lambda_n^{-(t-s)/2}\to0$. 所以两种范数在公共子空间 $\LDsp{t}$ 上不等价. 这些长度正是\hyperref[thm:spectral-width]{第 19 章计算宽度}时用到的椭球半轴长.
+\end{remark}
+\begin{example}{把逼近问题搬回原空间}{}
+	给定 $f_j\in\LDsp{2}$, 有
+	\[
+		\overline{\operatorname{span}\{f_j\}}^{\LDsp{2}}=\LDsp{2}
+		\quad\Longleftrightarrow\quad
+		\overline{\operatorname{span}\{Af_j\}}^H=H.
+	\]
+	事实上, 对任意 $u\in\LDsp{2}$ 和有限线性组合 $p=\sum_j a_jf_j$, 有 $\LDnorm{u-p}{2}=\|Au-\sum_j a_jAf_j\|_H$.
+	当 $u$ 遍历 $\LDsp{2}$ 时, $Au$ 遍历 $H$. 这一论证不要求 $f_j$ 是本征向量,
+	所以也能用于\hyperref[thm:sparse-density-two]{第 14 章的多项式族}. 换成 $\LDsp{s+2}$ 和 $\LDsp{s}$ 后, 同一个证明给出\hyperref[lem:shift-down]{下降两阶的等价关系}.
+\end{example}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
+\section{空间和算子相差两层}
+	把 $A$ 看成 $\LDsp{s+2}\to\LDsp{s}$ 的映射时, 它处处定义且范数为 $1$. 若让输入和输出都在 $\LDsp{s}$ 中度量, 则 $\LDnorm{Ae_n}{s}/\LDnorm{e_n}{s}=\lambda_n\to\infty$. 现在得到的是一个无界算子, 必须指定它在 $\LDsp{s}$ 中的定义域.
+
+\begin{definition}{左定算子}{leftdef-operator}
+	对 $s\ge0$, 定义 $A_s\colon D(A_s)\subset\LDsp{s}\to\LDsp{s}$ 为
+	\begin{equation}\label{eq:leftdef-operator}
+		D(A_s)=\LDsp{s+2},\qquad
+		A_su=\sum\lambda_nu_ne_n=Au.
+	\end{equation}
+	这里的级数在 $\LDsp{s}$ 中收敛, 最后一个等号把结果也看作 $H$ 的元素.
+	当 $s=0$ 时就得到原算子 $A$. 当 $s>0$ 时, $A_s$ 仍按 $A$ 的公式作用, 但环境空间和定义域都变了.
+\end{definition}
+	在具体的微分算子上, 这一关系可对照\hyperref[fig:scale-tower]{图~\ref*{fig:scale-tower}}. 这个域恰好保留了所有能在本层作用的向量:
+	\[
+		D(A_s)=\{u\in D(A)\cap\LDsp{s}:Au\in\LDsp{s}\}.
+	\]
+	事实上, 右边要求 $\sum_n\lambda_n^s|\lambda_nu_n|^2<\infty$, 即 $u\in\LDsp{s+2}$. 反之由这一条件和\hyperref[thm:scale-properties]{嵌入关系}可知 $u\in\LDsp{2}\cap\LDsp{s}$, 从而 $Au$ 有定义且属于 $\LDsp{s}$. 例如 $\LDsp{2}=D(A)$, 而 $D(A_2)=\LDsp{4}$, 后者要求 $u$ 和 $Au$ 都在 $D(A)$ 中.
+
+\begin{example}{继续检查同一个函数的算子像}{leftdef-same-image}
+	对式 \eqref{eq:sine-same-vector} 中的 $f$, 作用一次 $A=A_D$ 得
+	\[
+		Af=\sum_{n\ge1}\frac1n e_n\in L^2(0,\pi).
+	\]
+	检验 $f\in\LDsp{s+2}$ 要看 $\sum n^{2(s+2)}n^{-6}$, 检验 $Af\in\LDsp{s}$ 要看 $\sum n^{2s}n^{-2}$.
+	两者都化为 $\sum n^{2s-2}$, 在 $s=1/2$ 时恰为调和级数. 因而
+	\[
+		\begin{aligned}
+			f\in\LDsp{s}&\quad\Longleftrightarrow\quad 0\le s<5/2,\\
+			f\in D(A_s)=\LDsp{s+2}
+			&\quad\Longleftrightarrow\quad Af\in\LDsp{s}
+			\quad\Longleftrightarrow\quad 0\le s<1/2.
+		\end{aligned}
+	\]
+	例如 $s=1$ 时, $f$ 在 $\LDsp{1}$ 中, 但 $Af$ 属于 $L^2$ 而不属于 $\LDsp{1}$.
+	因此 $f\notin D(A_1)=\LDsp{3}$.
+
+	还可以直接看到丢失的是哪个边界条件. 因为 $\int_0^\pi(\pi-x)\sin nx\,dx=\pi/n$, 由正弦系数的唯一性,
+	\[
+		Af(x)=\frac{\pi-x}{\sqrt{2\pi}}\quad\text{于 }L^2(0,\pi).
+	\]
+	右端连续代表在 $0$ 处非零, 因而不在 $\Sobzero{1}$ 中. 它正是\hyperref[prop:fourier-critical-pair]{第 10 章的直线}反射并缩放后的结果, 因为反射 $x\mapsto\pi-x$ 只把第 $n$ 个正弦系数乘以 $(-1)^{n+1}$.
+\end{example}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<11\baselineskip\newpage\fi
+\begin{theorem}{左定算子的自伴性与谱}{leftdef-spectrum}
+	$A_s$ 在 $\LDsp{s}$ 中自伴, 且 $A_s\ge cI$.
+	它与 $A$ 通过 $U_s$ 酉等价, 即
+	\[
+		U_sD(A_s)=D(A),\qquad U_sA_su=AU_su\quad (u\in D(A_s)).
+	\]
+	$\{\lambda_n^{-s/2}e_n\}$ 是 $\LDsp{s}$ 中的完备正交规范本征系,
+	$\sigma(A_s)=\sigma(A)=\{\lambda_n:n\ge1\}$.
+\end{theorem}
+\begin{proof}
+	\slproofstep{leftdef-transport-domain}{(i) 搬运基底与定义域.}
+	由\hyperref[thm:scale-properties]{尺度定理}, $U_s\colon\LDsp{s}\to H$ 是酉映射.
+	令 $\phi_n=U_s^{-1}e_n=\lambda_n^{-s/2}e_n$, 则 $\{\phi_n\}$ 是 $\LDsp{s}$ 的完备正交规范系, 且 $A_s\phi_n=\lambda_n\phi_n$.
+	若 $u=\sum_n a_n\phi_n$, 则 $u_n=\lambda_n^{-s/2}a_n$, $U_su=\sum_n a_ne_n$.
+	于是
+	\[
+		u\in D(A_s)\quad\Longleftrightarrow\quad
+		\sum_n\lambda_n^{s+2}|u_n|^2=\sum_n\lambda_n^2|a_n|^2<\infty
+		\quad\Longleftrightarrow\quad U_su\in D(A).
+	\]
+	由于 $U_s$ 是满射, 这就证明了 $U_sD(A_s)=D(A)$. 对这样的 $u$,
+	\[
+		U_s(A_su)=\sum_n\lambda_na_ne_n=A(U_su).
+	\]
+
+	\slproofstep{leftdef-adjoint-domain}{(ii) 识别伴随域.}
+	$D(A_s)$ 含有所有有限本征和, 因而稠密. 对角元 $\lambda_n$ 都是实数, 所以 $A_s$ 对称, 即 $A_s\subset A_s^*$.
+	若 $v\in D(A_s^*)$, $A_s^*v=w$, 则 $(\phi_n,w)_{\LDsp{s}}=(A_s\phi_n,v)_{\LDsp{s}}=\lambda_n(\phi_n,v)_{\LDsp{s}}$. 取共轭后用 Parseval 等式, 得
+	\[
+		\sum_n\lambda_n^2|(v,\phi_n)_{\LDsp{s}}|^2=\sum_n|(w,\phi_n)_{\LDsp{s}}|^2=\LDnorm{w}{s}^2<\infty.
+	\]
+	由\hyperref[proof:leftdef-transport-domain]{(i) 的定义域判据}, $v\in D(A_s)$, 故 $A_s^*=A_s$. 对 $u\in D(A_s)$, 有 $(A_su,u)_{\LDsp{s}}=\sum_n\lambda_n|a_n|^2\ge c\LDnorm{u}{s}^2$.
+
+	\slproofstep{leftdef-resolvent-points}{(iii) 判定预解点.}
+	若 $z\in\mathbb C$ 不等于任何 $\lambda_n$, 则由 $\lambda_n\to\infty$ 得 $d=\inf_n|\lambda_n-z|>0$.
+	给定 $v\in\LDsp{s}$, 方程 $(A_s-zI)u=v$ 要求 $a_n=(v,\phi_n)_{\LDsp{s}}/(\lambda_n-z)$.
+	由 $|\lambda_n/(\lambda_n-z)|\le 1+|z|/d$, 可知 $\sum_n\lambda_n^2|a_n|^2<\infty$.
+	故 $u=\sum_n a_n\phi_n\in D(A_s)$ 是唯一解, 且 $\LDnorm{u}{s}\le d^{-1}\LDnorm{v}{s}$.
+	每个 $\lambda_n$ 又是本征值, 因而这就列出了全部谱点. 取 $s=0$ 即得 $A$ 的谱.
+\end{proof}
+	由\hyperref[proof:leftdef-transport-domain]{定义域的对应关系}, 对任一预解点 $z$ 有
+	\[
+		(A_s-zI)^{-1}=U_s^{-1}(A-zI)^{-1}U_s\quad\text{在 }\LDsp{s}\text{ 上}.
+	\]
+	两边均处处定义. 它们的范数都是 $1/\inf_n|\lambda_n-z|$: 上界已证, 取离 $z$ 最近的本征值所对应的单位本征向量即达到上界.
+
+\section{正移位与泛函的连续性}
+	以上构造需要正下界和完备的离散本征系. 前者使逆幂有界, 后者让我们能用求和判定定义域和泛函的连续性.
+
+\subsection{先固定实现, 再作正移位}
+\begin{example}{零模态使纯能量退化}{}
+	在 $(0,\pi)$ 上取 Neumann 算子 $A_Nu=-u''$, $u'(0)=u'(\pi)=0$. 按非负本征值逐项开平方, 常数模态仍对应零, 故 $\Ltwonorm[L^2]{A_N^{1/2}1}=0$.
+	若限制到零均值子空间, 就去掉了常数方向; 若改取 $A_N+\delta I$, $\delta>0$, 则保留这个方向, 让它的本征值变为 $\delta$.
+	\hyperref[defn:fourier-weighted-pair]{第 10 章的余弦范数}只给常数项另配权重 $1$, 而移位给每个本征值都加上 $\delta$.
+\end{example}
+\begin{proposition}{固定正移位不改变各层的集合}{scale-positive-shift}
+	若 $A\ge cI$, $c>0$, $\delta>0$, 则对每个固定的 $s\ge0$, 由 $A$ 与 $A+\delta I$
+	定义的第 $s$ 层集合相同, 范数等价.
+\end{proposition}
+\begin{proof}
+	移位不改变本征向量. 由 $1\le(\lambda_n+\delta)/\lambda_n\le1+\delta/c$, 取 $s$ 次幂, 乘以 $\lambda_n^s|u_n|^2$ 并对前 $N$ 项求和, 得
+	\[
+		\sum_{n\le N}\lambda_n^s|u_n|^2
+		\le\sum_{n\le N}(\lambda_n+\delta)^s|u_n|^2
+		\le(1+\delta/c)^s\sum_{n\le N}\lambda_n^s|u_n|^2.
+	\]
+	令 $N\to\infty$, 两个级数同时收敛或同时发散. 收敛时取平方根即得范数等价.
+	这里的等价常数可以依赖固定的 $s,c,\delta$.
+\end{proof}
+	这里始终先固定算子的实现. 若改换边界条件, 本征系也可能改变, 便不能只比较同一组系数的权重.
+	若没有完备的离散本征系, \hyperref[eq:modern-multiplication]{专题二的乘法模型}将用加权积分代替级数. 从一般自伴算子过渡到这种模型还需要一般谱定理.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\subsection{从有限谱和检验连续性}
+	\hyperref[prop:energy-point-kernel]{第 4 章的点值表示向量}是从能量内积算出来的. 若只知道泛函在每个 $e_n$ 上的值, 能否用这些数判断它在哪一层连续, 并求出相应的表示向量?
+
+\begin{proposition}[unbreakable]{左定尺度上有界泛函的谱判据}{scale-functional}
+	设 $s\ge0$, $\ell\colon\mathcal E\to\mathbb C$ 是有限谱和上的线性泛函, $b_n=\ell(e_n)$. 则 $\ell$ 能连续延拓到 $\LDsp{s}$ 当且仅当
+	\[
+		\sum_{n\ge1}\lambda_n^{-s}|b_n|^2<\infty.
+	\]
+	此时延拓唯一, 仍记为 $\ell$. 它的范数和表示向量为
+	\[
+		\|\ell\|_{\LDsp{s}^*}^2=\sum_{n\ge1}\lambda_n^{-s}|b_n|^2,
+		\qquad k_s=\sum_{n\ge1}\lambda_n^{-s}\overline{b_n}\,e_n
+		\quad\text{于 }\LDsp{s}.
+	\]
+	对 $u\in\LDsp{s}$, 有 $\ell(u)=(u,k_s)_{\LDsp{s}}=\sum_n u_nb_n$, 最后一个级数绝对收敛.
+\end{proposition}
+\begin{proof}
+	先在 $E_N=\operatorname{span}\{e_1,\ldots,e_N\}$ 上求范数. 对 $u\in E_N$, 由\hyperref[eq:leftdef-scale]{内积公式},
+	\[
+		\ell(u)=\sum_{n\le N}u_nb_n=(u,k_{s,N})_{\LDsp{s}},\qquad
+		k_{s,N}=\sum_{n\le N}\lambda_n^{-s}\overline{b_n}\,e_n.
+	\]
+	共轭出现在表示向量的系数上, 因为内积对第一变量线性. 由\hyperref[thm:riesz-representation]{Riesz 表示定理},
+	\[
+		\|\ell|_{E_N}\|^2=\LDnorm{k_{s,N}}{s}^2=\sum_{n\le N}\lambda_n^{-s}|b_n|^2,
+	\]
+	其中 $E_N$ 取第 $s$ 层范数. 连续延拓若存在, 这些部分和必有共同上界.
+
+	反之, 若级数收敛, 则 $\LDnorm{k_{s,M}-k_{s,N}}{s}^2$ 是相应的一段尾和, 所以 $k_{s,N}\to k_s$ 于 $\LDsp{s}$. 泛函 $u\mapsto(u,k_s)_{\LDsp{s}}$ 在 $\mathcal E$ 上与 $\ell$ 一致, 由\hyperref[thm:scale-properties]{稠密性}知延拓唯一. 令 $N\to\infty$ 得范数公式. 又 $k_{s,N}$ 正是 $\ell P_N$ 在整个 $\LDsp{s}$ 上的表示向量, 故截断误差满足
+	\[
+		\|\ell-\ell P_N\|_{\LDsp{s}^*}^2=\LDnorm{k_s-k_{s,N}}{s}^2=\sum_{n>N}\lambda_n^{-s}|b_n|^2.
+	\]
+	最后将 Cauchy--Schwarz 不等式用于 $(\lambda_n^{s/2}|u_n|)_n$ 与 $(\lambda_n^{-s/2}|b_n|)_n$, 即得绝对收敛.
+\end{proof}
+	若级数发散, 则对充分大的 $N$ 可取 $v_N=k_{s,N}/\LDnorm{k_{s,N}}{s}^2$. 此时 $\ell(v_N)=1$ 而 $\LDnorm{v_N}{s}\to0$. 对任一有限谱和 $u$, $u-\ell(u)v_N$ 都在 $\ker\ell$ 中且趋于 $u$. 因而 $\ker\ell$ 在 $\LDsp{s}$ 中稠密. 由\hyperref[thm:kernel-dichotomy]{单个泛函的核闭包判据}, 若非零的 $\ell$ 可以连续延拓, 则核的闭包恰是 $k_s^\perp$, 与这里的情形不同.
+
+\subsection{右端点值的临界阶}
+	取 $A=A_N+I$, 记 $h_0=1/\sqrt\pi$, $h_n=\sqrt{2/\pi}\cos nx$ ($n\ge1$). 对有限余弦和令 $\ell(u)=u(\pi)$. 按频率编号, $e_{n+1}=h_n$, $\lambda_{n+1}=1+n^2$ ($n\ge0$). \hyperref[prop:scale-functional]{谱判据}中的和为
+	\[
+		\frac1\pi+\frac2\pi\sum_{n\ge1}(1+n^2)^{-s},
+	\]
+	恰在 $s>1/2$ 时收敛. 此时把 $|h_n(\pi)|$ 换成 $\|h_n\|_\infty$ 也不改变这个和. 因而由同一 Cauchy--Schwarz 估计, 每个 $u\in\LDsp{s}$ 的余弦级数绝对一致收敛, 其和给出 $u$ 的连续代表. 这才说明延拓的值确实是该代表的端点值.
+
+	在 $s=0$ 时, 前 $N+1$ 个模态上的表示向量正是\hyperref[eq:fourier-curvature-defect]{第 10 章的核} $K_N(\cdot,\pi)$, 范数平方为 $(2N+1)/\pi$. 在 $s=1$ 时, 表示向量的频率 $n$ 对应的余弦系数变为 $h_n(\pi)/(1+n^2)$, 可以在能量范数中求和. \hyperref[eq:interior-jet]{第 20 章}将用同一判据检验内点处的各阶导数值.
+
+	回到\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理}. 第一模态 $\sin x$ 在 $(0,\pi)$ 内为正, 但它在靠近端点时可以任意小. 要防止近似函数在端点附近多出零点, 只控制函数值就够了吗? \hyperref[ex:scale-functional-ex]{习题 11.5} 先检验端点导数的连续性, \hyperref[ex:sine-zero-stability]{习题 11.6} 再考察它对零点数的影响.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<29\baselineskip\newpage\fi
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch11}.
+\begin{enumerate}[label=\slquestionnumber{11.\arabic*},ref=11.\arabic*]
+	\slquestion{weighted-inner-product} \textbf{[主线]} 对 $s\ge0$, $u\in\LDsp{2s}$, $v\in\LDsp{s}$, 证明
+	$(u,v)_{\LDsp{s}}=(A^su,v)_H$. 当 $s>0$ 时, 为什么不能只要求 $u\in\LDsp{s}$?
+	\slquestion{strict-scale-inclusion} \textbf{[拓展]} 当 $\lambda_n\to\infty$ 且 $t>s$, 选取子列 $n_k$ 使
+	$\lambda_{n_k}^{t-s}\ge k^2$, 构造属于 $\LDsp{s}$ 而不属于 $\LDsp{t}$ 的向量.
+	\slquestion{compact-scale-embedding} \textbf{[主线]} 证明恒等嵌入 $\LDsp{t}\to\LDsp{s}$ 在 $t>s$ 时是紧算子.
+	\slquestion{first-leftdef-domain} \textbf{[基础]} 对 Dirichlet 正弦模型, 写出 $A_1$ 的谱定义域,
+	并说明 $\LDsp{1}$ 与 $D(A_1)$ 不是同一个空间.
+	\slquestion{scale-functional-ex} \textbf{[主线]} 在 $(0,\pi)$ 的 Dirichlet 正弦模型中, 对有限正弦和定义 $\ell(u)=u'(0)$. 求它能连续延拓到 $\LDsp{s}$ 的所有 $s\ge0$, 并说明此时延拓给出普通导数的端点值. 当 $s=2$ 时, 用式 \eqref{eq:sine-same-vector} 中的 $f$ 表示它的 Riesz 表示向量, 并求泛函范数.
+	\slquestion{sine-zero-stability} \textbf{[主线]} 在同一 Dirichlet 模型中, 设实有限正弦和 $v_k\to\sin x$ 于 $\LDsp{s}$. 当 $s>3/2$ 时, 证明充分大的 $k$ 对应的 $v_k$ 在 $(0,\pi)$ 内没有零点. 在临界阶 $s=3/2$, 取
+	\[
+		H_N=\sum_{j=1}^N\frac1j,\qquad
+		u_N(x)=\sin x-\frac2{H_N}\sum_{j=1}^N\frac{\sin(jx)}{j^2}.
+	\]
+	计算 $\LDnorm{u_N-\sin x}{3/2}$ 和 $u_N'(0)$. 证明 $u_N$ 还一致收敛到 $\sin x$, 却在 $N$ 充分大时有内部零点.
+\end{enumerate}
+\chaptersummary{在离散谱演算中, 两个乘子相乘还要检查中间向量是否存在. 第 $s$ 层的范数平方用权重 $\lambda_n^s$, 连续线性泛函的范数平方用倒数权重 $\lambda_n^{-s}$. 酉映射 $U_s$ 同时把 $\LDsp{s}$ 和 $D(A_s)=\LDsp{s+2}$ 送到 $H$ 和 $D(A)$, 因而保持全部谱点及重数. 恒等嵌入保留同一个向量, 一般不保持它的长度.}
+\chapterref{一般理论见\hyperref[src:fg-hl]{Fischbacher--Gesztesy--Hagelstein--Littlejohn},
+	arXiv:2408.01514v1, 定理 1.1, 1.3 与第 2 节定理 2.4.
+	\hyperref[src:frymark-liaw]{Frymark--Liaw}, \emph{Perspectives on General Left-Definite Theory},
+	arXiv:2012.01014v1, 第 3 节定义 1, 推论 1 和定理 1 分别讨论左定空间, 算子域和本征系的完备性.
+	本章在离散谱情形下用系数直接证明这些性质.}

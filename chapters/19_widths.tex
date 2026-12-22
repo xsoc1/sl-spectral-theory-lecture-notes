@@ -1,0 +1,373 @@
+\chapter{谱逼近与最优子空间}\label{ch:widths}
+\chapterintro{用谱截断求出高阶单位球的 Kolmogorov 宽度, 把它与嵌入的近似数联系起来, 再比较不同约束下的多项式逼近误差.}{如果可以任选 $M$ 个试探函数, 能把整个单位球上的误差降到多小?}
+
+	用原稀疏族的前 $M$ 项逼近 $\Ksp{3}$ 单位球中的函数. 按 $\Ksp{2}$ 范数计算, 整个球上的\hyperref[prop:polynomial-rate]{最坏误差}与 $1/M$ 同阶. 换用\hyperref[thm:integrated-basis]{第 18 章的稳定基}, 求系数更稳定了, 但每一步的空间仍是 $E_M$, 最佳逼近误差也就不变. 若允许更换空间, 能否把 $1/M$ 改进为 $1/M^2$?
+
+\section{先选空间, 再看最难逼近的向量}\label{sec:width-game}
+	用一条过原点的直线逼近平面上的椭圆区域 $x^2/9+y^2\le1$. 选横轴时, 最大距离为 $1$. 要证明任何直线都做不到更好, 注意到这个区域包含单位圆盘. 因此, 给定直线后, 总能在单位圆上找到一个点, 它到这条直线的距离为 $1$: 取直线的单位法向量的终点即可.
+
+\begin{definition}{Kolmogorov 宽度}{kolmogorov-width}
+	对 Hilbert 空间 $H$ 中的非空有界集 $K$, 记
+	\[
+		e(K,\mathcal V)=\sup_{f\in K}\inf_{w\in \mathcal V}\|f-w\|_H,\qquad
+		d_M(K;H)=\inf_{\dim \mathcal V\le M} e(K,\mathcal V),
+	\]
+	其中 $M$ 为非负整数, $\mathcal V$ 为 $H$ 的线性子空间. 后一个数称为 $K$ 的 $M$ 维宽度.
+\end{definition}
+	所有 $f$ 共用同一个空间 $\mathcal V$, 只有近似向量 $w$ 随 $f$ 而变. 若知道 $f$ 后才选空间, 至多一维就够了: 取 $\mathcal V=\operatorname{span}\{f\}$, 误差便为零.
+
+	固定 $c>0$, $s\ge0$, $\delta>0$, 令 $H=\Ksp{s}$,
+	$K=\{f\in\Ksp{s+\delta}:\Knorm{f}{s+\delta}\le1\}$.
+	设 $A_ce_j=\lambda_j e_j$, 其中 $\{e_j\}$ 是 $L^2$ 的正交规范基, 特征值按重数排成 $0<c=\lambda_1\le\lambda_2\le\cdots$. 由\hyperref[thm:scale-properties]{左定尺度的等距映射}, $\phi_j=\lambda_j^{-s/2}e_j$ 构成 $H$ 的正交规范基. 当 $f=\sum_j b_j\phi_j$ 时,
+	\[
+		\Knorm{f}{s}^2=\sum_j|b_j|^2,\qquad
+		f\in K\ \Longleftrightarrow\ \sum_j\lambda_j^\delta|b_j|^2\le1.
+	\]
+	在 $H$ 的正交规范坐标中, $K$ 就是半轴长为 $\lambda_j^{-\delta/2}$ 的椭球. 第 $j$ 根半轴的端点为 $\lambda_j^{-\delta/2}\phi_j$.
+
+\section{下一根半轴给出精确宽度}
+\begin{theorem}{谱子空间达到最优宽度}{spectral-width}
+	令 $U_M=\operatorname{span}\{\phi_1,\ldots,\phi_M\}$, $U_0=\{0\}$. 则
+	\begin{equation}\label{eq:exact-width}
+		d_M(K;H)=e(K,U_M)=\lambda_{M+1}^{-\delta/2}.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	\hyperref[eq:ch17-spectral-rate]{谱尾估计}给出 $e(K,U_M)\le\lambda_{M+1}^{-\delta/2}$, 在第 $M+1$ 根半轴的端点处达到等号.
+
+	再看任意维数不超过 $M$ 的子空间 $\mathcal V$. 这里用到\hyperref[thm:courant-fischer]{极小极大原理}证明中的维数论证. 要在 $U_{M+1}$ 中找出与 $\mathcal V$ 正交的向量, 只需令它与 $\mathcal V$ 的一组基逐个正交. 这至多是 $M$ 个齐次线性条件, 未知数却有 $M+1$ 个, 所以可取单位解 $g$. 由椭球公式,
+	\[
+		\Knorm{g}{s+\delta}^2\le \lambda_{M+1}^\delta\|g\|_{H}^2.
+	\]
+	故 $f=\lambda_{M+1}^{-\delta/2}g\in K$, 而 $f\perp_H \mathcal V$. 它到 $\mathcal V$ 的距离正是 $\lambda_{M+1}^{-\delta/2}$. 对 $\mathcal V$ 取下确界就得所求.
+\end{proof}
+\begin{example}{为何第一个自由度没有使误差下降}{two-long-axes}
+	\hyperref[eq:krein-spectrum-table]{Krein 模型}中 $\lambda_1=\lambda_2=c$, $\lambda_3=c+\pi^2$. 所以
+	\[
+		d_0=d_1=c^{-\delta/2},\qquad d_2=(c+\pi^2)^{-\delta/2}.
+	\]
+	两条最长的半轴等长, 并且张成仿射函数空间. 不论选哪一维子空间, 总有一个仿射方向与它正交. 事实上, 任何一维子空间都达到 $d_1$, 因为它的误差至多是 $d_0$.
+\end{example}
+
+	若要求由 $f$ 线性地算出近似向量, 最优误差会不会增大? 把问题写成算子逼近, 就能看清\hyperref[thm:orthogonal-projection]{正交投影}在这里的作用.
+
+\begin{definition}[unbreakable]{有界算子的近似数}{approx-number}
+	设 $T:X\to Y$ 是 Hilbert 空间之间的有界线性算子. 对正整数 $n$, 定义它的第 $n$ 个近似数为
+	\[
+		a_n(T)=\inf\{\|T-R\|_{X\to Y}:R:X\to Y\text{ 有界线性},\ \operatorname{rank}R<n\}.
+	\]
+\end{definition}
+\begin{lemma}[unbreakable]{单位球像的宽度与近似数}{approx-width}
+	记 $B_X$ 为 $X$ 的闭单位球. 对每个 $M\ge0$, 有
+	\[
+		d_M(TB_X;Y)=a_{M+1}(T).
+	\]
+\end{lemma}
+\begin{proof}
+	任取秩至多为 $M$ 的 $R$, 用 $Rx$ 逼近 $Tx$, 得 $e(TB_X,\operatorname{ran}R)\le\|T-R\|$. 对 $R$ 取下确界即得 $d_M\le a_{M+1}$.
+	反过来, 给定 $Y$ 中维数不超过 $M$ 的子空间 $\mathcal V$, 令 $R=P_{\mathcal V}T$, 其中 $P_{\mathcal V}$ 是到 $\mathcal V$ 的正交投影. 则 $\operatorname{rank}R\le M$, 且
+	\[
+		\|T-R\|=\sup_{x\in B_X}\|Tx-P_{\mathcal V}Tx\|_Y=e(TB_X,\mathcal V).
+	\]
+	再对 $\mathcal V$ 取下确界即得反向不等式.
+\end{proof}
+
+	取 $X=\Ksp{s+\delta}$, 令 $\iota:X\to H$ 为恒等嵌入. 因 $K=\iota B_X$, 结合 \eqref{eq:exact-width} 得
+	\[
+		a_{M+1}(\iota)=\|\iota-P_{U_M}\iota\|_{X\to H}=\lambda_{M+1}^{-\delta/2}.
+	\]
+	因 $\delta>0$ 且 $\lambda_j\to\infty$, $\iota$ 是有限秩算子的范数极限, 故为紧算子. 这里 $\lambda_j^{-\delta/2}$ 随 $j$ 不增, 所以首个舍去的乘子就决定了误差. 对\hyperref[eq:spectral-resolvent]{第 7 章预解算子的截断}, 若取实数 $z<\lambda_1$, 也有这样的单调性; 一般的预解点 $z$ 则要在所有舍去的模态中找离 $z$ 最近的特征值. 这里的源空间和目标空间内积不同: 对 $X$ 的正交规范基 $\chi_j=\lambda_j^{-(s+\delta)/2}e_j$, 有
+	\[
+		\iota\chi_j=\lambda_j^{-\delta/2}\phi_j,\qquad
+		\iota^*\iota\chi_j=\lambda_j^{-\delta}\chi_j.
+	\]
+	事实上, $(\iota^*\iota\chi_j,\chi_k)_X=(\iota\chi_j,\iota\chi_k)_H=\lambda_j^{-\delta}\delta_{jk}$. 因此半轴长的平方恰是 $\iota^*\iota$ 按降序排列的特征值.
+
+\subsection{最优与阶最优}\label{sec:width-order}
+	设 $\dim W_M\le M$. 若对所有 $M\ge1$ 都有 $e(K,W_M)\le C d_M(K;H)$, 其中 $C$ 与 $M$ 无关, 就称这一列空间对 $K$ 是阶最优的. 由 $\lambda_j\asymp j^2$ 和\hyperref[prop:polynomial-rate]{多项式双边估计}, 当 $0\le s<7/2$ 时,
+	\[
+		d_M(K;H)\le e(K,E_M)\le C d_M(K;H).
+	\]
+	因此 $E_M$ 的最坏误差和宽度都与 $M^{-\delta}$ 同阶, 两者未必相等. 回到章首的问题, 取 $s=2,\delta=1$, 即使任意选择 $M$ 个试探函数, 也做不到 $O(M^{-2})$.
+
+	要看出阶最优和最优的区别, 只须比较三维空间. 固定 $c>0$ 和 $0\le s<7/2$. 第三个模态 $\phi_3$ 是\hyperref[eq:ch15-modes]{余弦函数}的非零倍数, 不在 $E_3$ 中. 令 $\eta=\|(I-Q_3)\phi_3\|_H>0$, 取第三根半轴的端点作检验, 得
+	\[
+		\frac{e(K,E_3)}{d_3(K;H)}\ge\eta\left(\frac{\lambda_4}{\lambda_3}\right)^{\delta/2}.
+	\]
+	由\hyperref[eq:krein-spectrum-table]{两支根的次序}, $\lambda_4>\lambda_3$, 而 $\eta$ 与 $\delta$ 无关. 因此对充分大的固定 $\delta$, $E_3$ 并不最优.
+
+	当 $s=2$ 时, \hyperref[cor:integrated-approximation]{积分基的直接截断}给出另一种秩为 $M$ 的逼近. 对 $M\ge2$,
+	\[
+		a_{M+1}(\iota)\le\|\iota-Q_M\iota\|
+		\le\|\iota-\Pi_M\iota\|\le\sqrt{\beta/\alpha}\,\|\iota-Q_M\iota\|.
+	\]
+	这里都是从 $X$ 到 $H$ 的算子范数. 两个投影都将 $H$ 映满 $E_M$. 由\hyperref[thm:scale-properties]{有限谱和的稠密性}, $\iota X$ 在 $H$ 中稠密, 所以它在两个投影下的像都在 $E_M$ 中稠密, 由有限维性就等于 $E_M$. 这说明两种算法确实都用了 $M$ 个自由度, 即使 $E_M$ 未必包含在 $X$ 中. 两者都达到近似数的阶, 但只有正交投影保证残量与 $E_M$ 正交.
+
+	利用这个正交性, 可以把选择空间的误差和求系数的误差分开. 用\hyperref[thm:integrated-basis]{积分 Legendre 基}写 $T_M a=\sum_{j=0}^{M-1}a_j u_j=Q_M f$. 若将最佳逼近的系数 $a$ 换成 $a+b$, 对 $f\in K$ 有
+	\[
+		\begin{aligned}
+			\|f-T_M(a+b)\|_{H}^2
+			&=\|f-Q_M f\|_{H}^2+\|T_Mb\|_{H}^2\\
+			&\le C_1^2 M^{-2\delta}+\beta\|b\|_{\ell^2}^2.
+		\end{aligned}
+	\]
+	上式中两项可以直接相加, 因为残量 $f-Q_M f$ 与 $T_Mb\in E_M$ 正交. 第一项由多项式逼近定理控制, 第二项由\hyperref[eq:integrated-riesz]{Riesz 上界}控制, 两个常数都与 $M$ 无关.
+
+\section{约束改变了哪些自由度}\label{sec:constrained-width}
+	回到一般的 $s\ge0$, 仍取 $X=\Ksp{s+\delta}$, $H=\Ksp{s}$, $K=\iota B_X$. 给定有界线性满射 $L:H\to\mathbb C^d$, 置 $V=\ker L$. 目标现在是 $K\cap V$, 试探向量也须在 $V$ 内. 先不限制试探向量的形式.
+\begin{proposition}{有限余维下的宽度夹逼}{width-sandwich}
+	对每个 $M\ge0$,
+	\[
+		\lambda_{M+d+1}^{-\delta/2}\le d_M(K\cap V;V)
+		\le\lambda_{M+1}^{-\delta/2}.
+	\]
+\end{proposition}
+\begin{proof}
+	任取维数至多为 $M$ 的子空间 $\mathcal V\subset V$. 在 $U_{M+d+1}$ 内同时要求 $g\perp_H \mathcal V$ 和 $Lg=0$, 至多给出 $M+d$ 个条件. 取一个单位解 $g$, 按\hyperref[thm:spectral-width]{宽度公式的证明}将它乘以 $\lambda_{M+d+1}^{-\delta/2}$, 就得到下界.
+
+	为证上界, 记 $S_M$ 为谱截断, $P_V$ 为 $H$ 到 $V$ 的正交投影. 取 $\mathcal V=P_VU_M$, 则 $\dim \mathcal V\le M$. 对 $f\in K\cap V$,
+	\[
+		\|f-P_VS_Mf\|_H=\|P_V(f-S_Mf)\|_H\le\|f-S_Mf\|_H.
+	\]
+	右端在 $K$ 上的上确界就是 $\lambda_{M+1}^{-\delta/2}$.
+\end{proof}
+	若恰好要求前 $d$ 个谱坐标消失, 则保留接下来的 $M$ 个方向便达到下界. 若要求第 $M+2$ 至第 $M+d+1$ 个坐标消失, 则整个 $U_{M+1}$ 都可用于下界, 所以上界也能取到.
+
+	若约束混合了不同的谱坐标, 哪个算子的特征值给出精确宽度? 估计上界时用了目标空间 $H$ 中的投影 $P_V$. 要取到精确值, 应当先在源空间的较强内积下确定允许的方向.
+
+\begin{corollary}[unbreakable]{约束子空间上的精确宽度}{restricted-width}
+	令 $X_V=\ker(L\iota)\subset X$, $P_{X_V}$ 为 $X$ 内到 $X_V$ 的正交投影. 将算子
+	\[
+		C_V=P_{X_V}\iota^*\iota|_{X_V}:X_V\to X_V
+	\]
+	的正特征值按重数排成 $\mu_1\ge\mu_2\ge\cdots$. 则 $d_M(K\cap V;V)=\sqrt{\mu_{M+1}}$.
+\end{corollary}
+\begin{proof}
+	$L\iota$ 有界且值域有限维, 所以 $X_V$ 闭且余维有限. 限制嵌入 $T:X_V\to V$, $Tx=\iota x$, 仍紧且单射, 并有 $TB_{X_V}=K\cap V$. 对 $x,y\in X_V$,
+	\[
+		(C_Vx,y)_X=(\iota x,\iota y)_H=(Tx,Ty)_V,
+	\]
+	故 $C_V=T^*T$. 它是核为零的紧正自伴算子. 由\hyperref[thm:compact-spectral]{紧自伴谱定理}, $X_V$ 有正交规范基 $(g_j)$ 满足 $C_Vg_j=\mu_jg_j$.
+
+	$Tg_j$ 两两正交且长度为 $\sqrt{\mu_j}$. 在 $X_V$ 中先截取前 $M$ 个坐标再作用 $T$, 得到秩至多为 $M$ 的算子 $R$. 对 $x\in X_V$, 由 Parseval 恒等式,
+	\[
+		\|(T-R)x\|_V^2=\sum_{j>M}\mu_j|(x,g_j)_X|^2\le\mu_{M+1}\|x\|_X^2.
+	\]
+	反之, 任一秩至多为 $M$ 的 $R:X_V\to V$ 在前 $M+1$ 个 $g_j$ 的线性包内都有单位向量 $x$ 使 $Rx=0$. 于是 $\|(T-R)x\|_V^2=(C_Vx,x)_X\ge\mu_{M+1}$. 由\hyperref[lem:approx-width]{宽度与近似数的等式}即得结论.
+\end{proof}
+
+	例如只要求 $b_2=b_3$, 令 $w=(\phi_2+\phi_3)/\sqrt2$. 比较截面 $K\cap V$ 和投影 $P_VK$. 在平面 $\operatorname{span}\{\phi_2,\phi_3\}$ 中, 二者都只留下 $w$ 方向, 半轴长的平方却分别是
+	\[
+		\frac{1}{\|w\|_X^2}=\frac{2}{\lambda_2^\delta+\lambda_3^\delta}
+		<\frac{\lambda_2^{-\delta}+\lambda_3^{-\delta}}2=\|\iota^*w\|_X^2.
+	\]
+	左边由 $tw\in K$ 的条件求得, 右边来自 $\sup_{x\in B_X}|(P_V\iota x,w)_H|=\|\iota^*w\|_X$. 取 $x=\iota^*w/\|\iota^*w\|_X$ 即达此界. 这个 $x$ 只含 $\chi_2,\chi_3$ 两个分量, 所以 $P_V\iota x$ 确实落在 $\mathbb C w$ 上. 不等号严格是因为 $\lambda_2<\lambda_3$. 所以不能用投影后的椭球代替截面.
+
+	现在设 $0\le s<7/2$. 将 $E_M$ 投影到 $V$ 后, 得到的函数未必是多项式. 若要求近似仍是满足约束的多项式, 就取交空间 $E_M\cap V$. 固定 $L$, \hyperref[cor:constrained-rate]{第 17 章的修正}说明对充分大的 $M$, $L(E_M)=\mathbb C^d$, 因而 $\dim(E_M\cap V)=M-d$. 将本节下界中的维数换成 $M-d$, 再用第 17 章的修正误差界, 得
+	\[
+		\lambda_{M+1}^{-\delta/2}\le d_{M-d}(K\cap V;V)
+		\le e(K\cap V,E_M\cap V)\le C M^{-\delta}.
+	\]
+	所以按剩余的 $M-d$ 个自由度计算, 交空间仍然是阶最优的.
+
+\section{约束数增长时的三个模型}\label{sec:growing-constraints}
+	现在让约束随 $M$ 而变. 每次都从 $M$ 维多项式空间 $E_M$ 出发. 给定闭子空间 $V_M\subset H$, 考察
+	\[
+		b_M=\sup_{f\in K\cap V_M}\inf_{q\in E_M\cap V_M}\|f-q\|_H,\qquad 0\le s<7/2.
+	\]
+	若 $V_M$ 的余维 $r_M$ 不超过 $C_0M$, \hyperref[prop:width-sandwich]{上节下界}给出 $b_M\ge C_1M^{-\delta}$. 下面比较三个模型: 消去前若干个谱坐标, 在均匀网格上取零, 以及把零点集中在左半区间. 对第一个模型, 我们在 $E_M$ 内修正多项式. 对后两个模型, 先各指定 $M+2$ 个零点, 再看\hyperref[sec:half-sampling]{保留约一半自由度的情形}.
+
+\subsection{同时消去越来越多的谱坐标}
+\begin{proposition}{统一修正与谱约束}{uniform-correction}
+	设 $V_M=\ker L_M$, $L_M:H\to\mathbb C^{r_M}$ 为有界线性满射. 若存在线性右逆 $R_M:\mathbb C^{r_M}\to E_M$ 满足 $\|R_ML_M\|_{H\to H}\le C$, 则
+	\[
+		b_M\le(1+C)e(K,E_M).
+	\]
+	特别地, 存在 $\tau>0$, 当 $1\le r_M\le\lfloor\tau M\rfloor$ 时, 要求前 $r_M$ 个谱坐标为零仍有 $b_M\asymp M^{-\delta}$.
+\end{proposition}
+\begin{proof}
+	令 $Q_M$ 为 $H$ 到 $E_M$ 的正交投影. 给定 $f\in K\cap V_M$, 作如下修正:
+	\[
+		q=Q_Mf-R_M L_M Q_M f,\qquad f-q=(I-R_ML_M)(f-Q_Mf).
+	\]
+	修正项与 $Q_M f$ 的约束值相同, 因为 $L_M R_M=I$. 因此 $L_Mq=0$, 而误差恒等式用到了 $L_M f=0$. 取范数便得第一式.
+
+	下面为谱约束构造这样的右逆. 记
+	\[
+		L_M f=\bigl((f,\phi_j)_H\bigr)_{j=1}^{r_M},\qquad
+		J_M a=\sum_{j=1}^{r_M} a_j\phi_j.
+	\]
+	$L_M$ 提取坐标, $J_M$ 由坐标还原有限谱和. 两者范数都是 $1$, 且 $L_MJ_M=I$. 要把谱和换成多项式, 可以先投影到 $E_M$, 再考察投影对这 $r_M$ 个坐标的影响. 沿用\hyperref[proof:rate-balance]{第 17 章的截断比例} $\tau$ 和常数 $0<\rho<1$. 当 $r_M\le\lfloor\tau M\rfloor$ 时, 由 Cauchy--Schwarz 和逐个模态的误差界,
+	\[
+		\|(I-Q_M)J_M\|\le
+		\left(\sum_{j\le r_M}\|(I-Q_M)\phi_j\|_{H}^2\right)^{1/2}
+		\le C'\sqrt M\,M^4\rho^{M-2}.
+	\]
+	因此矩阵 $D_M=L_MQ_MJ_M$ 满足 $\|I-D_M\|\le\|(I-Q_M)J_M\|\to0$. 对充分大的 $M$, 有 $\|D_Ma\|\ge\|a\|/2$, 所以方阵 $D_M$ 可逆且 $\|D_M^{-1}\|\le2$. 先用 $D_M^{-1}$ 调整坐标, 再还原和投影, 就有
+	\[
+		R_M=Q_MJ_MD_M^{-1},\qquad L_MR_M=I,\qquad \|R_ML_M\|\le2.
+	\]
+	于是 $b_M\le3e(K,E_M)$. 结合本节开头的下界便得 $b_M\asymp M^{-\delta}$.
+\end{proof}
+
+\subsection{均匀分布的零点使整个目标集缩小}
+	下面两个例子均取 $s=2$, 每次指定 $M+2$ 个互异零点. 由于 $E_M$ 的次数不超过 $M+1$, 两例都有 $E_M\cap V_M=\{0\}$. 此时误差恰为目标集在第二左定范数下的半径.
+
+\begin{example}{均匀网格}{grid-zeros}
+	取分点 $x_i=-1+ih$, $0\le i\le M+1$, $h=2/(M+1)$. 要求 $f(x_i)=0$. 则对每个固定 $\delta>0$, $b_M\asymp M^{-\delta}$.
+\end{example}
+\begin{proof}
+	在每个小区间 $J$ 上由左端点的零值及 Cauchy--Schwarz 得 $\Ltwonorm[L^2(J)]{f}\le h\Ltwonorm[L^2(J)]{f'}$. 平方求和后, 由两端零值分部积分,
+	\[
+		\Ltwonorm{f}^2\le h^2\Ltwonorm{f'}^2\le h^2\Ltwonorm{f''}\Ltwonorm{f},
+		\qquad \Ltwonorm{f}\le 2h^2\Knorm{f}{2}.
+	\]
+	最后用了 $f''=cf-A_cf$ 及 $c\Ltwonorm{f}\le\Ltwonorm{A_cf}$. 还需把 $h^2$ 换成与正则性相配的 $h^\delta$. 所需的插值不等式可以直接从级数算出, 一般形式见\hyperref[eq:modern-holder]{专题二}. 写 $a_j=(f,e_j)_2$, 将谱范数平方的每一项拆成
+	\[
+		\lambda_j^2 |a_j|^2
+		=(|a_j|^2)^{\delta/(2+\delta)}
+		(\lambda_j^{2+\delta}|a_j|^2)^{2/(2+\delta)}.
+	\]
+	\phantomsection\label{sec:mesh-interpolation}
+	对和式用 Hölder 不等式, 再开平方, 得
+	\[
+		\Knorm{f}{2}\le\Ltwonorm{f}^{\delta/(2+\delta)}
+		\Knorm{f}{2+\delta}^{2/(2+\delta)}.
+	\]
+	将 $\Ltwonorm{f}\le2h^2\Knorm{f}{2}$ 代入, 若 $f\ne0$, 约去 $\Knorm{f}{2}^{\delta/(2+\delta)}$ 再取幂, 得 $\Knorm{f}{2}\le 2^{\delta/2}h^\delta\Knorm{f}{2+\delta}$. 零函数也满足此式. 由\hyperref[lem:affine-second-data]{端点数据与积分表示}, 点值在第二左定空间连续, 余维至多 $M+2$, 故本节下界适用.
+\end{proof}
+
+\subsection{同样多的零点集中在半个区间}
+\begin{example}{集中采样}{cluster-zeros}
+	把 $M+2$ 个互异零点都放在 $[-1,0]$ 内, 则 $b_M\asymp1$.
+\end{example}
+\begin{proof}
+	开区间 $(0,1)$ 上没有零点约束. 固定一个支集包含在 $(1/4,3/4)$ 内的非零光滑函数 $v$. 它的各阶导数在两端消失, 因而属于所有整数幂域, 也就属于每个 $\Ksp{2+\delta}$. 将它除以 $\Knorm{v}{2+\delta}$ 就得到 $K\cap V_M$ 中的一个固定函数. 用这个函数给出下界, 再用 $\lambda_1=c$ 估计上界, 得
+	\[
+		0<\frac{\Knorm{v}{2}}{\Knorm{v}{2+\delta}}\le b_M\le c^{-\delta/2}.\qedhere
+	\]
+\end{proof}
+	两例中可用的试探空间都是 $\{0\}$. 在均匀网格上, 每个小区间都有一个零点, 因而 $K\cap V_M$ 的半径趋于零. 若零点都在左半区间, 右半区间就能容纳一个范数固定的非零函数. 因此, 即便约束数相同, 误差的阶也可能不同.
+
+\subsection{保留约一半自由度的两种采样}\label{sec:half-sampling}
+	在 $E_{10}$ 中指定 $5$ 个互异零点, 至少还剩 $5$ 个自由度. 让零点数按这个比例随 $M$ 增加, \hyperref[exa:grid-zeros]{均匀网格}和\hyperref[exa:cluster-zeros]{集中采样}的误差还会有不同的阶吗? 集中采样时, 在没有节点的区间内找一个非零函数只是第一步. 要给出误差的下界, 还须估计它到剩余多项式空间的距离.
+
+\begin{theorem}[unbreakable]{采样位置与最佳逼近误差}{half-sampling}
+	固定 $c>0$, $s=2$ 和 $\delta>0$. 对 $M\ge4$, 令 $k=\lfloor M/2\rfloor$. 在 $[-1,1]$ 中任取 $k$ 个互异节点 $x_1,\ldots,x_k$, 置
+	\[
+		V_M=\{f\in\Ksp{2}:f(x_i)=0,\ 1\le i\le k\}.
+	\]
+	则 $\dim(E_M\cap V_M)=M-k$. 在下列两种布点方式下, \hyperref[sec:growing-constraints]{本节的最坏误差}分别满足
+	\[
+		b_M\asymp
+		\begin{cases}
+			M^{-\delta}, & x_i=-1+2(i-1)/(k-1),\quad 1\le i\le k,\\
+			1, & x_i\in[-1,-0.99],\quad 1\le i\le k.
+		\end{cases}
+	\]
+	其中的比较常数只依赖于 $c,\delta$.
+\end{theorem}
+\begin{proof}
+	\slproofstep[subsubsection]{half-sampling-rank}{(i) 在相容多项式空间内指定点值.}
+	由第 18 章的\hyperref[eq:affine-reconstruction]{积分表示}和\hyperref[eq:affine-data-bounds]{端点数据估计}, 对 $u\in\Ksp{2}$ 有
+	\[
+		\|u\|_{\infty,[-1,1]}
+		\le |a(u)|+|b(u)|+\sqrt{8/3}\,\Ltwonorm{u''}
+		\le C_c\Knorm{u}{2}.
+	\]
+	这里用到了 $\int_{-1}^x(x-t)^2\,dt=(x+1)^3/3\le8/3$. 因此取值映射 $L_M:\Ksp{2}\to\mathbb C^k$, $L_Mu=(u(x_i))_{i=1}^k$ 连续. 要算出它的核在 $E_M$ 中的维数, 只须证明 $L_M(E_M)=\mathbb C^k$.
+
+	由\hyperref[thm:poly-degree-basis]{第 13 章的首项消去法}, $E_M$ 恰由次数不超过 $M+1$ 且满足\hyperref[eq:krein-domain]{Krein 边界条件}的多项式组成. 任给节点上的值 $y_1,\ldots,y_k$. 若 $-1$ 或 $1$ 不在节点中, 就在缺少的端点补上零值. 记两端的值为 $y_-,y_+$, 割线斜率为 $\sigma=(y_+-y_-)/2$. 设内部节点有 $m$ 个, 在这 $m$ 个点和两个端点上作 Lagrange 插值, 得到次数至多为 $m+1$ 的多项式 $P$.
+
+	现在要把 $P$ 的两端导数都改成 $\sigma$, 同时保留刚才的全部函数值. 令
+	\[
+		\omega(x)=(1-x^2)\prod_{-1<x_i<1}(x-x_i).
+	\]
+	若没有内部节点, 乘积取 $1$. 这样 $\omega$ 在所有插值点上为零, 且两端都是单零点, 所以 $\omega'(\pm1)\ne0$. 只要指定仿射函数 $\ell$ 的两个端点值, 就能分别修正两端的导数. 取
+	\[
+		\ell(\pm1)=\frac{\sigma-P'(\pm1)}{\omega'(\pm1)},\qquad p=P+\omega\ell.
+	\]
+	于是 $p(x_i)=y_i$, $p(\pm1)=y_\pm$, 而
+	\[
+		p'(\pm1)=P'(\pm1)+\omega'(\pm1)\ell(\pm1)=\sigma.
+	\]
+	又因 $M-k\ge2$, 有 $\deg p\le m+3\le k+3\le M+1$, 故 $p\in E_M$.
+
+	这就证明了满射性. 因而 $V_M=\ker L_M$ 在 $\Ksp{2}$ 中的余维为 $k$, 且 $\dim(E_M\cap V_M)=M-k$. 把维数 $M-k$ 和余维 $k$ 代入\hyperref[prop:width-sandwich]{宽度夹逼公式}, 得
+	\[
+		\lambda_{M+1}^{-\delta/2}\le d_{M-k}(K\cap V_M;V_M)
+		\le\lambda_{M-k+1}^{-\delta/2}.
+	\]
+	由\hyperref[eq:krein-spectrum-table]{特征值的排列}知 $\lambda_j\asymp j^2$, 而 $M-k\asymp M$. 故对任意这样的节点,
+	\[
+		b_M\ge d_{M-k}(K\cap V_M;V_M)\asymp M^{-\delta}.
+	\]
+
+	\slproofstep[subsubsection]{half-sampling-grid}{(ii) 在均匀网格上估计目标集的半径.}
+	这时网格仍含两个端点, 步长为 $h=2/(k-1)\asymp M^{-1}$. 对 $f\in K\cap V_M$, 在每段 $J=[x_i,x_{i+1}]$ 上由 $f(x)=\int_{x_i}^x f'(t)\,dt$ 得 $\Ltwonorm[L^2(J)]{f}\le h\Ltwonorm[L^2(J)]{f'}$. 像\hyperref[exa:grid-zeros]{均匀网格例}中那样平方求和并分部积分, 得
+	\[
+		\Ltwonorm{f}^2\le h^2\Ltwonorm{f'}^2
+		\le h^2\Ltwonorm{f''}\Ltwonorm{f}\le 2h^2\Knorm{f}{2}\Ltwonorm{f}.
+	\]
+	把 $\Ltwonorm{f}\le2h^2\Knorm{f}{2}$ 代入\hyperref[sec:mesh-interpolation]{前面的插值不等式}, 得
+	\[
+		\Knorm{f}{2}\le(2h^2\Knorm{f}{2})^{\delta/(2+\delta)}
+		\Knorm{f}{2+\delta}^{2/(2+\delta)}.
+	\]
+	当 $f\ne0$ 时, 约去 $\Knorm{f}{2}^{\delta/(2+\delta)}$ 再取幂, 由 $\Knorm{f}{2+\delta}\le1$ 得 $\Knorm{f}{2}\le 2^{\delta/2}h^\delta$. 所以只用 $q=0$ 就有 $b_M\le 2^{\delta/2}h^\delta$. 结合\hyperref[proof:half-sampling-rank]{(i) 的下界}便得 $b_M\asymp M^{-\delta}$.
+
+	\slproofstep[subsubsection]{half-sampling-decay}{(iii) 零点集中时, 在邻近区间上估计试探多项式.}
+	设所有节点都在 $[-1,-0.99]$ 内. 由于节点互异, 每个非零的 $q\in E_M\cap V_M$ 都可写成
+	\[
+		q(x)=R(x)\prod_{i=1}^k(x-x_i),\qquad \deg R\le d:=M+1-k.
+	\]
+	靠近这些零点时, 乘积很小, 但 $R$ 可能很大. 先在 $[0,1]$ 上估计 $R$. 这里每个因子都至少为 $0.99$, 故由\hyperref[proof:half-sampling-rank]{(i) 的一致范数估计}得
+	\[
+		\|R\|_{\infty,[0,1]}\le (100/99)^k\|q\|_{\infty,[0,1]}
+		\le C_c(100/99)^k\Knorm{q}{2}.
+	\]
+
+	从右半区间到左半区间, $R$ 至多能放大多少倍? 在 $t_j=j/d$, $0\le j\le d$ 处作 Lagrange 插值, 得
+	\[
+		R(x)=\sum_{j=0}^d R(t_j)
+		\prod_{\substack{0\le r\le d\\r\ne j}}\frac{x-t_r}{t_j-t_r}.
+	\]
+	当 $-1\le x\le0$ 时, 每个分子的绝对值至多为 $2$. 在第 $j$ 项的分母中, $r<j$ 的因子取绝对值后相乘得 $j!/d^j$, $r>j$ 的因子则给出 $(d-j)!/d^{d-j}$. 因此
+	\[
+		\begin{aligned}
+			|R(x)|&\le\|R\|_{\infty,[0,1]}\sum_{j=0}^d\frac{(2d)^d}{j!(d-j)!}\\
+			&=\frac{(4d)^d}{d!}\|R\|_{\infty,[0,1]}
+			\le (4e)^d\|R\|_{\infty,[0,1]}.
+		\end{aligned}
+	\]
+	这里用了 $\sum_{j=0}^d\binom{d}{j}=2^d$ 和 $e^d\ge d^d/d!$.
+
+	当 $M=2k$ 或 $2k+1$ 时, $d$ 分别为 $k+1$ 或 $k+2$. 要抵消 $(4e)^d$ 的增长, 只须在没有节点的一段区间上使 $|x-x_i|/0.99\le\rho<1/(4e)$ 对所有 $i$ 成立. 取 $I=(-0.98,-0.97)$. 对 $x\in I$, 有 $|x-x_i|\le0.03$, 而 $0.03/0.99=1/33<1/(4e)$. 把零点因子乘回去, 得
+	\begin{equation}\label{eq:half-sampling-decay}
+		\|q\|_{\infty,I}\le C_c(4e)^d 33^{-k}\Knorm{q}{2}
+		\le C_c(4e)^2\left(\frac{4e}{33}\right)^k\Knorm{q}{2}.
+	\end{equation}
+	此式对 $q=0$ 也成立. 由于 $4e/33<1$, 当 $\Knorm{q}{2}\le1$ 时, 这个上界随 $k$ 指数衰减, 且与节点在 $[-1,-0.99]$ 内的位置无关.
+
+	\slproofstep[subsubsection]{half-sampling-distance}{(iv) 用一个固定函数检验最佳逼近.}
+	固定一个非零的 $v\in C_c^\infty(I)$, 在 $I$ 外延为零. 它满足两端的边界条件, 而 $A_cv=-v''+cv$ 仍是紧支撑于 $I$ 的光滑函数. 反复应用这一点, 得 $v\in D(A_c^n)=\Ksp{2n}$ 对每个正整数 $n$ 成立. 取 $2n\ge2+\delta$, 由\hyperref[thm:scale-properties]{尺度嵌入}知 $v\in\Ksp{2+\delta}$. 将它归一化使 $\Knorm{v}{2+\delta}=1$. 由于 $I$ 不含节点, 对每个 $M$ 都有 $v\in K\cap V_M$.
+
+	怎样控制式 \eqref{eq:half-sampling-decay} 右端的 $\Knorm{q}{2}$? 在 $\Ksp{2}$ 中取 $v$ 到有限维子空间 $E_M\cap V_M$ 的\hyperref[thm:orthogonal-projection]{正交投影} $q_M$, 它既是最佳近似, 又满足 $\Knorm{q_M}{2}\le\Knorm{v}{2}$. 所以对充分大的 $M$, 有 $\|q_M\|_{\infty,I}\le\|v\|_{\infty,I}/2$. 再用\hyperref[proof:half-sampling-rank]{(i) 的一致范数估计}, 得
+	\[
+		b_M\ge\Knorm{v-q_M}{2}\ge C_c^{-1}\|v-q_M\|_{\infty,I}
+		\ge\frac{\|v\|_{\infty,I}}{2C_c}>0.
+	\]
+	余下有限多个 $M$ 可用\hyperref[proof:half-sampling-rank]{(i) 的宽度下界}. 另一方面, 取 $q=0$ 并用尺度嵌入, 得 $b_M\le c^{-\delta/2}$.
+\end{proof}
+	若允许在 $V_M$ 中任选 $M-k$ 维子空间, 两种采样下的最优误差都与 $M^{-\delta}$ 同阶. 集中采样时, 再要求试探函数是次数不超过 $M+1$ 的多项式, 误差就不再趋于零.
+
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch19}.
+\begin{enumerate}[label=\slquestionnumber{19.\arabic*},ref=19.\arabic*]
+	\slquestion{width-axis} \textbf{[基础]} 直线过原点, 与横轴夹角为 $\theta$. 求章首椭圆区域内各点到这条直线的距离的最大值. 哪些直线最优?
+	\slquestion{width-mode-hole} \textbf{[主线]} 若只要求第 $k$ 个谱坐标为零, 求 $d_M(K\cap V;V)$. 分别讨论 $k=M+1$ 和 $k=M+2$.
+	\slquestion{width-residual} \textbf{[主线]} 在谱约束的证明中, 若已知 $\|(I-Q_M)J_M\|\le\varepsilon<1$, 利用正交投影的勾股恒等式证明 $\|D_M^{-1}\|\le(1-\varepsilon^2)^{-1}$.
+	\slquestion{width-variable-mesh} \textbf{[拓展]} 在 $[-1,1]$ 上任取 $M+2$ 个互异点, 其中包括两个端点. 记相邻两点间距的最大值为 $h_M$. 在 $s=2$ 时求 $b_M$ 关于 $h_M$ 的上界. 若 $h_M\le C/M$, 还需要最小间距的下界吗?
+\end{enumerate}
+\chaptersummary{谱子空间达到精确宽度. $M$ 维宽度等于嵌入的\hyperref[lem:approx-width]{近似数} $a_{M+1}(\iota)$. 在 $0\le s<7/2$ 时, 原稀疏族的前 $M$ 项达到相同的逼近阶. 约束数随 $M$ 增加时, 若能在 $E_M$ 内作\hyperref[prop:uniform-correction]{一致有界的修正}, 就仍能达到这个阶. 当 $s=2$ 时, \hyperref[thm:half-sampling]{两种采样}同样留下 $M-\lfloor M/2\rfloor$ 个自由度. 均匀网格使目标集的半径缩小到 $M^{-\delta}$ 阶, 而零点集中在 $[-1,-0.99]$ 时, 最坏误差仍与 $1$ 同阶.}
+\chapterref{宽度公式的上下界直接来自\hyperref[eq:ch17-spectral-rate]{谱尾估计}和有限维正交几何. 多项式部分用到\hyperref[prop:polynomial-rate]{同时逼近估计}与\hyperref[thm:integrated-basis]{积分基的稳定性}.}

@@ -1,0 +1,286 @@
+\chapter{第二与第三左定空间中的完备性}\label{ch:sparse-density}
+\chapterintro{用等距映射把两种左定内积下的正交条件化为同一组矩递推, 证明原稀疏族完备.}{没有二次和三次多项式, 为什么仍能逼近空间中的每个函数?}
+
+	\hyperref[thm:poly-degree-basis]{第 13 章}解决了一个代数问题: 哪些多项式能写成原稀疏族的有限线性组合? 现在要问的是, 这些组合的极限能否给出每个满足要求的函数. 答案取决于用什么范数取极限. 我们先讨论第二左定范数, 再看换成第三左定范数时哪一步需要重做.
+
+\section{原稀疏族与它的线性包}
+	固定 $c>0$ 和 $I=(-1,1)$. 沿用\hyperref[eq:krein-domain]{移位 Krein 算子}的记号, 写 $\Delta f=f(1)-f(-1)$. 则
+	\[
+		A_cf=-f''+cf,\qquad
+		D(A_c)=\left\{f\in \Sob{2}(I):f'(1)=f'(-1)=\frac{\Delta f}{2}\right\}.
+	\]
+	左定空间及其内积是
+	\[
+		\Ksp{s}=D(A_c^{s/2}),\qquad
+		(f,g)_{s,c}=(A_c^{s/2}f,A_c^{s/2}g)_{L^2},\qquad s\ge0.
+	\]
+	内积对第一变量线性. 在 $s=2$ 时, $\Ksp{2}=D(A_c)$ 是普通 Sobolev 空间 $\Sob{2}(I)$ 中满足上述边界条件的子空间.
+
+\begin{definition}[unbreakable]{原稀疏族的完备性}{sparse-complete}
+	记 $\mathcal D=\{0,1\}\cup\{4,5,6,\ldots\}$, 并令
+	\begin{equation}\label{eq:ch14-family}
+		\begin{gathered}
+			p_0=1,\quad p_1=x,\\
+			p_{2m}=x^{2m}-\frac{m}{m-1}x^{2m-2},\qquad
+			p_{2m+1}=x^{2m+1}-\frac{m}{m-1}x^{2m-1},\qquad m\ge2.
+		\end{gathered}
+	\end{equation}
+	称这一族在 Hilbert 空间 $H$ 中完备, 是指每个 $p_n$ 都属于 $H$, 且它们的有限线性组合在 $H$ 中稠密. 为区别于代数张成, 也称之为解析完备性.
+\end{definition}
+
+	先检查成员性. 两个仿射函数 $1,x$ 满足边界条件. 对 $m\ge2$, 偶次项满足 $p_{2m}'(\pm1)=0$ 且 $\Delta p_{2m}=0$; 对奇项,
+	\[
+		p_{2m+1}'(\pm1)=p_{2m+1}(1)=-\frac1{m-1}=\frac{\Delta p_{2m+1}}2.
+	\]
+	因此全部 $p_n\in D(A_c)$. 它们的线性包是
+	\begin{equation}\label{eq:ch14-algebra}
+		\mathcal P_K:=\operatorname{span}\{p_n:n\in\mathcal D\}
+		=\mathbb C[x]\cap D(A_c).
+	\end{equation}
+	回顾消元的最后一步. 每减去一个同次 $p_n$ 的适当倍数, 余式的次数就降低, 边界条件仍然成立. 当次数不超过 $3$ 时, 设余式为 $a+bx+dx^2+ex^3$. 两端残差分别是 $2d+2e$ 和 $-2d+2e$, 同时为零就有 $d=e=0$. 因而缺少的两个次数恰好是边界条件不允许的次数. 式 \eqref{eq:ch14-algebra} 中的线性包稠密吗?
+
+\section{等距下降为什么保持稠密性}
+
+	设 $f\in\Ksp{2}$ 与原族的每个成员正交. 能否由 $p_4=x^4-2x^2$ 得到两个单项式的矩之间的关系? 这里 $p_4$ 满足边界条件, 但 $x^4,x^2$ 各自都不满足. 因此 $(f,p_4)_{2,c}$ 有定义, 而 $(f,x^4)_{2,c}$ 与 $(f,x^2)_{2,c}$ 都没有定义.
+
+	改在 $L^2(I)$ 中取矩就没有这个困难. 按第二左定内积的定义, 令 $g=A_cf$, 则
+	\[
+		(f,p_n)_{2,c}=(A_cf,A_cp_n)_{L^2}=(g,A_cp_n)_{L^2}.
+	\]
+	未知向量和测试向量都要作用一次 $A_c$. 下面说明, 这样做既不遗漏目标向量, 也不改变逼近误差.
+
+\begin{lemma}{下降两阶的等距同构}{shift-down}
+	对每个 $r\ge0$, 算子 $A_c:\Ksp{r+2}\to \Ksp{r}$ 是等距线性满射. 因而对任意族 $\mathcal G\subset \Ksp{r+2}$,
+	\[
+		\overline{\operatorname{span}\mathcal G}^{\,\Ksp{r+2}}=\Ksp{r+2}
+		\quad\Longleftrightarrow\quad
+		\overline{\operatorname{span}A_c\mathcal G}^{\,\Ksp{r}}=\Ksp{r}.
+	\]
+\end{lemma}
+\begin{proof}
+	在 $L^2(I)$ 的正交规范本征基下写 $f=\sum_j f_je_j$, 其中 $A_ce_j=\lambda_je_j$, $\lambda_j\ge c$. \hyperref[eq:leftdef-scale]{系数判据}给出
+	\[
+		\Knorm{A_cf}{r}^2=\sum_j\lambda_j^r|\lambda_jf_j|^2
+		=\sum_j\lambda_j^{r+2}|f_j|^2=\Knorm{f}{r+2}^2.
+	\]
+	反之, 若 $g=\sum g_je_j\in \Ksp{r}$, 则 $f_j=g_j/\lambda_j$ 定义 $f\in \Ksp{r+2}$, 且 $A_cf=g$. 等距双射及其逆连续, 因而把一个线性包的闭包映为像族线性包的闭包.
+\end{proof}
+
+	例如, 若 $g\in L^2(I)$, $q\in\mathcal P_K$, 则
+	\[
+		\Knorm{A_c^{-1}g-q}{2}=\Ltwonorm{g-A_cq}.
+	\]
+	左边用第二左定范数, 右边用 $L^2$ 范数. 这正是把 $A_c$ 看成两层空间之间的等距映射的含义. 作为 $L^2$ 中的无界算子, 它的定义域仍是 $D(A_c)$.
+
+	把\hyperref[thm:scale-properties]{第 11 章的酉映射}写成 $U_s f=A_c^{s/2}f$. 图~\ref{fig:scale-tower} 右边说明, 对 $f\in\Ksp{s+2}$, 先下降两层再用 $U_s$, 就等于直接用 $U_{s+2}$. 例如, 在第二层验证完备性可以直接研究 $L^2$ 中的 $A_cp_n$; 从第三层出发, 同样的 $A_cp_n$ 却要在第一层度量.
+
+\begin{figure}[H]
+	\centering
+	\input{figures/scale_tower}
+	\caption{左定空间的嵌入和等距下降. 细箭头把同一个函数看作下一层的元素. 蓝色双线箭头施行 $A_c$, 一次下降两层. 右图中 $I$ 是恒等映射, 两条路径的终点都是 $A_c^{(s+2)/2}f$.}\label{fig:scale-tower}
+\end{figure}
+
+	现在把\hyperref[sec:annihilator-test]{正交补判据}也沿这个映射传递. 记 $U=A_c:\Ksp{r+2}\to\Ksp{r}$. 对 $h\in\Ksp{r}$, 写 $h=Uu$, 则
+	\[
+		(Uf,h)_{r,c}=(Uf,Uu)_{r,c}=(f,U^{-1}h)_{r+2,c}.
+	\]
+	故 $U^*=U^{-1}$, 特别地
+	\[
+		\mathcal G^\perp=U^{-1}\bigl((U\mathcal G)^\perp\bigr).
+	\]
+	左边在上层取正交补, 右边先在下层取正交补再送回上层. 因此即使像族并不稠密, 也能从下层找出上层缺少的方向. 这里的 $U^*$ 是两个 Hilbert 空间之间的伴随; $A_c^*=A_c$ 说的是在同一个 $L^2$ 空间中的自伴实现.
+
+	第二阶问题取 $r=0$. 第三阶问题取 $r=1$, 此时还要验证 $p_n\in\Ksp{3}$. 由\hyperref[eq:krein-form]{第 12 章的型域公式},
+	\begin{equation}\label{eq:ch14-form}
+		\begin{gathered}
+			\Ksp{1}=\Sob{1}(I),\\
+			(f,g)_{1,c}=\int_{-1}^1f'\overline{g'}+c\int_{-1}^1f\overline g
+			-\frac12\Delta f\,\overline{\Delta g}.
+		\end{gathered}
+	\end{equation}
+	因为 $p_n\in D(A_c)$ 且 $A_cp_n$ 是多项式, 所以 $A_cp_n\in \Ksp{1}$. 系数判据于是给出 $p_n\in \Ksp{3}$. 至于再升一阶会发生什么, \hyperref[ch:fractional-membership]{第 15 章}将从 $p_4$ 算起.
+
+\begin{example}[unbreakable]{常数与四次多项式并不正交}{sparse-first-pair}
+	$p_4=x^4-2x^2$, 且
+	\[
+		A_cp_4=cx^4-(2c+12)x^2+4.
+	\]
+	由 $A_cp_0=c$ 及 $p_4'(1)=p_4'(-1)=0$,
+	\[
+		(p_0,p_4)_{2,c}=c\int_{-1}^1A_cp_4
+		=c^2\int_{-1}^1p_4=-\frac{14c^2}{15}\ne0.
+	\]
+	这个内积将在\hyperref[eq:ch17-gram]{第 17 章的 Gram 矩阵}中再次出现. $p_4$ 也不是本征函数: 如果 $A_cp_4=\lambda p_4$, 比较最高次项得到 $\lambda=c$, 随后会要求 $p_4''=0$, 矛盾.
+\end{example}
+
+\section{奇偶两支的递推与增长}
+
+	奇偶两支的多项式各有两项, 作用 $A_c$ 后各有三项. 直接求导, 对 $m\ge2$ 有
+	\begin{equation}\label{eq:ch14-images}
+		\begin{aligned}
+			A_cp_{2m}&=cx^{2m}-a_mx^{2m-2}+b_mx^{2m-4},\\
+			A_cp_{2m+1}&=cx^{2m+1}-\widetilde a_mx^{2m-1}
+			+\widetilde b_mx^{2m-3},
+		\end{aligned}
+	\end{equation}
+	其中
+	\[
+		\begin{array}{ll}
+			a_m=2m(2m-1)+\dfrac{cm}{m-1},&b_m=2m(2m-3),\\[4pt]
+			\widetilde a_m=2m(2m+1)+\dfrac{cm}{m-1},&
+			\widetilde b_m=2m(2m-1).
+		\end{array}
+	\]
+	关键是两组系数都满足
+	\begin{equation}\label{eq:ch14-coeff-difference}
+		b_m,\widetilde b_m\ge0,\qquad
+		a_m-b_m=\widetilde a_m-\widetilde b_m
+		=4m+\frac{cm}{m-1}\ge c.
+	\end{equation}
+	最后的下界对任意 $c>0$ 成立, 因为 $cm/(m-1)>c$.
+
+	取一个与所有 $A_cp_n$ 正交的向量, 分别同这两个三项式作内积, 偶次矩和奇次矩就各自满足一个二阶递推. 两个递推都有减号, 怎样保证相减以后仍有足够大的下界? 先取实初值 $0,1$. 只要数列非负且不减, 被减去的那一项就可用前一项控制. 式 \eqref{eq:ch14-coeff-difference} 恰好能使这个估计逐步成立.
+
+\begin{lemma}[unbreakable]{非零初值导致的阶乘增长}{moment-growth}
+	固定 $c>0$, 取本节算出的系数 $a_j,b_j$. 令 $u_0=0,u_1=1$, 且对 $j\ge2$ 定义
+	\[
+		cu_j=a_ju_{j-1}-b_ju_{j-2}.
+	\]
+	则 $0<u_1\le u_2\le\cdots$, 并且
+	\begin{equation}\label{eq:ch14-growth}
+		u_j\ge\left(\frac4c\right)^{j-1}j!\qquad(j\ge1).
+	\end{equation}
+	换成 $\widetilde a_j,\widetilde b_j$ 时结论相同.
+\end{lemma}
+\begin{proof}
+	由 $u_0=0\le u_1=1$, 假定 $0\le u_{j-2}\le u_{j-1}$ 且 $u_{j-1}>0$. 因 $b_j\ge0$,
+	\[
+		cu_j\ge(a_j-b_j)u_{j-1}
+		=\left(4j+\frac{cj}{j-1}\right)u_{j-1}\ge cu_{j-1}.
+	\]
+	这就完成了单调性的归纳. 保留括号中的 $4j$ 又得 $u_j\ge(4j/c)u_{j-1}$. 从 $j=2$ 连乘, 即得 \eqref{eq:ch14-growth}. 由 \eqref{eq:ch14-coeff-difference}, 奇支的证明相同.
+
+	事实上, 对任意固定的 $\alpha\in\mathbb R$, 将 \eqref{eq:ch14-growth} 的右端除以 $j^\alpha$ 后, 相邻两项之比为 $\frac{4(j+1)}c(\frac{j}{j+1})^\alpha\to\infty$. 因而这个下界比任何固定幂 $j^\alpha$ 增长得都快.
+\end{proof}
+
+\section{第二左定空间的完整证明}
+
+\begin{theorem}{第二左定空间中的稠密性}{sparse-density-two}
+	对每个固定 $c>0$,
+	\[
+		\overline{\mathcal P_K}^{\,\Ksp{2}}=\Ksp{2}.
+	\]
+\end{theorem}
+\begin{proof}
+	\slproofstep{sparse-lower-to-l2}{\texorpdfstring{(i) 下降到 $L^2$ 并取矩.}{(i) 下降到 L2 并取矩.}}
+	由引理~\ref{lem:shift-down}, 只需证明 $\{A_cp_n\}$ 的线性包在 $L^2(I)$ 中稠密. 取 $g\in L^2$ 正交于全部 $A_cp_n$, 定义 $L^2$ 矩
+	\[
+		\mu_k=(g,x^k)_{L^2}=\int_{-1}^1g(x)x^k\,dx.
+	\]
+	每个 $x^k$ 都属于 $L^2$, 因此上式中的积分存在. 先用 $A_cp_0=c,A_cp_1=cx$ 得到 $\mu_0=\mu_1=0$. 再把 \eqref{eq:ch14-images} 代入正交条件, 对 $m\ge2$ 得
+	\begin{equation}\label{eq:ch14-moment-recurrence}
+		c\mu_{2m}=a_m\mu_{2m-2}-b_m\mu_{2m-4},\qquad
+		c\mu_{2m+1}=\widetilde a_m\mu_{2m-1}-\widetilde b_m\mu_{2m-3}.
+	\end{equation}
+	这里是对内积的第二个变量作展开, 但各系数都是实数, 取共轭不改变它们. 最初两条关系具体是
+	\[
+		\mu_4=(2+12/c)\mu_2,\qquad \mu_5=(2+20/c)\mu_3.
+	\]
+	递推本身尚未指定 $\mu_2,\mu_3$. 所谓自由矩, 是指代数方程组留下的初值; 它们能否取非零值, 要由整列数是否能够表示成同一个 $L^2$ 函数的矩来决定.
+
+	\slproofstep{sparse-exclude-free-moments}{(ii) 用统一上界排除非零初值.}
+	偶矩由 $\mu_0=0$ 和 $\mu_2$ 唯一决定. 若 $u_j$ 为引理~\ref{lem:moment-growth} 的实序列, 则逐步代入递推得到 $\mu_{2j}=\mu_2u_j$. 即使 $\mu_2$ 是复数, 在整个偶支中它也只是一个固定的乘数. 若 $\mu_2\ne0$, 则
+	\[
+		|\mu_{2j}|\ge|\mu_2|\left(\frac4c\right)^{j-1}j!.
+	\]
+	但 Cauchy--Schwarz 不等式给出
+	\[
+		|\mu_k|\le\Ltwonorm{g}\Ltwonorm{x^k}
+		=\Ltwonorm{g}\sqrt{\frac2{2k+1}}.
+	\]
+	两者矛盾, 所以 $\mu_2=0$, 随后全部偶矩为零. 奇矩同理由 $\mu_1=0,\mu_3$ 决定; 使用另一组系数便知 $\mu_3=0$, 全部奇矩也为零.
+
+	\slproofstep{sparse-zero-vector}{(iii) 从全体零矩回到原空间.}
+	因此 $g$ 正交于每个多项式. \hyperref[eq:poly-legendre]{第 13 章}用余弦完备系及其 Taylor 多项式证明了多项式在 $L^2(I)$ 中稠密. 取多项式 $r_j\to g$, 则
+	$\Ltwonorm{g}^2=\lim_j(g,r_j)_{L^2}=0$.
+	像族的正交补只有零向量, \hyperref[thm:orthogonal-completeness]{第 4 章的正交补判据}给出像族稠密, 再由等距同构返回 $\Ksp{2}$.
+\end{proof}
+
+\begin{remark}[unbreakable]{递推的形式解和函数的矩}{formal-moments}
+	取 $\mu_2=1,\mu_3=0$, 连同 $\mu_0=\mu_1=0$, 可由 \eqref{eq:ch14-moment-recurrence} 逐项算出一个非零解. 它却不是任何 $g\in L^2$ 的矩列: 若是, 同一个常数 $\Ltwonorm{g}$ 就要控制所有的 $|\mu_k|/\Ltwonorm{x^k}$. 递推给出的下界排除了这种可能. \hyperref[ex:unbounded-formal-moments]{习题 14.4}把这个区别写成泛函是否有界的问题.
+\end{remark}
+
+\section{第三左定空间: 改变取矩的内积}
+
+	对第三阶问题, 等距下降得到的是 $\Ksp{1}$, 而不是 $L^2$. 测试向量仍是 $A_cp_n$, 所以三项式的系数不变. 变化的是矩 $M_k=(w,x^k)_{1,c}$ 的大小: 现在还要对单项式求导. 矩的增长能否达到 \eqref{eq:ch14-growth} 的阶乘下界?
+
+\begin{lemma}[unbreakable]{第一左定内积下的矩估计}{moments-form}
+	多项式在 $\Ksp{1}$ 中稠密. 对任意 $w\in \Ksp{1}$, 定义 $M_k=(w,x^k)_{1,c}$, 则存在 $C_w<\infty$, 使
+	\[
+		|M_k|\le C_w\sqrt{k+1}\qquad(k\ge0).
+	\]
+\end{lemma}
+\begin{proof}
+	多项式的稠密性见\hyperref[prop:polynomials-first-scale]{第 13 章先逼近导数再积分的构造}. 所有单项式均属于 $\Sob{1}=\Ksp{1}$, 所以可直接在这个 Hilbert 空间中用 Cauchy--Schwarz:
+	\[
+		|M_k|\le\Knorm{w}{1}\Knorm{x^k}{1}.
+	\]
+	对 $k\ge1$, 由 \eqref{eq:ch14-form} 算得
+	\[
+		\Knorm{x^k}{1}^2=\frac{2k^2}{2k-1}+\frac{2c}{2k+1}
+		-\frac{(1-(-1)^k)^2}{2}\le 2k+c.
+	\]
+	最后的不等式舍去非正边界项, 再用 $k^2/(2k-1)\le k$. 而 $\Knorm{1}{1}^2=2c$. 因此可取 $C_w=\sqrt{2+2c}\,\Knorm{w}{1}$.
+\end{proof}
+
+\begin{theorem}[unbreakable]{第三左定空间中的稠密性}{sparse-density-three}
+	对每个固定 $c>0$,
+	\[
+		\overline{\mathcal P_K}^{\,\Ksp{3}}=\Ksp{3}.
+	\]
+\end{theorem}
+\begin{proof}
+	前文已经验证全部 $p_n\in \Ksp{3}$. 若 $f\in \Ksp{3}$ 正交于全部 $p_n$, 令 $w=A_cf\in \Ksp{1}$. 等距恒等式给出
+	\[
+		(w,A_cp_n)_{1,c}=(f,p_n)_{3,c}=0.
+	\]
+	令 $M_k=(w,x^k)_{1,c}$. 由 $A_cp_0=c,A_cp_1=cx$ 得 $M_0=M_1=0$. 将 \eqref{eq:ch14-images} 代入上式, 就得到 \eqref{eq:ch14-moment-recurrence} 中把 $\mu_k$ 换成 $M_k$ 后的递推.
+
+	于是 $M_{2j}=M_2u_j$, 奇支也有 $M_{2j+1}=M_3\widetilde u_j$. 若任一初值非零, \hyperref[lem:moment-growth]{增长引理}就给出比任何固定幂增长得快的下界, 与\hyperref[lem:moments-form]{前一引理}给出的上界 $C_w\sqrt{2j+2}$ 矛盾. 所以所有 $M_k=0$. 由多项式在 $\Ksp{1}$ 中稠密, $w=0$. 等距下降的单射性给出 $f=0$. 最后再用正交补判据, 得到结论.
+\end{proof}
+
+\begin{corollary}{向较低阶传递}{sparse-low-orders}
+	对每个 $0\le s\le3$, 原稀疏族在 $\Ksp{s}$ 中完备.
+\end{corollary}
+\begin{proof}
+	由 $\lambda_j\ge c$, 对 $v\in \Ksp{3}$ 有
+	$\Knorm{v}{s}\le c^{(s-3)/2}\Knorm{v}{3}$.
+	给定 $f\in \Ksp{s}$, 其有限谱和 $f_N$ 属于 $\Ksp{3}$ 且在 $\Ksp{s}$ 中趋于 $f$. 对任意 $q\in\mathcal P_K$ 都有
+	\[
+		\Knorm{f-q}{s}\le\Knorm{f-f_N}{s}+c^{(s-3)/2}\Knorm{f_N-q}{3}.
+	\]
+	给定 $\varepsilon>0$, 先选 $N$ 使第一项小于 $\varepsilon/2$, 再由第三阶完备性选 $q$ 使第二项小于 $\varepsilon/2$. 两步的次序很重要: 在第三阶空间里要逼近的是 $f_N$, 而 $f$ 本身未必属于该空间.
+\end{proof}
+
+\begin{example}[unbreakable]{用哪个族逼近二次单项式}{}
+	$x^2$ 不属于 $\Ksp{2}$, 因此第二左定范数不适用于以 $x^2$ 为目标的误差. 但 $x^2\in \Ksp{1}$, 本章推论说明可以用 $p_n$ 的有限组合在 $\Ksp{1}$ 中逼近它. 另一方面, 由第二阶的等距证明, $\{A_cp_n\}$ 在 $L^2$ 中稠密, 所以也能在 $L^2$ 中逼近 $x^2$. 前一种用 $p_n$ 逼近, 后一种用 $A_cp_n$ 逼近, 两者都没有在第二左定范数下计算 $x^2$ 的误差.
+\end{example}
+
+\section{习题}
+	\noindent 本节习题解答见附录~\ref{app:answers-ch14}.
+	\begin{enumerate}[label=\slquestionnumber{14.\arabic*},ref=14.\arabic*]
+		\slquestion{p5-boundary-image} \textbf{[基础]} 直接验证 $p_5=x^5-2x^3$ 的边界条件, 并计算 $A_cp_5$. 若把它当作本征函数, 比较最高次项后会出现什么矛盾?
+		\slquestion{growth-initial-terms} \textbf{[主线]} 取增长引理的偶支, 计算 $u_2,u_3$. 说明为什么仅有 $a_j-b_j>0$ 还不够支撑该引理的单调性归纳, 以及这里 $b_j\ge0$ 的具体用途.
+		\slquestion{sparse-orthogonalization} \textbf{[主线]} 固定 $s\in[0,3]$, 对 $p_0,p_1,p_4,p_5,\ldots$ 按此顺序作 $\Ksp{s}$ 的 Gram--Schmidt 正交化. 证明过程永不产生零向量, 且所得归一化族完备. 这一步是否说明原族是本征函数系?
+		\slquestion{unbounded-formal-moments} \textbf{[拓展]} 设 $u_j$ 为增长引理的偶支. 在多项式空间上按单项式基定义复线性泛函 $\ell$:
+		$\ell(x^{2j})=u_j$ ($j\ge0$), $\ell(x^{2j+1})=0$ ($j\ge0$). 证明 $\ell(A_cp_n)=0$ 对每个 $n\in\mathcal D$ 成立, 但不存在常数 $C$ 使 $|\ell(r)|\le C\Ltwonorm{r}$ 对所有多项式成立. 因而它能否表示为 $\ell(r)=(r,g)_{L^2}$, 其中 $g\in L^2$?
+	\end{enumerate}
+\begin{slhints}
+	习题~\ref{ex:p5-boundary-image} 先比较 $x^5$ 系数. 习题~\ref{ex:growth-initial-terms} 从 $cu_2=a_2$ 开始. 习题~\ref{ex:sparse-orthogonalization} 分别使用不同最高次数带来的线性无关性, 以及每个有限初段在正交化前后张成同一空间. 习题~\ref{ex:unbounded-formal-moments} 用 $r=x^{2j}$ 检查有界性.
+\end{slhints}
+\chaptersummary{
+	同一递推在第二与第三左定空间都能排除非零的正交向量. 区别在于, 下降两阶后, 单项式的 $L^2$ 范数趋于零, 而第一左定范数至多按 $\sqrt{k+1}$ 增长. 两者都赶不上非零初值导致的阶乘增长.
+
+	这一方法证明了稠密性. 要在第二左定空间中为每个 $f$ 写出稳定的展开, \hyperref[thm:integrated-basis]{第 18 章}将改用端点数据和 $f''$ 的正交展开, 保留原族每一步的逼近空间, 但更换生成这些空间的多项式.
+}
+\chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba} 第 6 节式 (25) 给出第二左定空间, 并在该节末尾提出指定多项式族的稠密性问题. 可对照该文第 4 节定理 3 中第一左定空间的正交系.}

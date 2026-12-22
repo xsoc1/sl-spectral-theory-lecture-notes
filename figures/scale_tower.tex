@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small,>=stealth,
+	level/.style={inner sep=1.4pt,minimum width=1.16cm,minimum height=0.5cm},
+	iso/.style={draw=slDef,line width=.56pt,double=white,double distance=1pt,-{Implies}},
+	unit/.style={draw=slEx,line width=.82pt,->},
+	slidentity/.style={draw=slRem,thin,->}]
+	\foreach \k in {0,1,2,3,4}{
+		\node[level] (X\k) at (0,1.05*\k) {$\Ksp{\k}$};
+	}
+	\foreach \m/\n in {4/3,3/2,2/1,1/0}{
+		\draw[slidentity] (X\m.south)--(X\n.north);
+	}
+	\node[anchor=west,inner sep=0] at (.35,0) {$=L^2$};
+	\draw[iso] (X4.west) -- ++(-1,0) |- (X2.165);
+	\draw[iso] (X2.195) -| (-1.58,0) -- (X0.west);
+	\draw[iso] (X3.east) -- ++(1,0) |- (X1.east);
+	\foreach \j in {1,3}{\node[slDef,anchor=east] at (-1.66,1.05*\j) {$A_c$};}
+	\node[slDef,anchor=west] at (1.66,2.10) {$A_c$};
+	\draw[slRem!30] (3.32,-.08)--(3.32,4.30);
+	\node[level] (X) at (5.3,3.98) {$\Ksp{s+2}$};
+	\node[level] (Y) at (5.3,1.52) {$\Ksp{s}$};
+	\node[level] (A) at (10.34,3.98) {$L^2$};
+	\node[level] (B) at (10.34,1.52) {$L^2$};
+	\draw[iso] (X)--(Y) node[pos=.50,left=3pt,slDef] {$A_c$};
+	\draw[unit] (X)--(A) node[midway,above=2pt,slEx!82!black] {$U_{s+2}=A_c^{(s+2)/2}$};
+	\draw[unit] (Y)--(B) node[midway,below=2pt,slEx!82!black] {$U_s=A_c^{s/2}$};
+	\draw[slidentity] (A)--(B) node[midway,right=3pt] {$I$};
+	\node[text=slLink] at (7.82,2.75) {$U_s A_c=U_{s+2}$};
+	\node[text=slLink] at (7.82,.12) {$D(A_{c,s})=\Ksp{s+2}\ \subset\ \Ksp{s}$};
+\end{tikzpicture}

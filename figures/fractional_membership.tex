@@ -1,0 +1,32 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1cm,font=\small,>=stealth]
+	\draw[->,slRem] (0,0)--(6.65,0) node[right] {$s$};
+	\foreach \x/\lab in {0/0,1.5/{3/2},3.5/{7/2},4/4,6/6}{
+		\draw[slRem] (\x,.06)--(\x,-.06) node[below] {$\lab$};
+		\draw[slRem!25,dotted] (\x,.15)--(\x,2.7);
+	}
+	\node[anchor=east] at (-.15,2.4) {$x^2$};
+	\node[anchor=east] at (-.15,1.55) {$p_4$};
+	\node[anchor=east] at (-.15,.7) {$q_6$};
+	\draw[slEx,line width=2pt] (0,2.4)--(1.5,2.4);
+	\draw[slThm,line width=1.2pt,dashed,->] (1.5,2.4)--(6.5,2.4);
+	\draw[slEx,line width=2pt] (0,1.55)--(3.5,1.55);
+	\draw[slThm,line width=1.2pt,dashed,->] (3.5,1.55)--(6.5,1.55);
+	\foreach \y in {2.4,1.55,.7}{\fill[slEx] (0,\y) circle(2pt);}
+	\draw[slThm,thick,fill=white] (1.5,2.4) circle(2.5pt);
+	\draw[slThm,thick,fill=white] (3.5,1.55) circle(2.5pt);
+	\node[above,slThm] at (1.5,2.45) {临界点不属于};
+	\node[above,slThm] at (3.5,1.6) {临界点不属于};
+	\draw[slEx,line width=2pt] (0,.7)--(4,.7);
+	\draw[slRem,thick,dotted] (4,.7)--(6,.7);
+	\fill[slEx] (4,.7) circle(2.5pt);
+	\draw[slThm,line width=1.2pt,dashed,->] (6,.7)--(6.5,.7);
+	\fill[slThm] (6,.7) circle(2.5pt);
+	\node[above,slRem] at (5,.75) {本章未细判};
+	\node[below,slEx] at (2,-.5) {绿实线: 属于 $\Ksp{s}$};
+	\node[below,slThm] at (5,-.5) {红虚线: 不属于 $\Ksp{s}$};
+\end{tikzpicture}
+\caption{固定 $c>0$ 的已证成员信息. $x^2$ 与 $p_4$ 的成员区间分别为 $[0,3/2)$ 与 $[0,7/2)$, 空心端点明确排除. 对 $q_6=p_6-(7/2)p_4$, 这里只标出 $[0,4]$ 的成员性及 $[6,\infty)$ 的出域结论; 灰色区间 $(4,6)$ 没有指定精确分数阈值.}
+\label{fig:fractional-membership}
+\end{figure}

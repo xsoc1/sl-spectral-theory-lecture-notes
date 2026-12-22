@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=stealth,font=\small]
+	% c=1. The horizontal scale is the same on both sides.
+	\begin{scope}[x=2.86cm,y=5.15cm]
+		\draw[->,slLink] (-1.14,0) -- (1.18,0) node[right] {$x$};
+		\draw[->,slLink!70] (0,-.015) -- (0,.82) node[above,slDef] {$g_0(x)$};
+		\foreach \tick in {-1,0,1}{
+			\draw[slLink] (\tick,0) -- (\tick,-.012) node[below] {$\tick$};
+		}
+		\draw[slLink] (-.022,.5) -- (.022,.5) node[right] {$\tfrac12$};
+		% Separate arcs preserve the corner at zero.
+		\foreach \side in {-1,1}{
+			\draw[slDef,very thick] plot[variable=\t,domain=0:1,samples=81]
+				({\side*\t},{(exp(1-\t)+exp(\t-1))/(2*(exp(1)-exp(-1)))});
+			\fill[slDef] (\side,{1/(exp(1)-exp(-1))}) circle (1.6pt);
+		}
+		\fill[slDef] (0,{(exp(1)+exp(-1))/(2*(exp(1)-exp(-1)))}) circle (2pt);
+	\end{scope}
+	\begin{scope}[shift={(7.99cm,2.06cm)},x=2.86cm,y=1.35cm]
+		\draw[->,slLink] (-1.14,0) -- (1.18,0) node[right] {$x$};
+		\draw[->,slLink!70] (0,-1.53) -- (0,1.60) node[above,slProp] {$g_1(x)$};
+		\foreach \tick in {-1,1}{
+			\draw[slLink] (\tick,0) -- (\tick,-.045) node[below] {$\tick$};
+			\draw[slLink] (-.022,\tick) -- (.022,\tick);
+		}
+		\node[below left] at (0,0) {$0$};
+		\node[left] at (0,1) {$1$};
+		\node[right] at (0,-1) {$-1$};
+		% At the origin only show the two one-sided limits.
+		\foreach \side in {-1,1}{
+			\draw[slProp,very thick] plot[variable=\t,domain=0:1,samples=81]
+				({\side*\t},{\side*exp(\t)/2});
+			\fill[slProp] (\side,{\side*exp(1)/2}) circle (1.6pt);
+			\draw[slProp,thick,fill=white] (0,{\side/2}) circle (2.3pt);
+		}
+		\node[slProp,left=3pt] at (0,.5) {$\tfrac12$};
+		\node[slProp,right=3pt] at (0,-.5) {$-\tfrac12$};
+	\end{scope}
+\end{tikzpicture}

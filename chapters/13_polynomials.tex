@@ -1,0 +1,198 @@
+\chapter{正交多项式与三类函数系}\label{ch:orthogonal-polynomials}
+\chapterintro{以 Legendre 多项式为例, 说明正交化保留哪些性质. 在 Krein 模型中区分本征系, 第一左定正交多项式和满足算子边界条件的稀疏族.}{正交多项式一定是本征函数吗? 缺少两个次数, 还能在给定的范数下稠密吗?}
+
+\section{先看 Legendre 的低次例子}
+\begin{example}{从首一规范化到右端点归一化}{}
+	在 $L^2(-1,1)$ 中对 $1,x,x^2,x^3$ 作 Gram--Schmidt 正交化, 再把每个多项式在右端点的值调为 $1$, 得到
+	\[
+		P_0=1,\quad P_1=x,\quad
+		P_2=\tfrac12(3x^2-1),\quad P_3=\tfrac12(5x^3-3x).
+	\]
+	例如 $x^2$ 与 $x$ 正交, 在常数方向上的投影是 $\tfrac12\int_{-1}^1 x^2\,dx=1/3$.
+	减去投影得到首项系数为 $1$ 的 $x^2-1/3$. 它在 $1$ 处取值 $2/3$, 再乘以 $3/2$ 才得到 $P_2$.
+\end{example}
+\begin{definition}{正交多项式序列}{}
+	设多项式空间 $\mathbb C[x]$ 上给定正定内积.
+	若 $Q_n$ 次数恰为 $n$, 且 $(Q_n,Q_m)=0$ 对 $n\ne m$ 成立,
+	则称 $\{Q_n\}_{n\ge0}$ 为该内积下的正交多项式序列.
+	规定最高次项系数为 $1$ 称为首一规范化; 将各项除以各自的范数则得到正交规范系.
+\end{definition}
+\begin{theorem}{正交化的存在, 唯一性与闭包}{}
+	任意正定多项式内积都决定唯一的首一正交多项式序列. 对每个 $N\ge0$, 有
+	\[
+		\operatorname{span}\{Q_0,\ldots,Q_N\}=\operatorname{span}\{1,x,\ldots,x^N\}.
+	\]
+	若此内积来自某个以多项式为稠密子空间的 Hilbert 空间, 则该正交序列在其中完备.
+\end{theorem}
+\begin{proof}
+	取 $Q_0=1$, 递归定义
+	\[
+		Q_n=x^n-\sum_{j<n}\frac{(x^n,Q_j)}{(Q_j,Q_j)}Q_j.
+	\]
+	减去的各项次数都小于 $n$, 所以 $Q_n$ 首一且非零, 下一步的分母也就不为零.
+	由构造, $Q_n$ 与每个先前的 $Q_j$ 正交. 又因首项依次为 $1,x,\ldots,x^N$, 逐次消去最高次项便得所述张成等式.
+
+	若 $\widetilde Q_n$ 也是首一正交多项式, 则 $Q_n-\widetilde Q_n$ 的次数小于 $n$, 且与每个低次多项式正交. 它与自身正交, 故为零. 对张成等式两边取并再取闭包, 即得完备性.
+\end{proof}
+
+\section{Legendre 的特殊之处}
+\begin{proposition}{正交化在 Legendre 情形产生微分方程}{}
+	在 $L^2(-1,1)$ 中, 取右端点归一化 $P_n(1)=1$ 的 $n$ 次正交多项式 $P_n$. 对 $n\ge0$, 有
+	\begin{equation}\label{eq:poly-legendre}
+		-\bigl((1-x^2)P_n'\bigr)'=n(n+1)P_n.
+	\end{equation}
+	它们在 $L^2(-1,1)$ 中完备.
+\end{proposition}
+\begin{proof}
+	先说明这个归一化总能做到. 若 $n\ge1$ 且首一正交多项式 $Q_n$ 在 $1$ 处为零, 写 $Q_n=(x-1)r$, 则
+	$(Q_n,r)=\int_{-1}^1(x-1)|r(x)|^2\,dx<0$.
+	但 $\deg r=n-1$, 正交性要求 $(Q_n,r)=0$, 矛盾.
+	故可取 $P_n=Q_n/Q_n(1)$, 而 $P_0=1$.
+
+	令 $\mathcal Lp=-((1-x^2)p')'$. 直接计算得 $\mathcal L1=0$, $\mathcal Lx=2x$, 且对 $n\ge2$,
+	$\mathcal L(x^n)=n(n+1)x^n-n(n-1)x^{n-2}$.
+	所以 $\mathcal L$ 不提高次数, $R=\mathcal LP_n-n(n+1)P_n$ 的最高次项相消.
+	又因 $1-x^2$ 在两端为零, 分部积分给出 $(\mathcal Lp,q)=(p,\mathcal Lq)$.
+	对次数小于 $n$ 的 $q$, 有 $(R,q)=(P_n,\mathcal Lq)-n(n+1)(P_n,q)=0$.
+	若 $R\ne0$, 即可取 $q=R$ 得到矛盾.
+
+	由\hyperref[exa:sine-cosine-bases]{第 7 章的余弦完备性}, $\varphi_0=1/\sqrt2$ 与 $\varphi_n(x)=\cos(n\pi(x+1)/2)$ ($n\ge1$) 构成 $L^2(-1,1)$ 的正交规范基.
+	固定 $n$, $\varphi_n$ 的 Taylor 多项式在 $[-1,1]$ 上一致收敛到 $\varphi_n$.
+	由 $\Ltwonorm[L^2]{g}\le\sqrt2\|g\|_\infty$, 多项式在 $L^2$ 中的闭包包含每个 $\varphi_n$, 因而是整个 $L^2$.
+	由前一定理, 首一正交序列完备. 逐项作非零缩放不改变线性包, 故 $\{P_n\}$ 也完备.
+\end{proof}
+\begin{remark}{这里出现了奇异端点}{}
+	式 \eqref{eq:poly-legendre} 中 $p(x)=1-x^2$ 在两端为零, 不满足正则问题的 $p>0$ 假设.
+	对多项式, $pP_n'$ 在两端自然为零; 对一般的解却未必如此.
+	\hyperref[thm:legendre-zero-flux]{专题一}用零通量条件确定自伴算子域. 这里从正交性出发得到方程, 无需预先讨论奇异端点.
+\end{remark}
+
+\section{第一左定空间中的 Krein--Sobolev 多项式}
+	现在回到第 12 章的 $A_c$, $c>0$. 由\hyperref[thm:krein-first-scale]{型域定理}, 第一左定内积 $q_c$ 定义在整个 $\Sob{1}(-1,1)$ 上.
+\begin{proposition}{普通多项式在第一左定空间中稠密}{polynomials-first-scale}
+	$\mathbb C[x]$ 在 $\Ksp{1}=\Sob{1}(-1,1)$ 中稠密.
+	因而在 $q_c$ 下正交化 $1,x,x^2,\ldots$ 得到一个完备正交多项式序列.
+\end{proposition}
+\begin{proof}
+	要同时逼近 $f\in \Sob{1}$ 和它的导数, 先由上节的稠密性选多项式 $r_m\to f'$ 于 $L^2$.
+	令 $R_m(x)=f(-1)+\int_{-1}^xr_m(t)\,dt$. 则 $R_m$ 是多项式, $(R_m-f)'=r_m-f'$.
+	因为 $R_m-f$ 在左端为零, Cauchy--Schwarz 不等式给出
+	$\sup_x|R_m(x)-f(x)|\le\sqrt2\Ltwonorm[L^2]{r_m-f'}$.
+	故 $R_m\to f$ 于 $\Sob{1}$, 由范数等价也在 $\Ksp{1}$ 中收敛到 $f$.
+	正交化保留每个有限初段的线性包, 因此所得序列完备.
+\end{proof}
+
+	\textbf{等价范数下, 原点取值还由同一个函数表示吗?}
+	\hyperref[prop:energy-point-kernel]{第 4 章的能量空间} $V_E$ 与 $\Ksp{1}$ 都以 $\Sob{1}(-1,1)$ 为底空间. 前者用左端值和导数计量长度. 由端点迹估计和
+	\[
+		\Ltwonorm[L^2]{u}\le\sqrt2\,|u(-1)|+2\Ltwonorm[L^2]{u'}
+	\]
+	可知 $\|\cdot\|_E$ 与 $\Sob{1}$ 范数等价, 因而也与 $\Knorm{\cdot}{1}$ 等价. 所以不带常数项的多项式在两个空间中有相同的闭包 $\{u:u(0)=0\}$.
+
+	在 $V_E$ 中, 点值的表示向量是 $k(x)=2+\min\{x,0\}$. 在 $\Ksp{1}$ 中用 $u(x)=x$ 试一试. 由于 $\Delta k=1$, 导数项与边界项抵消, 得
+	\[
+		q_c(x,k)=c\int_{-1}^1xk(x)\,dx=\frac c3,\qquad u(0)=0.
+	\]
+	这说明 $k$ 已不垂直于同一个闭子空间. \hyperref[sec:krein-evaluation]{第 16 章}将用 Green 函数求出新的表示向量和最佳逼近误差.
+
+\begin{example}[unbreakable]{正交多项式不必满足算子边界条件}{}
+	由\hyperref[eq:krein-form]{能量型公式}, $q_c(f,1)=c\int_{-1}^1 f$, $q_c(f,x)=c\int_{-1}^1 xf$.
+	第二式中 $\int_{-1}^1 f'=\Delta f$ 恰与边界项抵消.
+	因此 $P_2,P_3$ 在 $q_c$ 下仍与 $1,x$ 正交; 又因一偶一奇, 它们彼此也正交.
+	按 $K_j(1)=1$ 归一化, 前四项仍为
+	\[
+		K_0=1,\quad K_1=x,\quad
+		K_2=\tfrac12(3x^2-1),\quad K_3=\tfrac12(5x^3-3x).
+	\]
+	但 $K_2'(1)=3$, $K_2'(-1)=-3$, 而 $\Delta K_2=0$.
+	所以 $K_2\in\Ksp{1}$ 却不属于 $D(A_c)$, 更不是 $A_c$ 的本征函数.
+\end{example}
+	Jones--Littlejohn--Quintero Roba 的 2025 年论文第 4 节用 $K_n$ 表示这一族, 取 $K_n(1)=1$.
+	第 4 节定理 3 给出完备性, 第 5 节定理 5 给出显式公式.
+	由首一正交化的唯一性, 同一内积下的首一版本与 $K_n$ 逐项只差一个非零常数.
+	这里的稠密性证明只用到导数的多项式逼近和范数等价.
+
+\section{第二左定域中的原稀疏族}
+\begin{definition}{边界相容稀疏多项式}{}
+	沿用 $c>0$, 记次数集合 $\mathcal D=\{0,1,4,5,6,\ldots\}$. 定义
+	\begin{equation}\label{eq:poly-sparse-family}
+		\begin{aligned}
+			&p_0(x)=1,\qquad p_1(x)=x,\\
+			&p_{2n}(x)=x^{2n}-\frac{n}{n-1}x^{2n-2},\qquad n\ge2,\\
+			&p_{2n+1}(x)=x^{2n+1}-\frac{n}{n-1}x^{2n-1},\qquad n\ge2.
+		\end{aligned}
+	\end{equation}
+	这里的稀疏性有两层含义: 次数集合缺少 $2,3$, 而且每个次数不低于 $4$ 的成员只含两个单项式.
+	与 $K_n$ 不同, $p_j$ 按边界条件构造, 没有经过正交化.
+\end{definition}
+\begin{theorem}{稀疏族的代数含义}{poly-degree-basis}
+	每个 $p_j$ 都属于 $D(A_c)=\Ksp{2}$, 其中不存在次数恰为 $2$ 或 $3$ 的多项式.
+	族 $\{p_j:j\in\mathcal D\}$ 是 $\mathcal P_K:=D(A_c)\cap\mathbb C[x]$ 的代数基:
+	$\mathcal P_K$ 中的每个多项式都唯一表示为它们的有限线性组合.
+\end{theorem}
+\begin{proof}
+	$1,x$ 满足\hyperref[eq:krein-domain]{Krein 边界条件}. 对 $n\ge2$, 偶次成员两端函数值相同,
+	$p_{2n}'(1)=2n-\frac n{n-1}(2n-2)=0$, 在 $-1$ 处导数也为零.
+	奇次成员则满足
+	\[
+		p_{2n+1}'(1)=p_{2n+1}'(-1)
+		=-\frac1{n-1}=p_{2n+1}(1)=\Delta p_{2n+1}/2.
+	\]
+	故所有 $p_j$ 都满足边界条件.
+
+	若 $q=ax^3+bx^2+dx+e$ 满足条件, 则
+	$q'(1)-\Delta q/2=2a+2b=0$,
+	$q'(-1)-\Delta q/2=2a-2b=0$.
+	于是 $a=b=0$, $q$ 只能是仿射函数.
+
+	对 $\mathcal P_K$ 中次数 $m\ge4$ 的多项式, 减去其首项系数乘以 $p_m$.
+	差仍满足边界条件, 若非零则次数降低. 重复这一步, 直到余式次数不超过 $3$ 或为零, 即可用 $1,x$ 表示余式.
+	这就证明了张成性. 不同 $p_j$ 的最高次数不同, 逐次比较最高次项便得线性无关.
+\end{proof}
+\begin{example}{满足边界条件不保证正交}{}
+	取 $p_4=x^4-2x^2$. 由 $A_c1=c$ 和 $p_4'(1)=p_4'(-1)=0$, 有
+	\[
+		\begin{aligned}
+			q_c(p_4,1)&=c\int_{-1}^1p_4(x)\,dx=-\frac{14c}{15},\\
+			(p_4,1)_{2,c}&=(A_cp_4,A_c1)_{L^2}=c^2\int_{-1}^1p_4(x)\,dx=-\frac{14c^2}{15}.
+		\end{aligned}
+	\]
+	因此 $p_4$ 与 $p_0$ 在这两种内积下都不正交.
+\end{example}
+	$p_4$ 满足 Krein 条件, 但 $p_4''=12x^2-4$ 是二次多项式, 不满足条件.
+	因此 $A_cp_4=cp_4-p_4''$ 不属于 $D(A_c)$, 即 $p_4\notin\Ksp{4}$.
+	从第二层到第四层, 究竟在哪一阶失去这个多项式? \hyperref[eq:ch15-threshold]{第 15 章}将由谱系数判定.
+
+	\hyperref[src:jones-ii]{Jones 等人的论文}第 6 节 (第 9--10 页) 提出式 \eqref{eq:poly-sparse-family} 中的族, 并问它在第二左定空间中是否稠密.
+	该文式 (25) 中的 $H_2[-1,1]$ 即本讲义的 $\Ksp{2}$, 不同于普通的 $\Sob{2}(-1,1)$.
+	第 14--16 章所用的\hyperref[guide:manuscripts]{未刊研究手稿}列在书末.
+
+\section{三种问题须分别回答}
+	\hyperref[eq:krein-spectrum-table]{Krein 本征系}给出算子幂的谱坐标, 由它检验一个函数属于哪一层.
+	在第一层, \hyperref[prop:polynomials-first-scale]{对全部单项式作正交化}得到完备正交系 $\{K_n\}$.
+	在第二层, $x^2,x^3$ 都不满足边界条件. 这里要考察的是 $p_j$ 张成的 $\mathcal P_K$ 在 $\Knorm{\cdot}{2}$ 下的闭包.
+
+	在 $\Ksp{2}$ 中按次数对 $p_j$ 逐项正交化, 每一步都能进行, 因为各项的次数互异.
+	对任意 $M\ge1$, 正交化前后的前 $M$ 项张成同一个空间, 所以新族完备当且仅当 $\mathcal P_K$ 稠密.
+	一旦证明了\hyperref[thm:sparse-density-two]{第 14 章的稠密性定理}, 新族归一化后就是第二左定空间的正交规范基.
+
+	原族的坐标性质却不同. 由\hyperref[thm:cofinite-two-traces]{第 16 章的删项判据}, 在第二层删去 $p_4$ 后其余各项仍张成稠密子空间.
+	\hyperref[thm:sparse-not-basis]{第 17 章}由此证明原族既不是 Schauder 基, 也不是 Riesz 基.
+	\hyperref[thm:integrated-basis]{第 18 章}则取次数不低于 $2$ 的正交规范 Legendre 多项式作二阶导数, 积分两次, 再补上 $1,x$.
+	这样仍保留各步的逼近空间, 新坐标的稳定性则由范数的双边估计保证.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<24\baselineskip\newpage\fi
+\section{习题}
+\noindent 本节习题解答见附录~\ref{app:answers-ch13}.
+\begin{enumerate}[label=\slquestionnumber{13.\arabic*},ref=13.\arabic*]
+	\slquestion{monic-legendre} \textbf{[基础]} 在 $L^2(-1,1)$ 中计算次数为 $2,3$ 的首一正交多项式, 并验证它们满足对应的 Legendre 方程.
+	\slquestion{krein-sobolev-orthogonality} \textbf{[主线]} 在第一左定内积中直接验证 $K_2$ 与 $1,x$ 正交, 并判断它是否属于 $\Ksp{2}$.
+	\slquestion{low-degree-krein} \textbf{[主线]} 求所有次数不超过 $5$ 且满足 Krein 边界条件的多项式空间的维数与一组基.
+	\slquestion{polynomial-eigenfunctions} \textbf{[主线]} 证明若非零多项式 $p$ 满足 $-p''+cp=\lambda p$, 则 $\lambda=c$ 且 $p$ 仿射. 解释这对 $K_n$ 的意义.
+	\slquestion{legendre-forcing} \textbf{[拓展]} 设 $T$ 为\hyperref[thm:legendre-zero-flux]{专题一的 Legendre 零通量实现}. 比较 $Ty=1$ 和 $Ty=x$ 的可解性. 对可解的一式写出零均值解.
+\end{enumerate}
+\chaptersummary{正交性取决于内积, 本征性还取决于算子的作用和定义域. Legendre 多项式是\hyperref[thm:legendre-zero-flux]{零通量实现}的本征函数.
+	在 Krein 模型中, $K_n$ 来自第一左定内积的正交化, $p_j$ 则是边界相容多项式空间的代数基.
+	下一章将分别证明原族的线性包在 $\Ksp{2}$ 和 $\Ksp{3}$ 中稠密.}
+\chapterref{Jones--Littlejohn--Quintero Roba, \emph{Krein--Sobolev Orthogonal Polynomials II},
+	Axioms 14 (2025), 115: 第 4 节定义 2 与定理 3, 第 5 节定理 5, 第 6 节第 9--10 页的第二左定空间与稀疏族.}

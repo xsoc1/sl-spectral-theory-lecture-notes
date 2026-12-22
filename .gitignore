@@ -1,0 +1,37 @@
+# 默认只追踪正式讲义源文件、图形和 PDF；本地档案及编译缓存不入库。
+/*
+!/.gitignore
+!/README.md
+!/SL_Spectral_Theory_Lecture_Notes.tex
+!/SL_Spectral_Theory_Lecture_Notes.pdf
+!/frontmatter/
+!/chapters/
+!/topics/
+!/appendix/
+!/backmatter/
+!/styles/
+!/figures/
+!/tools/
+# 目录内只追踪已知的源码格式。
+/frontmatter/*
+!/frontmatter/*.tex
+/chapters/*
+!/chapters/*.tex
+/topics/*
+!/topics/*.tex
+/appendix/*
+!/appendix/*.tex
+/backmatter/*
+!/backmatter/*.tex
+!/backmatter/*.def
+/styles/*
+!/styles/*.tex
+!/styles/*.sty
+/figures/*
+!/figures/*.tex
+!/figures/*.svg
+!/figures/*.py
+!/figures/*.png
+!/figures/*.pdf
+/tools/*
+!/tools/*.py
