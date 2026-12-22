@@ -275,5 +275,16 @@
 	\hyperref[lem:legendre-normalization]{第 18 章}把这个单位向量记为 $L_n$, 并算出 $L_n=\sqrt{(2n+1)/2}\,P_n$.
 	上面的谱结论用了整个区间上的完备系; 径向 Bessel 方程在原点的局部判据还需配上右端条件, 才能确定全区间的谱.
 
-\chapterref{关于移位后的 Legendre 算子及其左定域, 可参阅\hyperref[src:fg-hl]{Fischbacher 等}第 1 节式 (1.11)--(1.14). 该文的 $A_{\mathrm{Leg}}$ 是这里的 $T+I$, 两者的算子域都是 $D(T)$. \hyperref[ex:legendre-forcing]{习题 13.5}比较两个不同右端的可解性.}
+\section{习题}\label{sec:singular-exercises}
+\noindent 本节习题解答见附录~\ref{app:answers-s1}.
+\begin{enumerate}[label=\slquestionnumber{S1.\arabic*},ref=S1.\arabic*,leftmargin=3.3em]
+	\slquestion{radial-energy-data} \textbf{[主线]} 在\hyperref[eq:radial-bessel-model]{径向 Bessel 方程}中取 $\lambda=0$, $0\le\nu<1$. 设 $y(1)=1$, $y'(1)=h\in\mathbb R$. 哪些 $h$ 使 $y\in L^2((0,1),x\,dx)$? 哪些 $h$ 使能量
+	\[
+		E[y]=\int_0^1\left(x|y'|^2+\frac{\nu^2}{x}|y|^2\right)dx
+	\]
+	有限? 求出有限时的能量值, 并单独检验 $\nu=0$.
+	\slquestion{legendre-forcing} \textbf{[拓展]} 设 $T$ 为\hyperref[thm:legendre-zero-flux]{Legendre 零通量实现}. 比较 $Ty=1$ 和 $Ty=x$ 的可解性. 对可解的一式写出零均值解.
+\end{enumerate}
+
+\chapterref{关于移位后的 Legendre 算子及其左定域, 可参阅\hyperref[src:fg-hl]{Fischbacher 等}第 1 节式 (1.11)--(1.14). 该文的 $A_{\mathrm{Leg}}$ 是这里的 $T+I$, 两者的算子域都是 $D(T)$.}
 \end{slreading}

@@ -6,7 +6,7 @@ BVE research / Sturm–Liouville theory
 
 [最新版 PDF](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/latest/download/SL_Spectral_Theory_Lecture_Notes.pdf) · [历史版本](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases) · [在线阅读](https://xsoc1.github.io/math-notes/#course/SL谱理论/1)
 
-讲义面向已学习泛函分析的读者，包含 20 章、2 篇选读专题。2026-12-21 修订版共 256 页。
+讲义面向已学习泛函分析的读者，包含 20 章、2 篇选读专题。2026-12-22 校订本共 257 页，含 124 道习题及解答。点击题号即可在题目与解答之间往返。
 
 ## 内容
 
@@ -14,6 +14,11 @@ BVE research / Sturm–Liouville theory
 - 第 10–20 章：左定空间、Krein 扩张、谱幂、多项式逼近、函数系完备性及稳定子空间。
 - 选读专题：奇异端点与一般分数谱空间。
 - 附录：习题参考解答；另附阅读指南与参考文献。
+
+## 两条阅读路线
+
+- **经典谱理论**：读第 1–9 章和[专题一](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S1%20奇异端点的选解?at=S1.6%20习题)。§S1.6 的两道题分别讨论 Bessel 方程的有限能量分支和 Legendre 零通量问题，解答见附录 A.S1。
+- **左定空间与多项式逼近**：速览第 4–7 章后读第 10–20 章。[习题 13.5](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/正交多项式与Krein-Sobolev系?at=习题%2013.5)从 Krein 边界条件出发，不要求先读专题一。第 17 章之后可直接读第 18 章，专题二供选读。
 
 ## 编译
 

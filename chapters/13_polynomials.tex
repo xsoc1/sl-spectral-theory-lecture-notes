@@ -123,7 +123,7 @@
 		\end{aligned}
 	\end{equation}
 	这里的稀疏性有两层含义: 次数集合缺少 $2,3$, 而且每个次数不低于 $4$ 的成员只含两个单项式.
-	与 $K_n$ 不同, $p_j$ 按边界条件构造, 没有经过正交化.
+	与 $K_n$ 不同, $p_j$ 按边界条件构造, 没有经过正交化. 偶次成员乘以 $x$ 就得到对应的奇次成员. 再乘一次还满足边界条件吗? 见习题~\ref{ex:krein-multipliers}.
 \end{definition}
 \begin{theorem}{稀疏族的代数含义}{poly-degree-basis}
 	每个 $p_j$ 都属于 $D(A_c)=\Ksp{2}$, 其中不存在次数恰为 $2$ 或 $3$ 的多项式.
@@ -189,9 +189,9 @@
 	\slquestion{krein-sobolev-orthogonality} \textbf{[主线]} 在第一左定内积中直接验证 $K_2$ 与 $1,x$ 正交, 并判断它是否属于 $\Ksp{2}$.
 	\slquestion{low-degree-krein} \textbf{[主线]} 求所有次数不超过 $5$ 且满足 Krein 边界条件的多项式空间的维数与一组基.
 	\slquestion{polynomial-eigenfunctions} \textbf{[主线]} 证明若非零多项式 $p$ 满足 $-p''+cp=\lambda p$, 则 $\lambda=c$ 且 $p$ 仿射. 解释这对 $K_n$ 的意义.
-	\slquestion{legendre-forcing} \textbf{[拓展]} 设 $T$ 为\hyperref[thm:legendre-zero-flux]{专题一的 Legendre 零通量实现}. 比较 $Ty=1$ 和 $Ty=x$ 的可解性. 对可解的一式写出零均值解.
+	\slquestion{krein-multipliers} \textbf{[拓展]} 由\hyperref[eq:poly-sparse-family]{原稀疏族的公式}知 $xp_{2m}=p_{2m+1}$ ($m\ge2$). 对任意 $p\in\mathcal P_K$, 求 $xp\in\mathcal P_K$ 的充要条件. 哪些 $p$ 还能使 $rp\in\mathcal P_K$ 对每个 $r\in\mathbb C[x]$ 都成立? 将其中次数最低的首一多项式写成原稀疏族的线性组合.
 \end{enumerate}
-\chaptersummary{正交性取决于内积, 本征性还取决于算子的作用和定义域. Legendre 多项式是\hyperref[thm:legendre-zero-flux]{零通量实现}的本征函数.
+\chaptersummary{正交性取决于内积, 本征性还取决于算子的作用和定义域. 在 Legendre 的例子中, 多项式的正交性给出了微分方程.
 	在 Krein 模型中, $K_n$ 来自第一左定内积的正交化, $p_j$ 则是边界相容多项式空间的代数基.
 	下一章将分别证明原族的线性包在 $\Ksp{2}$ 和 $\Ksp{3}$ 中稠密.}
 \chapterref{Jones--Littlejohn--Quintero Roba, \emph{Krein--Sobolev Orthogonal Polynomials II},

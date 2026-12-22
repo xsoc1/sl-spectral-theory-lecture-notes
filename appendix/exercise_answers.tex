@@ -1,6 +1,6 @@
 \chapter{习题解答}\label{app:answers}
 
-题号与章末习题一致. 在 PDF 中点击题号, 可在原题与解答之间来回跳转.
+题号与正文一致. 专题一的解答排在第 9 章之后. 点击题号可在原题与解答之间往返.
 
 \section{第1章 从物理问题到正则 SL 问题}
 \label{app:answers-ch1}
@@ -357,7 +357,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \label{app:answers-ch7}
 \begin{enumerate}[label=\slsolutionnumber{7.\arabic*},ref=7.\arabic*]
 	\slsolution{diagonal-compact} \textbf{[基础]} 令 $T_N$ 只保留前 $N$ 个输出坐标. 由 $\|(T-T_N)x\|^2=\sum_{n>N}|x_n|^2/n^2\le\|x\|^2/(N+1)^2$, 且取 $x=e_{N+1}$ 时达到等号, 得 $\|T-T_N\|=1/(N+1)$. 因此 $T$ 是有限秩算子的范数极限, 故紧. $Tx=0$ 逐坐标给出 $x=0$. 若 $Tx=\mu x$ 且 $x_k\ne0$, 则 $\mu=1/k$, 其余坐标只能为零. 反过来 $Te_k=e_k/k$, 故全部非零特征值是 $1/k$ ($k\ge1$), 相应特征空间是 $\operatorname{span}\{e_k\}$.
-	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 令 $E$ 为满足 $|\lambda|\ge\varepsilon$ 的本征空间的和. 由\hyperref[thm:compact-spectral]{紧自伴谱定理}, 它是有限维的. 取 $R=TP_E$, 则余下的特征值模长的上确界严格小于 $\varepsilon$, 因为非零谱点只能在零处聚集. 若 $\operatorname{rank}R<\dim E$, 则 $E$ 中有单位向量 $u$ 满足 $Ru=0$. 此时 $\|(T-R)u\|=\|Tu\|\ge\varepsilon$, 所以最小秩为 $\dim E$. 若允许误差等于 $\varepsilon$, 同一论证只计 $|\lambda| >\varepsilon$ 的特征值. 对习题~\ref{ex:diagonal-compact} 中的 $1/n$, 两个答案依次为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$.
+	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 令 $E$ 为满足 $|\lambda|\ge\varepsilon$ 的本征空间的和. 由\hyperref[thm:compact-spectral]{紧自伴谱定理}, 它是有限维的. 取 $R=TP_E$. 若没有剩余的非零特征值, 则 $T-R=0$. 否则, 非零谱点只能在零处聚集, 故 $\|T-R\|$ 等于剩余特征值模长的最大值, 严格小于 $\varepsilon$. 若 $\operatorname{rank}R<\dim E$, 则 $E$ 中有单位向量 $u$ 满足 $Ru=0$. 此时 $\|(T-R)u\|=\|Tu\|\ge\varepsilon$, 所以最小秩为 $\dim E$. 若允许误差等于 $\varepsilon$, 同一论证只计 $|\lambda| >\varepsilon$ 的特征值. 对习题~\ref{ex:diagonal-compact} 中的 $1/n$, 两个答案依次为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$.
 	\slsolution{parseval-sixth} \textbf{[主线]} 由\hyperref[ans:quadratic-sine]{习题 \ref*{ex:quadratic-sine} 的解答}, 奇数项 $b_n=8/(\pi n^3)$, 偶数项为零. 又 $c_n=\sqrt{\pi/2}\,b_n$, $\int_0^\pi x^2(\pi-x)^2\,dx=\pi^5/30$. 由 Parseval 恒等式得
 	\[
 		\frac{\pi^5}{30}=\frac\pi2\frac{64}{\pi^2}\sum_{\substack{n\ge1\\ n\text{ 为奇数}}}\frac1{n^6},\qquad
@@ -504,6 +504,31 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 
 	\slmanualsolution{moving-constant-potential}{9.7}\textbf{[主线]} 由 $\delta_1(t)=\pi^2/t^2-4$ 知过零点是 $t=\pi/2$, 故 $\delta_1'(\pi/2)=-2\pi^2/(\pi/2)^3=-16/\pi$. 延拓左端初值解, 对 $\lambda>-4$ 有 $x_1(\lambda)=\pi/\sqrt{\lambda+4}$, 所以 $x_1'(0)=-\pi/16$. 两者互为倒数, 与\hyperref[thm:moving-dirichlet-zero-speed]{移动端点公式}一致.
 
+% Use a separate answer section without changing A.10--A.20.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
+\begingroup
+\renewcommand{\thesection}{\thechapter.S1}
+\renewcommand{\theHsection}{\theHchapter.S1}
+\section{专题一 奇异端点的选解}\label{app:answers-s1}
+\begin{enumerate}[label=\slsolutionnumber{S1.\arabic*},ref=S1.\arabic*,leftmargin=3.3em]
+	\slsolution{radial-energy-data} \textbf{[主线]} 设 $0<\nu<1$. 代入 $x^\alpha$ 得 $\alpha^2=\nu^2$. 用右端的两个条件确定系数, 得
+	\[
+		y(x)=a x^\nu+b x^{-\nu},\qquad
+		a=\frac{\nu+h}{2\nu},\quad b=\frac{\nu-h}{2\nu}.
+	\]
+	两支都平方可积, 因为较奇异的一支给出 $x^{1-2\nu}$, 而 $1-2\nu>-1$. 能量中的交叉项恰好相消:
+	\[
+		x|y'|^2+\frac{\nu^2}{x}|y|^2
+		=2\nu^2\left(|a|^2x^{2\nu-1}+|b|^2x^{-2\nu-1}\right).
+	\]
+	所以能量有限当且仅当 $b=0$, 即 $h=\nu$. 这时 $a=1$, 积分得 $E[y]=\nu$.
+
+	若 $\nu=0$, 则 $xy'=h$, 故 $y=1+h\log x$. 对每个 $h$, $x|y|^2$ 在原点附近都可积, 但能量密度为 $|h|^2/x$, 只有 $h=0$ 时能量有限且等于零. 因此在整个 $0\le\nu<1$ 的范围内, 平方可积不限制 $h$, 而有限能量恰好选出 $h=\nu$.
+	\slsolution{legendre-forcing} \textbf{[拓展]} 因 $T1=0$, 对 $y\in D(T)$ 有 $(Ty,1)_{L^2}=(y,T1)_{L^2}=0$, 故 $Ty=1$ 无解. 由 $Tx=2x$ 得 $Ty=x$ 有零均值解 $y=x/2$. 由\hyperref[thm:legendre-zero-flux]{谱系数域的刻画}, 核只有常数方向, 所以零均值解唯一.
+\end{enumerate}
+\addtocounter{section}{-1}
+\endgroup
+
 \section{第10章 从能量到算子幂}
 \label{app:answers-ch10}
 \begin{enumerate}[label=\slsolutionnumber{10.\arabic*},ref=10.\arabic*]
@@ -632,9 +657,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\slsolution{polynomial-eigenfunctions} \textbf{[主线]} 比较最高次项得 $\lambda=c$, 于是 $p''=0$, 故 $p$ 仿射.
 	反过来, $K_0=1$ 和 $K_1=x$ 都满足边界条件, 是本征值 $c$ 的本征函数.
 	$n\ge2$ 时, $K_n$ 已不满足微分方程.
-	\slsolution{legendre-forcing} \textbf{[拓展]} 因 $T1=0$, 对 $y\in D(T)$ 有 $(Ty,1)_{L^2}=(y,T1)_{L^2}=0$, 故 $Ty=1$ 无解.
-	由 $Tx=2x$ 得 $Ty=x$ 有零均值解 $y=x/2$.
-	由\hyperref[thm:legendre-zero-flux]{谱系数域的刻画}, 核只有常数方向, 所以零均值解唯一.
+	\slsolution{krein-multipliers} \textbf{[拓展]} 写 $p(1)=a+b$, $p(-1)=a-b$. 由\hyperref[thm:poly-degree-basis]{边界相容性}, $p'(1)=p'(-1)=b$. 令 $q=xp$, 则
+	\[
+		\frac{q(1)-q(-1)}{2}=a,\qquad q'(1)=a+2b,\qquad q'(-1)=a-2b.
+	\]
+	故 $xp\in\mathcal P_K$ 当且仅当 $b=0$, 即 $p(1)=p(-1)$. 例如 $xp_4=p_5$, 但 $p_5(1)=-1\ne p_5(-1)$, 所以 $x^2p_4\notin\mathcal P_K$.
+
+	若乘以任意多项式都保持相容, 特别地, $xp,x^2p\in\mathcal P_K$. 对 $p$ 和 $xp$ 先后用刚才的判据, 得 $p(1)=p(-1)$ 和 $p(1)=-p(-1)$. 因而 $p$ 和 $p'$ 在两端都为零. 反之, 这四个零值由乘积求导公式传给每个 $rp$. 所求多项式恰为 $(1-x^2)^2$ 的倍数. 最低次的首一多项式是 $(1-x^2)^2=p_0+p_4$.
 \end{enumerate}
 
 \section{第14章 第二与第三左定空间中的完备性}
@@ -651,8 +680,8 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			=3+\frac{60}{c}+\frac{360}{c^2}.
 		\]
 		由 $u_{j-2}\le u_{j-1}$ 和 $b_j\ge0$ 得 $-b_ju_{j-2}\ge-b_ju_{j-1}$, 故 $cu_j\ge(a_j-b_j)u_{j-1}$. 要从这个下界推出 $u_j\ge u_{j-1}$, 用的是 $a_j-b_j\ge c$. 仅有正性并不够: 若另取 $a_j=c/2,b_j=0$, 虽然差为正, 同样的初值却给出 $u_2=1/2<u_1$.
+		\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<17\baselineskip\newpage\fi
 		\slsolution{sparse-orthogonalization} \textbf{[主线]} 不同成员有不同最高次数, 且最高次项系数均为 $1$. 若有限组合为零, 比较最高次数依次消去各系数, 得线性无关. 若 Gram--Schmidt 正交化的某一步产生零向量, 该步的原成员就属于前面各项的线性包, 与线性无关矛盾. 归一化后的有限初段与原有限初段具有相同线性包; 两边取并再取闭包, 由\hyperref[cor:sparse-low-orders]{低阶稠密性}知所得正交规范系完备. 这只是在所选内积下作正交化, 没有加入 $A_cu=\lambda u$ 这个微分方程条件, 因而不说明原族或新族是本征函数系.
-		\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<11\baselineskip\newpage\fi
 		\slsolution{unbounded-formal-moments} \textbf{[拓展]} 单项式是 $\mathbb C[x]$ 的代数基, 所以指定其值就唯一决定一个复线性泛函. 因 $u_0=0$, 有 $\ell(A_cp_0)=c\ell(1)=0$, 又所有奇次单项式的值均为零, 故 $\ell(A_cp_1)=\ell(A_cp_{2m+1})=0$. 对偶支, 三项表达式给出
 		\[
 			\ell(A_cp_{2m})=cu_m-a_mu_{m-1}+b_mu_{m-2}=0.
@@ -763,7 +792,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			h_{\mathrm e}=\sum_{m\ge1}\frac{m}{(2m+1)^4}x^{2m}.
 		\]
 		又 $(h_{\mathrm e},x^2)_\omega=1$, $(h_{\mathrm e},x^3)_\omega=0$. 加入 $x^2$ 消除唯一的障碍, 所得族稠密; 加入 $x^3$ 后仍有同一个一维正交补, 所得族不稠密. 两个形式初值中只有偶支初值可以非零, 因此只要补充一个不与 $h_{\mathrm e}$ 正交的向量即可.
-		\slsolution{triangular-tail-tests} \textbf{[拓展]} 单项式是标准正交基, 所以尾部正交补为 $Z=\operatorname{span}\{1,x,x^2\}$. 以该顺序为基, 测试矩阵为
+		\slsolution{triangular-tail-tests} \textbf{[拓展]} 单项式是标准正交基, 所以尾部正交补为 $Z_3=\operatorname{span}\{1,x,x^2\}$. 以该顺序为基, 测试矩阵为
 		\[
 			B=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
 		\]
