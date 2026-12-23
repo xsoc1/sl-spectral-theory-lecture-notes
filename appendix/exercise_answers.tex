@@ -917,6 +917,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\end{cases}
 	\]
 	特别地, 删去第 $M+1$ 根半轴会使下一根递补, 删去第 $M+2$ 根则不影响前 $M+1$ 根. 若这两根等长, 两种删法得到的宽度相同.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<24\baselineskip\newpage\fi
 	\slsolution{width-residual} \textbf{[主线]} 由于 $L_M=J_M^*$ 且 $J_M$ 保持范数, 由正交分解得
 	\[
 		\begin{aligned}
@@ -932,9 +933,16 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\le h_M^2\Ltwonorm{f'}^2.
 	\]
 	再按\hyperref[exa:grid-zeros]{均匀网格例}的证明分部积分并应用 Hölder 不等式, 得 $b_M\le 2^{\delta/2}h_M^\delta$. 若 $h_M\le C/M$, 再用\hyperref[prop:width-sandwich]{余维估计}给出的下界, 即得 $b_M\asymp M^{-\delta}$. 这里无需对最小间距另作假设.
+	\slsolution{left-grid-fraction} \textbf{[拓展]} 固定 $a,R,v$ 后, 网格和的系数变为 $(k-1)/M\to\alpha$. 因而 \eqref{eq:left-grid-balance} 变为 $C_RJ(v)-\alpha I(a,v)$. 由两项的显式积分,
+	\[
+		\frac{J(a)}{I(a,a)}
+		=\frac1\pi\left(1+\frac{\log(1+a)}{\log(1/(1-a))}\right)\longrightarrow\frac1\pi
+		\qquad(a\uparrow1).
+	\]
+	先固定 $a$ 使这个比值小于 $\alpha$, 再依次选小的 $R>0$ 和充分接近 $a$ 的 $v>a$, 上述极限便为负. 由\hyperref[proof:left-grid-bump]{固定点检验}得 $b_M\asymp1$. 这只是充分条件. 在 $\alpha=1/\pi$ 时, 对 $0<a<v<1$ 有 $I(a,v)<I(v,v)<\pi J(v)$. 第一个不等式来自积分区间的扩大, 第二个来自上面的比值公式. 此时圆盘估计不再给出负的极限.
 \end{enumerate}
 
-\clearpage
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 \section{第20章 高阶左定空间中的构造与删项}
 \label{app:answers-ch20}
 \begin{enumerate}[label=\slsolutionnumber{20.\arabic*},ref=20.\arabic*]
@@ -991,6 +999,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Knorm{b_N-p_4}{2}=2\Ltwonorm{A_cw_N}\asymp N^{-1/4}.
 	\]
 	次数不超过 $2N+2$ 的原族成员共 $2N+1$ 个, 其中包括 $p_4$. 由\hyperref[thm:coordinate-growth]{第 18 章的删项距离估计}, 在同一次数限制下用其余成员作最佳逼近, 误差为 $N^{-1/2}$ 阶. 上述局部修正虽能恢复逼近, 却没有达到最佳阶.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
 	\slsolution{moving-block} \textbf{[主线]} 记最佳误差为 $e_{\ell,N}$. 只有偶支参与逼近 $p_6$. 由 \eqref{eq:retained-log},
 	\[
 		\log e_{\ell,N}=-\frac54\sum_{k=\ell+1}^{\ell+N}\frac1k+O_c(1).
@@ -1000,4 +1009,6 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		e_{\ell,N}\asymp_c\left(\frac{\ell+1}{\ell+N+1}\right)^{5/4}.
 	\]
 	三种情形的误差依次与 $N^{-5/4},N^{-5/8},1$ 同阶. 在最后一种情形, 每次都跳过前 $N$ 对, 保留次数的倒数和有界. 这些试探空间并不递增, 与 $\ell=0$ 时的稠密性结论相容.
+	\slsolution{critical-single-mode} \textbf{[主线]} $\psi_\omega$ 在 $\Ksp{9/2}$ 中的范数为 $1$. 当 $\omega\le b\sqrt N$ 时, 由 \eqref{eq:alternate-mode-bound} 及 $\lambda_\omega\ge\omega^2$, 误差至多为 $C N^{-5/4}\omega^{-1/2}$, 其中 $b$ 可取小于 $1$. 当 $\omega>b\sqrt N$ 时, 用零多项式, 误差至多为 $\lambda_\omega^{-5/4}\le C N^{-5/4}$. 下界只取 $\omega=\pi$, 由\hyperref[proof:alternate-dual]{残量泛函的估计}及 $\|F_N\|\le C_c$ 即得. 整个球允许同时组合多个频率, \hyperref[proof:alternate-critical]{对偶范数的平方}因而包含了临界的调和和式.
+	\slsolution{triangular-caution} \textbf{[拓展]} 由 $e_n=\sum_{j=1}^n v_j$ 知初段相等. $v_j-e_j=-e_{j-1}$ $(j\ge2)$ 弱趋于零, 但前 $n$ 个系数都取 $1$ 时, 系数范数平方为 $n$, 和向量的范数平方只有 $1$, 故无统一下界. 若只换偶数项, 令 $De_{2j}=-e_{2j-1}$, $De_{2j-1}=0$. 则 $\|D\|=1$, $D^2=0$, 所以 $I+D$ 的逆为 $I-D$, 新族是 Riesz 基. 初段仍然相等, 扰动仍弱趋于零. 这与\hyperref[proof:sharp-inverse]{分块替换}中利用的支撑性质相同.
 \end{enumerate}

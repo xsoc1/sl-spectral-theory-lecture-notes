@@ -1,5 +1,5 @@
 \chapter{高阶左定空间中的构造与删项}\label{ch:higher-structure}
-\chapterintro{判定多项式的成员门槛, 构造各整数阶的稳定基. 用原点处的迹与两支倒数和描述删项后的闭包, 再估计第二左定空间中的删项距离与换基项数.}{阶数升高时, 哪些组合还能使用? 删去无穷多项后, 能否逼近每一个缺项? 若能, 误差怎样随保留的次数变化?}
+\chapterintro{判定多项式的成员门槛, 构造各整数阶的稳定基. 用原点处的迹与两支倒数和描述删项后的闭包, 再求第二左定空间中隔项保留后的逼近阶与稳定换基的项数下界.}{阶数升高时, 哪些组合还能使用? 删去无穷多项后, 能否逼近每一个缺项? 若能, 逼近一个缺项与逼近整个高阶单位球的误差有何不同?}
 
 	固定 $c>0$. 回到第 15 章的多项式 $q_6=x^6-5x^4+7x^2$. 它满足前两层边界条件, 却不满足第三层, 因而属于 $\Ksp{4}$, 不属于 $\Ksp{6}$. 那么, 从哪一阶开始, 它不再属于 $\Ksp{s}$? 关键在于\hyperref[eq:ch15-cos-parts]{分部积分}时第一个不消失的边界项.
 
@@ -396,6 +396,7 @@
 	\]
 	回到开头的三个超平面. 第一个允许逐项筛选. 第二个筛选后留下两个零迹, 在这个超平面内\hyperref[exa:mixed-trace-space]{还差一个方向}. 第三个筛选后只留下奇支, 其闭包在全空间中余维无穷, 在余维为一的零均值空间内也就仍差无穷多个方向. 若\hyperref[thm:finite-recombination]{先组合再满足约束}, 三个超平面却都能得到稠密逼近.
 
+\addtocontents{toc}{\protect\clearpage}
 \section{用保留的次数估计删项距离}\label{sec:retained-distance}
 	回到第二左定空间 $\Ksp{2}$. 保留 $1,x$, 再从两支中各取前 $N$ 个偶数 $m$, 得到
 	\[
@@ -544,7 +545,7 @@
 		e(K,U_N)\longrightarrow0,\qquad
 		e(K,U_N)\ge C_{c,\delta}\max\{N^{-\delta},N^{-5/4}\}
 	\]
-	其中 $C_{c,\delta}>0$. 特别地, 当 $\delta>5/4$ 时, $U_N$ 达不到同维空间的最优逼近阶.
+	其中 $C_{c,\delta}>0$. 仅用这个下界, 在 $\delta>5/4$ 时就能排除 $U_N$ 的阶最优性.
 \end{corollary}
 \begin{proof}
 	由\hyperref[thm:spectral-tail]{谱尾估计}, 有限谱投影在 $K$ 上一致逼近恒等映射, 而每个投影的像是有限维空间中的有界集, 能用有限个任意小的球覆盖. 所以给定 $\varepsilon>0$, $K$ 在第二左定范数下有有限的 $\varepsilon$ 网. 由于 $U_N$ 递增且并集稠密, 充分大的同一个 $N$ 可使每个网点到 $U_N$ 的距离都小于 $\varepsilon$. 故 $e(K,U_N)\le2\varepsilon$. 又 $\dim U_N=2N+2$, 由\hyperref[thm:spectral-width]{宽度定理}有 $e(K,U_N)\ge d_{2N+2}(K;\Ksp{2})\asymp_{c,\delta} N^{-\delta}$.
@@ -572,11 +573,210 @@
 	其余有限多个 $N$ 由宽度下界一并处理. 当 $\delta>5/4$ 时, 这个下界与同维宽度之比趋于无穷.
 \end{proof}
 
+\subsection{隔项保留时整个单位球的精确误差阶}\label{sec:alternate-ball}
+	一个固定缺项能否代表整个球上最难逼近的函数? 取 $\delta=1$. 在 $\Ksp{2}$ 中, 逼近 $p_6$ 的误差为 $N^{-5/4}$ 阶, 而维数为 $2N+2$ 的\hyperref[thm:spectral-width]{最优子空间}逼近三阶单位球的误差为 $N^{-1}$ 阶. 下面将证明, 用 $U_N$ 逼近这个球, 误差却只有 $N^{-1/2}$ 阶. 困难来自随 $N$ 一起增加的一批频率.
+
+	\hyperref[eq:strip-image]{单项式变换}把 $U_N$ 的偶部和奇部分别送到
+	\[
+		Y_N^\epsilon=\operatorname{span}\{x^{4j+\epsilon}:0\le j<N\}
+		\subset L^2(0,1),\qquad \epsilon=0,1.
+	\]
+	仿射部分被消去. 偶支最先缺的是 $x^2$, 奇支最先缺的是 $x^3$. 先看这个缺口怎样影响一个本征函数.
+
+	从\hyperref[eq:ch15-modes]{谱表}中取一个非仿射的 $L^2$ 单位模态 $e_\omega$, 频率 $\omega$ 在偶支为 $k\pi$, 在奇支为 $\mu_k$, $k\ge1$. 记
+	\[
+		\lambda_\omega=c+\omega^2,\qquad \phi_\omega=e_\omega/\lambda_\omega,\qquad
+		h=T_\epsilon\phi_\omega.
+	\]
+	这里 $T_\epsilon$ 沿用 \eqref{eq:strip-monomial} 的微分公式, 并用频率作下标, $\Knorm{\phi_\omega}{2}=1$. 下面引理中的常数可依赖于固定的 $c>0$, 不依赖于频率、次数和 $N$.
+
+\begin{lemma}{同时估计一组低频模态}{alternate-modes}
+	记 $h_d=[x^d]h$ 为 $h$ 在原点的 Taylor 系数,
+	$D_{d,N}^\epsilon=\operatorname{dist}_{L^2(0,1)}(x^d,Y_N^\epsilon)$.
+	存在常数 $C,C_1>0$, 使每个整数 $d\ge2$ 满足
+	\begin{equation}\label{eq:alternate-coefficient}
+		|h_d|D_{d,N}^\epsilon
+		\le C N^{-1/4}\left(\frac{C_1\omega}{\sqrt N}\right)^d .
+	\end{equation}
+	因而对充分小的固定 $b>0$, 当 $\omega\le b\sqrt N$ 时,
+	\begin{equation}\label{eq:alternate-mode-bound}
+		\operatorname{dist}_{2,c}(\phi_\omega,U_N)
+		\le C N^{-1/4}\left(\frac{\omega}{\sqrt N}\right)^{2+\epsilon}.
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	\slproofstep[subsubsection]{alternate-coefficients}{(i) 用端点条件估计 Taylor 系数.}
+	写 $\phi_\omega(x)=\sum_{l\ge0}a_{2l+\epsilon}x^{2l+\epsilon}$. 两支的归一化振幅一致有界, 故
+	\[
+		|a_j|\le\frac{C\omega^j}{\lambda_\omega j!}.
+	\]
+	按 \eqref{eq:strip-monomial} 的定义, 在 $|x|<1$ 内展开 $1/(x^2-1)=-\sum_{i\ge0}x^{2i}$. 对 $d=2m+\epsilon$, $m\ge0$, 得
+	\[
+		h_d=-(d+1+\epsilon)\sum_{l=1}^{m+1}2l\,a_{2l+\epsilon}.
+	\]
+	其余次数的系数为零. 直接对这个和逐项取绝对值, 会丢掉一个关键的消去关系:
+	\[
+		\sum_{l\ge1}2l\,a_{2l+\epsilon}
+		=\phi_\omega'(1)-\epsilon\phi_\omega(1)=0.
+	\]
+	最后一个等号正是这一支的 Krein 边界条件.
+
+	取谱表中的实模态. 各项符号交错, 绝对值 $b_l=2l|a_{2l+\epsilon}|$ 满足
+	\[
+		\frac{b_{l+1}}{b_l}=\frac{\omega^2}{2l(2l+1+2\epsilon)}\qquad(l\ge1).
+	\]
+	这个比值随 $l$ 递减. 若 $b_{m+2}\ge b_{m+1}$, 则将部分和从末项向前读, 交错和的绝对值至多为 $b_{m+1}$. 否则, 用全和为零, 改估计从 $m+2$ 开始的尾和, 得到上界 $b_{m+2}<b_{m+1}$. 因此
+	\[
+		|h_d|\le (d+1+\epsilon)(d+2-\epsilon)|a_{d+2}|
+		\le C\frac{\omega^d}{d!}.
+	\]
+	对固定 $\omega$, 这还保证 $h$ 的级数在 $[0,1]$ 上绝对一致收敛, 端点处取连续延拓.
+
+	\slproofstep[subsubsection]{alternate-product}{(ii) 把次数和频率放进同一个估计.}
+	若 $x^d\notin Y_N^\epsilon$, \hyperref[lem:monomial-distance]{单项式距离公式}给出
+	\[
+		D_{d,N}^\epsilon=\frac1{\sqrt{2d+1}}
+		\prod_{j=0}^{N-1}\frac{|d-4j-\epsilon|}{d+4j+\epsilon+1}.
+	\]
+	当 $N>d+1$ 时, 只保留 $j>d$ 的因子. 由 $\log(1-u)\le-u$ 和积分比较,
+	\[
+		\log D_{d,N}^\epsilon
+		\le -(2d+1)\sum_{j=d+1}^{N-1}\frac1{4j+d+\epsilon+1}
+		\le-\frac{2d+1}{4}\log\frac{4N+d+\epsilon+1}{5d+\epsilon+5}.
+	\]
+	所以 $D_{d,N}^\epsilon\le(2(d+1)/N)^{(2d+1)/4}$. 若 $N\le d+1$ 则用 $D_{d,N}^\epsilon\le1$, 若该次数已保留则距离为零, 同一上界仍成立. 结合 (i) 与 $d!\ge(d/e)^d$, 有
+	\[
+		|h_d|D_{d,N}^\epsilon
+		\le C N^{-1/4}\bigl(2(d+1)\bigr)^{1/4}
+		\left(\frac{e\sqrt{2(d+1)}}d\,\frac{\omega}{\sqrt N}\right)^d.
+	\]
+	对 $d\ge2$, 有 $2(d+1)\le3d$ 且 $(3d)^{1/4}\le2^d$. 将常数并入 $C_1^d$, 就得到 \eqref{eq:alternate-coefficient}.
+
+	\slproofstep[subsubsection]{alternate-transfer}{(iii) 从单项式空间回到第二左定空间.}
+	取 $C_1b\le1/2$. 用正交投影的残量算子作用于 $h$ 的级数. 最低次 $x^\epsilon$ 已保留, 下一个可能的次数是 $2+\epsilon$, 故
+	\[
+		\operatorname{dist}_{L^2(0,1)}(h,Y_N^\epsilon)
+		\le\sum_{d\ge2+\epsilon}|h_d|D_{d,N}^\epsilon
+		\le C N^{-1/4}(\omega/\sqrt N)^{2+\epsilon}.
+	\]
+	这里还计入了 $j\ge N$ 时未保留的 $x^{4j+\epsilon}$.
+
+	用 \eqref{eq:strip-image} 将最佳近似写成 $T_\epsilon q$, $q\in U_N$ 与模态同奇偶. 加上 $1$ 或 $x$ 的适当倍数后, $v=\phi_\omega-q$ 满足 $v(0)=v'(0)=0$. \hyperref[lem:strip-estimates]{引理的反向估计}仍适用: 在 $0<x<1$ 上由定义积分, 仍有
+	\[
+		v''=(x^2-1)T_\epsilon v+
+		2x^{1-\epsilon}\int_0^x t^\epsilon T_\epsilon v(t)\,dt .
+	\]
+	右端在 $L^2(0,1)$ 中的范数至多为 $3\Ltwonorm[L^2(0,1)]{T_\epsilon v}$. 再从原点积分两次, 由奇偶性和 $A_cv=-v''+cv$ 即得 \eqref{eq:alternate-mode-bound}.
+\end{proof}
+
+\begin{proposition}[unbreakable]{隔项保留后的精确逼近阶}{alternate-ball}
+	设 $c>0$, $\delta>0$, $K=\{f\in\Ksp{2+\delta}:\Knorm{f}{2+\delta}\le1\}$.
+	在 $\Ksp{2}$ 中, 当 $N\to\infty$ 时,
+	\begin{equation}\label{eq:alternate-rate}
+		e(K,U_N)\asymp_{c,\delta}
+		\begin{cases}
+			N^{-\delta/2},&0<\delta<5/2,\\
+			N^{-5/4}\sqrt{\log N},&\delta=5/2,\\
+			N^{-5/4},&\delta>5/2.
+		\end{cases}
+	\end{equation}
+	因此对每个 $\delta>0$, $U_N$ 都达不到同维最优阶.
+\end{proposition}
+\begin{proof}
+	\slproofstep[subsubsection]{alternate-upper}{(i) 截断频率应怎样选择?}
+	仿射分量已在 $U_N$ 中. 写其余分量为 $\sum_\omega b_\omega\phi_\omega$, 则对 $f\in K$ 有 $\sum_\omega\lambda_\omega^\delta|b_\omega|^2\le1$. 取上引理中的 $b$, 对 $\omega>b\sqrt N$ 直接舍去, \hyperref[thm:spectral-tail]{谱尾}的第二左定范数至多为 $(c+b^2N)^{-\delta/2}$. 对其余各项用 \eqref{eq:alternate-mode-bound} 和加权 Cauchy--Schwarz 不等式, 得
+	\[
+		\begin{aligned}
+			e(K,U_N)&\le C N^{-\delta/2}+
+			\left(\sum_{\omega\le b\sqrt N}
+			\lambda_\omega^{-\delta}\operatorname{dist}_{2,c}(\phi_\omega,U_N)^2\right)^{1/2}\\
+			&\le C N^{-\delta/2}
+			+C\left(N^{-5/2}\sum_{k\le b\sqrt N/\pi} k^{4-2\delta}\right)^{1/2}.
+		\end{aligned}
+	\]
+	这里 $b$ 可取小于 $1$, 奇支多出的因子 $\omega/\sqrt N$ 不超过 $1$. 两支都有 $k\pi\le\omega<(k+1)\pi$.
+
+	\slproofstep[subsubsection]{alternate-dual}{(ii) 用同一个泛函同时检验低频余弦.}
+	要把各项的下界合起来, 需要一个能同时检出它们的方向. 在 $J=(0,1/2)$ 上把 $x^2$ 投影到 $Y_N^0$ 的限制空间, 将残量归一化为 $r_N$. 缩放区间后用单项式距离公式, 得
+	\[
+		(x^2,r_N)_{L^2(J)}
+		=\frac{2^{-5/2}}{\sqrt5}\prod_{j=0}^{N-1}\frac{|2-4j|}{4j+3}
+		\asymp N^{-5/4}.
+	\]
+	事实上, 对 $j\ge1$, 因子的对数为 $-5/(4j)+O(j^{-2})$, 余项之和有界.
+
+	记 $f_{\mathrm e}$ 为 $f$ 的偶部, 令 $F_N(f)=(T_0 f_{\mathrm e},r_N)_{L^2(J)}$. 在 $J$ 上 \eqref{eq:strip-monomial} 的分母远离零, 用弱导数即可定义 $T_0 f_{\mathrm e}$. 由\hyperref[lem:two-local-traces]{第二层的范数等价}及反射与 $A_c$ 交换, 有 $|F_N(f)|\le C_c\Knorm{f}{2}$, 常数与 $N$ 无关. 又 $F_N$ 在 $U_N$ 上恒为零.
+
+	取 $\omega=k\pi\le b\sqrt N$, 其中 $C_1b\le1/2$. 此时 $\phi_\omega(x)=\cos(\omega x)/(\omega^2+c)$. 由 (i) 所用引理中的系数公式,
+	\[
+		h_2=\frac{3\omega^2-\omega^4/2}{\omega^2+c},\qquad
+		|h_2|\asymp_c\omega^2
+	\]
+	这里 $|h_2|/\omega^2\ge(\pi^2/2-3)/(\pi^2+c)>0$. 当 $N\ge2$ 时, 常数项和四次项都与 $r_N$ 正交. 对 $d\ge6$, 由于限制到 $J$ 只会减小距离, 有 $|(x^d,r_N)_{L^2(J)}|\le D_{d,N}^0$. 对这些项用 \eqref{eq:alternate-coefficient} 求和得
+	\[
+		\left|F_N(\phi_\omega)-h_2(x^2,r_N)_{L^2(J)}\right|
+		\le C N^{-1/4}(\omega/\sqrt N)^6.
+	\]
+	这与主项绝对值之比至多为 $C'(\omega/\sqrt N)^4$. 先缩小固定的 $b>0$, 使 $C'b^4\le1/2$, 则对所有 $k\pi\le b\sqrt N$ 同时有
+	\[
+		|F_N(\phi_{k\pi})|\ge C'' k^2 N^{-5/4},\qquad C''>0.
+	\]
+
+	\slproofstep[subsubsection]{alternate-critical}{(iii) 在高阶球上取对偶范数.}
+	由 $F_N(q)=0$ ($q\in U_N$), 有 $|F_N(f)|\le C_c\operatorname{dist}_{2,c}(f,U_N)$. 向量 $\lambda_{k\pi}^{-\delta/2}\phi_{k\pi}$ 在 $\Ksp{2+\delta}$ 中正交规范. 只在上一步的有限个方向上取单位球, 由\hyperref[prop:scale-functional]{泛函的谱范数公式}得
+	\[
+		C_c^2 e(K,U_N)^2
+		\ge\sum_{k\le b\sqrt N/\pi}\lambda_{k\pi}^{-\delta}|F_N(\phi_{k\pi})|^2
+		\ge C N^{-5/2}\sum_{k\le b\sqrt N/\pi} k^{4-2\delta}.
+	\]
+	实际使这个有限维泛函达到范数的方向也很明确. 记 $\psi_k=\lambda_{k\pi}^{-\delta/2}\phi_{k\pi}$, $a_k=F_N(\psi_k)$. 将 $\sum_{k\le b\sqrt N/\pi}\overline{a_k}\psi_k$ 在高阶空间中归一化, 就得到所需的检验向量. 这说明为什么能合并这些贡献: 各模态都在检验同一个泛函.
+
+	当 $\delta$ 小于、等于或大于 $5/2$ 时, 上式最右边的和式依次与 $N^{(5-2\delta)/2}$、$\log N$ 和 $1$ 同阶. 开平方后, 三种情形都能控制 (i) 的谱尾, 从而得到 \eqref{eq:alternate-rate}. 由\hyperref[eq:exact-width]{宽度公式}, 同维宽度为 $\lambda_{2N+3}^{-\delta/2}=(c+(N+1)^2\pi^2)^{-\delta/2}$, 在三种情形下都比这里的误差衰减得快.
+\end{proof}
+
+	\hyperref[cor:retained-ball]{固定缺项的下界}在 $\delta>5/2$ 时给出了正确的阶. 在临界点, 合并前约 $\sqrt N$ 个余弦模态的贡献, 平方和中的调和级数就给出了额外的 $\sqrt{\log N}$ 因子. 整个证明只在第二左定空间里量距离, 所以即使 $2+\delta\ge7/2$, 也不要求 $U_N$ 包含在高阶空间中.
+
 \section{保留每个初段的稳定换基需要多少项}\label{sec:stable-support}
-	\hyperref[thm:no-bounded-support]{第 18 章}证明, 在第二左定空间中构成 Riesz 基时, 每个新向量所用的原成员数不可能有统一上界. 若进一步要求换基前后的每个初段张成同一空间 $E_M$, 还能估计第 $M$ 个向量至少要用多少项.
+	\hyperref[thm:no-bounded-support]{第 18 章}证明, 在第二左定空间中构成 Riesz 基时, 每个新向量所用的原成员数不可能有统一上界. 若进一步要求换基前后的每个初段张成同一空间 $E_M$, 第 $M$ 个向量至少要用多少项?
 
-	先看\hyperref[thm:integrated-basis]{积分 Legendre 基}. $u_{M-1}$ 的次数为 $M+1$ $(M\ge3)$, 由\hyperref[prop:integrated-band]{三项展开}知它和 $x^{M+1}$ 同奇偶. 因此写回原稀疏族时, 最多用到 $M/2+O(1)$ 项. 下面说明, 即使换用别的稳定基, 只要保留每个初段, 项数的主项系数也不会低于 $1/2$.
+	先看\hyperref[thm:integrated-basis]{积分 Legendre 基}. 当 $M\ge3$ 时, $u_{M-1}$ 的次数为 $M+1$, 由\hyperref[prop:integrated-band]{三项展开}知它和 $x^{M+1}$ 同奇偶. 因此写回原稀疏族时, 最多用到 $M/2+O(1)$ 项. 下面先证明, 在同奇偶的原成员中至多能省去 $O(\sqrt M)$ 项, 再构造一组基, 让这个节省量在无穷多个初段上达到平方根阶.
 
+\subsection{消去指定次数而不增大加权范数}\label{sec:weighted-elimination}
+	用 $T_\epsilon$ 把原成员化为单项式时, 困难在于 $x=1$ 附近的两个分母. 将 \eqref{eq:strip-monomial} 乘以 $(1-x^2)^2$, 得
+	\[
+		(1-x^2)^2 T_\epsilon f=(x^2-1)f''-2(xf'-\epsilon f).
+	\]
+	因此, 令 $w(x)=(1-x^2)^4$, $\|h\|_w=\Ltwonorm[L^2(0,1)]{(1-x^2)^2h}$, 由\hyperref[lem:two-local-traces]{第二层的范数等价}有
+	\begin{equation}\label{eq:weighted-strip}
+		\|T_\epsilon f\|_w\le C_c\Knorm{f}{2},\qquad f\in\mathcal P_{K,\epsilon}.
+	\end{equation}
+	直接乘开 $(1-x^2)^2h$ 却会改变哪些次数缺失. 例如 $h=x^2+x^6$ 没有四次项, 乘开后却有. 我们先在加权范数下消元, 到最后才乘开.
+
+\begin{lemma}{逐次消去单项式的收缩算子}{weighted-eliminator}
+	对非负整数 $j$ 和多项式 $g$, 令
+	\[
+		B_jg(x)=g(x)-(2j+1)x^{-j-1}\int_0^x t^jg(t)\,dt,\qquad 0<x<1.
+	\]
+	则 $B_j$ 将多项式映成多项式, 且
+	\begin{equation}\label{eq:eliminate-power}
+		B_jx^k=\frac{k-j}{k+j+1}x^k\quad(k\ge0),\qquad
+		\|B_jg\|_w\le\|g\|_w .
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	单项式公式由直接积分得到. 要证明范数不增, 记 $I_j(x)=\int_0^x t^jg(t)\,dt$. 用 $I_j'=x^jg$ 展开绝对值平方, 得
+	\[
+		|g|^2-|B_jg|^2=(2j+1)\left(x^{-2j-1}|I_j(x)|^2\right)'.
+	\]
+	因为 $I_j(x)=O(x^{j+1})$, 括号内的函数在原点趋于零. 乘以 $w$ 并分部积分, 由 $w(1)=0$ 和 $w'\le0$ 得
+	\[
+		\|g\|_w^2-\|B_jg\|_w^2
+		=-(2j+1)\int_0^1 w'(x)x^{-2j-1}|I_j(x)|^2\,dx\ge0.\qedhere
+	\]
+\end{proof}
+	$B_j$ 恰消去第 $j$ 次项, 保留其他各项的次数. 它将最高次项乘上的因子, 正是在\hyperref[lem:monomial-distance]{单项式距离公式}中出现的因子.
+
+\subsection{高次与低次缺项分别怎样计数}
 \begin{theorem}[unbreakable]{逐步保留逼近空间时的项数下界}{section-support}
 	设 $c>0$, $\operatorname{span}\{v_1,\ldots,v_M\}=E_M$ 对每个 $M\ge1$ 成立. 又设存在与 $M$ 无关的 $0<a\le b<\infty$, 使对每组复数 $z_1,\ldots,z_M$ 都有
 	\[
@@ -585,22 +785,22 @@
 		\le b\sum_{j=1}^M|z_j|^2.
 	\]
 	记 $\kappa_M$ 为 $v_M$ 在原稀疏族的\hyperref[thm:poly-degree-basis]{唯一有限表示}中非零系数的个数. 则存在只依赖 $a,b,c$ 的常数 $C$, 使充分大的 $M$ 满足
-	\[
-		\kappa_M\ge \frac M2-C\sqrt{M\log M}.
-	\]
+	\begin{equation}\label{eq:sharp-support-bound}
+		\kappa_M\ge \frac M2-C\sqrt M.
+	\end{equation}
 \end{theorem}
 
-	固定缺项的估计 \eqref{eq:retained-product} 不能直接代入 $n=M+1$, 因为它的常数依赖于 $n$. 我们仍用同一个变换, 但把内区间的右端移向 $1$, 使缩放后最高次项的系数仍保留固定的比例.
+	固定缺项的估计 \eqref{eq:retained-product} 不能直接代入 $n=M+1$, 因为它的常数依赖于 $n$. 这里要分开处理两类缺项. 高次项每缺一项, 相应的单项式距离至少增大一个固定倍数; 低次项对应的因子却可能很接近 $1$.
 
 \begin{proof}
-	\slproofstep{support-leading}{(i) 用稳定性控制最高次项.}
+	\slproofstep[subsubsection]{support-leading}{(i) 用稳定性控制最高次项.}
 	记 $[x^k]q$ 为 $q$ 的 $k$ 次项系数. 由\hyperref[lem:legendre-normalization]{Legendre 归一化公式}, 写
 	\[
 		\eta_k=[x^k]L_k=\sqrt{\frac{2k+1}{2}}\,2^{-k}\binom{2k}{k},
 		\qquad
-		\frac{\eta_{k+1}}{\eta_k}=\frac{\sqrt{(2k+1)(2k+3)}}{k+1}>1.
+		\frac{\eta_{k+1}}{\eta_k}=\frac{\sqrt{(2k+1)(2k+3)}}{k+1}.
 	\]
-	取 $M\ge5$. 由\hyperref[eq:integrated-sections]{初段相等}, 可写 $u_{M-1}=\sum_{j=1}^M z_jv_j$. 记 \eqref{eq:integrated-riesz} 中的上界为 $\beta$. 则
+	这个比值在 $1$ 与 $2$ 之间. 取 $M\ge5$. 由\hyperref[eq:integrated-sections]{初段相等}, 可写 $u_{M-1}=\sum_{j=1}^M z_jv_j$. 记 \eqref{eq:integrated-riesz} 中的上界为 $\beta$. 则
 	\[
 		a|z_M|^2\le\Knorm{u_{M-1}}{2}^2\le\beta.
 	\]
@@ -610,47 +810,151 @@
 		\sqrt{a/\beta}\,\frac{\eta_{M-1}}{M(M+1)}.
 	\]
 
-	\slproofstep{support-scale}{(ii) 让缩放区间随次数增长.}
-	令 $d=M-3$, 取与 $d$ 同奇偶的 $\epsilon\in\{0,1\}$. 取 $v_M$ 中与 $x^d$ 同奇偶的部分 $f$. 由正交性及假设中的上界, $\Knorm{f}{2}\le\sqrt b$. 令 $h=T_\epsilon f$, 则 \eqref{eq:strip-image} 把 $M+1$ 次项所对应的原成员送到 $x^d$ 的倍数, 乘数为 $(M+1-\epsilon)(M-2+\epsilon)$. 由 (i) 及 $\eta_{M-1}\ge\eta_d$ 知
+	\slproofstep[subsubsection]{support-scale}{(ii) 缩短区间, 先估计高次缺项.}
+	令 $d=M-3$, $\epsilon\in\{0,1\}$ 与 $d$ 同奇偶, 取 $v_M$ 中与 $x^d$ 同奇偶的部分 $f$. 由正交性及假设中的上界, $\Knorm{f}{2}\le\sqrt b$. 令 $h=T_\epsilon f$. 式 \eqref{eq:strip-image} 把 $p_{M+1}$ 送到 $(M+1-\epsilon)(M-2+\epsilon)x^d$. 由 (i) 及 $\eta_{M-1}\ge\eta_d$ 知
 	\[
-		\deg h=d,\qquad |[x^d]h|\ge C_1\eta_d.
+		\deg h=d,\qquad |[x^d]h|\ge C_1\eta_d,\qquad \|h\|_w\le C_2,
 	\]
-	这里及下文的正常数 $C_j$ 只依赖 $a,b,c$. 令 $r=1-1/d$, $g(x)=h(rx)$. 因 $d\ge2$, 有 $d\log r=-d\log(1+1/(d-1))\ge-d/(d-1)\ge-2$, 故 $r^d\ge e^{-2}$. 由\hyperref[lem:strip-estimates]{内区间估计},
+	最后一个界来自 \eqref{eq:weighted-strip}. 这里及下文的正常数 $C_j$ 只依赖 $a,b,c$.
+
+	令 $B$ 为 $0\le k<d$ 中与 $d$ 同奇偶的整数全体, $A=\{k\in B:[x^k]h\ne0\}$. 给定有限集 $S\subset\{0,1,\ldots\}$, 对不属于 $S$ 的非负整数 $l$ 记
 	\[
-		|[x^d]g|\ge e^{-2} C_1\eta_d,\qquad
-		\Ltwonorm[L^2(0,1)]{g}
-		=r^{-1/2}\Ltwonorm[L^2(0,r)]{h}\le C_2d^2.
+		\Delta_l(S)=\operatorname{dist}_{L^2(0,1)}
+		\bigl(x^l,\operatorname{span}\{x^k:k\in S\}\bigr).
+	\]
+	当 $l=d$, $S=B$ 时, 最佳近似的残量正是 $L_d/\eta_d$. 事实上, 它与 $x^d$ 的差只含 $B$ 中的次数, 且 $L_d x^k$ 对 $k\in B$ 为偶函数, 所以 $(-1,1)$ 上的正交性在 $(0,1)$ 上仍成立. 因而 $\Delta_d(B)=1/(\sqrt2\,\eta_d)$.
+
+	取 $r=1-1/d$, $g(x)=h(rx)$. 因为 $d\ge2$, 有 $d\log r=-d\log(1+1/(d-1))\ge-2$, 所以 $|[x^d]g|\ge e^{-2}C_1\eta_d$. 又 $r\ge1/2$, 由\hyperref[lem:strip-estimates]{内区间估计},
+	\[
+		\Ltwonorm[L^2(0,1)]{g}=r^{-1/2}\Ltwonorm[L^2(0,r)]{h}\le C_3d^2.
+	\]
+	缩放不改变非零项的次数. 将 $g$ 除以首项系数, 再用\hyperref[lem:monomial-distance]{单项式距离公式}, 得
+	\[
+		C_3d^2\ge |[x^d]g|\,\Delta_d(A)
+		\ge C_4\frac{\Delta_d(A)}{\Delta_d(B)}
+		=C_4\prod_{k\in B\setminus A}\frac{d+k+1}{d-k}.
+	\]
+	对 $k\ge d/2$, 每个因子至少为 $3$. 因此这一段只有 $O(\log d)$ 个缺项.
+
+	\slproofstep[subsubsection]{support-count}{(iii) 保留整个区间, 消去已有的低次项.}
+	令 $H=\{k\in B:k\ge d/2\}$, $L=B\setminus H$. 对每个 $j\in A\cap L$ 依次施行 $B_j$, 得
+	\[
+		F=\left(\prod_{j\in A\cap L}B_j\right)h,\qquad
+		[x^d]F=([x^d]h)\prod_{j\in A\cap L}\frac{d-j}{d+j+1}.
+	\]
+	空积表示恒等映射. 由 \eqref{eq:eliminate-power}, $\|F\|_w\le C_2$, 且 $F$ 的次数只来自 $H\cup\{d\}$. 现在乘开 $(1-x^2)^2F$. 除首项 $x^{d+4}$ 的倍数外, 其余次数都在 $H\cup\{d,d+2\}$ 中, 故
+	\[
+		C_2\ge\|F\|_w\ge |[x^d]F|\,\Delta_{d+4}(H\cup\{d,d+2\}).
 	\]
 
-	\slproofstep{support-count}{(iii) 每省去一个次数, 最小范数就增大一个因子.}
-	令 $B$ 为 $0\le k<d$ 中与 $d$ 同奇偶的整数全体, $A=\{k\in B:[x^k]g\ne0\}$. 对 $S\subset B$ 记
+	为什么多出的四次不会造成随 $d$ 增大的损失? 记 $m=|H|=\lfloor d/4\rfloor$. 将 $H=\{d-2,d-4,\ldots,d-2m\}$ 代入距离公式. 在原来 $m$ 个因子中, 分子之比的乘积为 $\prod_{i=1}^m(i+2)/i=(m+1)(m+2)/2$. 分母之比只剩两端各两项. 算上新添的两项, 得
+	\begin{equation}\label{eq:weighted-distance-ratio}
+		\frac{\Delta_{d+4}(H\cup\{d,d+2\})}{\Delta_d(H)}
+		=\sqrt{\frac{2d+1}{2d+9}}\,
+		\frac{4(m+1)(m+2)}{(2d+5)(2d+7)}
+		\frac{(2d-2m+1)(2d-2m+3)}{(2d+1)(2d+3)}.
+	\end{equation}
+	因 $m/d\to1/4$, 右端趋于 $9/256>0$. 再用 $\eta_d\Delta_d(B)=1/\sqrt2$, 得
 	\[
-		\Delta(S)=\operatorname{dist}_{L^2(0,1)}
-		\bigl(x^d,\operatorname{span}\{x^k:k\in S\}\bigr).
+		C_2\ge C_5\frac{\Delta_d(H)}{\Delta_d(B)}
+		\prod_{j\in A\cap L}\frac{d-j}{d+j+1}
+		=C_5\prod_{k\in L\setminus A}\frac{d+k+1}{d-k}.
 	\]
-	在 $S=B$ 时, 最佳近似的残量正是 $L_d/\eta_d$. 事实上, 它与 $x^d$ 的差只含 $B$ 中的次数, 且 $L_d x^k$ 对 $k\in B$ 为偶函数, 所以 $(-1,1)$ 上的正交性在 $(0,1)$ 上仍成立. 因而 $\Delta(B)=1/(\sqrt2\,\eta_d)$.
+	已有低次项的因子恰好约去. 这次控制乘积的上界与 $d$ 无关.
 
-	对 $g$ 除以首项系数再用\hyperref[lem:monomial-distance]{单项式距离公式}, 得
+	\slproofstep[subsubsection]{support-missing}{(iv) 从乘积回到项数.}
+	设 $l=|L\setminus A|$. 由 $-\log(1-t)\ge t$ $(0\le t<1)$,
 	\[
-		C_2d^2\ge\Ltwonorm[L^2(0,1)]{g}
-		\ge |[x^d]g|\,\Delta(A)
-		\ge C_3\frac{\Delta(A)}{\Delta(B)}
-		=C_3\prod_{k\in B\setminus A}\frac{d+k+1}{d-k}.
+		\log(C_2/C_5)
+		\ge\sum_{k\in L\setminus A}\log\frac{d+k+1}{d-k}
+		\ge\sum_{k\in L\setminus A}\frac{2k+1}{2d+1}
+		\ge\frac{l^2}{2d+1}.
 	\]
-	设 $m=|B\setminus A|$. 由 $-\log(1-t)\ge t$ $(0\le t<1)$,
+	最后一步中, 把缺少的次数从小到大排列, 第 $i$ 个至少为 $i-1$, 故分子之和至少为 $\sum_{i=1}^l(2i-1)=l^2$. 合并两段, $|B\setminus A|=O(\sqrt d)$. 根据 \eqref{eq:strip-image}, $h$ 的每个非零单项式都来自 $v_M$ 中一个不同的原成员. 故
 	\[
-		\sum_{k\in B\setminus A}\log\frac{d+k+1}{d-k}
-		\ge\sum_{k\in B\setminus A}\frac{2k+1}{2d+1}
-		\ge\frac{m^2}{2d+1}.
-	\]
-	最后一步中, 把缺少的 $m$ 个次数从小到大排列, 第 $i$ 个至少为 $i-1$, 故分子之和至少为 $\sum_{i=1}^m(2i-1)=m^2$. 对乘积的上界取对数, 得 $m^2\le(2d+1)(2\log d+\log(C_2/C_3))$, 即 $m=O(\sqrt{d\log d})$. 根据 \eqref{eq:strip-image}, $g$ 的每个非零单项式都来自 $v_M$ 中一个不同的原成员. 故
-	\[
-		\kappa_M\ge 1+|A|=1+\lfloor d/2\rfloor-m
-		\ge M/2-C\sqrt{M\log M}.\qedhere
+		\kappa_M\ge 1+|A|=1+\lfloor d/2\rfloor-|B\setminus A|
+		\ge M/2-C\sqrt M.\qedhere
 	\]
 \end{proof}
 
-	所以 $u_{M-1}$ 至多含三个 Legendre 分量, 写回原稀疏族时的项数却满足 $\kappa_M\sim M/2$. 前一种展开只涉及相邻的同奇偶次数, 因而有\hyperref[prop:integrated-band]{Gram 矩阵的带宽上界}. 后一个数则衡量换回原族坐标的代价. 这里的项数下界使用了每个初段都相等的假设; \hyperref[thm:no-bounded-support]{一般情形的反证}则不要求保留初段.
+	特别地, $u_{M-1}$ 至多含三个 Legendre 分量, 写回原稀疏族时的项数却满足 $\kappa_M\sim M/2$. 前一种展开说明 \hyperref[prop:integrated-band]{Gram 矩阵有带宽上界}, 后一个数则衡量换回原族坐标的代价.
+
+\subsection{怎样在无穷多个初段上省去平方根阶的项数}\label{sec:support-sharpness}
+	如果从低次开始删, 每个因子都接近 $1$. 删去约 $\sqrt d$ 个最低次数, 乘积还可以保持有界. 这提示我们先找出一个可替换的向量. 但即使每个向量单独看都很好, 一起替换后也可能失去稳定性.
+
+\begin{theorem}{项数下界中余项的最优性}{support-sharpness}
+	对每个固定的 $c>0$, 存在 $\Ksp{2}$ 中的一组 Riesz 基 $(v_M)_{M\ge1}$, 其每个初段都张成 $E_M$, 并存在常数 $\gamma>0$ 和趋于无穷的严格递增整数列 $(M_j)$, 使
+	\[
+		\kappa_{M_j}\le M_j/2-\gamma\sqrt{M_j}.
+	\]
+	因此在 \eqref{eq:sharp-support-bound} 中, 对所有这类基都适用的余项不能改为 $o(\sqrt M)$.
+\end{theorem}
+\begin{proof}
+	\slproofstep[subsubsection]{sharp-trial}{(i) 匹配首项, 并省去最低的一段次数.}
+	先只取 $M$ 为充分大的奇数, 使 $d=M-3$ 为偶数. 从 $B=\{0,2,\ldots,d-2\}$ 中删去最小的 $l=\lfloor\sqrt d\rfloor$ 个数, 剩下 $A_d=\{2l,2l+2,\ldots,d-2\}$. 记 $r_d$ 为 $x^d$ 到 $\operatorname{span}\{x^k:k\in A_d\}$ 在 $L^2(0,1)$ 中的正交投影残量. 它是首一多项式. 由单项式距离公式,
+	\[
+		\frac{\Ltwonorm[L^2(0,1)]{r_d}}{\Delta_d(B)}
+		=\prod_{k\in B\setminus A_d}\frac{d+k+1}{d-k}.
+	\]
+	当 $d$ 充分大时, 所有被删次数都小于 $d/2$. 由 $\log(1+t)\le t$, 上式的对数至多为
+	$\sum_{i=0}^{l-1}(4i+1)/(d-2i)=O(l^2/d)=O(1)$.
+
+	在偶次单项式上定义
+	\[
+		Jx^k=\frac{p_{k+4}}{(k+4)(k+1)},\qquad k=0,2,4,\ldots.
+	\]
+	由 \eqref{eq:strip-image}, $T_0Jg=g$. 又 $Jg$ 在原点的函数值和一阶导数值都是零, 所以\hyperref[lem:strip-estimates]{反向估计}给出 $\Knorm{Jg}{2}\le C_c\Ltwonorm[L^2(0,1)]{g}$. 偶次单项式在 $L^2(0,1)$ 中的线性包\hyperref[lem:monomial-distance]{稠密}, 因而 $J$ 延拓为有界算子.
+
+	令
+	\[
+		b_d=\frac{M-2}{M}\eta_{M-1},\qquad h_M=b_dr_d,\qquad y_M=Jh_M .
+	\]
+	由\hyperref[proof:support-leading]{首项系数比值}知 $b_d\asymp\eta_d$, 故 $h_M$ 在 $L^2(0,1)$ 中一致有界. 又
+	\[
+		[x^{M+1}]y_M=\frac{b_d}{(M+1)(M-2)}
+		=\frac{\eta_{M-1}}{M(M+1)}=[x^{M+1}]u_{M-1}.
+	\]
+	因此 $y_M-u_{M-1}\in E_{M-1}$. 在原族中写出 $y_M$ 时, 至多用到 $1+|A_d|=1+d/2-l$ 项.
+
+	\slproofstep[subsubsection]{sharp-weak}{(ii) 使替换对早先的坐标影响很小.}
+	要证明 $h_M$ 弱趋于零, 固定一个非负整数 $p$. 当 $d$ 足够大时, $2l>p$. 由距离公式, $x^p$ 到 $A_d$ 所给单项式空间的距离不超过
+	\[
+		\frac1{\sqrt{2p+1}}\exp\left(-\sum_{k\in A_d}\frac{2p+1}{k+p+1}\right).
+	\]
+	虽然 $A_d$ 随 $d$ 移动, 但从 $2l$ 到 $d-2$ 隔一个数求和, 由积分比较仍有
+	\[
+		\sum_{k\in A_d}\frac1{k+p+1}
+		\ge\frac12\log\frac{d+p+1}{2l+p+1}\longrightarrow\infty.
+	\]
+	所以距离趋于零. $h_M$ 与整个试探空间正交且范数一致有界, 故 $(h_M,x^p)_{L^2(0,1)}\to0$. 由多项式稠密性和一致有界性, $h_M\rightharpoonup0$, 进而 $y_M=Jh_M\rightharpoonup0$ 于 $\Ksp{2}$.
+
+	记 $\mathcal U:\ell^2\to\Ksp{2}$ 为\hyperref[thm:integrated-basis]{积分基的合成同构}, 即 $\mathcal U e_M=u_{M-1}$, 此处 $e_M$ 是 $\ell^2$ 的第 $M$ 个坐标向量. 令 $w_M=\mathcal U^{-1}y_M-e_M$. 由 (i), $w_M$ 只在第 $M$ 个坐标之前有支撑. 又 $e_M\rightharpoonup0$, 故 $w_M\rightharpoonup0$. 记 $P_m$ 为前 $m$ 个坐标的正交投影, $P_0=0$. 从 $M_0=0$ 起, 依次选取奇数 $M_j>M_{j-1}$, 使
+	\[
+		\|P_{M_{j-1}}w_{M_j}\|_{\ell^2}\le2^{-j}.
+	\]
+	这一步只要求有限个固定坐标趋于零.
+
+	\slproofstep[subsubsection]{sharp-inverse}{(iii) 同时替换并证明变换可逆.}
+	在选中的坐标向量上定义
+	\[
+		R e_{M_j}=P_{M_{j-1}}w_{M_j},\qquad
+		D e_{M_j}=(I-P_{M_{j-1}})w_{M_j},
+	\]
+	其余坐标向量都映为零. 由 Cauchy--Schwarz, $R$ 有界且 $\|R\|\le(\sum_{j\ge1}4^{-j})^{1/2}<1$. 而 $De_{M_j}$ 的支撑在 $M_{j-1}<k<M_j$ 内, 两两不交且范数一致有界. 因而 $D$ 也有界. 这些开区间不含任何选中的下标, 故 $D^2=RD=0$. 于是
+	\[
+		I+R+D=(I+R)(I+D)
+	\]
+	有界可逆: 第一个因子用几何级数求逆, 第二个的逆为 $I-D$.
+
+	取 $v_M=\mathcal U(I+R+D)e_M$. 由\hyperref[thm:riesz-gram]{Riesz 基判据}, 这是一组 Riesz 基. 变换在每个初段上都是对角元为 $1$ 的上三角矩阵, 因而保持每个 $E_M$. 未选中的向量仍为 $u_{M-1}$, 选中的向量则是 $v_{M_j}=y_{M_j}$. 由 (i) 的项数估计,
+	\[
+		\kappa_{M_j}\le\frac{M_j-1}{2}-\lfloor\sqrt{M_j-3}\rfloor
+		\le\frac{M_j}{2}-\frac12\sqrt{M_j}
+	\]
+	只要首个下标取得充分大即可.
+\end{proof}
+
+	两条定理的量词不同. 下界对每一组这样的基和每个充分大的 $M$ 成立. 构造给出的是一组固定的基, 在无穷多个初段上实现这个节省量.
 
 \clearpage
 \section{习题}
@@ -668,6 +972,30 @@
 	\]
 	再取 $w_N=x^2(1-x^2)^N$, $b_N=p_4+2w_N$ ($N\ge2$). 证明 $b_N\in D_-$, 且 $\Knorm{b_N-p_4}{2}\asymp N^{-1/4}$. 与同一次数限制下的最佳误差比较.
 	\slquestion{moving-block} \textbf{[主线]} 取整数 $N\ge1$, $\ell\ge0$. 用 $1,x$ 及 $p_{4k},p_{4k+1}$ $(\ell<k\le\ell+N)$ 逼近 $p_6$. 在第二左定空间中估计最佳误差, 比较 $\ell=0,\lfloor\sqrt N\rfloor,N$ 三种情形. 为什么保留的项数相同, 误差却不一定同时趋于零?
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
+	\slquestion{critical-single-mode} \textbf{[主线]} 在 \eqref{eq:alternate-rate} 中取 $\delta=5/2$. 对非仿射频率 $\omega$, 令 $\psi_\omega=\lambda_\omega^{-5/4}\phi_\omega$. 证明
+	\[
+		\sup_\omega\operatorname{dist}_{2,c}(\psi_\omega,U_N)\asymp_c N^{-5/4}.
+	\]
+	为什么只选一个归一化模态测不出整球误差中的对数因子?
+	\slquestion{triangular-caution} \textbf{[拓展]} 在 $\ell^2$ 中令 $v_1=e_1$, $v_j=e_j-e_{j-1}$ $(j\ge2)$. 证明它们保持每个初段, 且 $v_j-e_j$ 弱趋于零, 但不构成 Riesz 基. 若只替换偶数项, 结论怎样改变?
 \end{enumerate}
-\chaptersummary{第一个非零边界残差决定非仿射多项式的临界阶数. 逐次积分给出各整数阶的稳定基, 低次修正使相容多项式在每个非负阶都能达到最优逼近阶. 对 $0\le s<7/2$, 若原族的两支倒数和都发散, 闭包仅由缺少的连续坐标迹决定; 若有一支收敛, 余维就无穷. 在第二左定空间中, 同支倒数和还决定逼近固定缺项的误差阶. 隔项保留后虽仍稠密, 当 $\delta>5/4$ 时却达不到高阶单位球上的最优逼近阶. 若要逐步保留初段并保持坐标稳定, 第 $M$ 个新向量至少要用到 $M/2-O(\sqrt{M\log M})$ 个原成员.}
-\chapterref{本章从\hyperref[eq:ch15-modes]{模型的谱表}, \hyperref[eq:ch16-tail-algebra]{尾部消元}和\hyperref[thm:integrated-basis]{积分构造}继续推导. 单项式部分仅需这里证明的 $L^2(0,1)$ 整数指数版本, 不调用一般的 Müntz 定理或分数阶插值定理.}
+\chaptersummary{第一个非零边界残差决定非仿射多项式的成员门槛. 逐次积分给出各整数阶的稳定基, 多层迹修正使相容多项式在每个非负阶都能达到最优逼近阶. 在 $0\le s<7/2$ 内, 若两支倒数和都发散, 闭包仅由缺少的连续坐标迹决定; 若有一支收敛, 余维就无穷.
+
+	在 $\Ksp{2}$ 中逼近 $\Ksp{3}$ 的单位球. 以下三个空间的维数都是 $2N+2$, 但所用的方向不同.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcc@{}}
+	\hline
+	试探空间 & 最高多项式次数 & 最坏误差的阶 \\
+	\hline
+	按谱序取前 $2N+2$ 个\hyperref[thm:spectral-width]{本征函数}张成的空间 & --- & $N^{-1}$ \\
+	原稀疏族的\hyperref[prop:polynomial-rate]{完整初段} $E_{2N+2}$ & $2N+3$ & $N^{-1}$ \\
+	\hyperref[prop:alternate-ball]{隔项保留}的多项式空间 $U_N$ & $4N+1$ & $N^{-1/2}$ \\
+	\hline
+\end{tabular}
+\end{center}
+	从第二行到第三行, 最高次数增加了, 误差反而衰减得更慢. 对每个 $\delta>0$, $U_N$ 在高出 $\delta$ 阶的单位球上都\hyperref[eq:alternate-rate]{达不到同维最优阶}. 若对第二行只换用\hyperref[thm:integrated-basis]{积分 Legendre 基}, 坐标变得稳定, 最佳逼近误差却完全不变.
+
+	保持各初段的稳定换基至少需要 $M/2-O(\sqrt M)$ 个原成员. \hyperref[thm:support-sharpness]{沿子列的构造}说明平方根阶的余项无法统一改小.}
+\chapterref{成员判别和积分构造分别承接\hyperref[eq:ch15-modes]{谱表}与\hyperref[thm:integrated-basis]{积分 Legendre 基}. 本章用\hyperref[lem:monomial-distance]{单项式距离公式}证明两支判据, 再将同一公式用于隔项保留和稳定换基.}

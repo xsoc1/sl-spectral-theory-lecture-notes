@@ -266,6 +266,35 @@
 	$x^2$ 不属于 $\Ksp{2}$, 因此第二左定范数不适用于以 $x^2$ 为目标的误差. 但 $x^2\in \Ksp{1}$, 本章推论说明可以用 $p_n$ 的有限组合在 $\Ksp{1}$ 中逼近它. 另一方面, 由第二阶的等距证明, $\{A_cp_n\}$ 在 $L^2$ 中稠密, 所以也能在 $L^2$ 中逼近 $x^2$. 前一种用 $p_n$ 逼近, 后一种用 $A_cp_n$ 逼近, 两者都没有在第二左定范数下计算 $x^2$ 的误差.
 \end{example}
 
+\subsection{另一种证明: 只修正两个端点残差}\label{sec:direct-density}
+	回到\hyperref[thm:sparse-density-two]{第二阶}和\hyperref[thm:sparse-density-three]{第三阶}的稠密性问题. 若只求逼近, 能否从普通多项式出发, 直接修正不合要求的端点数据?
+
+	取 $j=2$ 或 $3$. 由\hyperref[eq:krein-domain]{算子域}、\hyperref[lem:shift-down]{等距下降}及 $\Ksp{1}=\Sob{1}(I)$, 有
+	\[
+		\Ksp{j}=\{f\in\Sob{j}(I):\mathcal Bf=0\},\qquad
+		\mathcal Bf=\binom{f'(1)-\Delta f/2}{f'(-1)-\Delta f/2}.
+	\]
+	确实, 对 $f\in D(A_c)$, $A_cf=-f''+cf$ 属于 $\Sob{1}$ 当且仅当 $f\in\Sob{3}$. 两个阶数都有
+	$\Knorm{f}{j}=\Knorm{A_cf}{j-2}\le C_c\Sobnorm{f}{j}$, 其中第三阶的估计用到了\hyperref[eq:ch14-form]{第一层的内积公式}.
+
+	由\hyperref[thm:sobolev-traces]{迹估计}, $\mathcal B$ 在 $\Sob{j}$ 上连续. 恰好用原族中缺少的两个次数就能修正任意残差:
+	\[
+		\mathcal Bx^2=\binom{2}{-2},\qquad
+		\mathcal Bx^3=\binom{2}{2},\qquad
+		R\binom{u}{v}=\frac{u-v}{4}x^2+\frac{u+v}{4}x^3.
+	\]
+	于是 $\mathcal BR=I$. 给定 $f\in\Ksp{j}$, 在 $L^2$ 中用多项式逼近 $f^{(j)}$, 再从 $-1$ 起积分 $j$ 次, 逐次匹配 $f^{(j-1)},\ldots,f$ 在左端的值. 因为积分算子在 $L^2(I)$ 上有界, 所得多项式 $q_n$ 在 $\Sob{j}$ 中趋于 $f$.
+
+	令 $r_n=q_n-R\mathcal Bq_n$. 由于 $\mathcal Bf=0$, 有
+	\[
+		\mathcal Br_n=0,\qquad
+		\Knorm{r_n-f}{j}\le C_c\Sobnorm{(I-R\mathcal B)(q_n-f)}{j}\longrightarrow0 .
+	\]
+	由 \eqref{eq:ch14-algebra}, $r_n$ 正是原稀疏族的有限组合. 修正用的 $x^2,x^3$ 单独都不在第二层中, 所以先在普通 Sobolev 空间内做减法, 再在左定空间中量误差.
+
+	这个证明利用了原族张成全部边界相容多项式, 还给出了一种构造. 若只保留指定子族, 修正后的多项式未必还在它的线性包中. 此时可以转而寻找正交障碍. 矩递推将这个问题化为: 哪些自由矩数据能由空间中的向量实现? \hyperref[lem:trace-right-inverse]{第 15 章}把修正推广到四个迹, \hyperref[thm:finite-recombination]{第 16 章}则比较一般的有限约束与矩条件.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<25\baselineskip\newpage\fi
 \section{习题}
 	\noindent 本节习题解答见附录~\ref{app:answers-ch14}.
 	\begin{enumerate}[label=\slquestionnumber{14.\arabic*},ref=14.\arabic*]
@@ -281,6 +310,6 @@
 \chaptersummary{
 	同一递推在第二与第三左定空间都能排除非零的正交向量. 区别在于, 下降两阶后, 单项式的 $L^2$ 范数趋于零, 而第一左定范数至多按 $\sqrt{k+1}$ 增长. 两者都赶不上非零初值导致的阶乘增长.
 
-	这一方法证明了稠密性. 要在第二左定空间中为每个 $f$ 写出稳定的展开, \hyperref[thm:integrated-basis]{第 18 章}将改用端点数据和 $f''$ 的正交展开, 保留原族每一步的逼近空间, 但更换生成这些空间的多项式.
+	\hyperref[sec:direct-density]{迹修正}先造出逼近序列, 矩递推则排除非零正交障碍. 要在第二左定空间中为每个 $f$ 写出稳定的展开, \hyperref[thm:integrated-basis]{第 18 章}将改用端点数据和 $f''$ 的正交展开, 保留原族每一步的逼近空间, 但更换生成这些空间的多项式.
 }
 \chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba} 第 6 节式 (25) 给出第二左定空间, 并在该节末尾提出指定多项式族的稠密性问题. 可对照该文第 4 节定理 3 中第一左定空间的正交系.}

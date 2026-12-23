@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+	% The two disks are drawn at the same size in their respective coordinates.
+	\foreach \offset in {0,8.2}{
+		\begin{scope}[shift={(\offset,0)}]
+			\fill[slDef!4] (0,0) circle[radius=1.93cm];
+			\draw[slDef!78,line width=.85pt] (0,0) circle[radius=1.93cm];
+			\draw[slRem!65,->] (-2.56,0)--(2.56,0);
+			\draw[slRem!70,dashed] (0,-.15)--(0,1.93);
+			\draw[slDef,thick] (-1.93,0)--(.93,0);
+			\draw[slThm,thick] (.93,0)--(1.93,0);
+			\foreach \z in {-1.80,-1.41,-1.02,-.63,-.24,.15,.54,.93}
+				\fill[slDef] (\z,0) circle[radius=1.7pt];
+			\draw[slRem] (0,.085)--(0,-.085);
+			\fill[slThm] (1.48,0) circle[radius=2.1pt];
+			\draw[slThm,thin] (1.48,-.08)--(1.48,-.48);
+			\draw[slDef,thin] (.93,.08)--(.93,.39);
+			\draw[slRem!80,->] (0,0)--(-1.365,1.365);
+		\end{scope}
+	}
+	\node at (0,2.28) {原变量 $\zeta$};
+	\node at (8.2,2.28) {圆盘坐标 $z$};
+	\node[slRem,above right] at (-.85,.85) {$R$};
+	\node[slRem,above right] at (7.35,.85) {$1$};
+	\node[below left] at (-1.78,-.04) {$-R(1+a)$};
+	\node[below] at (0,-.065) {$-aR$};
+	\node[above right] at (1.90,.01) {$R(1-a)$};
+	\node[slDef,above] at (.93,.38) {$0$};
+	\node[slThm,below] at (1.48,-.47) {$x_*$};
+	\node[below left] at (6.27,-.04) {$-1$};
+	\node[below] at (8.2,-.065) {$0$};
+	\node[above right] at (10.13,.01) {$1$};
+	\node[slDef,above] at (9.13,.38) {$a$};
+	\node[slThm,below] at (9.68,-.47) {$v$};
+	\node[slDef] at (-.63,-.78) {$x_i$};
+	\draw[slDef,->] (-.63,-.56)--(-.63,-.09);
+	\node[slDef] at (7.57,-.78) {$t_i$};
+	\draw[slDef,->] (7.57,-.56)--(7.57,-.09);
+	\draw[slProp,->,thick] (3.16,.04)--(5.04,.04);
+	\node[slProp,above] at (4.1,.66) {$z=a+\zeta/R$};
+	\node[slRem,below] at (4.1,-.38) {$x_*=R(v-a)$};
+\end{tikzpicture}
