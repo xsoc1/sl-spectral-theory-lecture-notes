@@ -375,22 +375,22 @@
 	试探多项式只要属于 $\Ksp{s}$ 即可, 所以要求 $s<7/2$, 不必要求 $s+\delta<7/2$. 要得到用 $M$ 表示的误差界, 还得让 $N$ 随 $M$ 增长.
 
 \subsection{四迹修正怎样影响误差}
-	为什么这时要回到四阶? 每个本征函数都属于 $\Ksp{4}$, 而四阶误差控制这里所需的全部低阶误差. 沿用\hyperref[thm:krein-core-four]{第 15 章的构造}, 令 $T f=(\mathcal Bf,\mathcal B(f''))$ 为四迹映射, $R:\mathbb C^4\to\mathbb C[x]$ 是\hyperref[lem:trace-right-inverse]{那里构造的右逆}, $TR=I$.
+	为什么这时要回到四阶? 每个本征函数都属于 $\Ksp{4}$, 而四阶误差控制这里所需的全部低阶误差. 沿用\hyperref[thm:krein-core-four]{第 15 章的构造}, 令 $T f=(\mathcal Bf,\mathcal B(f''))$ 为四迹映射, $R_2:\mathbb C^4\to\mathbb C[x]$ 是\hyperref[lem:trace-right-inverse]{那里构造的右逆}, $TR_2=I$.
 	给定 $f\in\ker T\subset \Sob{4}$, 先选多项式 $h$ 逼近 $f^{(4)}$, 再令
 	\[
 		r(x)=\sum_{j=0}^3\frac{f^{(j)}(-1)}{j!}(x+1)^j+
-		\int_{-1}^x\frac{(x-t)^3}{6}h(t)\,dt,\qquad q=r-RTr.
+		\int_{-1}^x\frac{(x-t)^3}{6}h(t)\,dt,\qquad q=r-R_2 Tr.
 	\]
 	四次积分的有界核给出 $\Sobnorm{r-f}{4}\le C\Ltwonorm{h-f^{(4)}}$.
-	由 $Tf=0$ 得 $q-f=(I-RT)(r-f)$. 又 $Tq=Tf=0$, 故
+	由 $Tf=0$ 得 $q-f=(I-R_2 T)(r-f)$. 又 $Tq=Tf=0$, 故
 	\begin{equation}\label{eq:ch17-corrected-error}
 		\begin{split}
 		\Knorm{q-f}{4}&=\Ltwonorm{A_c^2(q-f)}\\
-		&\le C_c(1+\|R\|\|T\|)\Sobnorm{r-f}{4}
+		&\le C_c(1+\|R_2\|\|T\|)\Sobnorm{r-f}{4}
 		\le C'_c\Ltwonorm{h-f^{(4)}}.
 		\end{split}
 	\end{equation}
-	上式先用 $q-f\in D(A_c^2)$ 展开 $A_c^2(q-f)$, 再利用 $R$ 和 $T$ 在普通 $\Sob{4}$ 范数与欧氏范数下的有界性. 因此常数与多项式次数无关.
+	上式先用 $q-f\in D(A_c^2)$ 展开 $A_c^2(q-f)$, 再利用 $R_2$ 和 $T$ 在普通 $\Sob{4}$ 范数与欧氏范数下的有界性. 因此常数与多项式次数无关.
 	这样, $f^{(4)}$ 的普通 $L^2$ 逼近误差就控制了四阶误差. 如何把次数也计入估计, 见习题~\ref{ex:corrected-approximation-rate}.
 
 \subsection{原稀疏族的精确逼近阶}\label{sec:polynomial-rate}

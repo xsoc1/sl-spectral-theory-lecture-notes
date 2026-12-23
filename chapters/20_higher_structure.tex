@@ -97,7 +97,7 @@
 \end{proof}
 	例如 $m=2$ 时首个非仿射次数是 $6$. 因此 $q_6-\Pi q_6$ 恰是 $S^2L_2$ 的非零倍数. 第二阶的 $SL_n$ 与\hyperref[thm:integrated-basis]{第 18 章的 $u_n$}相差仿射函数; 新选择使积分可以反复使用.
 
-\subsection{任意多层边界残差的修正}
+\subsection{任意多层边界残差的修正}\label{sec:traces-at-m}
 	已有一个普通多项式近似时, 怎样只改动它的低次项, 使它满足 $m$ 层边界条件? 固定整数 $m\ge1$, 记
 	\[
 		T_m f=(\mathcal Bf,\mathcal B(f''),\ldots,\mathcal B(f^{(2m-2)})).
@@ -106,7 +106,7 @@
 	\[
 		B_m=\operatorname{span}\{x^2,\ldots,x^{2m+1}\}.
 	\]
-	若 $b\in B_m$ 且 $T_mb=0$, 则 $b\in\mathcal C_{2m}$. 由上一定理证明中的低次检验, $b$ 只能是仿射函数. 但 $B_m$ 不含非零仿射函数, 故 $b=0$. 又 $\dim B_m=2m$, 因此 $T_m$ 限制到 $B_m$ 后有有界逆 $R_m$.
+	若 $b\in B_m$ 且 $T_mb=0$, 则 $b\in\mathcal C_{2m}$. 由上一定理证明中的低次检验, $b$ 只能是仿射函数. 但 $B_m$ 不含非零仿射函数, 故 $b=0$. 又 $\dim B_m=2m$, 因此 $T_m$ 限制到 $B_m$ 后有有界逆 $R_m$. 当 $m=1,2$ 时, 这正是\hyperref[sec:direct-density]{两迹右逆} $R_1$ 与\hyperref[lem:trace-right-inverse]{四迹右逆} $R_2$.
 
 	给定 $f\in D(A_c^m)$ 及普通多项式 $b$, 令 $q=b-R_mT_mb$. 因为 $T_mq=0$, 所以 $q\in\mathcal C_{2m}$. 又 $T_m f=0$, 故 $q-f=(I-R_mT_m)(b-f)$. 于是
 	\[
@@ -206,7 +206,7 @@
 	到此只知道这个组合连续. 上一小节的频率检验针对的是有限谱和, 而非多项式. 要使用它, 还须把同一个等式传到每个本征函数上.
 
 	\slproofstep[subsubsection]{tail-mode-transfer}{(ii) 把多项式上的等式推广到本征函数.}
-	给定一个模态 $e_n$, 令 $b_D$ 为它在原点的 $D$ 次 Taylor 多项式. 每个本征函数都是仿射函数, 或者是正弦或余弦函数的常数倍. 它们的 Taylor 级数连同任意固定阶导数都在 $[-1,1]$ 上一致收敛. 取第 15 章的\hyperref[lem:trace-right-inverse]{四迹右逆}, 置 $q_D=b_D-RTb_D$. 因 $Te_n=0$, 修正项是固定次数的多项式且各系数趋于零. 所以 $q_D^{(j)}\to e_n^{(j)}$ 一致成立, 其中 $0\le j\le\max(4,L-1)$. 同时 $q_D-e_n\in D(A_c^2)$, 四阶微分表达式给出 $\Knorm{q_D-e_n}{4}\to0$, 从而也在 $\Ksp{s}$ 中收敛.
+	给定一个模态 $e_n$, 令 $b_D$ 为它在原点的 $D$ 次 Taylor 多项式. 每个本征函数都是仿射函数, 或者是正弦或余弦函数的常数倍. 它们的 Taylor 级数连同任意固定阶导数都在 $[-1,1]$ 上一致收敛. 取第 15 章的\hyperref[lem:trace-right-inverse]{四迹右逆}, 置 $q_D=b_D-R_2 Tb_D$. 因 $Te_n=0$, 修正项是固定次数的多项式且各系数趋于零. 所以 $q_D^{(j)}\to e_n^{(j)}$ 一致成立, 其中 $0\le j\le\max(4,L-1)$. 同时 $q_D-e_n\in D(A_c^2)$, 四阶微分表达式给出 $\Knorm{q_D-e_n}{4}\to0$, 从而也在 $\Ksp{s}$ 中收敛.
 
 	对 $q_D$ 的等式取极限, 便有 $\Lambda(e_n)=\sum_{j<L}a_je_n^{(j)}(0)$. 这里用了两种收敛性: 左边靠左定范数收敛, 右边靠各阶导数一致收敛. 此时还不知道右边各项在左定范数下是否连续.
 
@@ -573,7 +573,7 @@
 	其余有限多个 $N$ 由宽度下界一并处理. 当 $\delta>5/4$ 时, 这个下界与同维宽度之比趋于无穷.
 \end{proof}
 
-\subsection{隔项保留时整个单位球的精确误差阶}\label{sec:alternate-ball}
+\subsection{* 隔项保留时整个单位球的精确误差阶}\label{sec:alternate-ball}
 	一个固定缺项能否代表整个球上最难逼近的函数? 取 $\delta=1$. 在 $\Ksp{2}$ 中, 逼近 $p_6$ 的误差为 $N^{-5/4}$ 阶, 而维数为 $2N+2$ 的\hyperref[thm:spectral-width]{最优子空间}逼近三阶单位球的误差为 $N^{-1}$ 阶. 下面将证明, 用 $U_N$ 逼近这个球, 误差却只有 $N^{-1/2}$ 阶. 困难来自随 $N$ 一起增加的一批频率.
 
 	\hyperref[eq:strip-image]{单项式变换}把 $U_N$ 的偶部和奇部分别送到
@@ -736,7 +736,7 @@
 
 	\hyperref[cor:retained-ball]{固定缺项的下界}在 $\delta>5/2$ 时给出了正确的阶. 在临界点, 合并前约 $\sqrt N$ 个余弦模态的贡献, 平方和中的调和级数就给出了额外的 $\sqrt{\log N}$ 因子. 整个证明只在第二左定空间里量距离, 所以即使 $2+\delta\ge7/2$, 也不要求 $U_N$ 包含在高阶空间中.
 
-\section{保留每个初段的稳定换基需要多少项}\label{sec:stable-support}
+\section{* 保留每个初段的稳定换基需要多少项}\label{sec:stable-support}
 	\hyperref[thm:no-bounded-support]{第 18 章}证明, 在第二左定空间中构成 Riesz 基时, 每个新向量所用的原成员数不可能有统一上界. 若进一步要求换基前后的每个初段张成同一空间 $E_M$, 第 $M$ 个向量至少要用多少项?
 
 	先看\hyperref[thm:integrated-basis]{积分 Legendre 基}. 当 $M\ge3$ 时, $u_{M-1}$ 的次数为 $M+1$, 由\hyperref[prop:integrated-band]{三项展开}知它和 $x^{M+1}$ 同奇偶. 因此写回原稀疏族时, 最多用到 $M/2+O(1)$ 项. 下面先证明, 在同奇偶的原成员中至多能省去 $O(\sqrt M)$ 项, 再构造一组基, 让这个节省量在无穷多个初段上达到平方根阶.
@@ -837,37 +837,37 @@
 	对 $k\ge d/2$, 每个因子至少为 $3$. 因此这一段只有 $O(\log d)$ 个缺项.
 
 	\slproofstep[subsubsection]{support-count}{(iii) 保留整个区间, 消去已有的低次项.}
-	令 $H=\{k\in B:k\ge d/2\}$, $L=B\setminus H$. 对每个 $j\in A\cap L$ 依次施行 $B_j$, 得
+	令 $B_+=\{k\in B:k\ge d/2\}$, $B_-=B\setminus B_+$. 对每个 $j\in A\cap B_-$ 依次施行 $B_j$, 得
 	\[
-		F=\left(\prod_{j\in A\cap L}B_j\right)h,\qquad
-		[x^d]F=([x^d]h)\prod_{j\in A\cap L}\frac{d-j}{d+j+1}.
+		F=\left(\prod_{j\in A\cap B_-}B_j\right)h,\qquad
+		[x^d]F=([x^d]h)\prod_{j\in A\cap B_-}\frac{d-j}{d+j+1}.
 	\]
-	空积表示恒等映射. 由 \eqref{eq:eliminate-power}, $\|F\|_w\le C_2$, 且 $F$ 的次数只来自 $H\cup\{d\}$. 现在乘开 $(1-x^2)^2F$. 除首项 $x^{d+4}$ 的倍数外, 其余次数都在 $H\cup\{d,d+2\}$ 中, 故
+	空积表示恒等映射. 由 \eqref{eq:eliminate-power}, $\|F\|_w\le C_2$, 且 $F$ 的次数只来自 $B_+\cup\{d\}$. 现在乘开 $(1-x^2)^2F$. 除首项 $x^{d+4}$ 的倍数外, 其余次数都在 $B_+\cup\{d,d+2\}$ 中, 故
 	\[
-		C_2\ge\|F\|_w\ge |[x^d]F|\,\Delta_{d+4}(H\cup\{d,d+2\}).
+		C_2\ge\|F\|_w\ge |[x^d]F|\,\Delta_{d+4}(B_+\cup\{d,d+2\}).
 	\]
 
-	为什么多出的四次不会造成随 $d$ 增大的损失? 记 $m=|H|=\lfloor d/4\rfloor$. 将 $H=\{d-2,d-4,\ldots,d-2m\}$ 代入距离公式. 在原来 $m$ 个因子中, 分子之比的乘积为 $\prod_{i=1}^m(i+2)/i=(m+1)(m+2)/2$. 分母之比只剩两端各两项. 算上新添的两项, 得
+	为什么多出的四次不会造成随 $d$ 增大的损失? 因 $d-2i\ge d/2$ 等价于 $i\le d/4$, 有 $B_+=\{d-2i:1\le i\le m\}$, 其中 $m=\lfloor d/4\rfloor$. 将这些次数代入距离公式. 在原来 $m$ 个因子中, 分子之比的乘积为 $\prod_{i=1}^m(i+2)/i=(m+1)(m+2)/2$. 分母之比只剩两端各两项. 算上新添的两项, 得
 	\begin{equation}\label{eq:weighted-distance-ratio}
-		\frac{\Delta_{d+4}(H\cup\{d,d+2\})}{\Delta_d(H)}
+		\frac{\Delta_{d+4}(B_+\cup\{d,d+2\})}{\Delta_d(B_+)}
 		=\sqrt{\frac{2d+1}{2d+9}}\,
 		\frac{4(m+1)(m+2)}{(2d+5)(2d+7)}
 		\frac{(2d-2m+1)(2d-2m+3)}{(2d+1)(2d+3)}.
 	\end{equation}
 	因 $m/d\to1/4$, 右端趋于 $9/256>0$. 再用 $\eta_d\Delta_d(B)=1/\sqrt2$, 得
 	\[
-		C_2\ge C_5\frac{\Delta_d(H)}{\Delta_d(B)}
-		\prod_{j\in A\cap L}\frac{d-j}{d+j+1}
-		=C_5\prod_{k\in L\setminus A}\frac{d+k+1}{d-k}.
+		C_2\ge C_5\frac{\Delta_d(B_+)}{\Delta_d(B)}
+		\prod_{j\in A\cap B_-}\frac{d-j}{d+j+1}
+		=C_5\prod_{k\in B_-\setminus A}\frac{d+k+1}{d-k}.
 	\]
 	已有低次项的因子恰好约去. 这次控制乘积的上界与 $d$ 无关.
 
 	\slproofstep[subsubsection]{support-missing}{(iv) 从乘积回到项数.}
-	设 $l=|L\setminus A|$. 由 $-\log(1-t)\ge t$ $(0\le t<1)$,
+	设 $l=|B_-\setminus A|$. 由 $-\log(1-t)\ge t$ $(0\le t<1)$,
 	\[
 		\log(C_2/C_5)
-		\ge\sum_{k\in L\setminus A}\log\frac{d+k+1}{d-k}
-		\ge\sum_{k\in L\setminus A}\frac{2k+1}{2d+1}
+		\ge\sum_{k\in B_-\setminus A}\log\frac{d+k+1}{d-k}
+		\ge\sum_{k\in B_-\setminus A}\frac{2k+1}{2d+1}
 		\ge\frac{l^2}{2d+1}.
 	\]
 	最后一步中, 把缺少的次数从小到大排列, 第 $i$ 个至少为 $i-1$, 故分子之和至少为 $\sum_{i=1}^l(2i-1)=l^2$. 合并两段, $|B\setminus A|=O(\sqrt d)$. 根据 \eqref{eq:strip-image}, $h$ 的每个非零单项式都来自 $v_M$ 中一个不同的原成员. 故
@@ -973,7 +973,7 @@
 	再取 $w_N=x^2(1-x^2)^N$, $b_N=p_4+2w_N$ ($N\ge2$). 证明 $b_N\in D_-$, 且 $\Knorm{b_N-p_4}{2}\asymp N^{-1/4}$. 与同一次数限制下的最佳误差比较.
 	\slquestion{moving-block} \textbf{[主线]} 取整数 $N\ge1$, $\ell\ge0$. 用 $1,x$ 及 $p_{4k},p_{4k+1}$ $(\ell<k\le\ell+N)$ 逼近 $p_6$. 在第二左定空间中估计最佳误差, 比较 $\ell=0,\lfloor\sqrt N\rfloor,N$ 三种情形. 为什么保留的项数相同, 误差却不一定同时趋于零?
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
-	\slquestion{critical-single-mode} \textbf{[主线]} 在 \eqref{eq:alternate-rate} 中取 $\delta=5/2$. 对非仿射频率 $\omega$, 令 $\psi_\omega=\lambda_\omega^{-5/4}\phi_\omega$. 证明
+	\slquestion{critical-single-mode} \textbf{[拓展]} 在 \eqref{eq:alternate-rate} 中取 $\delta=5/2$. 对非仿射频率 $\omega$, 令 $\psi_\omega=\lambda_\omega^{-5/4}\phi_\omega$. 证明
 	\[
 		\sup_\omega\operatorname{dist}_{2,c}(\psi_\omega,U_N)\asymp_c N^{-5/4}.
 	\]

@@ -6,7 +6,7 @@ BVE research / Sturm–Liouville theory
 
 [最新版 PDF](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/latest/download/SL_Spectral_Theory_Lecture_Notes.pdf) · [历史版本](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases) · [在线阅读](https://xsoc1.github.io/math-notes/#course/SL谱理论/1)
 
-讲义面向已学习泛函分析的读者，包含 20 章、2 篇选读专题。第一版（2026-12-23）共 270 页，含 127 道习题及解答。点击题号即可在题目与解答之间往返。
+讲义面向已学习泛函分析的读者，包含 20 章、2 篇选读专题。第一版校订本 v1.0.1（2026-12-23）共 270 页，含 127 道习题及解答。点击题号即可在题目与解答之间往返。
 
 ## 内容
 
@@ -22,7 +22,9 @@ BVE research / Sturm–Liouville theory
 
 ## 从一道题读到三个定量结果
 
-第 9 章用[右端相位](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/特征值渐近与Weyl公式?at=%5Eseparated-oscillation)把振荡定理推到一般实分离条件。第 14 章把矩递推与[两个端点残差的直接修正](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/第二第三左定空间中的完备性?at=%5Edirect-density)并列，说明同一条稠密性结论如何分别由正交障碍与显式构造得到。
+第 9 章在 §9.8.1–9.8.2 用单端交错与[右端相位](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/特征值渐近与Weyl公式?at=%5Eseparated-oscillation)把振荡定理推到一般实分离条件。§9.8.3 的移动端点问题可选读。第 14 章把矩递推与[两个端点残差的直接修正](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/第二第三左定空间中的完备性?at=%5Edirect-density)并列，说明同一条稠密性结论如何分别由正交障碍与显式构造得到。
+
+初读第 20 章可先读到 §20.6.4。§20.6.5 与 §20.7 分别讨论下表后两个问题，可按兴趣选读。
 
 | 问题 | 结论和阅读入口 |
 | --- | --- |
