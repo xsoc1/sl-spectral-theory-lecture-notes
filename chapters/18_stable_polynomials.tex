@@ -471,7 +471,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	\[
 		0<\lambda_{\min}(G_M)\le d_{M,4}^2\le C_c/M.
 	\]
-	求删项距离时, $p_4$ 的系数固定为 $1$; 求最小特征值时, 只要求整个系数向量的欧氏范数为 $1$. 因此上式只给出上界. 从这里可直接进入\hyperref[sec:width-game]{下一章}, 比较不同的试探空间. 若想定量解释\hyperref[sec:gram-comparison]{原族的条件数}为什么增长得这么快, 可再问: 改用另一个固定次数 $n$ 的坐标, 能把上界中的 $M^{-1}$ 换成哪一次幂?
+	求删项距离时, $p_4$ 的系数固定为 $1$; 求最小特征值时, 只要求整个系数向量的欧氏范数为 $1$. 因此上式只给出上界. 初读可先做\hyperref[ex:gram-coordinate-entry]{习题~\ref*{ex:gram-coordinate-entry}}, 然后进入\hyperref[sec:width-game]{第 19 章}, 比较不同的试探空间. 若想定量解释\hyperref[sec:gram-comparison]{原族的条件数}为什么增长得这么快, 可再问: 改用另一个固定次数 $n$ 的坐标, 能把上界中的 $M^{-1}$ 换成哪一次幂?
 
 \subsection{* 固定缺项的首项常数}\label{sec:fixed-deletion}
 	对整数 $n\ge4$, 取 $M\ge n-1$, 使 $p_n$ 已列入前 $M$ 项. 记 $\mathcal D_M=\{0,1\}\cup\{4,\ldots,M+1\}$, 令
@@ -708,7 +708,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 \begin{enumerate}[label=\slquestionnumber{18.\arabic*},ref=18.\arabic*]
 	\slquestion{integrated-sixth} \textbf{[基础]} 从 Rodrigues 公式求 $u_4$, 将它写成 $1,p_4,p_6$ 的线性组合, 并用 $u_4''(0)$ 核对 $p_4$ 的系数.
 	\slquestion{integrated-deletion} \textbf{[主线]} 固定 $j\ge0$. 在 $\Ksp{2}$ 中删去 $u_j$, 证明 $u_j$ 到其余全部成员的闭线性包的距离在 $[\sqrt\alpha,\sqrt\beta]$ 内. 当 $j\ge2$ 时, 写出这个闭线性包的一个方程.
-	\slquestion{gram-coordinate-entry} \textbf{[主线]} 原族按本章顺序排列, 矩阵 $G_M$ 从第 $1$ 行开始编号. 证明对 $M\ge3$ 有 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2$, 并求这个对角元的量级以及 $(G_M^{-1})_{33}/M$ 的极限.
+	\slquestion{gram-coordinate-entry} \textbf{[主线]} 原族按本章顺序排列, 矩阵 $G_M$ 从第 $1$ 行开始编号. 证明对 $M\ge3$ 有 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2$, 并求这个对角元的量级以及 $(G_M^{-1})_{33}/M$ 的极限. 提示: 取\hyperref[thm:coordinate-growth]{表示向量} $k_M$, 用\hyperref[eq:integrated-three-terms]{三项展开}估计 $\Ltwonorm{J_2k_M}$.
 	\slquestion{fifth-coordinate-growth} \textbf{[拓展]} 对 $M\ge4$, 记 $\ell_{M,5}$ 为 $E_M$ 中提取 $p_5$ 系数的泛函. 证明 $\|\ell_{M,5}\|\asymp M^{3/2}$, 并由此改进原族 $\lambda_{\min}(G_M)$ 的上界. 提示: 先计算 $L_{2k+1}'(0)$. 再利用\hyperref[cor:fixed-deletion-limit]{固定缺项的距离极限}, 证明对每个 $a>0$, 都有 $M^a\lambda_{\min}(G_M)\to0$.
 \end{enumerate}
 

@@ -549,7 +549,7 @@
 \subsection{有限个光滑段}
 
 \begin{proposition}{有限分段的 Weyl 公式}{piecewise-weyl}
-	把 $[a,b]$ 分成有限段. 在每个开段上, $p,r$ 可延拓为相应闭段上的 $C^2$ 函数且各有正下界, $q$ 可连续延拓到两端. 同一分点处的左右极限可以不同. 要求 $y,py'$ 在各内接口连续, 外端取实分离条件. 则
+	把 $[a,b]$ 分成有限段, 各段系数均为实值. 在每个开段上, $p,r$ 可延拓为相应闭段上的 $C^2$ 函数且各有正下界, $q$ 可连续延拓到两端. 同一分点处的左右极限可以不同. 要求 $y,py'$ 在各内接口连续, 外端取实分离条件. 则
 	\[
 		N(\lambda)=\frac{\sqrt\lambda}{\pi}\int_a^b\sqrt{r/p}\,dx+O(1)
 		\qquad(\lambda\to+\infty).
@@ -643,6 +643,15 @@
 		G_0^D(x,y)=x(1-y)-\frac{(x/2)((1-y)/2)}{1/4}=0.
 	\]
 	所以一侧的载荷在另一侧不产生位移. 原谱是 $(n\pi)^2$, 固定中点后的两段各有谱 $(2n\pi)^2$. 阈值为 $\pi^2$ 时, 计数从 $1$ 降到 $0$; 阈值为 $4\pi^2$ 时, 两个计数都是 $2$. 预解算子之差的秩为 $1$, 计数差却不必处处为 $1$. 原来的偶数号模态恰在中点为零, 所以两列谱有公共值.
+
+	现在撤去内支点, 改在固定内点 $t$ 测量位移. 在只用读数 $u(t)$ 的方法中, 把刚才减去的那一项 $u(t)G_\zeta(\cdot,t)/G_\zeta(t,t)$ 作为整根弦的近似位移, 能否使能量单位球上的 $L^2_r$ 最坏误差最小? 图~\ref{fig:nodal-string} 显示了中点测量所丢失的信息. 若可以测量 $M$ 个点的位移, 又该怎样选点? 见\hyperref[sec:nodal-recovery]{振型的零点与最佳测点}.
+
+\begin{figure}[H]
+	\centering
+	\input{figures/nodal_string}
+	\caption{两端固定的均匀弦, 只在中点测量 (振幅取 $1$). 左图: 通过三个已知点的折线是 $4G_0(\cdot,1/2)$. 右图: 第二振型取相反的符号, 两次读数都为零.}
+	\label{fig:nodal-string}
+\end{figure}
 
 \subsection{一般系数与奇异端点的阅读边界}
 
@@ -796,6 +805,7 @@
 	Weyl 公式告诉我们 $\lambda_n$ 随 $n$ 怎样增长. \hyperref[eq:form-parseval]{型展开}又把能量写成带谱权的平方和. 从\hyperref[eq:energy-domain-id]{能量域的刻画}出发, 可以问: 若要连同导数一起逼近, Fourier 系数需要怎样衰减, \hyperref[sec:fourier-boundary-errors]{端点条件对 Fourier 截断}又有什么影响?
 \end{remark}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
 \section{习题}
 \noindent 本节习题解答见附录~\ref{app:answers-ch9}.
 
@@ -830,14 +840,15 @@
 
 	\ref{ex:piecewise-density-weyl} 在密度为 $r_j$ 的段内取 $(y'/\sqrt{\lambda r_j},y)$ 的辐角, 则 $\varphi'=\sqrt{\lambda r_j}$, 在跳点处比较两侧的象限, 选取使 $|\Delta\varphi|<\pi/2$ 的相位分支. 对各段求和, 再与未缩放的连续相位比较.
 	\ref{ex:dn-count-bound} 先固定左端值, 再固定右端值. 每一步只损失一个维数.
-	\ref{ex:moving-constant-potential} 先写出 $\delta_1(t)$, 再用\hyperref[thm:moving-dirichlet-zero-speed]{零点与端点的反函数关系}.
+	\ref{ex:moving-constant-potential} 直接解常系数方程, 将首个正零点写成 $\lambda$ 的函数. 可与\hyperref[thm:moving-dirichlet-zero-speed]{移动端点公式}对照.
 \end{slhints}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 \chaptersummary{对满足假设 (A) 的分离问题, Liouville 变换保留带权范数, 把问题化到长度为 $\LiouLen=\int_a^b\sqrt{r/p}\,dx$ 的区间上. 右端相位每达到一个新的水平 $\beta'+k\pi$ 就计入一个特征值, 因而 $N(\lambda)=\LiouLen\sqrt\lambda/\pi+O(1)$, $\lambda_n=(n\pi/\LiouLen)^2+O(n)$. 由渐近式, 正谱上的相邻比值趋于 $1$; 由单重性, 每个比值都严格大于 $1$, 故下确界为 $1$ 而不取到. 在\hyperref[ans:spectral-ratio]{常系数周期问题}中, 正的重特征值使相邻比值取到 $1$.
 
 	先把断开的 $m$ 段按函数值接合, 再把各接口值固定为零, 每步增加 $m-1$ 个约束. 预解算子之差的秩为 $m-1$, 计数差至多为 $m-1$. 固定段数不改变 Weyl 主项. 奇异端点的例子见\hyperref[sec:bessel-legendre-endpoints]{专题一}. 把一端的 Robin 条件改为 Dirichlet 条件, 两列谱严格交错. 由单端交错确定相位编号后, \hyperref[cor:separated-oscillation]{任意实分离条件下的第 $n$ 个本征函数}都有 $n-1$ 个内部零点, 包括特征值非正的情形.
 
-	在假设 (A) 下, \hyperref[eq:weyl-count]{Weyl 计数公式}给出 $\sqrt{\lambda_n}=n\pi/\LiouLen+O(1)$. 在 $L^2_r$ 中逼近移位能量单位球, 把最坏误差对所有 $N$ 维子空间取下确界, 就得到 $N$ 维宽度. 哪个空间能达到它? 见\hyperref[sec:regular-width]{正则分离问题的宽度与变分}. 对两端固定的弦, 若保持总质量不变而重新分配密度, 一维宽度能否增大, 而宽度在 $N\to\infty$ 时的首项常数反倒减小? 见\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}.}
+	用 $M$ 个方向逼近整根弦的位移, 先取哪些振型? 只许测量 $M$ 个内点, 又该选哪些位置? 学过本章即可从\hyperref[defn:kolmogorov-width]{宽度的定义}转到\hyperref[sec:nodal-recovery]{第 19.2.4 节}, 用零点计数和 Green 核解答. 若重新分配密度, \hyperref[ex:width-string]{习题~\ref*{ex:width-string}}将比较单个振型的变分与等效弦长的变化.}
 \chapterref{%
 \begin{itemize}
 	\item A. Zettl, \emph{Sturm--Liouville Theory}, AMS, 2005, Ch.~4 \S4.3: 可积系数 $1/p,q,r\in L^1$ 下的正则问题. 用本章的长度记号, $p,r>0$ 几乎处处时的渐近式为 $\lambda_n/n^2\to(\pi/\LiouLen)^2$.

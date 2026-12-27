@@ -27,7 +27,7 @@
 	\hline
 \end{tabular}
 \end{center}
-	两条路线在\hyperref[sec:regular-width]{第 19.2.2 节}会合. 总质量不变, 把质量移向第二振型的波腹, 只许选一个方向时, 最优的最坏误差可能增大, 允许选许多方向时却可能减小. \hyperref[ex:width-string]{习题~\ref*{ex:width-string}}用第 8 章的变分公式和第 9 章的 Liouville 长度解释这个差别.
+两条路线在第 19 章会合. 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 如果只能测量有限个点的位移, 测在哪里最好? 路线 A 读完第 9 章就能读\hyperref[sec:nodal-recovery]{第 19.2.4 节}: 只准测 $M$ 个点, 就取第 $M+1$ 个振型的内部零点.
 
 \clearpage
 \slsectionstar{沿一个问题回读}
@@ -40,13 +40,15 @@
 \begin{enumerate}
 	\item \textbf{条件在哪里有意义?} \hyperref[sec:annihilator-test]{第 4 章}用正交补识别连续的限制. \hyperref[sec:boundary-dictionary]{第 5 章}把端点条件写进自伴域, 第 6 章从\hyperref[prop:form-resolvent]{型域嵌入}和\hyperref[thm:green-inverse]{Green 核}得到同一个预解算子. 第 16 章再从\hyperref[fig:trace-kernels]{核的跳跃}算出点值与导数值的表示向量.
 	\item \textbf{换算子会改变什么?} 正弦模型用谱权度量正则性. 在\hyperref[sec:legendre-scale]{Legendre 模型}中, 刚度在两端消失, 能量允许更大的斜率. 在\hyperref[ch:krein-model]{Krein 模型}中, 刚度恒定, 却由两端的耦合条件决定哪些多项式属于算子域.
-	\item \textbf{该换坐标还是换空间?} 删去 $p_4$ 后仍能逼近它, 说明原坐标无法连续延拓. 比较\hyperref[sec:gram-comparison]{同一空间的两组坐标}, 再比较\hyperref[sec:legendre-width]{同维的两个空间}. 前者关系到展开的稳定性, 后者关系到最佳误差.
+	\item \textbf{该换坐标还是换空间?} 在第二左定空间中删去 $p_4$ 后仍能逼近它, 说明原坐标无法连续延拓. 比较\hyperref[sec:gram-comparison]{同一空间的两组坐标}, 再比较\hyperref[sec:legendre-width]{同维的两个空间}. 前者关系到展开的稳定性, 后者关系到最佳误差.
 \end{enumerate}
 \slsectionstar{习题与选读}
 	各章题号可往返于原题和\hyperref[app:answers]{附录 A}. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 两篇专题的题号分别以 S1、S2 开头.
 
 	若以弦为主要例子, 可略过\hyperref[sec:column-model]{压杆的力学推导}. 熟悉紧自伴谱定理可从\hyperref[thm:sl-spectral]{第 7.3 节}读起. 读完\hyperref[cor:separated-oscillation]{实分离条件的振荡定理}, 可选读\hyperref[sec:motion-of-zeros]{移动端点}和\hyperref[sec:bessel-legendre-endpoints]{专题一}. 第 11 章会独立建立所需的 Legendre 谱表示. 一般乘法模型与插值见\hyperref[sec:modern-entry]{专题二}.
 
-	初读第 14 章, 先掌握\hyperref[sec:direct-density]{两迹修正}与\hyperref[sec:lower-transfer]{向低阶传递}. 第 16 章读到\hyperref[sec:krein-evaluation]{两种范数下的距离}即可进入第 17 章. 想从矩反求正交障碍, 可将\hyperref[sec:moment-choice]{第 14.5--14.6 节}与\hyperref[sec:moment-entry]{第 16.8--16.12 节}连读.
+	初读第 14 章, 先掌握\hyperref[sec:direct-density]{两迹修正}与\hyperref[sec:lower-transfer]{向低阶传递}. 第 16 章读到\hyperref[sec:krein-evaluation]{两种范数下的距离}即可进入第 17 章. 想从矩反求正交障碍, 可将\hyperref[sec:moment-choice]{第 14.5--14.6 节}与\hyperref[sec:moment-entry]{第 16.8--16.12 节}连读, 看\hyperref[prop:formal-transport]{同样两条残差}怎样产生两套递推.
 
-	第 18 章先比较投影和截断, \hyperref[sec:fixed-deletion]{固定缺项的常数}与\hyperref[sec:bounded-support]{解析半径}可另读. 走路线 B 时, 在第 19.2.2 节前回看\hyperref[sec:ode-variation]{参数变分方程}、\hyperref[eq:fh-full]{第 8.1--8.4 节}与\hyperref[eq:weyl-count]{第 9.1--9.4 节}. \hyperref[sec:sharp-width-ratio]{第 20.3.1 节}解释首项常数. 读到\hyperref[sec:retained-ball]{固定缺项给出的下界}后, 可按兴趣选读\hyperref[sec:alternate-ball]{第 20.6.5 节}的整球误差或\hyperref[sec:stable-support]{第 20.7 节}的换基项数. 书末\hyperref[guide:quantitative]{三个定量问题}接续\hyperref[guide:sources]{所引文稿}的研究进展.
+第 18 章先比较投影和截断, \hyperref[sec:fixed-deletion]{固定缺项的常数}与\hyperref[sec:bounded-support]{解析半径}可另读. 走路线 B 时, 在第 19.2.2 节前回看\hyperref[sec:ode-variation]{参数变分方程}、\hyperref[eq:fh-full]{第 8.1--8.4 节}与\hyperref[eq:weyl-count]{第 9.1--9.4 节}; 在第 19.2.4 节前回看\hyperref[thm:dirichlet-oscillation]{振荡定理}与\hyperref[lem:green-evaluation]{点值表示}.
+
+课程可在\hyperref[cor:finite-codim-selection]{第 20.5 节}收束. 初读可略去\hyperref[sec:sharp-width-ratio]{首项常数}和\hyperref[sec:critical-deletion]{临界删项速度}, 后者用到\hyperref[rem:quadratic-interpolation]{专题二的插值公式}. 进一步研读从\hyperref[sec:retained-distance]{三种同维空间的比较}开始, 第 20.6--20.7 节分别讨论\hyperref[sec:alternate-ball]{隔项误差}和\hyperref[sec:stable-support]{换基项数}.

@@ -339,13 +339,16 @@
 	\]
 	取平方根即得. 对本模型, \hyperref[eq:krein-spectrum-table]{第 12 章两支根的区间}给出 $\lambda_j\asymp j^2$, 所以固定 $c,s,\delta$ 时这是高阶单位球上的 $O(N^{-\delta})$ 界.
 \end{proof}
-	改用按次数选取的多项式空间后, 还要估计前 $N$ 个本征函数各自的多项式逼近误差.
+	把谱和中的本征函数逐个换成多项式后, 各项的误差未必正交. 不过, 原来的谱坐标仍能控制这些误差的和.
 \begin{proposition}[unbreakable]{连接谱逼近与指定多项式空间}{two-errors}
-	固定 $0\le s<7/2$ 与 $\delta>0$, 令 $\phi_j=\lambda_j^{-s/2}e_j$, 它们在 $\Ksp{s}$ 中正交规范. 令 $Q_M$ 为到前述多项式空间 $E_M$ 的正交投影, 记
+	固定 $c>0$, $s\ge0$, $\delta>0$. 令 $\phi_j=\lambda_j^{-s/2}e_j$, 它们在 $\Ksp{s}$ 中正交规范. 对 $f\in\Ksp{s+\delta}$ 和正整数 $N$, 取任意 $q_1,\ldots,q_N\in\Ksp{s}$, 令 $v_N=\sum_{j=1}^N(f,\phi_j)_{s,c}q_j$. 则
 	\[
-		\eta_{M,j}=\Knorm{\phi_j-Q_M\phi_j}{s}.
+		\Knorm{S_Nf-v_N}{s}\le
+		\Knorm{f}{s}\left(\sum_{j=1}^N\Knorm{\phi_j-q_j}{s}^2\right)^{1/2}.
 	\]
-	对 $f\in\Ksp{s+\delta}$ 有
+	右端加上 \eqref{eq:ch17-spectral-rate} 的谱尾上界就控制了 $\Knorm{f-v_N}{s}$.
+
+	当 $0\le s<7/2$ 时, 令 $Q_M$ 为 $\Ksp{s}$ 到 $E_M$ 的正交投影, 记 $\eta_{M,j}=\Knorm{\phi_j-Q_M\phi_j}{s}$. 则
 	\begin{equation}\label{eq:ch17-two-errors}
 		\Knorm{f-Q_Mf}{s}\le
 		\lambda_{N+1}^{-\delta/2}\Knorm{f}{s+\delta}
@@ -354,25 +357,19 @@
 	固定 $N$ 时, 第二项随 $M\to\infty$ 趋于零.
 \end{proposition}
 \begin{proof}
-	用 $Q_MS_Nf\in E_M$ 作候选, 最佳性与三角不等式给出
-	\[
-		\|f-Q_Mf\|\le\|f-S_Nf\|+\|S_Nf-Q_MS_Nf\|.
-	\]
-	写 $S_Nf=\sum_{j\le N}b_j\phi_j$, 其中 $b_j=\lambda_j^{s/2}(f,e_j)_{L^2}$, 所以 $\sum_{j\le N}|b_j|^2\le\Knorm{f}{s}^2$. 对后项先用三角不等式, 再用 Cauchy--Schwarz, 得
-	$\sum_{j\le N}|b_j|\eta_{M,j}\le\Knorm{f}{s}(\sum_{j\le N}\eta_{M,j}^2)^{1/2}$.
-	前项由 \eqref{eq:ch17-spectral-rate} 控制. 对固定的 $j$, 稠密性给出 $\eta_{M,j}\to0$.
+	写 $a_j=(f,\phi_j)_{s,c}=\lambda_j^{s/2}(f,e_j)_{L^2}$, 则 $S_Nf=\sum_{j\le N}a_j\phi_j$, 且 $\sum_{j\le N}|a_j|^2\le\Knorm{f}{s}^2$. 由三角不等式,
+	$\Knorm{S_Nf-v_N}{s}\le\sum_{j\le N}|a_j|\,\Knorm{\phi_j-q_j}{s}$. 对右端用 Cauchy--Schwarz 即得第一式. 再对 $f-v_N=(f-S_Nf)+(S_Nf-v_N)$ 用三角不等式即可.
+
+	当 $0\le s<7/2$ 时, 取 $q_j=Q_M\phi_j$, 则 $v_N=Q_MS_Nf\in E_M$. 由\hyperref[thm:gram-best]{投影的最佳性}, $\Knorm{f-Q_Mf}{s}\le\Knorm{f-v_N}{s}$, 得 \eqref{eq:ch17-two-errors}. 由\hyperref[eq:ch15-density-window]{原族的完备性}, 对每个固定的 $j$ 都有 $\eta_{M,j}\to0$, 故有限项的平方和也趋于零.
 \end{proof}
 
-	\slproofstep{uniform-on-smoother-balls}{先选谱截断, 再选多项式空间.} 式 \eqref{eq:ch17-two-errors} 实际上给出了比逐个函数收敛更强的结论:
+	\slproofstep{uniform-on-smoother-balls}{先选谱截断, 再选多项式空间.}
+	由 $\lambda_j\ge c$ 得 $\Knorm{f}{s}\le c^{-\delta/2}\Knorm{f}{s+\delta}$. 在 $\Ksp{s+\delta}$ 单位球上, 若前 $N$ 个单位模态的替换误差各不超过 $h$, 则 $\Knorm{f-v_N}{s}\le\lambda_{N+1}^{-\delta/2}+c^{-\delta/2}\sqrt N\,h$.
+	对原稀疏族, 固定 $0\le s<7/2$. 给定 $\varepsilon>0$, 先取 $N$ 使 $\lambda_{N+1}^{-\delta/2}<\varepsilon/2$, 再取 $M_0$ 使 $M\ge M_0$ 时 $\max_{j\le N}\eta_{M,j}<c^{\delta/2}\varepsilon/(2\sqrt N)$. 这两个选择都与 $f$ 无关, 故
 	\[
 		\sup_{\Knorm{f}{s+\delta}\le1}\Knorm{f-Q_Mf}{s}\longrightarrow0.
 	\]
-	因为 $\lambda_j\ge c$, 逐项比较谱权得 $\Knorm{f}{s}\le c^{-\delta/2}\Knorm{f}{s+\delta}$.
-	给定 $\varepsilon>0$, 先取 $N$ 使 $\lambda_{N+1}^{-\delta/2}<\varepsilon/2$.
-	此后只需逼近固定的 $N$ 个向量. 取 $M_0$ 使 $M\ge M_0$ 时每个 $j\le N$ 都满足
-	$\eta_{M,j}<c^{\delta/2}\varepsilon/(2\sqrt N)$. 两项之和便小于 $\varepsilon$, 而 $N,M_0$ 都与 $f$ 无关.
-	这里受较强范数约束的是目标函数 $f$.
-	试探多项式只要属于 $\Ksp{s}$ 即可, 所以要求 $s<7/2$, 不必要求 $s+\delta<7/2$. 要得到用 $M$ 表示的误差界, 还得让 $N$ 随 $M$ 增长.
+	较强的范数只约束目标函数 $f$. 试探多项式只须属于 $\Ksp{s}$, 不必要求 $s+\delta<7/2$. 要从这个估计读出误差随 $M$ 衰减的速度, 还须让 $N$ 随 $M$ 增长.
 
 \subsection{四迹修正怎样影响误差}
 	为什么这时要回到四阶? 每个本征函数都属于 $\Ksp{4}$, 而四阶误差控制这里所需的全部低阶误差. 沿用\hyperref[thm:krein-core-four]{第 15 章的构造}, 令 $T_2 f=(\mathcal Bf,\mathcal B(f''))$ 为四迹映射, $R_2:\mathbb C^4\to\mathbb C[x]$ 是\hyperref[lem:trace-right-inverse]{那里构造的右逆}, $T_2 R_2=I$.
@@ -394,8 +391,37 @@
 	这样, $f^{(4)}$ 的普通 $L^2$ 逼近误差就控制了四阶误差. 如何把次数也计入估计, 见习题~\ref{ex:corrected-approximation-rate}.
 
 \subsection{原稀疏族的精确逼近阶}\label{sec:polynomial-rate}
-	在第三左定单位球上, 用第二左定范数衡量误差, 前 $M$ 个原成员能否把每个函数都逼近到 $C/M$ 以内?
-	这里要同时选择谱截断项数 $N$ 和多项式空间的维数 $M$. 关键是让 $N$ 随 $M$ 成比例增长, 又使前 $N$ 个模态都能用次数不超过 $M+1$ 的相容多项式逼近.
+	取 $N\asymp M$, 谱尾在 $\Ksp{s+\delta}$ 单位球上为 $O(M^{-\delta})$. 由\hyperref[prop:two-errors]{模态替换估计}, 若在 $\Ksp{s}$ 的同一线性子空间中把前 $N$ 个单位模态一致逼近到 $O(M^{-\delta-1/2})$, 总误差就能保持这个阶. 例如 $s=2$, $\delta=1$ 时, $\sqrt N\,M^{-3/2}=O(M^{-1})$.
+	前 $M$ 个原成员的最高次数是 $M+1$ ($M\ge3$). 按\hyperref[eq:ch17-corrected-error]{四迹修正的构造}, 若用次数至多 $M-3$ 的多项式逼近四阶导数, 积分四次就不会超过这个上限. 在这个限制下, 能否同时逼近前 $N$ 个模态?
+
+\begin{lemma}[unbreakable]{低频模态的同时逼近}{mode-replacement}
+	固定 $c>0$, $s\ge0$, 正整数 $r$ 和 $0<\tau<1/(\pi e)$. 令 $\phi_j=\lambda_j^{-s/2}e_j$, $N=\lfloor\tau M\rfloor$, $\rho=\pi e\tau$. 当 $M\ge4$ 且 $N\ge1$ 时, 对每个 $j\le N$ 都可取次数至多 $M-3$ 的多项式 $h_j$, 将它积分 $2r$ 次得到次数至多 $M-3+2r$ 的 $b_j$, 使
+	\[
+		\Sobnorm{\phi_j-b_j}{2r}\le C_r\Ltwonorm{\phi_j^{(2r)}-h_j}
+		\le C M^{2r}\rho^{M-2}.
+	\]
+	常数 $C$ 只依赖于 $c,s,r,\tau$. 这里还未对 $b_j$ 施加边界条件.
+\end{lemma}
+\begin{proof}
+	给定次数至多 $M-3$ 的 $h_j$, 从 $-1$ 起积分 $2r$ 次, 得次数至多 $M-3+2r$ 的 $b_j$. 选积分常数使 $w=\phi_j-b_j$ 满足 $w^{(\ell)}(-1)=0$ ($0\le\ell<2r$). 由 $|w^{(\ell)}(x)|\le\sqrt2\,\Ltwonorm{w^{(\ell+1)}}$ 得 $\Ltwonorm{w^{(\ell)}}\le2\Ltwonorm{w^{(\ell+1)}}$. 逐次使用, 再代入 $w^{(2r)}=\phi_j^{(2r)}-h_j$, 即得第一个不等式.
+
+	再为前 $N$ 个模态同时选取 $h_j$. 由\hyperref[eq:krein-spectrum-table]{两支频率的次序}, 第 $2k+1$ 和第 $2k+2$ 个模态的频率分别为 $k\pi$ 和 $\mu_k<(k+1/2)\pi$ ($k\ge1$). 故前 $N$ 个模态的频率不超过 $BN$, 其中 $B=\pi/2$. 由\hyperref[eq:ch15-modes]{归一化公式}, 两支中 $e_j$ 的振幅均不超过 $1/N_1$. 每求一次导数就多出一个频率因子, 两个仿射模态的二阶及更高阶导数则为零. 因此
+	\[
+		\max_{j\le N}\|\phi_j^{(\ell)}\|_\infty
+		\le c^{-s/2}N_1^{-1}(BN)^\ell\qquad(\ell\ge2).
+	\]
+
+	将 $\phi_j^{(2r)}$ 在原点的 Taylor 展开保留到 $M-3$ 次, 得 $h_j$. 由 $\sum_{k=1}^d\log k\ge\int_1^d\log t\,dt$ 得 $d!\ge(d/e)^d$. 在 $|x|\le1$ 上估计余项, 得
+	\[
+		\begin{aligned}
+			\Ltwonorm{\phi_j^{(2r)}-h_j}
+			&\le\sqrt2\,\frac{\|\phi_j^{(M-2+2r)}\|_\infty}{(M-2)!}\\
+			&\le C_{c,s}(BN)^{2r}\left(\frac{eBN}{M-2}\right)^{M-2}
+			\le C M^{2r}\rho^{M-2}.
+		\end{aligned}
+	\]
+	末步用了 $M-2\ge M/2$, $N\le\tau M$, 因而 $eBN/(M-2)\le2eB\tau=\rho<1$. 把积分估计中的 $C_r$ 并入常数即可.
+\end{proof}
 
 \begin{proposition}[unbreakable]{高阶单位球上的双边误差界}{polynomial-rate}
 	固定 $c>0$, $0\le s<7/2$, $\delta>0$. 令 $E_M$ 为前 $M$ 个原稀疏多项式的线性包, $Q_M$ 为 $\Ksp{s}$ 到 $E_M$ 的正交投影. 则
@@ -419,46 +445,31 @@
 	这一论证适用于任意 $M$ 维试探空间.
 
 	\slproofstep[subsubsection]{rate-modes}{(ii) 同时逼近前若干个模态.}
-	仍用命题~\ref{prop:two-errors} 中的 $\phi_j=\lambda_j^{-s/2}e_j$ 和 $\eta_{M,j}$.
-	仿射模态已在 $E_M$ 中. 其余模态由\hyperref[eq:ch15-modes]{第 15 章的规范化公式}给出, 振幅有共同上界. 由\hyperref[eq:krein-spectrum-table]{第 12 章的频率区间}, 前 $N$ 个模态的频率均不超过 $BN$, 其中 $B$ 是固定常数.
-	每求一次导数, 估计中就多出一个频率因子. 因此对任意整数 $k\ge 2$,
-	\[
-		\max_{j\le N}\|\phi_j^{(k)}\|_\infty\le C(BN)^k.
-	\]
-	这里 $C$ 可取为规范化振幅上界乘 $c^{-s/2}$, 与 $k,N$ 无关.
+	在\hyperref[lem:mode-replacement]{同时逼近引理}中取 $r=2$, 令 $M$ 充分大. 对 $j\le N=\lfloor\tau M\rfloor$, 有 $\phi_j\in D(A_c^2)$, 故 $T_2\phi_j=0$. 用\hyperref[lem:trace-right-inverse]{四迹右逆}取 $q_j=b_j-R_2T_2b_j$. 于是 $T_2q_j=0$, 即 $q_j\in D(A_c^2)\subset D(A_c)$. 因 $\deg b_j\le M+1$, 修正项次数至多为 $5\le M+1$, 故 $\deg q_j\le M+1$. 由\hyperref[thm:poly-degree-basis]{逐次消去首项的证明}, $q_j$ 只用到 $1,x,p_4,\ldots,p_{M+1}$, 即 $q_j\in E_M\cap D(A_c^2)$.
 
-	设 $M\ge4$. 对 $\phi_j^{(4)}$ 在 $x=0$ 处取 $M-3$ 次 Taylor 多项式 $h_j$.
-	因为 $|x|\le1$, 余项中用到的最高导数是 $\phi_j^{(M+2)}$, 故
+	因 $\phi_j-q_j=(I-R_2T_2)(\phi_j-b_j)$, 先用 $I-R_2T_2$ 在普通 $\Sob{4}$ 中的有界性, 再按 \eqref{eq:ch17-corrected-error} 展开 $A_c^2$, 得
 	\[
-		\Ltwonorm{\phi_j^{(4)}-h_j}
-		\le\sqrt2\,\frac{\|\phi_j^{(M+2)}\|_\infty}{(M-2)!}
-		\le C'\frac{(BN)^{M+2}}{(M-2)!}.
+		\Sobnorm{\phi_j-q_j}{4}+\Knorm{\phi_j-q_j}{4}
+		\le C_c\Sobnorm{\phi_j-b_j}{4}
+		\le C M^4\rho^{M-2}\qquad(1\le j\le N).
 	\]
-	每个 $\phi_j$ 都在 $\Ksp{4}$ 中. 按 \eqref{eq:ch17-corrected-error} 前的构造, 将 $h_j$ 积分四次并修正四个迹, 得到 $q_j\in D(A_c^2)$.
-	积分后次数至多 $M+1$, \hyperref[lem:trace-right-inverse]{修正项}次数至多 $5$, 故 $\deg q_j\le M+1$.
-	由\hyperref[thm:poly-degree-basis]{第 13 章逐次消去首项的证明}, 这样的多项式都在 $E_M$ 中.
-	于是由最佳性, \hyperref[thm:scale-properties]{尺度嵌入}和四迹修正估计,
-	\[
-		\eta_{M,j}\le\Knorm{\phi_j-q_j}{s}
-		\le c^{(s-4)/2}\Knorm{\phi_j-q_j}{4}
-		\le C''\frac{(BN)^{M+2}}{(M-2)!}\qquad(j\le N).
-	\]
+	特别地, 当 $s=5/2$ 时, 这里的单位模态是 $\phi_j=\lambda_j^{-5/4}e_j$. 把\hyperref[thm:sobolev-compact]{一维点值估计}用于 $(\phi_j-q_j)''$, 由普通 $\Sob{4}$ 误差还得到 $|\phi_j''(0)-q_j''(0)|\le C M^4\rho^{M-2}$.
 
 	\slproofstep[subsubsection]{rate-balance}{(iii) 让截断项数随次数增长.}
-	取固定的 $0<\tau<1$ 使 $\rho=2eB\tau<1$, 令 $N=\lfloor\tau M\rfloor$, 并取 $M$ 充分大使 $N\ge1$.
-	由 $\sum_{k=1}^m\log k\ge\int_1^m\log t\,dt$ 得 $m!\ge(m/e)^m$. 因 $M-2\ge M/2$,
+	固定上述 $0<\tau<1/(\pi e)$, $\rho=\pi e\tau<1$. 由投影的最佳性和\hyperref[thm:scale-properties]{尺度嵌入}, 对 $j\le\lfloor\tau M\rfloor$ 有
 	\[
-		\frac{(BN)^{M+2}}{(M-2)!}
-		\le (BN)^4\left(\frac{eBN}{M-2}\right)^{M-2}
-		\le (B\tau M)^4\rho^{M-2}.
+		\eta_{M,j}=\Knorm{\phi_j-Q_M\phi_j}{s}
+		\le\Knorm{\phi_j-q_j}{s}
+		\le c^{(s-4)/2}\Knorm{\phi_j-q_j}{4}
+		\le C M^4\rho^{M-2}.
 	\]
-	在高阶单位球上 $\Knorm{f}{s}\le c^{-\delta/2}$. 把上界代入 \eqref{eq:ch17-two-errors}, 并用 $\lambda_{N+1}\asymp (N+1)^2$, 得
+	代入 \eqref{eq:ch17-two-errors}, 再用高阶单位球上的估计 $\Knorm{f}{s}\le c^{-\delta/2}$, 得
 	\[
 		\mathcal E_M(s,\delta)
 		\le C_3(N+1)^{-\delta}+C_4\sqrt N\,M^4\rho^{M-2}
-		\le C_2 M^{-\delta}.
+		\le C_2M^{-\delta}.
 	\]
-	第一项利用了 $N+1>\tau M$, 第二项中指数衰减快于任意固定幂次. 上下界合在一起即得结论.
+	这里 $N+1>\tau M$, 而 $\rho^{M-2}$ 比任意固定负幂衰减得都快.
 \end{proof}
 
 	例如 $s=2$, $\delta=1$ 时, 在第三左定单位球上用第二左定范数衡量误差, 最坏误差与 $1/M$ 同阶.
@@ -486,7 +497,7 @@
 	$\lambda_{M+d+1}^{-\delta/2}\asymp M^{-\delta}$, 因为 $d$ 固定.
 \end{proof}
 
-	对充分大的 $M$, $LR_L=I$ 且 $\operatorname{ran}R_L\subset E_M$, 所以 $L(E_M)=\mathbb C^d$. 由秩与零度公式, $\dim(E_M\cap V)=M-d$. \hyperref[sec:constrained-width]{第 19 章}将按这 $M-d$ 个自由度比较误差. 若约束随 $M$ 变化, $\|R_L\|\|L\|$ 未必一致有界.
+	对充分大的 $M$, $LR_L=I$ 且 $\operatorname{ran}R_L\subset E_M$, 所以 $L(E_M)=\mathbb C^d$. 由秩与零度公式, $\dim(E_M\cap V)=M-d$. \hyperref[sec:constrained-width]{第 19 章}将按这 $M-d$ 个自由度比较误差. 若约束随 $M$ 变化, 怎样看出修正的代价? 第 19 章将考察\hyperref[lem:constraint-angle]{约束方向投影后的长度}.
 
 	有了逼近阶, 仍不知道坐标是否稳定. 如果把每个 $E_M$ 都保留下来, 只更换生成它的多项式, 能否让所有 Gram 矩阵同时满足 \eqref{eq:ch17-riesz-bounds}? \hyperref[ch:stable-polynomials]{第 18 章}从 $p_4$ 出发, 在第二左定空间中给出构造. 另一条路是把离散谱中的求和改为积分, 见\hyperref[sec:modern-entry]{专题二}.
 

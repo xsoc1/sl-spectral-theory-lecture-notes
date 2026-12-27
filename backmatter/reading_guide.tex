@@ -7,6 +7,8 @@
 \slsectionstar{从一个函数族出发}
 	在\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}中, 重新分配弦的质量, 一维宽度增大而高频首项减小. 这两个判断分别来自\hyperref[sec:width-variation]{单个模态的变分}和\hyperref[thm:regular-width-constant]{等效弦长}.
 
+	\hyperref[ex:string-samples]{习题~\ref*{ex:string-samples}}把选点变成了等分问题. 等分的是变换后的弦长, 在原坐标中, 最佳测点恰是\hyperref[thm:nodal-sampling]{下一振型的内部零点}.
+
 	如果试探函数已经指定, 怎样判断这些谱估计是否仍可达到? 回看 $p_4=x^4-2x^2$, 可以把全书后半部的三层问题连起来.
 \begin{center}
 \begin{tikzpicture}[every node/.style={align=center,font=\small}]
@@ -25,7 +27,7 @@
 \slsectionstar{改变阶数, 改变坐标, 改变空间}
 	固定 $c>0$. 原稀疏族在 $0\le s<7/2$ 时完备. 其中 \hyperref[eq:ch15-density-window]{$3<s<7/2$ 的稠密性}由四阶图核心经谱截断得到. 对 $s\ge7/2$, 原族的非仿射成员都已出域, 但\hyperref[thm:all-order-rate]{按阶数选择相容组合}仍能得到完备的多项式族.
 
-	用 $\Ksp{2}$ 范数时, $p_4$ 的\hyperref[thm:coordinate-growth]{有限坐标泛函范数}与 $\sqrt M$ 同阶. 改用 $\Ksp{3}$ 范数, $f\mapsto f''(0)$ 已连续, 删去 $p_4$ 就会留下超平面 $f''(0)=0$. 相比之下, \hyperref[thm:fractional-cofinite]{删去 $p_5$} 在整个 $0\le s<7/2$ 范围内都保持稠密性. 因而在这个范围内, 原族及其任意逐项非零缩放都不是 Schauder 基或 Riesz 基.
+	用 $\Ksp{2}$ 范数时, $p_4$ 的\hyperref[thm:coordinate-growth]{有限坐标泛函范数}与 $\sqrt M$ 同阶. 到 $s=5/2$, 这个范数只按 $\sqrt{\log M}$ 增长, \hyperref[cor:critical-p-four]{删项距离}仍趋于零. 改用 $\Ksp{3}$ 范数, $f\mapsto f''(0)$ 已连续, 删去 $p_4$ 就会留下超平面 $f''(0)=0$. 相比之下, \hyperref[thm:fractional-cofinite]{删去 $p_5$} 在整个 $0\le s<7/2$ 范围内都保持稠密性. 因而在这个范围内, 原族及其任意逐项非零缩放都不是 Schauder 基或 Riesz 基.
 
 	同样是换一种逼近方法, 有时只换坐标, 有时却换了空间. 在第二左定空间中, \hyperref[thm:integrated-basis]{积分 Legendre 基}保留每个 $E_M$, 直接截断与正交投影的\hyperref[cor:integrated-sharp-projections]{最坏相对损失}仅为 $M^{-4}$ 阶. 若换成同维谱空间, \hyperref[sec:sharp-width-ratio]{误差的首项常数}就会改变. 对高出 $\delta>0$ 阶的单位球, 两个空间的最坏误差之比趋于 $(\pi/2)^\delta$.
 
@@ -58,7 +60,7 @@
 在 $[-1,0]$ 上取含两端的 $\lfloor\alpha M\rfloor$ 个等距节点, $0<\alpha<1$ 固定. 让目标与试探多项式都在这些点为零. 对\hyperref[sec:growing-constraints]{最坏误差} $b_M$, \hyperref[ex:left-grid-fraction]{习题~\ref*{ex:left-grid-fraction}}证明了 $1/\pi<\alpha<1$ 时 $b_M\asymp1$. \hyperref[src:a15-threshold]{A15 的定理 2}把指定节点补成角变量中的插值网格, 证明 $0<\alpha\le1/\pi$ 时 $b_M\to0$. 临界点属于收敛的一侧. 这一步用紧性从光滑目标过渡到整个球, 尚未给出临界收敛速度.
 
 \slsectionstar{文献归属与书外延伸}\phantomsection\label{guide:extensions}
-	\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba 的论文}提出了第二左定空间中的稀疏多项式问题. 第 14--16 章的证明改写自\hyperref[guide:manuscripts]{书末所列的未刊研究手稿}. 第 17--20 章把删项与坐标, 稳定构造与宽度联系起来, 相应论证直接在书内展开.
+	\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba 的论文}提出了第二左定空间中的稀疏多项式问题. 第 14--16 章中关于稠密性、门槛与两迹分类的证明改写自\hyperref[guide:manuscripts]{书末所列的未刊研究手稿}. 第 17--20 章把删项与坐标, 稳定构造与宽度联系起来, 相应论证直接在书内展开.
 
 	一般谱测度, 插值空间的识别和扩张理论可沿\hyperref[sec:modern-entry]{专题二的阅读路线}继续学习. 换一种取矩方法可能得到三阶递推, 这时要另行考察最小解的可表示性. 若令 $c\downarrow0$, 仿射模态的特征值趋于零, 必须先决定保留核, 限制到核的正交补, 还是改用图范数.
 

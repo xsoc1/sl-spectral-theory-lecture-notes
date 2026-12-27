@@ -4,18 +4,26 @@
 
 BVE research / Sturm–Liouville theory
 
-[最新版 PDF](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/latest/download/SL_Spectral_Theory_Lecture_Notes.pdf) · [第二版 PDF 与可编译源码](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v2.0.0) · [在线阅读](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/SL谱理论讲义总览) · [第一版增订本 v1.1.0](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v1.1.0)
+[最新版 PDF](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/latest/download/SL_Spectral_Theory_Lecture_Notes.pdf) · [第二版 PDF 与可编译源码](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v2.1.0) · [在线阅读](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/SL谱理论讲义总览) · [第二版 v2.0.0](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v2.0.0) · [第一版增订本 v1.1.0](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v1.1.0)
 
-**第二版 v2.0.0（2026-12-27）**。20 章、2 篇选读专题，287 页，129 道习题附解答。PDF 中点击题号可在题目和解答之间往返。适合已系统学过泛函分析的读者。一维 Sobolev 空间、无界算子与离散谱演算随问题引入。
+**第二版 v2.1.0（2026-12-27）**。20 章、2 篇选读专题，296 页，130 道习题附解答。PDF 中点击题号可在题目和解答之间往返。适合已系统学过泛函分析的读者。一维 Sobolev 空间、无界算子与离散谱演算随问题引入。
 
 ## 从一根弦出发
 
 用多项式逼近一根两端固定的弦，减去连接端值的直线就能恢复边界条件。为什么这样做能保住一致收敛，却可能破坏平方平均收敛？[第 1 章](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/正则Sturm-Liouville问题?at=%5Estring-correction)的例子引出两条路线。
 
-- **经典正则谱理论**：读第 1–9 章。从振型与零点出发，比较边界形式、能量型和 Green 核，用变分原理与 Weyl 公式研究谱。熟悉紧自伴谱定理可跳过 §7.1–7.2。另见[专题一的圆膜基频](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S1%20奇异端点的选解?at=%5Emembrane-first)。
-- **左定空间与多项式逼近**：速览第 4–7 章，读第 10–20 章。比较[Legendre 的加权能量](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/右定算子与左定空间?at=%5Elegendre-scale)与 Krein 的耦合边界条件。第 14 章先看[两迹修正](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/第二第三左定空间中的完备性?at=%5Edirect-density)；研究指定子族的正交障碍时，再连读 §14.5–14.6 与 §16.8–16.12。一般乘法模型和插值见[专题二](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S2%20一般左定理论与插值空间?at=%5Emodern-entry)。
+- **经典正则谱理论**：读第 1–9 章，再读 §19.2.4。从振型与零点出发，比较边界形式、能量型和 Green 核，用变分原理与 Weyl 公式研究谱。熟悉紧自伴谱定理可跳过 §7.1–7.2。另见[专题一的圆膜基频](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S1%20奇异端点的选解?at=%5Emembrane-first)。
+- **左定空间与多项式逼近**：速览第 4–7 章，从第 10 章读到 §20.5。比较[Legendre 的加权能量](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/右定算子与左定空间?at=%5Elegendre-scale)与 Krein 的耦合边界条件。第 14 章先看[两迹修正](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/第二第三左定空间中的完备性?at=%5Edirect-density)；研究指定子族的正交障碍时，再连读 §14.5–14.6 与 §16.8–16.12。一般乘法模型和插值见[专题二](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S2%20一般左定理论与插值空间?at=%5Emodern-entry)。
 
-两条路线在 [§19.2.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eregular-width) 会合。保持总质量不变，重新分配弦的密度，为什么只准用一个方向时的最优误差可能增大，允许用许多方向时却可能减小？[习题 19.6](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=习题%2019.6) 分别用特征值变分和等效弦长解释这两个现象。
+**只量弦上几个点，怎样恢复整根弦？** 在正则 Dirichlet 问题的移位能量单位球上，按带权平方平均范数衡量误差。[定理 19.3](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Enodal-sampling) 证明，最优的 $M$ 个测点是下一振型的全部内部零点。均匀弦上折线插值与前 $M$ 项正弦展开的最坏误差相同。变系数弦的最佳测点不一定等距，见[习题 19.7](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=习题%2019.7)。
+
+两条路线也在 [§19.2.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eregular-width) 会合。保持总质量不变，重新分配弦的密度，为什么只准用一个方向时的最优误差可能增大，允许用许多方向时却可能减小？[习题 19.6](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=习题%2019.6) 分别用特征值变分和等效弦长解释这两个现象。
+
+## 边界条件留下什么限制
+
+- [§16.8.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/约束与删项后的完备性?at=%5Emoment-sources) 用同一对边界残差解释两套矩递推，再由只计入右端残差的例子辨认可连续延拓的组合。
+- [引理 19.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Econstraint-angle) 用约束方向投影后的最短长度估计误差放大。[例 19.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Egrid-zeros) 则展示零值约束如何缩小目标集：当 $M+2$ 个节点已迫使试探多项式为零时，均匀网格给出渐近最优的首项。
+- [§20.4.3](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Ecritical-deletion) 求出从前 $M$ 个成员中删去 $p_4$ 后的最佳误差。它在第二层渐近于 $4\sqrt{\pi/M}$，在临界阶 $5/2$ 渐近于 $4\sqrt{\pi/\log M}$，在第三层则趋于正数。
 
 ## 换坐标、换算法、换空间
 
@@ -27,11 +35,11 @@ BVE research / Sturm–Liouville theory
 
 ## 三个可以单独研读的问题
 
-初读第 20 章可先读到 §20.6.4。§20.6.5 与 §20.7 分别讨论下表后两个问题，可按兴趣选读。
+主线可用[习题 20.6](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=习题%2020.6)收束。专题研读从 [§20.6 的同维比较表](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Esec-retained-distance)开始。
 
 | 问题 | 结论和阅读入口 |
 | --- | --- |
-| 把约一半自由度用于左半区间的零点约束会怎样？ | [定理 19.4](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eleft-grid)：在左半区间等距布点，第二层最坏误差不趋于零。圆盘估计可选读。 |
+| 把约一半自由度用于左半区间的零点约束会怎样？ | [定理 19.5](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eleft-grid)：在左半区间等距布点，第二层最坏误差不趋于零。圆盘估计可选读。 |
 | 隔项保留后，整个球与单个缺项的误差阶相同吗？ | [命题 20.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Ealternate-ball)：光滑度增量 $\delta=5/2$ 是临界值，误差为 $N^{-5/4}\sqrt{\log N}$ 阶。 |
 | 保持每个初段的稳定换基能省多少项？ | [定理 20.7](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Ethm-section-support)给出平方根阶余项，[定理 20.8](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Esupport-sharpness)在一组固定基的无穷子列上达到这一量级。 |
 

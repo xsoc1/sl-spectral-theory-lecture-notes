@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+	\foreach \a in {0,8.1}{
+		\begin{scope}[shift={(\a,0)}]
+			\draw[slRem!80,->] (-.20,0)--(6.72,0) node[right] {$x$};
+			\draw[slRem!65,densely dashed] (3.2,-.89)--(3.2,1.35);
+			\node[below left] at (0,0) {$0$};
+			\node[below right] at (6.4,0) {$1$};
+			\node[slRem] at (3.2,-1.14) {$1/2$};
+		\end{scope}
+	}
+	\draw[slDef,line width=1.05pt,domain=0:1,samples=101] plot ({6.4*\x},{.94*sin(180*\x)});
+	\draw[slEx,line width=1.15pt] (0,0)--(3.2,.94)--(6.4,0);
+	\fill[slThm] (3.2,.94) circle[radius=2pt];
+	\node[above] at (3.2,1.46) {测得 $u(1/2)=1$};
+	\node[slDef] at (1.05,1.30) {$\sin\pi x$};
+	\draw[slDef,thin] (1.03,1.06)--(1.36,.60);
+	\node[slEx,fill=white,inner sep=1pt] at (3.2,.36) {折线插值};
+	\begin{scope}[shift={(8.1,0)}]
+		\draw[slDef,line width=1.05pt,domain=0:1,samples=101] plot ({6.4*\x},{.94*sin(360*\x)});
+		\draw[slThm,thick,dashed,domain=0:1,samples=101] plot ({6.4*\x},{-.94*sin(360*\x)});
+		\fill[slThm] (3.2,0) circle[radius=2pt];
+		\node[above] at (3.2,1.46) {测得 $u(1/2)=0$};
+		\node[slDef] at (1.6,1.23) {$\sin 2\pi x$};
+		\node[slThm] at (4.8,1.23) {$-\sin 2\pi x$};
+	\end{scope}
+\end{tikzpicture}

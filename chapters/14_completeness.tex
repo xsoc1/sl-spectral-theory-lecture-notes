@@ -276,7 +276,7 @@
 	两者矛盾, 所以 $\mu_2=0$, 随后全部偶矩为零. 奇矩同理由 $\mu_1=0,\mu_3$ 决定; 使用另一组系数便知 $\mu_3=0$, 全部奇矩也为零.
 
 	\slproofstep[subsubsection]{sparse-zero-vector}{(iii) 从全体零矩回到原空间.}
-	因此 $g$ 正交于每个多项式. \hyperref[eq:poly-legendre]{第 13 章}用余弦完备系及其 Taylor 多项式证明了多项式在 $L^2(I)$ 中稠密. 取多项式 $r_j\to g$, 则
+	因此 $g$ 正交于每个多项式. 由\hyperref[sec:legendre-scale]{第 11 章的多项式稠密性}, 可按 $L^2(I)$ 范数逼近 $g$. 取多项式 $r_j\to g$, 则
 	$\Ltwonorm{g}^2=\lim_j(g,r_j)_{L^2}=0$.
 	像族的正交补只有零向量, \hyperref[sec:annihilator-test]{第 4 章对任意族的正交补判据}给出像族的线性包稠密, 再由等距同构返回 $\Ksp{2}$.
 \end{proof}
@@ -331,7 +331,7 @@
 \begin{slhints}
 	习题~\ref{ex:p5-boundary-image} 先比较 $x^5$ 系数. 习题~\ref{ex:growth-initial-terms} 从 $cu_2=a_2$ 开始. 习题~\ref{ex:sparse-orthogonalization} 分别使用不同最高次数带来的线性无关性, 以及每个有限初段在正交化前后张成同一空间. 习题~\ref{ex:unbounded-formal-moments} 用 $r=x^{2j}$ 检查有界性.
 \end{slhints}
-\chaptersummary{先从普通多项式出发, 用 $x^2,x^3$ 消去两个端点残差, 再利用原族的代数基性质. 这个构造在第二、三层都有效. 向低阶传递时, 先用有限谱和逼近目标. 只许用指定成员时, 要另查修正后的多项式是否在所选线性包中. 也可用\hyperref[sec:moment-choice]{等距下降}寻找正交障碍, 把形式递推与矩的可表示性分开.
+\chaptersummary{先从普通多项式出发, 用 $x^2,x^3$ 消去两个端点残差, 再利用原族的代数基性质. 这个构造在第二、三层都有效. 向低阶传递时, 先用有限谱和逼近目标. 只许用指定成员时, 要另查修正后的多项式是否在所选线性包中. \hyperref[sec:moment-choice]{下降两阶}后可从矩递推寻找正交障碍. \hyperref[prop:formal-transport]{第 16 章}把这里的两个形式初值追溯到两条边界残差.
 
 	怎样在相同的多项式空间中得到稳定的坐标? \hyperref[thm:integrated-basis]{第 18 章}将改用端点数据和二阶导数的 Legendre 展开.}
 \chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba} 第 6 节式 (25) 给出第二左定空间, 并在该节末尾提出指定多项式族的稠密性问题. 可对照该文第 4 节定理 3 中第一左定空间的正交系.}

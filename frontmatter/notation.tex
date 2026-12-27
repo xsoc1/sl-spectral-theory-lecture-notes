@@ -2,9 +2,10 @@
 \markboth{符号表}{符号表}
 \addcontentsline{toc}{chapter}{符号表}
 
-	内积对第一变量线性. $\Ltwonorm{f}$ 指 $L^2$ 范数, 迹取连续代表的值. 正交直和记为 $\oplus$, 一般直和记为 $\dotplus$. 全谱从 $1$ 起按重数编号, 频率和次数可从 $0$ 起. 右列节号可点击.
+\noindent 内积对第一变量线性. $\Ltwonorm{f}$ 指 $L^2$ 范数. $\oplus$ 为正交直和, $\dotplus$ 为一般直和. 全谱从 $1$ 起计重数.
 
-\begin{center}
+\smallskip
+\noindent
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{8.25cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
 	\hline
 	符号 & 含义 & 查阅节号 \\
@@ -28,18 +29,20 @@
 	$A_c,\Ksp{s}$ & 移位 Krein 算子, $\Knorm{f}{s}=\Ltwonorm{A_c^{s/2}f}$ & \hyperref[eq:krein-domain]{\S12.1}, \hyperref[lem:shift-down]{\S14.2} \\
 	$\AffSpace,\AffPerp$ & 仿射函数空间及其在 $L^2$ 中的正交补 & \hyperref[lem:affine-second-data]{\S18.1} \\
 	$\mathcal D,p_n,\mathcal P_K$ & 允许的次数、原稀疏族与相容多项式空间 & \hyperref[eq:poly-sparse-family]{\S13.4}, \hyperref[eq:ch14-algebra]{\S14.1} \\
-	$\mathcal B,T_m,R_m$ & $m$ 层残差及右逆; $T_1=\mathcal B$, $T_2$ 取四迹 & \hyperref[sec:direct-density]{\S14.3}, \hyperref[lem:trace-right-inverse]{\S15.3}, \hyperref[sec:traces-at-m]{\S20.2} \\
+	$\mathcal B,T_m,R_m$ & $m$ 层残差及右逆; $T_1=\mathcal B$, $T_2$ 取四迹 & \hyperref[sec:direct-density]{\S14.3}, \hyperref[lem:trace-right-inverse]{\S15.3}, \hyperref[sec:traces-at-m]{\S20.2.2} \\
 	$\origtrace,V_*$ & 原点两迹 $\origtrace f=(f(0),f^\prime(0))$, $V_*=\ker\origtrace$ & \hyperref[eq:ch16-gamma]{\S16.2} \\
 	$\origtrace_L,\mathcal T_{m_0}$ & 前 $L=2m_0-2$ 个原点迹及在 $\mathcal P_K$ 中的核 & \hyperref[sec:origin-jet]{\S16.5.1}, \hyperref[proof:tail-finite-jet]{\S20.4.2} \\
 	$Z_N,F_Z$ & 尾部的正交补与在其上作的有限检验 & \hyperref[eq:ch16-obstacle-tests]{\S16.11} \\
 	$E_M,Q_M,G_M$ & 原族初段、正交投影、原坐标 Gram 矩阵 & \hyperref[eq:ch17-gram]{\S17.1}, \hyperref[sec:gram-comparison]{\S18.4.1} \\
-	$d_{M,k},\ell_{M,k}$ & 删去 $p_k$ 的距离与提取该坐标的泛函 & \hyperref[sec:coordinate-distance]{\S17.2.2}, \hyperref[cor:fixed-deletion-limit]{\S18.5.1} \\
+	$d_{M,k},d_{M,4}^{(s)},\ell_{M,k}$ & 删项距离、换范数后的距离与坐标泛函 & \hyperref[sec:coordinate-distance]{\S17.2.2}, \hyperref[sec:critical-deletion]{\S20.4.3} \\
 	$u_n,\Pi_M$ & 积分 Legendre 基与部分和投影 & \hyperref[eq:integrated-polynomials]{\S18.2}, \hyperref[cor:integrated-sharp-projections]{\S18.4.2} \\
 	$U_M^{\mathrm{sp}},d_M(K;H)$ & 前 $M$ 个谱模态的线性包与 Kolmogorov 宽度 & \hyperref[defn:kolmogorov-width]{\S19.1}, \hyperref[eq:exact-width]{\S19.2} \\
 	$\iota,s_j(\iota),a_j(\iota)$ & 两层间的恒等嵌入、奇异值、近似数 & \hyperref[sec:width-svd]{\S19.2} \\
+	$N_X,\varepsilon(X),I_X$ & 点值数据、最优恢复误差与最小能量插值 & \hyperref[sec:nodal-recovery]{\S19.2.4} \\
+	$\beta(E,V),b_M$ & 约束方向投影的最短长度、零约束下的误差 & \hyperref[lem:constraint-angle]{\S19.4.1}, \hyperref[exa:grid-zeros]{\S19.4.2} \\
 	$\mathcal C_{2m},W_M(s)$ & 满足 $m$ 层条件的多项式与 $M$ 维试探空间 & \hyperref[eq:all-poly-members]{\S20.1}, \hyperref[thm:all-order-rate]{\S20.3} \\
 	$T_\epsilon^{\mathrm{red}},F_S,U_N$ & 降次变换、按次数选出的空间、隔项空间 & \hyperref[eq:strip-monomial]{\S20.6.1}, \hyperref[sec:retained-distance]{\S20.6} \\
 	$\kappa_M$ & 新基的第 $M$ 项在原族中的非零系数个数 & \hyperref[thm:section-support]{\S20.7.2} \\
 	\hline
 \end{tabular}
-\end{center}
+\par

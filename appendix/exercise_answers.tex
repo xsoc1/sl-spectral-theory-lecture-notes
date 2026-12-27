@@ -882,15 +882,22 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	若 $j\ge2$, 所求方程是 $(f'',L_j)_{L^2}=0$.
 	由\hyperref[prop:integrated-dual]{双正交表示}, 这个泛函连续, 且在其余成员上为零. 反之, 满足方程的 $f$ 在 \eqref{eq:integrated-series} 中的 $u_j$ 系数为零, 故是其余成员有限和的极限. 同理对任意 $j\ge0$, 所求闭包恰为 $(u_j^\#)^\perp$, 距离正是 $|(u_j,u_j^\#)_{2,c}|/\Knorm{u_j^\#}{2}=1/\Knorm{u_j^\#}{2}$.
 
+	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 	\slsolution{gram-coordinate-entry} \textbf{[主线]} 令 $e_3$ 为 $\mathbb C^M$ 的第三个标准基向量, $z$ 为 $q\in E_M$ 在原族中的系数列. 因 $p_4$ 排在第三位,
 	\[
 		\ell_{M,4}(q)=e_3^*z=(G_M^{-1}e_3)^*G_Mz,\qquad
 		\Knorm{q}{2}^2=z^*G_Mz.
 	\]
 	在内积 $(z,w)=w^*G_Mz$ 下用 Cauchy--Schwarz, 得 $|\ell_{M,4}(q)|^2\le(e_3^*G_M^{-1}e_3)\Knorm{q}{2}^2$.
-	取 $z=G_M^{-1}e_3$ 即达等号. 故 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2\asymp M$, 最后一步用\hyperref[thm:coordinate-growth]{坐标量级定理}. 由\hyperref[cor:fixed-deletion-limit]{固定缺项的距离极限}, $(G_M^{-1})_{33}/M=1/(M d_{M,4}^2)\to1/(16\pi)$.
+	取 $z=G_M^{-1}e_3$ 即达等号. 故 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2\asymp M$, 最后一步用\hyperref[thm:coordinate-growth]{坐标量级定理}.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
+	要求极限, 回到\hyperref[thm:coordinate-growth]{原点的表示向量} $k_M$, 记 $D_M=k_M(0)=\Ltwonorm{k_M}^2$. 由 $|L_{2j}(0)|^2=\tfrac{4j+1}2(4^{-j}\binom{2j}{j})^2\to2/\pi$ (Stirling 公式) 及奇项为零, 得 $D_M\sim M/\pi$. 因 $\Ltwonorm{q''}\le\Knorm{q}{2}$, 有 $\|\ell_{M,4}\|\le\sqrt{D_M}/4$. 反过来, 取 $q=J_2k_M$, 则 $q''(0)=D_M$. 由\hyperref[eq:integrated-three-terms]{三项展开}, $\Ltwonorm{u_n}=O(n^{-2})$, 故
+	\[
+		\Ltwonorm{q}\le\sum_{n=2}^{M-1}|L_n(0)|\,\Ltwonorm{u_n}=O(1),\qquad
+		\Knorm{q}{2}=\Ltwonorm{-k_M+cq}\le\sqrt{D_M}+O_c(1).
+	\]
+	用 $|\ell_{M,4}(q)|=D_M/4$ 得相应的下界, 故 $\|\ell_{M,4}\|\sim\sqrt{D_M}/4$, 即 $(G_M^{-1})_{33}/M\to1/(16\pi)$.
+
 	\slsolution{fifth-coordinate-growth} \textbf{[拓展]} 只有 $p_5=x^5-2x^3$ 含三次项, 故 $\ell_{M,5}(q)=-q'''(0)/12$.
 	偶次 Legendre 多项式在原点的导数为零. 对奇数次, 从 $(x^2-1)^{2k+1}$ 中取 $x^{2k+2}$ 项, 用 \eqref{eq:legendre-rodrigues} 得
 	\[
@@ -948,15 +955,19 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			&=\|a\|^2-\|(I-Q_M)J_Ma\|_{H}^2\ge(1-\varepsilon^2)\|a\|^2.
 		\end{aligned}
 	\]
-	由 Cauchy--Schwarz 得 $\|D_Ma\|\ge(1-\varepsilon^2)\|a\|$. 因而 $D_M$ 可逆, 且 $\|D_M^{-1}\|\le(1-\varepsilon^2)^{-1}$. 对\hyperref[prop:uniform-correction]{正文构造的右逆}, 由 $D_M=(Q_MJ_M)^*Q_MJ_M$ 还可得 $R_M^*R_M=D_M^{-1}D_MD_M^{-1}=D_M^{-1}$, 故 $\|R_M\|\le(1-\varepsilon^2)^{-1/2}$.
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
-	\slsolution{width-variable-mesh} \textbf{[拓展]} 按从左至右的顺序记相邻两点间的区间为 $J_i$, 长为 $\ell_i$. 用每段左端的零值作估计, 得
+	由 Cauchy--Schwarz 得 $\|D_Ma\|\ge(1-\varepsilon^2)\|a\|$. 因而 $D_M$ 可逆, 且 $\|D_M^{-1}\|\le(1-\varepsilon^2)^{-1}$. 当 $\varepsilon=\|(I-Q_M)J_M\|$ 时, 在有限维坐标空间的单位球面上取达到这个范数的向量, 就知 $\lambda_{\min}(D_M)=1-\varepsilon^2$. 由\hyperref[proof:angle-lift]{最短修正的公式}, $R_M^*R_M=D_M^{-1}$, 故
 	\[
-		\Ltwonorm{f}^2=\sum_i\Ltwonorm[L^2(J_i)]{f}^2
-		\le\sum_i \ell_i^2\Ltwonorm[L^2(J_i)]{f'}^2
-		\le h_M^2\Ltwonorm{f'}^2.
+		\|R_M\|=(1-\varepsilon^2)^{-1/2}
+		=\beta(E_M,V_M)^{-1}.
 	\]
-	再按\hyperref[exa:grid-zeros]{均匀网格例}的证明分部积分并应用 Hölder 不等式, 得 $b_M\le 2^{\delta/2}h_M^\delta$. 若 $h_M\le C/M$, 再用\hyperref[prop:width-sandwich]{余维估计}给出的下界, 即得 $b_M\asymp M^{-\delta}$. 这里无需对最小间距另作假设.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
+	\slsolution{width-variable-mesh} \textbf{[拓展]} 记相邻两点之间的开区间为 $J_i$, 长为 $\ell_i$. 在每段上用两个零值, 由\hyperref[thm:energy-domain]{正弦展开}得
+	\[
+		\Ltwonorm{f'}^2
+		\ge\sum_i (\pi/\ell_i)^2\Ltwonorm[L^2(J_i)]{f}^2
+		\ge(\pi/h_M)^2\Ltwonorm{f}^2.
+	\]
+	因为网格包括两个端点, \hyperref[eq:krein-energy]{能量式}没有边界项. 像\hyperref[exa:grid-zeros]{均匀零网格}那样应用 Cauchy--Schwarz 和 Hölder 不等式, 得 $b_M\le(c+\pi^2/h_M^2)^{-\delta/2}$. 若 $h_M\le C/M$, 再用与布点无关的下界 $\lambda_{M+3}^{-\delta/2}$, 即得 $b_M\asymp M^{-\delta}$. 不需要最小间距的下界.
 	\slsolution{left-grid-fraction} \textbf{[拓展]} 固定 $a,R,v$ 后, 网格和的系数变为 $(k-1)/M\to\alpha$. 因而 \eqref{eq:left-grid-balance} 变为 $C_RJ(v)-\alpha I(a,v)$. 由两项的显式积分,
 	\[
 		\frac{J(a)}{I(a,a)}
@@ -992,6 +1003,25 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		<\left(\frac1\pi\int_0^\pi r_t\,dx\right)^{\delta/2}=1.
 	\]
 	当 $t<0$ 时, 增重的两段恰好包含原均匀弦第二个振型的两个波腹. 以这个振型的平方为权, 密度的平均值从 $1$ 增至 $1-t/2$, 等效弦长却缩短了.
+
+	\slsolution{string-samples} \textbf{[主线]} 因 $1\le p\le2$, 由\hyperref[ans:dirichlet-minmax-bound]{Poincar\'e 不等式}可取零移位. 令 $S=\log 2$, $v(s)=u(e^s-1)$, $0\le s\le S$. 因 $ds=dx/(1+x)$, $v'(s)=(1+x)u'(x)$, 有
+	\[
+		\int_0^1(1+x)|u'|^2\,dx=\int_0^S|v'|^2\,ds,\qquad
+		\int_0^1\frac{|u|^2}{1+x}\,dx=\int_0^S|v|^2\,ds.
+	\]
+	换元及其逆都单调且导数有界, 保持绝对连续性和两端零值, 故能量单位球一一对应. 第二式还给出目标空间 $L^2_r(0,1)$ 到 $L^2(0,S)$ 的等距同构. 对能量球中的 $u$, 读数 $u(x_i)=v(s_i)$ 不变, 其中 $s_i=\log(1+x_i)$. 因此只须在 $[0,S]$ 上解\hyperref[thm:nodal-sampling]{均匀弦的恢复问题}.
+
+	令 $h=S/(M+1)$. 等分 $s$ 区间, 即取 $s_i=ih$, 得
+	\[
+		x_i=2^{i/(M+1)}-1\quad(1\le i\le M),\qquad
+		\min_{|X|=M}\varepsilon(X)=\frac{\log 2}{(M+1)\pi}.
+	\]
+	特别地, 只测一点应取 $\sqrt2-1$, 而非 $1/2$. 记 $x_0=0$, $x_{M+1}=1$, $y_i=u(x_i)$, 其中 $y_0=y_{M+1}=0$. 将 $s$ 坐标中的折线写回原变量, 得
+	\[
+		\widehat u(x)=y_{i-1}+\frac{y_i-y_{i-1}}{h}\log\frac{1+x}{1+x_{i-1}},
+		\qquad x_{i-1}\le x\le x_i,\quad 1\le i\le M+1.
+	\]
+	在各段内部, 通量 $(1+x)\widehat u'(x)$ 为常数.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
@@ -1022,13 +1052,19 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Knorm{f-\widetilde q}{s}=\Knorm{(I-RL)(f-q)}{s}
 		\le(1+\|RL\|)\Knorm{f-q}{s}.
 	\]
-	由于 $R$ 不随 $M$ 改变, 上界仍为 $O(M^{-\delta})$. 交空间的维数为 $M-d$. 将它代入\hyperref[prop:width-sandwich]{宽度下界}, 得到 $\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$. 若再用\hyperref[proof:sharp-constraints]{正交残量的修正估计}, 就能保住首项常数 $1$.
+	由于 $R$ 不随 $M$ 改变, 上界仍为 $O(M^{-\delta})$. 交空间的维数为 $M-d$. 将它代入\hyperref[prop:width-sandwich]{宽度下界}, 得到 $\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$. 这个下界乘以 $M^\delta$ 后趋于 $(2/\pi)^\delta$. 要得到首项常数 $1$, \hyperref[proof:sharp-constraints]{正交修正}只负责保住上界, 还须用满足约束的\hyperref[proof:sharp-packet]{局部振荡函数}给出下界.
 
 	现在只保留一个条件, 但允许它随 $M$ 改变. 取 $H=\Ksp{s}$ 的单位向量 $z_M\in U_{M+1}^{\mathrm{sp}}\cap W_M(s)^\perp$. \hyperref[thm:spectral-width]{谱初段}有 $M+1$ 维, 正交条件只有 $M$ 个, 所以这样的向量存在. 置 $\alpha_M=\lambda_{M+1}^{-\delta/2}$, 令
 	\[
 		V_M=\{f\in H:(f,z_M)_H=\alpha_M(f,\phi_1)_H\}.
 	\]
 	因 $\phi_1$ 是仿射模态, 属于 $W_M(s)$, 所以 $\phi_1\perp_H z_M$. 每个 $V_M$ 都是闭超平面, 且 $W_M(s)\cap V_M$ 中的向量都与 $\phi_1$ 正交. 而 $g_M=\phi_1+\alpha_Mz_M\in V_M$. 按谱展开, $\Knorm{z_M}{s+\delta}^2\le\lambda_{M+1}^{\delta}$, 且两项在高阶空间中仍正交. 故 $\Knorm{g_M}{s+\delta}^2\le c^\delta+1$. 取 $g_M/\sqrt{c^\delta+1}$ 为检验向量, 仅看 $\phi_1$ 坐标就知误差至少为 $1/\sqrt{c^\delta+1}$. 固定条件的个数, 并不能代替固定条件本身.
+
+	这个例子中误差究竟放大了多少? 由 $V_M$ 的法向量 $z_M-\alpha_M\phi_1$ 及 $z_M\perp W_M(s)$,
+	\[
+		\beta(W_M(s),V_M)=\frac{\alpha_M}{\sqrt{1+\alpha_M^2}}\longrightarrow0.
+	\]
+	$g_M$ 在 $W_M(s)$ 上的正交投影为 $\phi_1$, 在 $W_M(s)\cap V_M$ 上的正交投影为零. 因此误差从 $\alpha_M$ 变为 $\sqrt{1+\alpha_M^2}$, 在\hyperref[lem:constraint-angle]{投影估计}中恰好取等号.
 	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<25\baselineskip\newpage\fi
 	\slsolution{four-orders-deletion} \textbf{[主线]} \hyperref[eq:coordinate-curvature]{提取 $p_4$ 系数的公式}给出
 	\[
@@ -1058,9 +1094,9 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\[
 		\Knorm{b_N-p_4}{2}=2\Ltwonorm{A_cw_N}\asymp N^{-1/4}.
 	\]
-	次数不超过 $2N+2$ 的原族成员共 $2N+1$ 个, 其中包括 $p_4$. 由\hyperref[cor:fixed-deletion-limit]{固定缺项的距离极限}, 在同一次数限制下用其余成员作最佳逼近, 误差 $d_{2N+1,4}\sim4\sqrt{\pi/(2N+1)}$. 上述局部修正虽能恢复逼近, 却没有达到最佳阶.
+	次数不超过 $2N+2$ 的原族成员共 $2N+1$ 个, 其中包括 $p_4$. 由\hyperref[thm:coordinate-growth]{第 18 章的删项估计}, 在同一次数限制下用其余成员作最佳逼近, 误差 $d_{2N+1,4}\asymp_c N^{-1/2}$. 上述局部修正恢复了逼近, 却没有达到最佳阶. 若再用\hyperref[ex:gram-coordinate-entry]{习题~\ref*{ex:gram-coordinate-entry}}和距离的倒数公式, 便有 $d_{2N+1,4}\sim4\sqrt{\pi/(2N+1)}$.
 	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<21\baselineskip\newpage\fi
-	\slsolution{moving-block} \textbf{[主线]} 记最佳误差为 $e_{\ell,N}$. 只有偶支参与逼近 $p_6$. 由 \eqref{eq:retained-log},
+	\slsolution{moving-block} \textbf{[拓展]} 记最佳误差为 $e_{\ell,N}$. 只有偶支参与逼近 $p_6$. 由 \eqref{eq:retained-log},
 	\[
 		\log e_{\ell,N}=-\frac54\sum_{k=\ell+1}^{\ell+N}\frac1k+O_c(1).
 	\]
