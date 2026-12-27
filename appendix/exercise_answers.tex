@@ -81,7 +81,7 @@ $\lambda\int_0^\pi |y|^2\,dx=\int_0^\pi|y'|^2\,dx\ge0$, 故 $\lambda\ge0$.
 \]
 因为 $m-n$ 和 $m+n$ 都是非零整数.
 
-\slmanualsolution{separated-wronskian}{1.7}\textbf{[主线]} 由\hyperref[defn:regular-separated]{分离条件}及其\hyperref[rem:flux-angles]{角度表示}, 在 $x=a$ 处,
+\slmanualsolution{separated-wronskian}{1.7}\textbf{[主线]} 由\hyperref[defn:regular-separated]{分离条件 (定义~\ref*{defn:regular-separated})}及其\hyperref[rem:flux-angles]{角度表示 (注~\ref*{rem:flux-angles})}, 在 $x=a$ 处,
 向量 $(u(a),(pu')(a))$ 与 $(v(a),(pv')(a))$ 都满足 $K\xi_1-L\xi_2=0$.
 这条直线由 $(\sin\alpha,\cos\alpha)$ 张成, 故两向量线性相关, 即
 \[
@@ -162,7 +162,7 @@ $F(s)=(1-x^2)^{1/4}=\sqrt{\cos s}$. 于是
 	\le\rho(s)\le\rho(t)\exp\!\left(\frac12\int_t^s|1-\lambda-Q(u)|\,du\right).
 \]
 
-\slmanualsolution{prufer-boundary}{2.7}\textbf{[主线]} 由 $s=x+x^2/2$, $F(s)=\sqrt{1+x(s)}$, 得 $\LiouLen=3/2$. 注意 $ds/dx=1+x$, 故 $F'/F=1/[2(1+x)^2]$, 这里 $F'$ 对 $s$ 求导. 原右端角为 $\beta=\pi/2$. 由\hyperref[sec:liouville-angles]{边界角的变换公式},
+\slmanualsolution{prufer-boundary}{2.7}\textbf{[主线]} 由 $s=x+x^2/2$, $F(s)=\sqrt{1+x(s)}$, 得 $\LiouLen=3/2$. 注意 $ds/dx=1+x$, 故 $F'/F=1/[2(1+x)^2]$, 这里 $F'$ 对 $s$ 求导. 原右端角为 $\beta=\pi/2$. 由\hyperref[sec:liouville-angles]{边界角的变换公式 (\S\ref*{sec:liouville-angles})},
 	\[
 		\cot\beta'=\frac{F'(\LiouLen)}{F(\LiouLen)}=\frac18,\qquad
 		z'(\LiouLen)=\tfrac18 z(\LiouLen).
@@ -204,7 +204,7 @@ $F(s)=(1-x^2)^{1/4}=\sqrt{\cos s}$. 于是
 
 \slmanualsolution{constant-zero-gaps}{3.1}\textbf{[主线]} 给定闭区间 $[b,b+\pi/\sqrt2]$,
 取 $\varphi(x)=\sin(\sqrt2(x-b))$. 它满足 $\varphi''+2\varphi=0$, 两端恰是它的相邻零点.
-在\hyperref[thm:sturm-comparison]{比较定理}中取 $q_1=q_2=2$, 即知任意非零实解在此闭区间上至少有一个零点.
+在\hyperref[thm:sturm-comparison]{比较定理~\ref*{thm:sturm-comparison}}中取 $q_1=q_2=2$, 即知任意非零实解在此闭区间上至少有一个零点.
 零解当然也满足结论.
 
 \slmanualsolution{simple-zero}{3.2}\textbf{[主线]} 若 $y(x_0)=y'(x_0)=0$, 则由初值唯一性得 $y\equiv0$, 矛盾. 故每个零点附近都有一段闭区间, 其上 $y'$ 不变号且 $|y'|$ 有正下界. 两个端点只取单侧区间.
@@ -218,7 +218,7 @@ $F(s)=(1-x^2)^{1/4}=\sqrt{\cos s}$. 于是
 \[
 	w''+(\eta-1/4)w=0,\qquad t\ge0.
 \]
-变换保留零点的顺序. 当 $0<\eta\le1/4$ 时, 由\hyperref[thm:ode-nonoscillation]{非正系数的判据}, 每个非零解至多有一个零点. 临界时通解正是 $\sqrt x\,(a+b\log x)$. 当 $\eta>1/4$ 时, $w$ 是正弦与余弦的线性组合, 每个非零实解都有无穷多个零点. 所以逐点正不足以保证振动.
+变换保留零点的顺序. 当 $0<\eta\le1/4$ 时, 由\hyperref[thm:ode-nonoscillation]{非正系数的判据 (定理~\ref*{thm:ode-nonoscillation})}, 每个非零解至多有一个零点. 临界时通解正是 $\sqrt x\,(a+b\log x)$. 当 $\eta>1/4$ 时, $w$ 是正弦与余弦的线性组合, 每个非零实解都有无穷多个零点. 所以逐点正不足以保证振动.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\fi
 \slmanualsolution{separation-interlacing}{3.4}\textbf{[拓展]} 直接求导得 $u'=\cos x\, D^{-3/2}$, 故 $u''=-qu$, 其中
@@ -231,10 +231,10 @@ $F(s)=(1-x^2)^{1/4}=\sqrt{\cos s}$. 于是
 \]
 于是 $u'v-uv'=1$, 两解线性无关. 求导得 $u''v-uv''=0$, 除以 $u$ 即知 $v''+qv=0$. 由连续性, 等式也在端点成立.
 
-$u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 $v$ 处处非零. Wronskian 仍能排除公共零点, 但\hyperref[thm:sturm-comparison]{比较定理}中给无零点的解选定正号的步骤不再适用.
+$u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 $v$ 处处非零. Wronskian 仍能排除公共零点, 但\hyperref[thm:sturm-comparison]{比较定理~\ref*{thm:sturm-comparison}}中给无零点的解选定正号的步骤不再适用.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\fi
-\slmanualsolution{nonoscillation}{3.5}\textbf{[主线]} 取 $q(x)=1/x$, 则 $\int_1^R q=\log R\to\infty$. 在 $[R,2R]$ 上有 $q\ge1/(2R)$. 当 $R\ge2\pi^2$ 时, $\sin((x-R)/\sqrt{2R})$ 的前两个零点 $R,R+\pi\sqrt{2R}$ 都在这段内. 由\hyperref[thm:sturm-comparison]{比较定理}, 原解在这段内有零点. 令 $R\to\infty$, 即知原解振动.
+\slmanualsolution{nonoscillation}{3.5}\textbf{[主线]} 取 $q(x)=1/x$, 则 $\int_1^R q=\log R\to\infty$. 在 $[R,2R]$ 上有 $q\ge1/(2R)$. 当 $R\ge2\pi^2$ 时, $\sin((x-R)/\sqrt{2R})$ 的前两个零点 $R,R+\pi\sqrt{2R}$ 都在这段内. 由\hyperref[thm:sturm-comparison]{比较定理~\ref*{thm:sturm-comparison}}, 原解在这段内有零点. 令 $R\to\infty$, 即知原解振动.
 
 现取原解的相邻零点 $a<b$. 在 $[a,b]$ 上有 $q\le1/a$, 因而 $z''+z/a=0$ 的每个非零实解都应在此闭区间内有零点. 若 $b-a<\pi\sqrt a$, 则 $z(x)=\cos((x-(a+b)/2)/\sqrt a)$ 在整段上为正, 矛盾. 故 $b-a\ge\pi\sqrt a$, 零点越往右, 这个下界越大.
 
@@ -245,7 +245,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \[
 	W'=(q_2-q_1)y_1y_2\ge0,\qquad W(a)=0.
 \]
-由\hyperref[lem:ode-simple-zero]{零点简单性}, $y_1$ 从正值到达 $x_1$ 处的零点时必有 $y_1'(x_1)<0$.
+由\hyperref[lem:ode-simple-zero]{零点简单性 (引理~\ref*{lem:ode-simple-zero})}, $y_1$ 从正值到达 $x_1$ 处的零点时必有 $y_1'(x_1)<0$.
 于是 $W(x_1)=y_1'(x_1)y_2(x_1)<0$, 矛盾.
 
 故 $y_2$ 在 $(a,x_1]$ 上有零点. 这些零点只有有限个, 最小者就是 $a$ 右侧的首个零点,
@@ -254,7 +254,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第4章 正交补、对偶性与完备性}
 \label{app:answers-ch4}
 \begin{enumerate}[label=\slsolutionnumber{4.\arabic*},ref=4.\arabic*]
-	\slsolution{double-orthogonal} \textbf{[基础]} 由内积的线性, $M^\perp$ 是子空间. 若 $x_n\in M^\perp$ 且 $x_n\to x$, 则对每个 $m\in M$ 有 $(x,m)=\lim_n(x_n,m)=0$, 故它闭. 对第二变量取极限又得 $M^\perp=(\overline M)^\perp$. 由\hyperref[thm:orthogonal-projection]{投影定理}, 每个 $x$ 可写成 $m+z$, 其中 $m\in\overline M$, $z\in M^\perp$. 若 $x\in(M^\perp)^\perp$, 则 $0=(x,z)=\|z\|^2$, 故 $x=m\in\overline M$. 反过来, $\overline M$ 中每个向量都与 $M^\perp$ 正交.
+	\slsolution{double-orthogonal} \textbf{[基础]} 由内积的线性, $M^\perp$ 是子空间. 若 $x_n\in M^\perp$ 且 $x_n\to x$, 则对每个 $m\in M$ 有 $(x,m)=\lim_n(x_n,m)=0$, 故它闭. 对第二变量取极限又得 $M^\perp=(\overline M)^\perp$. 由\hyperref[thm:orthogonal-projection]{投影定理~\ref*{thm:orthogonal-projection}}, 每个 $x$ 可写成 $m+z$, 其中 $m\in\overline M$, $z\in M^\perp$. 若 $x\in(M^\perp)^\perp$, 则 $0=(x,z)=\|z\|^2$, 故 $x=m\in\overline M$. 反过来, $\overline M$ 中每个向量都与 $M^\perp$ 正交.
 	\slsolution{constant-projection} \textbf{[基础]} 写 $Pf=c\cdot 1$. 由 $(f-c\cdot 1,1)_r=0$ 确定常数 $c$, 再用勾股恒等式求误差, 得
 	\[
 		c=\frac{(f,1)_r}{(1,1)_r}
@@ -270,19 +270,24 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		=-\frac1{n^2}\int_0^\pi f''\sin(nx)\,dx
 		=\frac{2(1-(-1)^n)}{n^3}.
 	\]
-	所以 $b_n=4(1-(-1)^n)/(\pi n^3)$, 奇数项为 $8/(\pi n^3)$, 偶数项为零. 归一化后 $c_n=\sqrt{\pi/2}\,b_n$, 故 $b_n\sin(nx)=c_ne_n(x)$. 由\hyperref[thm:orthogonal-completeness]{最佳逼近与完备性判据}, 部分和在 $L^2$ 中收敛到 $f$ 在正弦系闭线性包中的投影. 又因 $\sum_n|b_n|<\infty$, 级数绝对且一致收敛到该投影的连续代表. 投影是否就是 $f$, 上述估计尚未回答. \hyperref[exa:sine-cosine-bases]{正弦系的完备性}将给出肯定的答案.
+	所以 $b_n=4(1-(-1)^n)/(\pi n^3)$, 奇数项为 $8/(\pi n^3)$, 偶数项为零. 归一化后 $c_n=\sqrt{\pi/2}\,b_n$, 故 $b_n\sin(nx)=c_ne_n(x)$. 由\hyperref[thm:orthogonal-completeness]{最佳逼近与完备性判据 (定理~\ref*{thm:orthogonal-completeness})}, 部分和在 $L^2$ 中收敛到 $f$ 在正弦系闭线性包中的投影. 又因 $\sum_n|b_n|<\infty$, 级数绝对且一致收敛到该投影的连续代表. 投影是否就是 $f$, 上述估计尚未回答. \hyperref[exa:sine-cosine-bases]{正弦系的完备性 (例~\ref*{exa:sine-cosine-bases})}将给出肯定的答案.
 	\slsolution{evaluation-energy} \textbf{[基础]} 在 $U$ 给出的直和坐标下, 取值 $u(t)=u(-1)+\int_{-1}^tu'$ 由 $(1,\mathbf1_{(-1,t)})$ 表示. 因此
 	\[
 		k_t(x)=1+\int_{-1}^x\mathbf1_{(-1,t)}(y)\,dy=2+\min\{x,t\},\qquad
 		\|\delta_t\|=\sqrt{k_t(t)}=\sqrt{2+t}.
 	\]
 	左导数为 $1$, 右导数为 $0$, 所以从左到右的跳量为 $-1$.
-	\slsolution{paired-point-constraints} \textbf{[主线]} 令 $w_n=(1-x^2)^n$. 由\hyperref[prop:l2-point-loss]{章首计算}, $w_n\to0$ 于 $L^2$, 但 $\ell_1(w_n)=1$, $\ell_2(w_n)\to1$. 两个条件同时成立等价于原点取值与积分均为零, 故闭包包含在 $1^\perp$ 中. 反之, 若 $\int f=0$, 可取 $p_n\in\mathcal P_0$ 在 $L^2$ 中逼近 $f$. 令
+	\slsolution{paired-point-constraints} \textbf{[主线]} 令 $w_n=(1-x^2)^n$. 由\hyperref[prop:l2-point-loss]{章首计算 (命题~\ref*{prop:l2-point-loss})}, $w_n\to0$ 于 $L^2$, 但 $\ell_1(w_n)=1$, $\ell_2(w_n)\to1$. 两个条件同时成立等价于原点取值与积分均为零, 故闭包包含在 $1^\perp$ 中. 反之, 若 $\int f=0$, 可取 $p_n\in\mathcal P_0$ 在 $L^2$ 中逼近 $f$. 令
 	\[
 		r_n(x)=p_n(x)-\frac32\left(\int_{-1}^1p_n(t)\,dt\right)x^2 .
 	\]
 	因 $\int_{-1}^1x^2\,dx=2/3$, 有 $r_n(0)=\int r_n=0$. 修正项趋于零, 故闭包正是 $1^\perp$.
-	\slsolution{finite-annihilator} \textbf{[拓展]} 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)_H$ 在 $\operatorname{ran}T$ 上良定义, 因为同像向量的差属于 $\ker T$. 在这个有限维空间上用 Riesz 表示即得 $a$. 反向包含只需代入 $Tf=0$. 当 $T$ 满射时, 每个 $g$ 唯一确定 $a$; 由 $D$ 稠密, 反过来每个可取的 $a$ 也唯一确定 $g$. 对应 $a\mapsto g$ 线性, 所以余维等于使 $f\mapsto(Tf,a)$ 关于 $H$ 范数有界的所有 $a$ 组成的空间的维数.
+	\slsolution{finite-annihilator} \textbf{[拓展]} 设 $a=(a_1,a_2,a_3)$. 按内积对第一变量线性的约定,
+	\[
+		(Tp,a)_{\mathbb C^3}
+		=\overline{a_1+a_2}\,p(0)+\overline{a_2+a_3}\int_{-1}^1 p .
+	\]
+	积分有界而点值无界, 因此 $a_1+a_2=0$ 是组合有界的充要条件. 在这个二维平面内, 组合恒为零还要求 $a_2+a_3=0$ (取 $p=1$), 即 $a\in\operatorname{span}\{(-1,1,-1)\}$. 这条直线对应第二个条件等于第一、第三个条件之和. 扣去这一维, 由引理~\ref{lem:constraint-combinations} 得余维为 $1$. 所有表示向量都是常数, 故闭包仍为 $1^\perp$.
 \end{enumerate}
 
 \section{第5章 一维 Sobolev 空间, 算子域与边界形式}
@@ -294,15 +299,15 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		=\int_{-1}^0\phi(x)\,dx-\int_0^1\phi(x)\,dx
 		=-\int_{-1}^1\operatorname{sgn}(x)\phi(x)\,dx.
 	\]
-	$|x|$ 与其弱导数 $\operatorname{sgn}x$ 都平方可积, 故 $|x|\in \Sob{1}$. 若 $|x|\in \Sob{2}$, 由\hyperref[lem:weak-primitive]{积分表示}, $\operatorname{sgn}x\in \Sob{1}$ 应有连续代表, 但这样的代表在 $(-1,0)$ 必恒为 $-1$, 在 $(0,1)$ 必恒为 $1$, 不可能在零点连续.
-	\slsolution{trace-epsilon} \textbf{[主线]} 在\hyperref[eq:trace-epsilon]{迹估计}中取 $\delta=\varepsilon/4$, 得 $C_\varepsilon=16/\varepsilon$ 可用. 反过来, 令 $u$ 在 $[a,a+2\varepsilon]$ 上从 $1$ 线性降至 $0$, 在其余部分恒为零. 此时
+	$|x|$ 与其弱导数 $\operatorname{sgn}x$ 都平方可积, 故 $|x|\in \Sob{1}$. 若 $|x|\in \Sob{2}$, 由\hyperref[lem:weak-primitive]{积分表示 (引理~\ref*{lem:weak-primitive})}, $\operatorname{sgn}x\in \Sob{1}$ 应有连续代表, 但这样的代表在 $(-1,0)$ 必恒为 $-1$, 在 $(0,1)$ 必恒为 $1$, 不可能在零点连续.
+	\slsolution{trace-epsilon} \textbf{[主线]} 在\hyperref[eq:trace-epsilon]{迹估计~(\ref*{eq:trace-epsilon})}中取 $\delta=\varepsilon/4$, 得 $C_\varepsilon=16/\varepsilon$ 可用. 反过来, 令 $u$ 在 $[a,a+2\varepsilon]$ 上从 $1$ 线性降至 $0$, 在其余部分恒为零. 此时
 	\[
 		|u(a)|^2+|u(b)|^2=1,\qquad
 		\Ltwonorm{u'}^2=\frac1{2\varepsilon},\qquad
 		\Ltwonorm{u}^2=\frac{2\varepsilon}3.
 	\]
 	代入得 $1\le1/2+2\varepsilon C_\varepsilon/3$, 即 $C_\varepsilon\ge3/(4\varepsilon)$. 故最佳常数与 $1/\varepsilon$ 同阶.
-	\slsolution{mixed-robin-domains} \textbf{[主线]} 左端仍取 Dirichlet 条件. 右端按\hyperref[sec:boundary-dictionary]{通量约定}取 $h_b=h$, 只在算子域中限制导数:
+	\slsolution{mixed-robin-domains} \textbf{[主线]} 左端仍取 Dirichlet 条件. 右端按\hyperref[sec:boundary-dictionary]{通量约定 (\S\ref*{sec:boundary-dictionary})}取 $h_b=h$, 只在算子域中限制导数:
 	\[
 		\begin{aligned}
 			D(A_h)&=\{u\in \Sob{2}(0,1):u(0)=0,\ u'(1)+hu(1)=0\},\\
@@ -319,21 +324,21 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\[
 		(Av,u)_r=\mathfrak a(v,u)=\overline{\mathfrak a(u,v)}=(v,f)_r.
 	\]
-	故 $u\in D(A^*)$, $A^*u=f$. 由\hyperref[cor:separated-adjoint]{分离条件下的自伴性}, $u\in D(A)$ 且 $Au=f$.
+	故 $u\in D(A^*)$, $A^*u=f$. 由\hyperref[cor:separated-adjoint]{分离条件下的自伴性 (推论~\ref*{cor:separated-adjoint})}, $u\in D(A)$ 且 $Au=f$.
 
-	也可直接用内部测试得 $(pu')'=qu-rf\in L^2$, 于是 $u'=p^{-1}(pu')\in \Sob{1}$. 分部积分后, 在每个 Robin 端点分别用取值为 $1$ 而另一端取值为 $0$ 的仿射函数作测试, 便得到相应的通量条件. 详见\hyperref[proof:weak-boundary-recovery]{从弱方程恢复边界条件}的计算, 该步只用弱方程, 可取 $\zeta=0$.
-	\slsolution{periodic-zero} \textbf{[拓展]} 设 $u\ne0$ 满足 $-u''=\lambda u$ 且 $u(\pi)=\sigma u(0)$, $u'(\pi)=\sigma u'(0)$, $\sigma=\pm1$. 因 $\sigma\bar\sigma=1$, \hyperref[exa:periodic-domains]{两端的边界项}相消, 得 $\lambda\Ltwonorm{u}^2=\Ltwonorm{u'}^2\ge0$, 无负特征值. 若 $\lambda=0$, 则 $u'=0$ 几乎处处, 所以 $u$ 常数. 周期条件允许任意常数, 零特征空间一维; 反周期要求常数等于其相反数, 只有零函数, 故零不是特征值.
+	也可直接用内部测试得 $(pu')'=qu-rf\in L^2$, 于是 $u'=p^{-1}(pu')\in \Sob{1}$. 分部积分后, 在每个 Robin 端点分别用取值为 $1$ 而另一端取值为 $0$ 的仿射函数作测试, 便得到相应的通量条件. 详见\hyperref[proof:weak-boundary-recovery]{\S\ref*{proof:weak-boundary-recovery}}的计算, 该步只用弱方程, 可取 $\zeta=0$.
+	\slsolution{periodic-zero} \textbf{[拓展]} 设 $u\ne0$ 满足 $-u''=\lambda u$ 且 $u(\pi)=\sigma u(0)$, $u'(\pi)=\sigma u'(0)$, $\sigma=\pm1$. 因 $\sigma\bar\sigma=1$, \hyperref[exa:periodic-domains]{两端的边界项 (例~\ref*{exa:periodic-domains})}相消, 得 $\lambda\Ltwonorm{u}^2=\Ltwonorm{u'}^2\ge0$, 无负特征值. 若 $\lambda=0$, 则 $u'=0$ 几乎处处, 所以 $u$ 常数. 周期条件允许任意常数, 零特征空间一维; 反周期要求常数等于其相反数, 只有零函数, 故零不是特征值.
 \end{enumerate}
 
 \section{第6章 Green 函数, 紧预解式与自伴性}
 \label{app:answers-ch6}
 \begin{enumerate}[label=\slsolutionnumber{6.\arabic*},ref=6.\arabic*]
-	\slsolution{green-jump-check} \textbf{[主线]} 令 $h(x)=\log(1+x)$, $L=h(1)$. 左右齐次解可取 $h$ 和 $L-h$, 通量分别为 $1,-1$. 于是加权 Wronskian 为 $-L$. 由\hyperref[eq:green-formula]{两段解的拼接公式},
+	\slsolution{green-jump-check} \textbf{[主线]} 令 $h(x)=\log(1+x)$, $L=h(1)$. 左右齐次解可取 $h$ 和 $L-h$, 通量分别为 $1,-1$. 于是加权 Wronskian 为 $-L$. 由\hyperref[eq:green-formula]{两段解的拼接公式~(\ref*{eq:green-formula})},
 	\[
 		G(x,t)=\frac{h(\min\{x,t\})[L-h(\max\{x,t\})]}{L}.
 	\]
 	它在两端为零, 在 $x=t$ 连续. 对 $x$ 求导, 右极限减去左极限为 $-h'(t)=-1/(1+t)$. 乘以 $p(t)$ 得通量跳量 $-1$. 若导数跳量改为 $-1$, 则负的通量跳量为 $1+t$, 对应强度为 $1+t$ 的点源.
-	\slsolution{robin-green} \textbf{[基础]} 由\hyperref[sec:boundary-dictionary]{右端的符号约定}, 取 $\varphi(x)=x$, $\psi(x)=2-x$, 则 $\psi'(1)+\psi(1)=0$, $D=W=-2$. 故
+	\slsolution{robin-green} \textbf{[基础]} 由\hyperref[sec:boundary-dictionary]{右端的符号约定 (\S\ref*{sec:boundary-dictionary})}, 取 $\varphi(x)=x$, $\psi(x)=2-x$, 则 $\psi'(1)+\psi(1)=0$, $D=W=-2$. 故
 	\[
 		G_0(x,t)=\frac12\begin{cases}x(2-t),&x\le t,\\t(2-x),&t\le x.\end{cases}
 	\]
@@ -343,27 +348,27 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		=\frac{3x}{4}-\frac{x^2}{2},
 	\]
 	与直接求解所得相同.
-	\slsolution{weighted-kernel-symmetry} \textbf{[主线]} 取 $x=1/4,t=3/4$. 这时 $G_0(x,t)=1/16$, 但 $K(x,t)=7/64$, $K(t,x)=5/64$. 由于 $G_0$ 实对称, 按\hyperref[rem:kernel-measure]{带权对称关系}有 $r(x)K(x,t)=r(x)r(t)G_0(x,t)=r(t)\overline{K(t,x)}$. 核有界且测度有限, 故 $T$ 有界. 对任意 $f,g\in L^2_r$, 在 $(Tf,g)_r$ 中交换两次积分的次序, 用上式得 $(Tf,g)_r=(f,Tg)_r$. 因 $D(T)=L^2_r$, 所以 $T$ 自伴.
-	\slsolution{neumann-shifted-green} \textbf{[基础]} 记所求积分为 $y_n(x)$. 由\hyperref[thm:green-inverse]{Green 表示}, $-y_n''+\kappa^2 y_n=\cos(n\pi x)$, 且 $y_n'(0)=y_n'(1)=0$. 将余弦函数乘以常数代入, 由解的唯一性得
+	\slsolution{weighted-kernel-symmetry} \textbf{[主线]} 取 $x=1/4,t=3/4$. 这时 $G_0(x,t)=1/16$, 但 $K(x,t)=7/64$, $K(t,x)=5/64$. 由于 $G_0$ 实对称, 按\hyperref[rem:kernel-measure]{带权对称关系 (注~\ref*{rem:kernel-measure})}有 $r(x)K(x,t)=r(x)r(t)G_0(x,t)=r(t)\overline{K(t,x)}$. 核有界且测度有限, 故 $T$ 有界. 对任意 $f,g\in L^2_r$, 在 $(Tf,g)_r$ 中交换两次积分的次序, 用上式得 $(Tf,g)_r=(f,Tg)_r$. 因 $D(T)=L^2_r$, 所以 $T$ 自伴.
+	\slsolution{neumann-shifted-green} \textbf{[基础]} 记所求积分为 $y_n(x)$. 由\hyperref[thm:green-inverse]{Green 表示 (定理~\ref*{thm:green-inverse})}, $-y_n''+\kappa^2 y_n=\cos(n\pi x)$, 且 $y_n'(0)=y_n'(1)=0$. 将余弦函数乘以常数代入, 由解的唯一性得
 	\[
 		y_n(x)=\frac{\cos(n\pi x)}{\kappa^2+n^2\pi^2}.
 	\]
 	零频率的响应恒为 $1/\kappa^2$. 当 $n\ge1$ 时, $|y_n(x)|\le1/\pi^2$, 故无界性只来自常数模态.
 	\slsolution{resolvent-identity} \textbf{[主线]} 对 $f\in H$, 令 $u=R_wf\in D(A)$. 由 $(A-zI)u=f+(w-z)u$, 两边作用 $R_z$ 得 $R_wf=R_zf+(w-z)R_zR_wf$. 移项即得 $R_z-R_w=(z-w)R_zR_w$. 若 $R_w$ 紧, 则 $R_z=(I+(z-w)R_z)R_w$ 是有界算子与紧算子的复合, 故紧.
-	\slsolution{form-resolvent-ex} \textbf{[拓展]} 记 $V_D=\{v\in V:v(b)=0\}$. 由于右端项在 $V_D$ 上消失, 新问题的型正是原来的型在 $V_D$ 上的限制, 因而同一 $\zeta$ 仍可用. 由\hyperref[thm:sobolev-traces]{迹的连续性}与\hyperref[lem:shifted-form]{型范数等价性}, 点值 $v(b)$ 有唯一的\hyperref[thm:riesz-representation]{表示元} $k$. 因 $v(x)=(x-a)/(b-a)$ 属于 $V$ 且 $v(b)=1$, 故 $k\ne0$, $k(b)=\mathfrak a_\zeta(k,k)>0$. 在型内积下 $V_D=k^\perp$.
+	\slsolution{form-resolvent-ex} \textbf{[拓展]} 记 $V_D=\{v\in V:v(b)=0\}$. 由于右端项在 $V_D$ 上消失, 新问题的型正是原来的型在 $V_D$ 上的限制, 因而同一 $\zeta$ 仍可用. 由\hyperref[thm:sobolev-traces]{迹的连续性 (定理~\ref*{thm:sobolev-traces})}与\hyperref[lem:shifted-form]{型范数等价性 (引理~\ref*{lem:shifted-form})}, 点值 $v(b)$ 有唯一的\hyperref[thm:riesz-representation]{表示元 (定理~\ref*{thm:riesz-representation})} $k$. 因 $v(x)=(x-a)/(b-a)$ 属于 $V$ 且 $v(b)=1$, 故 $k\ne0$, $k(b)=\mathfrak a_\zeta(k,k)>0$. 在型内积下 $V_D=k^\perp$.
 
-	令 $u=J^*f$, 记新问题的弱解为 $u_D\in V_D$. 两个弱方程相减得 $\mathfrak a_\zeta(u-u_D,v)=0$ 对所有 $v\in V_D$ 成立, 故 $u_D$ 是 $u$ 在 $V_D$ 上的\hyperref[thm:orthogonal-projection]{正交投影}. 因而
+	令 $u=J^*f$, 记新问题的弱解为 $u_D\in V_D$. 两个弱方程相减得 $\mathfrak a_\zeta(u-u_D,v)=0$ 对所有 $v\in V_D$ 成立, 故 $u_D$ 是 $u$ 在 $V_D$ 上的\hyperref[thm:orthogonal-projection]{正交投影 (定理~\ref*{thm:orthogonal-projection})}. 因而
 	\[
 		u-u_D=\frac{\mathfrak a_\zeta(u,k)}{\mathfrak a_\zeta(k,k)}k
 		=\frac{(f,Jk)_r}{k(b)}k.
 	\]
-	由\hyperref[prop:form-resolvent]{型域分解}, 两边作用 $J$ 就得所求公式. 差算子的值域恰为 $\operatorname{span}\{Jk\}$ (取 $f=Jk$), 其二次型为 $|(f,Jk)_r|^2/k(b)\ge0$.
+	由\hyperref[prop:form-resolvent]{型域分解 (命题~\ref*{prop:form-resolvent})}, 两边作用 $J$ 就得所求公式. 差算子的值域恰为 $\operatorname{span}\{Jk\}$ (取 $f=Jk$), 其二次型为 $|(f,Jk)_r|^2/k(b)\ge0$.
 
 	在\hyperref[ex:robin-green]{习题~\ref*{ex:robin-green}}中, $v(0)=0$ 给出 $\Ltwonorm{v}\le\Ltwonorm{v'}$ 和 $|v(1)|\le\Ltwonorm{v'}$. 因此
 	\[
 		\tfrac12\Sobnorm{v}{1}^2\le\mathfrak a(v,v)=\Ltwonorm{v'}^2+|v(1)|^2\le2\Sobnorm{v}{1}^2.
 	\]
-	这在 $V_D$ 上也成立, 故上述弱解与投影论证可直接取 $\zeta=0$. 取 $k(x)=x/2$, 则 $\mathfrak a(v,k)=\tfrac12\int_0^1v'+\tfrac12v(1)=v(1)$. 对 $x\le t$, 用\hyperref[ans:robin-green]{混合核}减去\hyperref[exa:dirichlet-kernel]{Dirichlet 核}得
+	这在 $V_D$ 上也成立, 故上述弱解与投影论证可直接取 $\zeta=0$. 取 $k(x)=x/2$, 则 $\mathfrak a(v,k)=\tfrac12\int_0^1v'+\tfrac12v(1)=v(1)$. 对 $x\le t$, 用\hyperref[ans:robin-green]{混合核 (习题~\ref*{ans:robin-green} 解答)}减去\hyperref[exa:dirichlet-kernel]{Dirichlet 核 (例~\ref*{exa:dirichlet-kernel})}得
 	\[
 		\frac{x(2-t)}2-x(1-t)=\frac{xt}2=\frac{k(x)\overline{k(t)}}{k(1)}.
 	\]
@@ -374,7 +379,14 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \label{app:answers-ch7}
 \begin{enumerate}[label=\slsolutionnumber{7.\arabic*},ref=7.\arabic*]
 	\slsolution{diagonal-compact} \textbf{[基础]} 令 $T_N$ 只保留前 $N$ 个输出坐标. 由 $\|(T-T_N)x\|^2=\sum_{n>N}|x_n|^2/n^2\le\|x\|^2/(N+1)^2$, 且取 $x=e_{N+1}$ 时达到等号, 得 $\|T-T_N\|=1/(N+1)$. 因此 $T$ 是有限秩算子的范数极限, 故紧. $Tx=0$ 逐坐标给出 $x=0$. 若 $Tx=\mu x$ 且 $x_k\ne0$, 则 $\mu=1/k$, 其余坐标只能为零. 反过来 $Te_k=e_k/k$, 故全部非零特征值是 $1/k$ ($k\ge1$), 相应特征空间是 $\operatorname{span}\{e_k\}$.
-	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 令 $E$ 为满足 $|\lambda|\ge\varepsilon$ 的本征空间的和. 由\hyperref[thm:compact-spectral]{紧自伴谱定理}, 它是有限维的. 取 $R=TP_E$. 若没有剩余的非零特征值, 则 $T-R=0$. 否则, 非零谱点只能在零处聚集, 故 $\|T-R\|$ 等于剩余特征值模长的最大值, 严格小于 $\varepsilon$. 若 $\operatorname{rank}R<\dim E$, 则 $E$ 中有单位向量 $u$ 满足 $Ru=0$. 此时 $\|(T-R)u\|=\|Tu\|\ge\varepsilon$, 所以最小秩为 $\dim E$. 若允许误差等于 $\varepsilon$, 同一论证只计 $|\lambda| >\varepsilon$ 的特征值. 对习题~\ref{ex:diagonal-compact} 中的 $1/n$, 两个答案依次为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$.
+	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 先固定秩的上界 $M$. 沿用\hyperref[thm:compact-spectral]{定理~\ref*{thm:compact-spectral}}的记号, $TP_M$ 的秩至多为 $M$, 误差为 $s_{M+1}$. 若 $s_{M+1}=0$, 则 $TP_M=T$. 否则对任一秩至多为 $M$ 的 $R$, 它在 $\operatorname{span}\{e_1,\ldots,e_{M+1}\}$ 上的限制必有非零核. 在核中取单位向量 $u$, 则
+	\[
+		\|(T-R)u\|^2=\|Tu\|^2
+		=\sum_{j=1}^{M+1}s_j^2|(u,e_j)|^2\ge s_{M+1}^2.
+	\]
+	故最小误差恰为 $s_{M+1}$, 即\hyperref[defn:approx-number]{定义~\ref*{defn:approx-number}}中的 $a_{M+1}(T)$.
+
+	因 $s_j\downarrow0$, 使 $s_{M+1}<\varepsilon$ 的最小 $M$ 是满足 $s_j\ge\varepsilon$ 的指标个数; 要求 $s_{M+1}\le\varepsilon$ 则只计 $s_j>\varepsilon$ 的项. 对\hyperref[ex:diagonal-compact]{习题~\ref*{ex:diagonal-compact}}, $s_j=1/j$, 两个最小秩分别为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$.
 	\slsolution{parseval-sixth} \textbf{[主线]} 由\hyperref[ans:quadratic-sine]{习题 \ref*{ex:quadratic-sine} 的解答}, 奇数项 $b_n=8/(\pi n^3)$, 偶数项为零. 又 $c_n=\sqrt{\pi/2}\,b_n$, $\int_0^\pi x^2(\pi-x)^2\,dx=\pi^5/30$. 由 Parseval 恒等式得
 	\[
 		\frac{\pi^5}{30}=\frac\pi2\frac{64}{\pi^2}\sum_{\substack{n\ge1\\ n\text{ 为奇数}}}\frac1{n^6},\qquad
@@ -385,13 +397,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\[
 		\Ltwonorm{Af_N}^2=\sum_{n=1}^N n^{4-2p}.
 	\]
-	当 $p=5/2$ 时, 右边为 $\log N+O(1)$, 故 $\Ltwonorm{Af_N}\sim\sqrt{\log N}$. 由\hyperref[eq:spectral-domain]{谱系数域判据}, 极限不属于 $D(A)$. 一般地, 图范数收敛当且仅当 $4-2p<-1$, 即 $p>5/2$. 边界值和一阶导数都一致收敛, 仍不足以保证二阶导数在 $L^2$ 中收敛.
+	当 $p=5/2$ 时, 右边为 $\log N+O(1)$, 故 $\Ltwonorm{Af_N}\sim\sqrt{\log N}$. 由\hyperref[eq:spectral-domain]{谱系数域判据~(\ref*{eq:spectral-domain})}, 极限不属于 $D(A)$. 一般地, 图范数收敛当且仅当 $4-2p<-1$, 即 $p>5/2$. 边界值和一阶导数都一致收敛, 仍不足以保证二阶导数在 $L^2$ 中收敛.
 	\slsolution{uniform-sine} \textbf{[拓展]} 两次分部积分, 利用 $f$ 在两端为零及正弦在两端为零, 得
 	\[
 		b_n=-\frac2{\pi n^2}\int_0^\pi f''(x)\sin(nx)\,dx,
 		\qquad |b_n|\le\frac{2\|f''\|_{L^1}}{\pi n^2}.
 	\]
-	Weierstrass 一致收敛判别法给出绝对一致收敛到某连续 $g$. \hyperref[exa:sine-cosine-bases]{正弦基的完备性}又给出 $L^2$ 收敛到 $f$, 故 $g=f$ 几乎处处. 两者连续, 所以在闭区间上处处相等.
+	Weierstrass 一致收敛判别法给出绝对一致收敛到某连续 $g$. \hyperref[exa:sine-cosine-bases]{正弦基的完备性 (例~\ref*{exa:sine-cosine-bases})}又给出 $L^2$ 收敛到 $f$, 故 $g=f$ 几乎处处. 两者连续, 所以在闭区间上处处相等.
 	\slsolution{dirichlet-shift-count} \textbf{[主线]} 把方程写成 $-u''=(\lambda+\alpha)u$, 乘以 $\bar u$ 分部积分得 $\int_0^\pi|u'|^2\,dx=(\lambda+\alpha)\int_0^\pi|u|^2\,dx$. 非零解要求 $\lambda+\alpha>0$: 若小于零则与上式矛盾, 若等于零则 $u$ 为常数且两端为零. 令 $\mu=\sqrt{\lambda+\alpha}>0$, 左端条件给出 $u=C\sin(\mu x)$, 右端条件给出 $\mu=1,2,\ldots$. 因此全部特征值和一组相应的特征函数为
 	\[
 		\lambda_n=n^2-\alpha,\qquad u_n(x)=\sin(nx),\qquad n\ge1.
@@ -400,38 +412,38 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 
 	若 $\alpha\le0$, 没有负特征值或零特征值. 若 $\alpha=m^2$, $m\ge1$ 为整数, 则有 $m-1$ 个负特征值, 且只有 $\lambda_m=0$. 若 $m^2<\alpha<(m+1)^2$, $m\ge0$ 为整数, 则有 $m$ 个负特征值, 没有零特征值. 特别地, $0<\alpha<1$ 时全部特征值仍为正.
 
-	与 $\alpha=0$ 相比, 全部特征值都平移了 $-\alpha$, 次序和本征函数不变. $u_n$ 的内部零点恰为 $j\pi/n$, $1\le j\le n-1$, 始终有 $n-1$ 个, 与\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理}一致; 经过零值时不重新编号.
+	与 $\alpha=0$ 相比, 全部特征值都平移了 $-\alpha$, 次序和本征函数不变. $u_n$ 的内部零点恰为 $j\pi/n$, $1\le j\le n-1$, 始终有 $n-1$ 个, 与\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理~\ref*{thm:dirichlet-oscillation}}一致; 经过零值时不重新编号.
 \end{enumerate}
 
 \section{第8章 变分原理, 系数单调性与方向导数}
 \label{app:answers-ch8}
 \begin{enumerate}[label=\slsolutionnumber{8.\arabic*},ref=8.\arabic*]
-	\slsolution{dirichlet-minmax-bound} \textbf{[主线]} 先取 $r=1$. 两端 Dirichlet 时特征值为 $n^2\pi^2$. 对 $u\in \Sobzero{1}(0,1)$, 由\hyperref[thm:form-parseval]{型 Parseval 恒等式}得 Poincar\'e 不等式
+	\slsolution{dirichlet-minmax-bound} \textbf{[主线]} 先取 $r=1$. 两端 Dirichlet 时特征值为 $n^2\pi^2$. 对 $u\in \Sobzero{1}(0,1)$, 由\hyperref[thm:form-parseval]{型 Parseval 恒等式 (定理~\ref*{thm:form-parseval})}得 Poincar\'e 不等式
 		\[
 			\int_0^1|u'|^2\,dx=\sum_n n^2\pi^2|c_n|^2\ge\pi^2\int_0^1|u|^2\,dx.
 		\]
-		再取原来的权 $r$. 对 $u\ne0$, 有 $\int r|u|^2\le(\max r)\int|u|^2$, 所以 $\mathcal R_r[u]\ge\pi^2/\max r$. 由\hyperref[thm:courant-fischer]{极小极大公式}取最小值即得结论. 若 $\lambda_1=\pi^2/\max r$, 以第一本征函数代入, 两处不等式都要取等号. 第一处使它正比于 $\sin(\pi x)$, 第二处使 $(\max r-r(x))\sin^2(\pi x)=0$ 几乎处处. 故连续的 $r$ 必为常数; 反之常密度确实取等号.
-	\slsolution{potential-monotonicity} \textbf{[主线]} 由 $\qform[2]{u}-\qform[1]{u}=\int(q_2-q_1)|u|^2\ge0$, 按\hyperref[thm:type-monotone]{型序比较}中的同分母估计, 每个非零 $u$ 的 Rayleigh 商都不减. 由极小极大公式 得 $\lambda_n(q_2)\ge\lambda_n(q_1)$. 令 $q_t=q_1+t(q_2-q_1)$, 由 \eqref{eq:fh-full} 得 $\dot\lambda_n=\int(q_2-q_1)u_{n,t}^2$. 若差不恒为零, 它在某开区间上严格为正. 非零解不能在该区间恒为零, 故积分为正. 对 $t\in[0,1]$ 积分即得严格不等式.
+		再取原来的权 $r$. 对 $u\ne0$, 有 $\int r|u|^2\le(\max r)\int|u|^2$, 所以 $\mathcal R_r[u]\ge\pi^2/\max r$. 由\hyperref[thm:courant-fischer]{极小极大公式 (定理~\ref*{thm:courant-fischer})}取最小值即得结论. 若 $\lambda_1=\pi^2/\max r$, 以第一本征函数代入, 两处不等式都要取等号. 第一处使它正比于 $\sin(\pi x)$, 第二处使 $(\max r-r(x))\sin^2(\pi x)=0$ 几乎处处. 故连续的 $r$ 必为常数; 反之常密度确实取等号.
+	\slsolution{potential-monotonicity} \textbf{[主线]} 由 $\qform[2]{u}-\qform[1]{u}=\int(q_2-q_1)|u|^2\ge0$, 按\hyperref[thm:type-monotone]{型序比较 (定理~\ref*{thm:type-monotone})}中的同分母估计, 每个非零 $u$ 的 Rayleigh 商都不减. 由极小极大公式 得 $\lambda_n(q_2)\ge\lambda_n(q_1)$. 令 $q_t=q_1+t(q_2-q_1)$, 由 \eqref{eq:fh-full} 得 $\dot\lambda_n=\int(q_2-q_1)u_{n,t}^2$. 若差不恒为零, 它在某开区间上严格为正. 非零解不能在该区间恒为零, 故积分为正. 对 $t\in[0,1]$ 积分即得严格不等式.
 	\slsolution{density-derivative-sign} \textbf{[基础]} 由 $\lambda_n=(n^2-2)/\rho$ 得 $d\lambda_n/d\rho=-(n^2-2)/\rho^2$, 在 $n=1$ 时为正, 在 $n\ge2$ 时为负. 由归一化条件 $\rho\int u_n^2=1$, \eqref{eq:fh-full} 也给出 $d\lambda_n/d\rho=-\lambda_n/\rho$. 因此增重使正负两支都向零靠近.
 	\slsolution{robin-derivative} \textbf{[主线]} 型域 $V=\{u\in \Sob{1}:u(0)=0\}$ 固定, $\qform[h]{u}=\int|u'|^2+h|u(1)|^2$. 由 \eqref{eq:fh-full} 得 $d\lambda_n/dh=u_n(1)^2$. 若 $u_n(1)=0$, 右端条件还给出 $u_n'(1)=0$, 由初值唯一性得 $u_n\equiv0$, 与归一化矛盾.
-	\slsolution{p-robin-fh} \textbf{[拓展]} 设 $k\in C^1[a,b]$ 为实函数, $p_t=p_0+tk>0$ 于 $[a,b]$. 取归一化实本征函数 $u_n$, 使 $\int_a^b r u_n^2\,dx=1$. 按\hyperref[sec:boundary-dictionary]{两端的通量约定}, 准导数参数为 $h_a(t)=p_t(a)\eta_a$, $h_b(t)=p_t(b)\eta_b$. 其余系数固定时,
+	\slsolution{p-robin-fh} \textbf{[拓展]} 设 $k\in C^1[a,b]$ 为实函数, $p_t=p_0+tk>0$ 于 $[a,b]$. 取归一化实本征函数 $u_n$, 使 $\int_a^b r u_n^2\,dx=1$. 按\hyperref[sec:boundary-dictionary]{两端的通量约定 (\S\ref*{sec:boundary-dictionary})}, 准导数参数为 $h_a(t)=p_t(a)\eta_a$, $h_b(t)=p_t(b)\eta_b$. 其余系数固定时,
 	\[
 		\dot\lambda_n=\int_a^b k(x)u_n'(x)^2\,dx
 		+k(a)\eta_au_n(a)^2+k(b)\eta_bu_n(b)^2.
 	\]
 	若改为固定 $h_a,h_b$, 则 $\dot h_a=\dot h_b=0$, 只剩积分项.
-	\slsolution{local-stiffness} \textbf{[拓展]} 在\hyperref[exa:local-stiffness-example]{局部增加刚度的例子}中, 令 $w=y'/y$, 则 $w'+w^2=y''/y=q$, $w(0)=w(1)=0$. 展开平方并对交叉项分部积分,
+	\slsolution{local-stiffness} \textbf{[拓展]} 在\hyperref[exa:local-stiffness-example]{局部增加刚度的例子 (例~\ref*{exa:local-stiffness-example})}中, 令 $w=y'/y$, 则 $w'+w^2=y''/y=q$, $w(0)=w(1)=0$. 展开平方并对交叉项分部积分,
 	\[
 		\int|v'-wv|^2
 		=\int|v'|^2+\int w^2|v|^2-\int w(|v|^2)'
 		=\int(|v'|^2+q|v|^2).
 	\]
 	对复值 $v\in \Sob{1}$ 也有 $(|v|^2)'=2\operatorname{Re}(v'\bar v)$, 故计算仍成立. 第二个型比第一个型多了非负项 $\int\chi|v'|^2$. 因 $y'=0$ 于 $\operatorname{supp}\chi$, 两个型都在 $v=y$ 处取零, 所以最低特征值同为零. 尽管 $y$ 非恒定, 增加刚度的区间上却有 $y'=0$.
-	\slsolution{mixed-green-sum} \textbf{[主线]} 由能量恒等式, 特征值非负, 而零能量只可能对应常数, 左端条件又排除了非零常数. 故 $\lambda>0$. 在谱参数为零时, 左解取 $x$, 右解取 $1$, 由\hyperref[eq:green-formula]{左右解公式}得 $G_0(x,t)=\min(x,t)$. 当 $0<t<1$ 时, 它对 $x$ 的导数在 $x=t$ 处的跳量为 $-1$. 还可直接用\hyperref[lem:green-evaluation]{点值表示}核对: 对 $u\in \Sob{1}(0,1)$ 且 $u(0)=0$, 有
+	\slsolution{mixed-green-sum} \textbf{[主线]} 由能量恒等式, 特征值非负, 而零能量只可能对应常数, 左端条件又排除了非零常数. 故 $\lambda>0$. 在谱参数为零时, 左解取 $x$, 右解取 $1$, 由\hyperref[eq:green-formula]{左右解公式~(\ref*{eq:green-formula})}得 $G_0(x,t)=\min(x,t)$. 当 $0<t<1$ 时, 它对 $x$ 的导数在 $x=t$ 处的跳量为 $-1$. 还可直接用\hyperref[lem:green-evaluation]{点值表示 (引理~\ref*{lem:green-evaluation})}核对: 对 $u\in \Sob{1}(0,1)$ 且 $u(0)=0$, 有
 	\[
 		\int_0^1u'(x)\partial_x G_0(x,t)\,dx=\int_0^t u'(x)\,dx=u(t).
 	\]
-	再看正特征值. 左端条件给出 $u=C\sin(\sqrt\lambda x)$, 右端条件给出 $\cos\sqrt\lambda=0$, 即 $\lambda_n=((n-1/2)\pi)^2$. 由\hyperref[thm:resolvent-kernel-trace]{迹公式}, $\sum_{n\ge1}\lambda_n^{-1}=\int_0^1t\,dt=1/2$, 故所求为 $\pi^2/2$.
+	再看正特征值. 左端条件给出 $u=C\sin(\sqrt\lambda x)$, 右端条件给出 $\cos\sqrt\lambda=0$, 即 $\lambda_n=((n-1/2)\pi)^2$. 由\hyperref[thm:resolvent-kernel-trace]{迹公式 (定理~\ref*{thm:resolvent-kernel-trace})}, $\sum_{n\ge1}\lambda_n^{-1}=\int_0^1t\,dt=1/2$, 故所求为 $\pi^2/2$.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
@@ -440,7 +452,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 
 	\slmanualsolution{constant-potential-phase}{9.1}\textbf{[主线]} 这里 $\alpha'=0$, $\LiouLen=\pi$, $m=M=-1$, 故 $\lambda_*=2$, $C_\theta=\pi$, $C_1=2\pi$.
 	令 $t=\kappa s$, 取 $z(s)=\sin t/\kappa$, 则 $(z',z)=(\cos t,\sin t/\kappa)$. 乘以正数 $\kappa$ 不改辐角, 故 $\theta$ 是 $(\kappa\cos t,\sin t)$ 从零角出发的连续辐角.
-	由\hyperref[eq:const-phase]{常势相位公式}, $\varphi=t$, $|t-\theta|<\pi/2$. 用两向量的行列式与内积计算得
+	由\hyperref[eq:const-phase]{常势相位公式~(\ref*{eq:const-phase})}, $\varphi=t$, $|t-\theta|<\pi/2$. 用两向量的行列式与内积计算得
 	\[
 		|\tan(t-\theta)|=\frac{(\kappa-1)|\sin t\cos t|}{\kappa\cos^2t+\sin^2t}
 		\le \frac{\kappa-1}{2\sqrt\kappa}.
@@ -485,20 +497,20 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\]
 	两端都趋于 $A$, 故 $N(\lambda)\sim A\sqrt\lambda$.
 
-	\slmanualsolution{affine-density-weyl}{9.3}\textbf{[基础]} 由 $1+x>0$ 知 $\LiouLen=\int_0^1(1+x)\,dx=3/2$. 由\hyperref[eq:weyl-count]{Weyl 计数公式}及\hyperref[eq:weyl-eig]{特征值公式}得
+	\slmanualsolution{affine-density-weyl}{9.3}\textbf{[基础]} 由 $1+x>0$ 知 $\LiouLen=\int_0^1(1+x)\,dx=3/2$. 由\hyperref[eq:weyl-count]{Weyl 计数公式~(\ref*{eq:weyl-count})}及\hyperref[eq:weyl-eig]{特征值公式~(\ref*{eq:weyl-eig})}得
 	\[
 		N(\lambda)\sim\frac{3}{2\pi}\sqrt\lambda,\qquad
 		\lambda_n\sim\left(\frac{2n\pi}{3}\right)^2.
 	\]
 
-	还可用\hyperref[rem:transformed-bracket]{固定边界条件的夹逼}检查误差. 由 $s=x+x^2/2$ 得 $F(s)=(1+2s)^{1/4}$, 故 $Q=-F''/F=3/[4(1+2s)^2]$. 在 $0\le s\le3/2$ 上, $3/64\le Q\le3/4$. 两端变换后仍为 Dirichlet 条件, 因此
+	还可用\hyperref[rem:transformed-bracket]{固定边界条件的夹逼 (注~\ref*{rem:transformed-bracket})}检查误差. 由 $s=x+x^2/2$ 得 $F(s)=(1+2s)^{1/4}$, 故 $Q=-F''/F=3/[4(1+2s)^2]$. 在 $0\le s\le3/2$ 上, $3/64\le Q\le3/4$. 两端变换后仍为 Dirichlet 条件, 因此
 	\[
 		-\frac34\le\lambda_n-\left(\frac{2n\pi}{3}\right)^2\le-\frac3{64}.
 	\]
 
 	\slmanualsolution{spectral-ratio}{9.4}\textbf{[主线]} 两种边界条件下都有 $\lambda_1=0$, 故均从 $n=2$ 起比较. Neumann 谱为 $\lambda_n=(n-1)^2/4$, 比值为 $n^2/(n-1)^2>1$, 趋于 $1$ 而不取到 $1$. 周期问题的每个正整数频率 $k$ 对应 $\cos kx,\sin kx$, 故 $\lambda_{2k}=\lambda_{2k+1}=k^2$ ($k\ge1$). 偶数位置的比值为 $1$, 奇数位置的比值为 $(k+1)^2/k^2$. 极限和下确界仍为 $1$, 但下确界已取到.
 
-	\slmanualsolution{piecewise-density-weyl}{9.5}\textbf{[拓展]} 取满足 $y(0)=0$, $y'(0)=1$ 的解. 设有 $m$ 个跳点, 第 $j$ 段密度为 $r_j$. 对 $\lambda>0$, 记 $\kappa_j=\sqrt{\lambda r_j}$. 题中的 $\rho,\varphi$ 是 $(y'/\kappa_j,y)$ 的长度与辐角. 此向量与 $(y',\kappa_j y)$ 同向. 由 $y''=-\kappa_j^2y$ 和\hyperref[eq:scaled-angle]{缩放相位的求导公式}得 $\varphi'=\kappa_j$.
+	\slmanualsolution{piecewise-density-weyl}{9.5}\textbf{[拓展]} 取满足 $y(0)=0$, $y'(0)=1$ 的解. 设有 $m$ 个跳点, 第 $j$ 段密度为 $r_j$. 对 $\lambda>0$, 记 $\kappa_j=\sqrt{\lambda r_j}$. 题中的 $\rho,\varphi$ 是 $(y'/\kappa_j,y)$ 的长度与辐角. 此向量与 $(y',\kappa_j y)$ 同向. 由 $y''=-\kappa_j^2y$ 和\hyperref[eq:scaled-angle]{缩放相位的求导公式~(\ref*{eq:scaled-angle})}得 $\varphi'=\kappa_j$.
 
 	令 $\Theta$ 为向量 $(y',y)$ 的连续辐角, 取 $\Theta(0)=0$. 每段都选取与 $\Theta$ 相差小于 $\pi/2$ 的 $\varphi$, 于是 $\varphi(0)=0$. 接口处 $y,y'$ 连续, 正缩放不改变象限, 故两侧的相位跳量满足 $|\Delta\varphi|<\pi/2$; 若向量在坐标轴上, 跳量为零. 逐段积分得
 	\[
@@ -506,7 +518,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\left|\sum_{j=1}^m\Delta\varphi_j\right|\le m\pi/2.
 	\]
 
-	计数要用连续相位 $\Theta$, 它在第 $j$ 段满足 $\Theta'=\cos^2\Theta+\lambda r_j\sin^2\Theta$. 在紧的 $\lambda$ 区间上, 各段右端及其对相位和参数的偏导连续有界. 故从零出发的相位也一致有界. 逐段用\hyperref[sec:ode-variation]{参数变分公式}, 上一段的终值是下一段的 $C^1$ 初值, 因而 $D=\partial_\lambda\Theta$ 在接口连续. 各段上
+	计数要用连续相位 $\Theta$, 它在第 $j$ 段满足 $\Theta'=\cos^2\Theta+\lambda r_j\sin^2\Theta$. 在紧的 $\lambda$ 区间上, 各段右端及其对相位和参数的偏导连续有界. 故从零出发的相位也一致有界. 逐段用\hyperref[lem:ode-parameter-dependence]{参数变分引理~\ref*{lem:ode-parameter-dependence}}, 上一段的终值是下一段的 $C^1$ 初值, 因而 $D=\partial_\lambda\Theta$ 在接口连续. 各段上
 	\[
 		D'=(\lambda r_j-1)\sin(2\Theta)D+r_j\sin^2\Theta.
 	\]
@@ -519,11 +531,10 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		=\frac{\sqrt\lambda}{\pi}\int_0^L\sqrt r\,dx+O(1).
 	\]
 
-	\slmanualsolution{dn-count-bound}{9.6}\textbf{[拓展]} 三个型域依次为 $\Sob{1}$, $\{u\in\Sob{1}:u(a)=0\}$ 和 $\Sobzero{1}$. 后一个是前一个的余维一子空间, 因为每次新加的端点取值都是非零连续泛函. 各型是同一型的限制, 由\hyperref[cor:form-count-constraint]{余维估计}, 每步计数至多减少 $1$. 记相邻两步的谱为 $\mu_n,\nu_n$. 前一步的前 $n+1$ 个本征函数所张成的空间与后一个型域相交, 交空间的维数至少为 $n$. 在交空间上 Rayleigh 商不超过 $\mu_{n+1}$, 用\hyperref[thm:courant-fischer]{极小极大公式}得 $\mu_n\le\nu_n\le\mu_{n+1}$. 连用两次就得到题中的 $n+2$.
+	\slmanualsolution{dn-count-bound}{9.6}\textbf{[拓展]} 三个型域依次为 $\Sob{1}$, $\{u\in\Sob{1}:u(a)=0\}$ 和 $\Sobzero{1}$. 后一个是前一个的余维一子空间, 因为每次新加的端点取值都是非零连续泛函. 各型是同一型的限制, 由\hyperref[cor:form-count-constraint]{余维估计 (推论~\ref*{cor:form-count-constraint})}, 每步计数至多减少 $1$. 记相邻两步的谱为 $\mu_n,\nu_n$. 前一步的前 $n+1$ 个本征函数所张成的空间与后一个型域相交, 交空间的维数至少为 $n$. 在交空间上 Rayleigh 商不超过 $\mu_{n+1}$, 用\hyperref[thm:courant-fischer]{极小极大公式 (定理~\ref*{thm:courant-fischer})}得 $\mu_n\le\nu_n\le\mu_{n+1}$. 连用两次就得到题中的 $n+2$.
 
-	\slmanualsolution{moving-constant-potential}{9.7}\textbf{[主线]} 由 $\delta_1(t)=\pi^2/t^2-4$ 知过零点是 $t=\pi/2$, 故 $\delta_1'(\pi/2)=-2\pi^2/(\pi/2)^3=-16/\pi$. 延拓左端初值解, 对 $\lambda>-4$ 有 $x_1(\lambda)=\pi/\sqrt{\lambda+4}$, 所以 $x_1'(0)=-\pi/16$. 两者互为倒数, 与\hyperref[thm:moving-dirichlet-zero-speed]{移动端点公式}一致.
+	\slmanualsolution{moving-constant-potential}{9.7}\textbf{[主线]} 由 $\delta_1(t)=\pi^2/t^2-4$ 知过零点是 $t=\pi/2$, 故 $\delta_1'(\pi/2)=-2\pi^2/(\pi/2)^3=-16/\pi$. 延拓左端初值解, 对 $\lambda>-4$ 有 $x_1(\lambda)=\pi/\sqrt{\lambda+4}$, 所以 $x_1'(0)=-\pi/16$. 两者互为倒数, 与\hyperref[thm:moving-dirichlet-zero-speed]{移动端点公式 (定理~\ref*{thm:moving-dirichlet-zero-speed})}一致.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
 \begin{slreadinganswers}{1}{专题一 奇异端点的选解}
 	\slsolution{radial-energy-data} \textbf{[主线]} 设 $0<\nu<1$. 代入 $x^\alpha$ 得 $\alpha^2=\nu^2$. 用右端的两个条件确定系数, 得
 	\[
@@ -538,13 +549,15 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	所以能量有限当且仅当 $b=0$, 即 $h=\nu$. 这时 $a=1$, 积分得 $E[y]=\nu$.
 
 	若 $\nu=0$, 则 $xy'=h$, 故 $y=1+h\log x$. 对每个 $h$, $x|y|^2$ 在原点附近都可积, 但能量密度为 $|h|^2/x$, 只有 $h=0$ 时能量有限且等于零. 因此在整个 $0\le\nu<1$ 的范围内, 平方可积不限制 $h$, 而有限能量恰好选出 $h=\nu$.
-	\slsolution{legendre-forcing} \textbf{[拓展]} 因 $T1=0$, 对 $y\in D(T)$ 有 $(Ty,1)_{L^2}=(y,T1)_{L^2}=0$, 故 $Ty=1$ 无解. 由 $Tx=2x$ 得 $Ty=x$ 有零均值解 $y=x/2$. 由\hyperref[thm:legendre-zero-flux]{谱系数域的刻画}, 核只有常数方向, 所以零均值解唯一.
+	\slsolution{legendre-forcing} \textbf{[拓展]} 由\hyperref[thm:legendre-zero-flux]{定理~\ref*{thm:legendre-zero-flux}}, $T_{\mathrm{Leg}}$ 自伴且核由常数张成.
+	对任意 $y\in D(T_{\mathrm{Leg}})$, 有 $(T_{\mathrm{Leg}}y,1)_{L^2}=(y,T_{\mathrm{Leg}}1)_{L^2}=0$, 故 $T_{\mathrm{Leg}}y=1$ 无解.
+	因 $T_{\mathrm{Leg}}x=2x$, 方程 $T_{\mathrm{Leg}}y=x$ 有零均值解 $y=x/2$. 任意两解只差常数, 故零均值解唯一.
 \end{slreadinganswers}
 
 \section{第10章 从能量到算子幂}
 \label{app:answers-ch10}
 \begin{enumerate}[label=\slsolutionnumber{10.\arabic*},ref=10.\arabic*]
-	\slsolution{high-frequency-norms} \textbf{[基础]} 按\hyperref[defn:energy-model-power]{图范数的定义}计算. 第 $N$ 个系数为 $N^{-\beta}$, 其余为零. 因 $A_De_N=N^2e_N$, 三个范数依次为 $N^{-\beta}$, $N^{1-\beta}$ 和 $N^{2-\beta}\sqrt{1+N^{-4}}$. 因而趋于零的充要条件依次为 $\beta>0$, $\beta>1$, $\beta>2$. 在各自的临界值处, 相应范数都趋于 $1$.
+	\slsolution{high-frequency-norms} \textbf{[基础]} 按\hyperref[defn:energy-model-power]{图范数的定义~\ref*{defn:energy-model-power}}计算. 第 $N$ 个系数为 $N^{-\beta}$, 其余为零. 因 $A_De_N=N^2e_N$, 三个范数依次为 $N^{-\beta}$, $N^{1-\beta}$ 和 $N^{2-\beta}\sqrt{1+N^{-4}}$. 因而趋于零的充要条件依次为 $\beta>0$, $\beta>1$, $\beta>2$. 在各自的临界值处, 相应范数都趋于 $1$.
 	\slsolution{sine-decay-tests} \textbf{[主线]} 由 \eqref{eq:energy-domain-id}, 三个条件分别是 $\sum n^{-2p}$, $\sum n^{2-2p}$, $\sum n^{4-2p}$ 收敛. 各幂指数必须严格小于 $-1$, 即分别要求 $p>1/2$, $p>3/2$, $p>5/2$. 取等号时相应级数均为调和级数.
 	\slsolution{dirichlet-cube-domain} \textbf{[主线]} 在 \eqref{eq:energy-integer-domain} 中取 $k=3$, 得 $u\in \Sob{6}(0,\pi)$, 且 $u,u'',u^{(4)}$ 在两端的值都为零. 多项式 $x(\pi-x)$ 的二阶导数恒为 $-2$, 故不属于该域.
 	\slsolution{three-norm-bound} \textbf{[主线]} 对谱系数用 Cauchy--Schwarz:
@@ -553,22 +566,22 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\le\left(\sum|u_n|^2\right)^{1/2}
 		\left(\sum n^4|u_n|^2\right)^{1/2}.
 	\]
-	右端等于 $\Ltwonorm[L^2]{u}\Ltwonorm[L^2]{A_Du}$. 因而只要 $\Ltwonorm[L^2]{A_Du}$ 有界, $\Ltwonorm[L^2]{u}$ 趋于零就能推出能量范数 $\Ltwonorm[L^2]{u'}$ 也趋于零. 去掉有界性, \hyperref[exa:energy-high-mode]{章首的高频列} $e_N/N$ 就是反例.
+	右端等于 $\Ltwonorm[L^2]{u}\Ltwonorm[L^2]{A_Du}$. 因而只要 $\Ltwonorm[L^2]{A_Du}$ 有界, $\Ltwonorm[L^2]{u}$ 趋于零就能推出能量范数 $\Ltwonorm[L^2]{u'}$ 也趋于零. 去掉有界性, \hyperref[exa:energy-high-mode]{章首的高频列 (例~\ref*{exa:energy-high-mode})} $e_N/N$ 就是反例.
 	\slsolution{cosine-slope-linear} \textbf{[主线]} 常数项为 $\pi/2$. 用未归一化的 $\cos nx$ 写展开, 当 $n\ge1$ 时系数为
 		\[
 			\frac2\pi\int_0^\pi x\cos(nx)\,dx=\frac{2((-1)^n-1)}{\pi n^2}.
 		\]
-		只对有限部分和 $v_N$ 求两次导数. 当 $1\le n\le N$ 且 $n$ 为奇数时, $\cos nx$ 的系数为 $4/\pi$, 其余系数均为零. 由正交性和 $\Ltwonorm{\cos nx}^2=\pi/2$ 得 $\Ltwonorm{v_N''}^2=(8/\pi)\lceil N/2\rceil$. 也可用\hyperref[lem:fourier-derivative-switch]{交换公式}写成 $v_N''=K_N(\cdot,0)-K_N(\cdot,\pi)$, 两端的贡献恰在偶数频率上相消. 两端斜率均为 $1$, 按\hyperref[prop:fourier-slope-correction]{斜率修正公式}取 $b(x)=x$ 即可: 先减去 $b$ 后余项恒为零, 最后再把 $b$ 加回.
+		只对有限部分和 $v_N$ 求两次导数. 当 $1\le n\le N$ 且 $n$ 为奇数时, $\cos nx$ 的系数为 $4/\pi$, 其余系数均为零. 由正交性和 $\Ltwonorm{\cos nx}^2=\pi/2$ 得 $\Ltwonorm{v_N''}^2=(8/\pi)\lceil N/2\rceil$. 也可用\hyperref[lem:fourier-derivative-switch]{交换公式 (引理~\ref*{lem:fourier-derivative-switch})}写成 $v_N''=K_N(\cdot,0)-K_N(\cdot,\pi)$, 两端的贡献恰在偶数频率上相消. 两端斜率均为 $1$, 按\hyperref[prop:fourier-slope-correction]{斜率修正公式 (命题~\ref*{prop:fourier-slope-correction})}取 $b(x)=x$ 即可: 先减去 $b$ 后余项恒为零, 最后再把 $b$ 加回.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 \section{第11章 左定空间与左定算子}
 \label{app:answers-ch11}
 \begin{enumerate}[label=\slsolutionnumber{11.\arabic*},ref=11.\arabic*]
-	\slsolution{weighted-inner-product} \textbf{[主线]} 由 $u\in\LDsp{2s}=D(A^s)$, 得 $A^su\in H$. 按\hyperref[eq:leftdef-scale]{左定内积的定义},
+	\slsolution{weighted-inner-product} \textbf{[主线]} 由 $u\in\LDsp{2s}=D(A^s)$, 得 $A^su\in H$. 按\hyperref[eq:leftdef-scale]{左定内积的定义~(\ref*{eq:leftdef-scale})},
 	$(u,v)_{\LDsp{s}}=\sum_n\lambda_n^su_n\overline{v_n}=(A^su,v)_H$.
 	这里 $(\lambda_n^su_n)_n$ 和 $(v_n)_n$ 都在 $\ell^2$ 中, 故级数绝对收敛.
-	$s=0$ 时 $A^0=I$; $s>0$ 时, 在\hyperref[ans:strict-scale-inclusion]{下一题的构造}中取 $t=2s$ 就得到 $u\in\LDsp{s}$ 而 $A^su$ 无定义的例子.
+	$s=0$ 时 $A^0=I$; $s>0$ 时, 在\hyperref[ans:strict-scale-inclusion]{习题~\ref*{ans:strict-scale-inclusion} 解答} 的构造中取 $t=2s$ 就得到 $u\in\LDsp{s}$ 而 $A^su$ 无定义的例子.
 	\slsolution{strict-scale-inclusion} \textbf{[拓展]} 由 $\lambda_n\to\infty$, 可逐次取 $n_k>n_{k-1}$ 使 $\lambda_{n_k}^{t-s}\ge k^2$ (令 $n_0=0$).
 	取 $u_{n_k}=\lambda_{n_k}^{-s/2}/k$, 其余系数为零.
 	则 $\sum_n\lambda_n^s|u_n|^2=\sum_{k\ge1}k^{-2}<\infty$, 故 $u=\sum_nu_ne_n\in\LDsp{s}$.
@@ -579,10 +592,10 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\le\lambda_{N+1}^{s-t}\longrightarrow0.
 	\]
 	取 $u=\lambda_{N+1}^{-t/2}e_{N+1}$ 就达到上界. 因而恒等嵌入与有限秩映射 $P_N\colon\LDsp{t}\to\LDsp{s}$ 之间的算子范数距离恰是 $\lambda_{N+1}^{(s-t)/2}$, 随 $N\to\infty$ 趋于零. 由紧算子的范数闭性得证.
-	\slsolution{first-leftdef-domain} \textbf{[基础]} 由\hyperref[defn:leftdef-operator]{左定算子的定义}, 在正弦基下 $D(A_1)=\LDsp{3}=\{u\in L^2(0,\pi):\sum_n n^6|u_n|^2<\infty\}$,
+	\slsolution{first-leftdef-domain} \textbf{[基础]} 由\hyperref[defn:leftdef-operator]{左定算子的定义~\ref*{defn:leftdef-operator}}, 在正弦基下 $D(A_1)=\LDsp{3}=\{u\in L^2(0,\pi):\sum_n n^6|u_n|^2<\infty\}$,
 	而 $\LDsp{1}$ 只要求 $\sum_n n^2|u_n|^2<\infty$.
 	取 $u_n=n^{-2}$, 两个级数分别为 $\sum_n n^2$ 和 $\sum_n n^{-2}$, 故 $u\in\LDsp{1}\setminus D(A_1)$.
-	\slsolution{scale-functional-ex} \textbf{[主线]} 因为 $e_n'(0)=\sqrt{2/\pi}\,n$, \hyperref[prop:scale-functional]{泛函判据}要求
+	\slsolution{scale-functional-ex} \textbf{[主线]} 因为 $e_n'(0)=\sqrt{2/\pi}\,n$, \hyperref[prop:scale-functional]{泛函判据 (命题~\ref*{prop:scale-functional})}要求
 	\[
 		\frac2\pi\sum_{n\ge1}n^{2-2s}<\infty,
 	\]
@@ -597,7 +610,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		k_2=\sqrt{2/\pi}\sum_{n\ge1}n^{-3}e_n=\sqrt{2/\pi}\,f,
 		\qquad A_Dk_2=1-x/\pi.
 	\]
-	最后一式用到\hyperref[exa:leftdef-same-image]{同一个函数的算子像}. 故 $\|\ell\|_{\LDsp{2}^*}=\LDnorm{k_2}{2}=\Ltwonorm[L^2]{1-x/\pi}=\sqrt{\pi/3}$. 也可直接分部积分验证 $(u,k_2)_{\LDsp{2}}=(-u'',1-x/\pi)_{L^2}=u'(0)$, 其中 $u(0)=u(\pi)=0$.
+	最后一式用到\hyperref[exa:leftdef-same-image]{同一个函数的算子像 (例~\ref*{exa:leftdef-same-image})}. 故 $\|\ell\|_{\LDsp{2}^*}=\LDnorm{k_2}{2}=\Ltwonorm[L^2]{1-x/\pi}=\sqrt{\pi/3}$. 也可直接分部积分验证 $(u,k_2)_{\LDsp{2}}=(-u'',1-x/\pi)_{L^2}=u'(0)$, 其中 $u(0)=u(\pi)=0$.
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<19\baselineskip\newpage\fi
 	\slsolution{sine-zero-stability} \textbf{[主线]} 取 $w_k=v_k-\sin x$. 由\hyperref[ex:scale-functional-ex]{习题 11.5} 中对整个导数级数的估计, 当 $s>3/2$ 时,
 	\[
@@ -616,7 +629,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\end{aligned}
 	\]
 	又 $\|u_N-\sin x\|_\infty\le(2/H_N)\sum_{j\ge1}j^{-2}\to0$, 所以 $u_N(\pi/2)>0$ 对充分大的 $N$ 成立. 但 $u_N(0)=0$ 且 $u_N'(0)<0$, 故在原点右侧足够近处 $u_N<0$. 由介值定理, $u_N$ 在 $(0,\pi/2)$ 内至少有一个零点.
-	\slsolution{legendre-power-endpoint} \textbf{[主线]} 写 $t=1-x$, 则 $p=t(2-t)$. 只需看 $t\downarrow0$. 由\hyperref[thm:legendre-weighted-scale]{加权判据}, $p|f_\alpha'|^2=\alpha^2(2-t)t^{2\alpha-1}$ 可积, 所以每个 $\alpha>0$ 都给出第一层的向量. 又 $p f_\alpha''=\alpha(\alpha-1)(2-t)t^{\alpha-1}$. 其平方可积恰好要求 $\alpha>1/2$ (此范围已包括 $\alpha=1$).
+	\slsolution{legendre-power-endpoint} \textbf{[主线]} 写 $t=1-x$, 则 $p=t(2-t)$. 只需看 $t\downarrow0$. 由\hyperref[thm:legendre-weighted-scale]{定理~\ref*{thm:legendre-weighted-scale}}, $p|f_\alpha'|^2=\alpha^2(2-t)t^{2\alpha-1}$ 可积, 所以每个 $\alpha>0$ 都给出第一层的向量. 又 $p f_\alpha''=\alpha(\alpha-1)(2-t)t^{\alpha-1}$. 其平方可积恰好要求 $\alpha>1/2$ (此范围已包括 $\alpha=1$).
 
 	在 $\alpha>1/2$ 时,
 	\[
@@ -629,10 +642,10 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第12章 Krein 边界条件与移位模型}
 \label{app:answers-ch12}
 \begin{enumerate}[label=\slsolutionnumber{12.\arabic*},ref=12.\arabic*]
-	\slsolution{krein-x2-membership} \textbf{[基础]} 令 $f(x)=x^2$. 由\hyperref[thm:krein-first-scale]{型域的刻画}, $f\in \Sob{1}=\Ksp{1}$.
-	虽有 $f\in \Sob{2}$, 但 $f'(-1)=-2$, $f'(1)=2$, 均不等于 $\Delta f/2=0$. 等价地, 减去端点插值直线 $1$ 后, $x^2-1$ 仍不在最小域中, 由\hyperref[cor:krein-direct-sum]{直和分解}得 $f\notin\Ksp{2}$.
+	\slsolution{krein-x2-membership} \textbf{[基础]} 令 $f(x)=x^2$. 由\hyperref[thm:krein-first-scale]{型域的刻画 (定理~\ref*{thm:krein-first-scale})}, $f\in \Sob{1}=\Ksp{1}$.
+	虽有 $f\in \Sob{2}$, 但 $f'(-1)=-2$, $f'(1)=2$, 均不等于 $\Delta f/2=0$. 等价地, 减去端点插值直线 $1$ 后, $x^2-1$ 仍不在最小域中, 由\hyperref[cor:krein-direct-sum]{直和分解 (推论~\ref*{cor:krein-direct-sum})}得 $f\notin\Ksp{2}$.
 	任意仿射函数已经属于 $D(A_c)$, 加上它不会改变两端残差. 改取 $x^2+t x^4$, 两端值相同, 右端导数为 $2+4t$, 左端导数为其相反数. 因而恰在 $t=-1/2$ 时进入第二层.
-	\slsolution{affine-energy} \textbf{[基础]} 对仿射函数, \hyperref[eq:krein-form]{能量型}中的导数项与边界项相消, 所以 $q_c$ 等于 $c$ 倍的 $L^2$ 内积.
+	\slsolution{affine-energy} \textbf{[基础]} 对仿射函数, \hyperref[eq:krein-form]{能量型~(\ref*{eq:krein-form})}中的导数项与边界项相消, 所以 $q_c$ 等于 $c$ 倍的 $L^2$ 内积.
 	因此 $q_c(1,1)=2c$, $q_c(x,x)=2c/3$, $q_c(1,x)=0$.
 	归一化后分别为 $(2c)^{-1/2}$ 与 $\sqrt{3/(2c)}\,x$.
 	\slsolution{odd-mode-normalization} \textbf{[主线]} 直接积分得
@@ -643,17 +656,17 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	由 $\sin\mu_n=\mu_n\cos\mu_n$ 得
 	$\sin(2\mu_n)/(2\mu_n)=\cos^2\mu_n=1/(1+\mu_n^2)$,
 	故所求范数的平方为 $\mu_n^2/(1+\mu_n^2)=\sin^2\mu_n$.
-	再看\hyperref[eq:krein-spectrum-table]{谱表}中 $\mu_n$ 所在的区间, 可知归一化后的奇模态在 $x=1$ 处取值 $(-1)^n$.
+	再看\hyperref[eq:krein-spectrum-table]{谱表~(\ref*{eq:krein-spectrum-table})}中 $\mu_n$ 所在的区间, 可知归一化后的奇模态在 $x=1$ 处取值 $(-1)^n$.
 	当 $t\downarrow0$ 时, $\sin(tx)/t$ 在 $[-1,1]$ 上一致趋于 $x$, 故 $\Ltwonorm{\sin(tx)}/t\to\Ltwonorm{x}=\sqrt{2/3}$. 归一化后得到的极限是 $\sqrt{3/2}\,x$. 这里 $\Ltwonorm{\sin(tx)}^2\sim 2t^2/3$, 而 $t^2/(1+t^2)\sim t^2$. 前面的化简用到了根方程, 而 $(0,\pi/2)$ 内并没有正根.
 	\slsolution{second-leftdef-form} \textbf{[主线]} 对 $f,g\in D(A_c)$ 展开 $(A_cf,A_cg)_{L^2}$.
 	两个交叉项分别分部积分, 都给出 $c\int_{-1}^1 f'\overline{g'}\,dx$.
-	边界项是 $-c[f'\overline g]_{-1}^1$ 和 $-c[f\overline{g'}]_{-1}^1$, 由\hyperref[eq:krein-domain]{Krein 条件}均等于 $-c\Delta f\overline{\Delta g}/2$. 所以
+	边界项是 $-c[f'\overline g]_{-1}^1$ 和 $-c[f\overline{g'}]_{-1}^1$, 由\hyperref[eq:krein-domain]{Krein 条件~(\ref*{eq:krein-domain})}均等于 $-c\Delta f\overline{\Delta g}/2$. 所以
 	\[
 		(f,g)_{2,c}=\int_{-1}^1
 		(f''\overline{g''}+2cf'\overline{g'}+c^2f\overline g)\,dx
 		-c\Delta f\overline{\Delta g}.
 	\]
-	积分与边界项对普通 $\Sob{2}$ 函数也有意义, 第二左定内积的定义域则是 $D(A_c)\times D(A_c)$. 例如 $f=g=x$ 时, 含 $c$ 的一次项相消, 结果为 $2c^2/3$, 与\hyperref[exa:two-affine-maps]{仿射模态的谱权}一致.
+	积分与边界项对普通 $\Sob{2}$ 函数也有意义, 第二左定内积的定义域则是 $D(A_c)\times D(A_c)$. 例如 $f=g=x$ 时, 含 $c$ 的一次项相消, 结果为 $2c^2/3$, 与\hyperref[exa:two-affine-maps]{仿射模态的谱权 (例~\ref*{exa:two-affine-maps})}一致.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<19\baselineskip\newpage\fi
@@ -672,12 +685,12 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\slsolution{krein-sobolev-orthogonality} \textbf{[主线]} 由 $K_2=(3x^2-1)/2$, 有 $q_c(K_2,1)=c\int_{-1}^1 K_2=0$.
 	$K_2'$ 和 $xK_2$ 都是奇函数, 且 $\Delta K_2=0$, 故 $q_c(K_2,x)=0$.
 	但 $K_2'(\pm1)=\pm3$ 不等于 $\Delta K_2/2$, 所以 $K_2\notin\Ksp{2}$.
-	\slsolution{low-degree-krein} \textbf{[主线]} 由\hyperref[thm:poly-degree-basis]{稀疏族的代数基定理}, 只需保留次数不超过 $5$ 的成员:
+	\slsolution{low-degree-krein} \textbf{[主线]} 由\hyperref[thm:poly-degree-basis]{稀疏族的代数基定理~\ref*{thm:poly-degree-basis}}, 只需保留次数不超过 $5$ 的成员:
 	$1,x,x^4-2x^2,x^5-2x^3$. 它们次数互异, 更高次成员的首项也无法彼此抵消, 故这四项构成一组基, 维数为 $4$.
 	\slsolution{polynomial-eigenfunctions} \textbf{[主线]} 比较最高次项得 $\lambda=c$, 于是 $p''=0$, 故 $p$ 仿射.
 	反过来, $K_0=1$ 和 $K_1=x$ 都满足边界条件, 是本征值 $c$ 的本征函数.
 	$n\ge2$ 时, $K_n$ 已不满足微分方程.
-	\slsolution{krein-multipliers} \textbf{[拓展]} 写 $p(1)=a+b$, $p(-1)=a-b$. 由\hyperref[thm:poly-degree-basis]{边界相容性}, $p'(1)=p'(-1)=b$. 令 $q=xp$, 则
+	\slsolution{krein-multipliers} \textbf{[拓展]} 写 $p(1)=a+b$, $p(-1)=a-b$. 由\hyperref[thm:poly-degree-basis]{边界相容性 (定理~\ref*{thm:poly-degree-basis})}, $p'(1)=p'(-1)=b$. 令 $q=xp$, 则
 	\[
 		\frac{q(1)-q(-1)}{2}=a,\qquad q'(1)=a+2b,\qquad q'(-1)=a-2b.
 	\]
@@ -694,26 +707,37 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			A_cp_5=cx^5-(2c+20)x^3+12x.
 		\]
 		若 $A_cp_5=\lambda p_5$, 比较 $x^5$ 系数得 $\lambda=c$, 随后应有 $-p_5''=0$, 但 $p_5''=20x^3-12x\ne0$. 故它不是本征函数.
-		\slsolution{growth-initial-terms} \textbf{[拓展]} $a_2=12+2c$, 所以 $u_2=2+12/c$. 再由 $a_3=30+3c/2,b_3=18$,
+
+		\slsolution{growth-initial-terms} \textbf{[拓展]} $p_0$ 给出 $m_0=0$, 故 $d_1=ct$. 由 $p_4,p_6$ 对应的方程得 $d_2=2d_1=2ct$, $d_3=3d_2/2=3ct$. 偶支有 $\gamma_2=12,\gamma_3=30$, 所以
 		\[
-			u_3=\frac{(30+3c/2)(2+12/c)-18}{c}
-			=3+\frac{60}{c}+\frac{360}{c^2}.
+			m_2=\frac{d_2+12t}{c}=\left(2+\frac{12}c\right)t,\qquad
+			m_3=\frac{d_3+30m_2}{c}=\left(3+\frac{60}c+\frac{360}{c^2}\right)t.
 		\]
-		由 $u_{j-2}\le u_{j-1}$ 和 $b_j\ge0$ 得 $-b_ju_{j-2}\ge-b_ju_{j-1}$, 故 $cu_j\ge(a_j-b_j)u_{j-1}$. 要从这个下界推出 $u_j\ge u_{j-1}$, 用的是 $a_j-b_j\ge c$. 仅有正性并不够: 若另取 $a_j=c/2,b_j=0$, 虽然差为正, 同样的初值却给出 $u_2=1/2<u_1$.
-		\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<17\baselineskip\newpage\fi
-		\slsolution{sparse-orthogonalization} \textbf{[主线]} 不同成员有不同最高次数, 且最高次项系数均为 $1$. 若有限组合为零, 比较最高次数依次消去各系数, 得线性无关. 若 Gram--Schmidt 正交化的某一步产生零向量, 该步的原成员就属于前面各项的线性包, 与线性无关矛盾. 归一化后的有限初段与原有限初段具有相同线性包; 两边取并再取闭包, 由\hyperref[cor:sparse-low-orders]{低阶稠密性}知所得正交规范系完备. 这只是在所选内积下作正交化, 没有加入 $A_cu=\lambda u$ 这个微分方程条件, 因而不说明原族或新族是本征函数系.
-		\slsolution{unbounded-formal-moments} \textbf{[拓展]} 单项式是 $\mathbb C[x]$ 的代数基, 所以指定其值就唯一决定一个复线性泛函. 因 $u_0=0$, 有 $\ell(A_cp_0)=c\ell(1)=0$, 又所有奇次单项式的值均为零, 故 $\ell(A_cp_1)=\ell(A_cp_{2m+1})=0$. 对偶支, 三项表达式给出
+
+		删去 $p_4$ 的方程后, $d_2$ 不再由 $d_1$ 决定. 由式~\eqref{eq:ch14-coeff-difference} 中 $j\ge3$ 的相邻项关系, $d_j=jd_2/2$ 对 $j\ge2$ 成立. 若 $m_1=0$, 则 $d_2=cm_2$, 形式上可任取 $m_2$, 再令
 		\[
-			\ell(A_cp_{2m})=cu_m-a_mu_{m-1}+b_mu_{m-2}=0.
+			m_j=\frac j2m_2+\frac{\gamma_j}{c}m_{j-1}\quad(j\ge3).
 		\]
-		但 $\ell(x^{2j})=u_j$ 与 $\Ltwonorm{x^{2j}}=\sqrt{2/(4j+1)}$, 所以
+		特别地, $m_2=1$ 给出非零形式解. 记此解为 $v_j$, 则任意解在 $j\ge2$ 时都有 $m_j=m_2v_j$. 由 $v_2=1$ 和递推可知 $v_j>0$, 且 $v_j\ge(4j/c)v_{j-1}$ ($j\ge3$). 故
 		\[
-			\frac{|\ell(x^{2j})|}{\Ltwonorm{x^{2j}}}
-			\ge\left(\frac4c\right)^{j-1}j!\sqrt{\frac{4j+1}{2}}
-			\longrightarrow\infty.
+			|m_j|\ge |m_2|\left(\frac4c\right)^{j-2}\frac{j!}{2}\quad(j\ge2).
 		\]
-		故不存在所求的常数 $C$. 若存在 $g\in L^2$ 使 $\ell(r)=(r,g)_{L^2}$, Cauchy--Schwarz 会给出 $|\ell(r)|\le\Ltwonorm{g}\Ltwonorm{r}$, 与此矛盾. 所以 $\ell$ 只在多项式上给出代数关系, 并不对应 $L^2$ 中的正交向量.
-		\end{enumerate}
+		若 $m_j=(w,x^{2j})_{L^2}$, 则 $|m_j|\le\Ltwonorm{w}\sqrt{2/(4j+1)}$, 只能有 $m_2=0$. 此时所有偶矩确实为零.
+
+		\slsolution{sparse-orthogonalization} \textbf{[主线]} 不同成员有不同最高次数, 且最高次项系数均为 $1$. 若有限组合为零, 比较最高次数依次消去各系数, 得线性无关. 若 Gram--Schmidt 正交化的某一步产生零向量, 该步的原成员就属于前面各项的线性包, 与线性无关矛盾. 归一化后的每个有限初段与原有限初段具有相同线性包. 取并再取闭包, 由\hyperref[cor:sparse-low-orders]{推论~\ref*{cor:sparse-low-orders}} 知所得正交规范系完备. 正交化不要求 $A_cu=\lambda u$, 原族中的 $p_4$ 就不是本征函数, 见\hyperref[exa:sparse-first-pair]{例~\ref*{exa:sparse-first-pair}}.
+
+		\slsolution{unbounded-formal-moments} \textbf{[拓展]} 固定 $\varepsilon=0$ 或 $1$, 令 $X_j=x^{2j+\varepsilon}$. 因 $A_cp_\varepsilon=cX_0$, 必有 $F(X_0)=0$, 故 $F(L_{\mathrm{poly}}X_1)=c\overline{\alpha_\varepsilon}$. 按式~\eqref{eq:ch14-images} 对 $F(L_{\mathrm{poly}}X_j)$ 使用式~\eqref{eq:ch14-coeff-difference} 的相邻项关系, 其余消去条件等价于
+		\[
+			F(L_{\mathrm{poly}}X_j)=cj\overline{\alpha_\varepsilon}\quad(j\ge1).
+		\]
+		因此 $cF(X_j)=cj\overline{\alpha_\varepsilon}+\gamma_j F(X_{j-1})$ ($j\ge1$). 按\hyperref[lem:moment-growth]{引理~\ref*{lem:moment-growth}} 的递推, 必有 $F(X_j)=\overline{\alpha_\varepsilon}u_j^{(\varepsilon)}$. 两支合起来指定了单项式基上的全部取值, 唯一确定复线性泛函. 反代即知这些值满足所列条件.
+
+		若 $\alpha_\varepsilon\ne0$, 对 $j\ge1$ 取
+		\[
+			q_j=\frac{X_j}{\overline{\alpha_\varepsilon}u_j^{(\varepsilon)}}.
+		\]
+		则 $F(q_j)=1$. 由\hyperref[lem:moments-form]{引理~\ref*{lem:moments-form}} 的两种估计, $\Ltwonorm{X_j}=O(j^{-1/2})$, $\Knorm{X_j}{1}=O_c(j^{1/2})$. 分母的模由式~\eqref{eq:ch14-growth} 至少为 $|\alpha_\varepsilon|(4/c)^{j-1}j!$, 故两个范数下都有 $q_j\to0$. 若 $F(q)=(q,w)_{r,c}$, Cauchy--Schwarz 将给出 $F(q_j)\to0$, 矛盾. 所以两层都只有在 $\alpha_0=\alpha_1=0$ 时才可表示, 此时 $F=0$, 取 $w=0$ 即可.
+	\end{enumerate}
 
 \section{第15章 分数阶门槛与相容多项式组合}
 \label{app:answers-ch15}
@@ -756,32 +780,32 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			y\in\Ksp{s}\quad\Longleftrightarrow\quad
 			x^2\in\Ksp{s-2}\quad\Longleftrightarrow\quad s-2<3/2.
 		\]
-		后一个等价关系用到了\hyperref[exa:x2-p4-thresholds]{$x^2$ 的精确门槛}. 对 $0\le s<2$, 由 $y\in\Ksp{2}$ 及谱下界得到成员性. 合并得 $y\in\Ksp{s}$ 当且仅当 $0\le s<7/2$. 特别地, $y\notin D(A_c^2)$; 也可直接从 $A_cy=x^2\notin D(A_c)$ 看出这一点.
+		后一个等价关系用到了\hyperref[exa:x2-p4-thresholds]{$x^2$ 的精确门槛 (例~\ref*{exa:x2-p4-thresholds})}. 对 $0\le s<2$, 由 $y\in\Ksp{2}$ 及谱下界得到成员性. 合并得 $y\in\Ksp{s}$ 当且仅当 $0\le s<7/2$. 特别地, $y\notin D(A_c^2)$; 也可直接从 $A_cy=x^2\notin D(A_c)$ 看出这一点.
 	\end{enumerate}
 
 \section{第16章 约束与删项: 两迹分类}
 \label{app:answers-ch16}
 	\begin{enumerate}[label=\slsolutionnumber{16.\arabic*},ref=16.\arabic*]
-		\slsolution{cofinite-deletion} \textbf{[主线]} 删除 $p_0,p_4,p_9$ 后, 余有限子族只保留了两个仿射模态中的 $p_1$. 由\hyperref[thm:cofinite-two-traces]{两迹分类}得到闭包
+		\slsolution{cofinite-deletion} \textbf{[主线]} 删除 $p_0,p_4,p_9$ 后, 余有限子族只保留了两个仿射模态中的 $p_1$. 由\hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces}}得到闭包
 		\[
 			\{f\in\Ksp{2}:f(0)=0\},
 		\]
 		它的余维为 $1$. 若只删除 $p_4,p_9$, 两个低阶成员都在, 闭包就是整个 $\Ksp{2}$, 余维为 $0$.
-		第一种情形的闭包是 $r_0^\perp$, 且 $(1,r_0)_{2,c}=1$. 由\hyperref[prop:trace-projection]{迹的表示公式}, 距离为 $1/\Knorm{r_0}{2}=1/\Ltwonorm{g_0}$. 当 $c=1$ 时, 由图~\ref{fig:trace-kernels} 所用的公式,
+		第一种情形的闭包是 $r_0^\perp$, 且 $(1,r_0)_{2,c}=1$. 由\hyperref[prop:trace-projection]{命题~\ref*{prop:trace-projection}} 的迹表示式, 距离为 $1/\Knorm{r_0}{2}=1/\Ltwonorm{g_0}$. 当 $c=1$ 时, 由图~\ref{fig:trace-kernels} 所用的式~\eqref{eq:ch16-green},
 		\[
 			\Ltwonorm{g_0}^2=\frac{1}{2\sinh^2 1}\int_0^1\cosh^2 t\,dt
 			=\frac{2+\sinh 2}{8\sinh^2 1}.
 		\]
 		故两个距离依次为 $\sqrt{8\sinh^2 1/(2+\sinh 2)}$ 和 $0$.
-		\slsolution{mixed-trace-selection} \textbf{[主线]} 所有 $n\ge4$ 的 $p_n$ 都满足约束, $p_1$ 总被筛掉, $p_0$ 仅在 $\tau=0$ 时保留. 由\hyperref[thm:cofinite-two-traces]{两迹分类}, 当 $\tau=0$ 时, $N_{V_0}=\{0,4,5,\ldots\}$, 闭线性包就是 $V_0$, 余维和距离均为零.
+		\slsolution{mixed-trace-selection} \textbf{[主线]} 所有 $n\ge4$ 的 $p_n$ 都满足约束, $p_1$ 总被筛掉, $p_0$ 仅在 $\tau=0$ 时保留. 由\hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces}}, 当 $\tau=0$ 时, $N_{V_0}=\{0,4,5,\ldots\}$, 闭线性包就是 $V_0$, 余维和距离均为零.
 
-		当 $\tau\ne0$ 时, $N_{V_\tau}=\{4,5,\ldots\}$, 闭线性包为 $V_*$. 对 $f\in V_\tau$, 有 $f-f(0)u_\tau\in V_*$; 又 $u_\tau(0)=1$, 故 $V_\tau=V_*\dotplus\mathbb C u_\tau$. 筛选族的闭线性包 $V_*$ 在 $V_\tau$ 中的余维为 $\dim(V_\tau/V_*)=1$. 由\hyperref[sec:trace-distance]{正交投影公式},
+		当 $\tau\ne0$ 时, $N_{V_\tau}=\{4,5,\ldots\}$, 闭线性包为 $V_*$. 对 $f\in V_\tau$, 有 $f-f(0)u_\tau\in V_*$; 又 $u_\tau(0)=1$, 故 $V_\tau=V_*\dotplus\mathbb C u_\tau$. 筛选族的闭线性包 $V_*$ 在 $V_\tau$ 中的余维为 $\dim(V_\tau/V_*)=1$. 由\hyperref[sec:trace-distance]{\S\ref*{sec:trace-distance}} 的正交投影公式,
 		\[
 			\operatorname{dist}_{2,c}(u_\tau,V_*)^2
 			=\frac{1}{\sigma_0}+\frac{|\tau|^2}{\sigma_1}.
 		\]
-		所以当 $\tau\to0$ 且 $\tau\ne0$ 时, 距离趋于 $1/\sqrt{\sigma_0}>0$, 在零点不连续. 若先组合, 则 $u_\tau=p_0+\tau p_1$ 本身就满足约束, 距离恒为零. 此时允许的组合恰为 $\mathcal T_2\dotplus\mathbb C u_\tau$, 由\hyperref[thm:tail-closure]{尾部闭包定理}知它在 $V_\tau$ 中稠密.
-		\slsolution{two-moment-constraints} \textbf{[拓展]} 不能. 由内积第二变量共轭线性, 两个约束为
+		所以当 $\tau\to0$ 且 $\tau\ne0$ 时, 距离趋于 $1/\sqrt{\sigma_0}>0$, 在零点不连续. 若先组合, 则 $u_\tau=p_0+\tau p_1$ 本身就满足约束, 距离恒为零. 此时允许的组合恰为 $\mathcal T_2\dotplus\mathbb C u_\tau$, 由\hyperref[thm:tail-closure]{定理~\ref*{thm:tail-closure}} 知它在 $V_\tau$ 中稠密.
+		\slsolution{two-moment-constraints} \textbf{[拓展]} 不能. 按\hyperref[prop:moment-constraint-span]{命题~\ref*{prop:moment-constraint-span}}, 要看 $v_1,v_2$ 本身的线性包. 要消去四次项就只能舍去 $v_2$, 单靠 $v_1$ 不能张成 $x^2,x^3$. 由第二变量共轭线性, 两个约束为
 		\[
 			\mu_2-i\mu_3=0,\qquad \mu_2+i\mu_3+\mu_4=0.
 		\]
@@ -798,21 +822,21 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\]
 		$TR=I$ 保证前者属于 $V$, 并对 $V$ 中的向量保持不变, 但它未必是最近点. 例如 $q=e_0$ 时前者为 $(1,i)$, 而正交投影为 $(1,i)/2$. 相应距离分别为 $1$ 和 $1/\sqrt2$.
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
-		\slsolution{moment-weight-cases} \textbf{[拓展]} 因 $G_{2M}=\operatorname{diag}(\omega_0,\ldots,\omega_{2M})$, 由\hyperref[lem:finite-moment-gram]{有限矩阵判据}得
+		\slsolution{moment-weight-cases} \textbf{[拓展]} 因 $G_{2M}=\operatorname{diag}(\omega_0,\ldots,\omega_{2M})$, 由\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 和\hyperref[thm:diagonal-moments]{定理~\ref*{thm:diagonal-moments}} 的证明得
 		\[
 			d_{2M}^2=\sum_{m=1}^M\frac{m^2}{(2m+1)^{2\beta}},\qquad
-			q_M=\sum_{m=1}^M\frac{m}{(2m+1)^{2\beta}}x^{2m},
+			q_{2M}=\sum_{m=1}^M\frac{m}{(2m+1)^{2\beta}}x^{2m},
 		\]
-		其中 $q_M$ 实现了这组有限矩并具有最小范数. 三种情形下, 加数分别与 $1$, $1/m$, $1/m^2$ 同阶, 故 $d_{2M}$ 依次与 $\sqrt M$, $\sqrt{\log(M+1)}$, $1$ 同阶.
+		其中 $q_{2M}$ 实现了这组有限矩并具有最小范数. 三种情形下, 加数分别与 $1$, $1/m$, $1/m^2$ 同阶, 故 $d_{2M}$ 依次与 $\sqrt M$, $\sqrt{\log(M+1)}$, $1$ 同阶.
 
-		只有 $\beta=2$ 时能表示全部矩, 表示向量是 $\sum_{m\ge1}m(2m+1)^{-4}x^{2m}$. 在另两种情形中, 形式泛函 $F(\sum a_kx^k)=\sum a_k\overline{\mu_k}$ 满足 $F(q_M)=d_{2M}^2$ 且 $\|q_M\|_\omega=d_{2M}$. 因此 $|F(q_M)|/\|q_M\|_\omega=d_{2M}\to\infty$, 即 $F$ 无界.
-		\slsolution{one-representable-parity} \textbf{[拓展]} 偶支的求和为 $\sum m^2/(2m+1)^4<\infty$, 奇支为 $\sum m^2/(2m+2)^2=\infty$. 故可表示性强迫 $\mu_3=0$, 允许任意 $\mu_2$, 正交补为
+		只有 $\beta=2$ 时能表示全部矩, 表示向量是 $\sum_{m\ge1}m(2m+1)^{-4}x^{2m}$. 在另两种情形中, 形式泛函 $F(\sum a_kx^k)=\sum a_k\overline{\mu_k}$ 满足 $F(q_{2M})=d_{2M}^2$ 且 $\|q_{2M}\|_\omega=d_{2M}$. 因此 $|F(q_{2M})|/\|q_{2M}\|_\omega=d_{2M}\to\infty$, 即 $F$ 无界.
+		\slsolution{one-representable-parity} \textbf{[拓展]} \hyperref[cor:diagonal-obstruction-count]{推论~\ref*{cor:diagonal-obstruction-count}} 中的 $S_{\mathrm e}=\sum_{m\ge1}m^2/(2m+1)^4<\infty$, $S_{\mathrm o}=\sum_{m\ge1}m^2/(2m+2)^2=\infty$. 故可表示性强迫 $\mu_3=0$, 允许任意 $\mu_2$, 正交补为
 		\[
 			Z_\omega=\mathbb C h_{\mathrm e},\qquad
 			h_{\mathrm e}=\sum_{m\ge1}\frac{m}{(2m+1)^4}x^{2m}.
 		\]
 		又 $(h_{\mathrm e},x^2)_\omega=1$, $(h_{\mathrm e},x^3)_\omega=0$. 加入 $x^2$ 消除唯一的障碍, 所得族完备; 加入 $x^3$ 后仍有同一个一维正交补, 所得族不完备. 两个形式初值中只有偶支初值可以非零, 因此只要补充一个不与 $h_{\mathrm e}$ 正交的向量即可.
-		\slsolution{triangular-tail-tests} \textbf{[拓展]} 单项式是标准正交基, 所以尾部正交补为 $Z_3=\operatorname{span}\{1,x,x^2\}$. 以该顺序为基, 测试矩阵为
+		\slsolution{triangular-tail-tests} \textbf{[拓展]} 单项式是标准正交基, 所以尾部正交补为 $Z_3=\operatorname{span}\{1,x,x^2\}$. 按此顺序取基, 由式~\eqref{eq:ch16-obstacle-tests} 得测试矩阵
 		\[
 			M_Z=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
 		\]
@@ -834,10 +858,10 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		=-\left(\sum_{n=2}^N\frac1n\right)v_1+\sum_{n=2}^N\frac1n v_n.
 	\]
 	$v_1$ 的系数趋于负无穷, 而向量误差平方为 $\sum_{n>N}n^{-2}\to0$. 每个 $q_N$ 的坐标都唯一, 但这些坐标不是同一列系数的前 $N$ 项.
-	\slsolution{schauder-rescaling} \textbf{[主线]} $f=(f_n)$ 唯一表示为 $\sum(f_n/n)(ne_n)$, 部分和为普通坐标截断, 第 $n$ 个系数泛函的范数为 $1/n$. 故为 Schauder 基. 只取第 $n$ 个系数为 $1$, 其余均为零, 则 $\|v_n\|^2=n^2$, 不可能有统一 Riesz 上界. 对 $e_n/n$, 同样取系数得 $1/n^2\to0$, 因而没有统一的正下界. 所以只检查各项的范数, 就能排除一种统一界, 不必先算整个 Gram 矩阵. 这两族各自归一化后都回到标准正交基; \hyperref[exa:near-parallel]{本章几乎平行的单位向量}则说明归一化不能解决所有稳定性问题.
+	\slsolution{schauder-rescaling} \textbf{[主线]} $f=(f_n)$ 唯一表示为 $\sum(f_n/n)(ne_n)$, 部分和为普通坐标截断, 第 $n$ 个系数泛函的范数为 $1/n$. 故为 Schauder 基. 只取第 $n$ 个系数为 $1$, 其余均为零, 则 $\|v_n\|^2=n^2$, 不可能有统一 Riesz 上界. 对 $e_n/n$, 同样取系数得 $1/n^2\to0$, 因而没有统一的正下界. 所以只检查各项的范数, 就能排除一种统一界, 不必先算整个 Gram 矩阵. 这两族各自归一化后都回到标准正交基; \hyperref[exa:near-parallel]{本章几乎平行的单位向量 (例~\ref*{exa:near-parallel})}则说明归一化不能解决所有稳定性问题.
 	\slsolution{corrected-approximation-rate} \textbf{[主线]} 由 $f\in\Ksp{4}$ 知 $T_2 f=0$. 四次积分使 $r_M$ 次数不超过 $M+4$, 而四迹右逆 $R_2$ 的像位于 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$, 所以 $q_M=r_M-R_2 T_2 r_M$ 的次数满足所述界. $T_2 q_M=0$ 保证 $q_M$ 和 $q_M-f$ 都在 $D(A_c^2)$ 中. 将额外的 $L^2$ 逼近假设代入 \eqref{eq:ch17-corrected-error} 即得误差界. 新假设给出了四阶导数的多项式逼近误差随次数下降的速度. 仅凭稠密性只能得到误差趋于零.
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
-	\slsolution{partial-sum-test} \textbf{[拓展]} 必要性来自\hyperref[lem:schauder-projections]{部分和投影的一致有界性}: 将 $P_m$ 作用在前 $n$ 项的和上即可.
+	\slsolution{partial-sum-test} \textbf{[拓展]} 必要性来自\hyperref[lem:schauder-projections]{部分和投影的一致有界性 (引理~\ref*{lem:schauder-projections})}: 将 $P_m$ 作用在前 $n$ 项的和上即可.
 	反之, 在线性包 $D=\operatorname{span}\{v_j:j\ge1\}$ 上定义 $P_m$ 为保留前 $m$ 项的截断, 不足 $m$ 项时补零. 线性无关保证定义无歧义. 由题设, 每个 $P_m$ 都唯一延拓为 $X$ 上范数至多为 $C$ 的有界线性算子. 对 $q\in D$, 当 $m$ 充分大时 $P_mq=q$, 故
 	\[
 		\|P_m f-f\|\le(C+1)\|f-q\|.
@@ -880,7 +904,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	由 \eqref{eq:integrated-riesz}, $\Knorm{u_j-v}{2}\ge\sqrt\alpha$. 取极限后这个下界仍成立.
 	取 $v=0$ 又有 $\Knorm{u_j}{2}\le\sqrt\beta$.
 	若 $j\ge2$, 所求方程是 $(f'',L_j)_{L^2}=0$.
-	由\hyperref[prop:integrated-dual]{双正交表示}, 这个泛函连续, 且在其余成员上为零. 反之, 满足方程的 $f$ 在 \eqref{eq:integrated-series} 中的 $u_j$ 系数为零, 故是其余成员有限和的极限. 同理对任意 $j\ge0$, 所求闭包恰为 $(u_j^\#)^\perp$, 距离正是 $|(u_j,u_j^\#)_{2,c}|/\Knorm{u_j^\#}{2}=1/\Knorm{u_j^\#}{2}$.
+	由\hyperref[prop:integrated-dual]{双正交表示 (命题~\ref*{prop:integrated-dual})}, 这个泛函连续, 且在其余成员上为零. 反之, 满足方程的 $f$ 在 \eqref{eq:integrated-series} 中的 $u_j$ 系数为零, 故是其余成员有限和的极限. 同理对任意 $j\ge0$, 所求闭包恰为 $(u_j^\#)^\perp$, 距离正是 $|(u_j,u_j^\#)_{2,c}|/\Knorm{u_j^\#}{2}=1/\Knorm{u_j^\#}{2}$.
 
 	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 	\slsolution{gram-coordinate-entry} \textbf{[主线]} 令 $e_3$ 为 $\mathbb C^M$ 的第三个标准基向量, $z$ 为 $q\in E_M$ 在原族中的系数列. 因 $p_4$ 排在第三位,
@@ -889,9 +913,9 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Knorm{q}{2}^2=z^*G_Mz.
 	\]
 	在内积 $(z,w)=w^*G_Mz$ 下用 Cauchy--Schwarz, 得 $|\ell_{M,4}(q)|^2\le(e_3^*G_M^{-1}e_3)\Knorm{q}{2}^2$.
-	取 $z=G_M^{-1}e_3$ 即达等号. 故 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2\asymp M$, 最后一步用\hyperref[thm:coordinate-growth]{坐标量级定理}.
+	取 $z=G_M^{-1}e_3$ 即达等号. 故 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2\asymp M$, 最后一步用\hyperref[thm:coordinate-growth]{坐标量级定理~\ref*{thm:coordinate-growth}}.
 
-	要求极限, 回到\hyperref[thm:coordinate-growth]{原点的表示向量} $k_M$, 记 $D_M=k_M(0)=\Ltwonorm{k_M}^2$. 由 $|L_{2j}(0)|^2=\tfrac{4j+1}2(4^{-j}\binom{2j}{j})^2\to2/\pi$ (Stirling 公式) 及奇项为零, 得 $D_M\sim M/\pi$. 因 $\Ltwonorm{q''}\le\Knorm{q}{2}$, 有 $\|\ell_{M,4}\|\le\sqrt{D_M}/4$. 反过来, 取 $q=J_2k_M$, 则 $q''(0)=D_M$. 由\hyperref[eq:integrated-three-terms]{三项展开}, $\Ltwonorm{u_n}=O(n^{-2})$, 故
+	要求极限, 回到\hyperref[thm:coordinate-growth]{原点的表示向量 (定理~\ref*{thm:coordinate-growth})} $k_M$, 记 $D_M=k_M(0)=\Ltwonorm{k_M}^2$. 由 $|L_{2j}(0)|^2=\tfrac{4j+1}2(4^{-j}\binom{2j}{j})^2\to2/\pi$ (Stirling 公式) 及奇项为零, 得 $D_M\sim M/\pi$. 因 $\Ltwonorm{q''}\le\Knorm{q}{2}$, 有 $\|\ell_{M,4}\|\le\sqrt{D_M}/4$. 反过来, 取 $q=J_2k_M$, 则 $q''(0)=D_M$. 由\hyperref[eq:integrated-three-terms]{三项展开~(\ref*{eq:integrated-three-terms})}, $\Ltwonorm{u_n}=O(n^{-2})$, 故
 	\[
 		\Ltwonorm{q}\le\sum_{n=2}^{M-1}|L_n(0)|\,\Ltwonorm{u_n}=O(1),\qquad
 		\Knorm{q}{2}=\Ltwonorm{-k_M+cq}\le\sqrt{D_M}+O_c(1).
@@ -904,9 +928,9 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		P_{2k+1}'(0)=\frac{(-1)^k(2k+2)}{2^{2k+1}}\binom{2k+1}{k+1}
 		=(-1)^k(2k+1)\gamma_k.
 	\]
-	于是 $|L_{2k+1}'(0)|^2=(2k+1)^2(4k+3)\gamma_k^2/2\asymp k^2$ ($k\ge1$), 这里用了\hyperref[lem:legendre-origin]{原点值引理}中对 $\gamma_k$ 的估计.
+	于是 $|L_{2k+1}'(0)|^2=(2k+1)^2(4k+3)\gamma_k^2/2\asymp k^2$ ($k\ge1$), 这里用了\hyperref[lem:legendre-origin]{原点值引理~\ref*{lem:legendre-origin}}中对 $\gamma_k$ 的估计.
 
-	沿用\hyperref[thm:coordinate-growth]{四次坐标估计}证明中的 $Y_M$, 令 $h_M=\sum_{n=2}^{M-1}L_n'(0)L_n$. 对 $g\in Y_M$, 有 $g'(0)=(g,h_M)_{L^2}$, 且
+	沿用\hyperref[thm:coordinate-growth]{四次坐标估计 (定理~\ref*{thm:coordinate-growth})}证明中的 $Y_M$, 令 $h_M=\sum_{n=2}^{M-1}L_n'(0)L_n$. 对 $g\in Y_M$, 有 $g'(0)=(g,h_M)_{L^2}$, 且
 	\[
 		\Ltwonorm{h_M}^2=\sum_{n=2}^{M-1}|L_n'(0)|^2
 		\asymp\sum_{k=1}^{\lfloor(M-2)/2\rfloor} k^2\asymp M^3.
@@ -920,7 +944,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	将上一题中的 $e_3$ 换为 $e_4$, 得 $\lambda_{\max}(G_M^{-1})\ge(G_M^{-1})_{44}=\|\ell_{M,5}\|^2$.
 	取倒数便有 $\lambda_{\min}(G_M)\le C_c M^{-3}$.
 
-	最后固定 $a>0$, 再选整数 $n\ge4$ 使 $2n-7>a$. 从 $M=n-1$ 起, $p_n$ 的坐标是第 $n-1$ 个坐标. 同理, 由\hyperref[cor:fixed-deletion-limit]{距离极限},
+	最后固定 $a>0$, 再选整数 $n\ge4$ 使 $2n-7>a$. 从 $M=n-1$ 起, $p_n$ 的坐标是第 $n-1$ 个坐标. 同理, 由\hyperref[cor:fixed-deletion-limit]{距离极限 (推论~\ref*{cor:fixed-deletion-limit})},
 	\[
 		0<M^a\lambda_{\min}(G_M)\le M^a d_{M,n}^2
 		=O_{c,n}(M^{a+7-2n})\longrightarrow0 .
@@ -938,7 +962,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\le\sqrt{9\sin^2\theta+\cos^2\theta}=\sqrt{1+8\sin^2\theta}.
 	\]
 	取 $(u,v)$ 为与 $(-3\sin\theta,\cos\theta)$ 同向的单位向量即达等号. 最小值 $1$ 只在 $\theta\in\pi\mathbb Z$ 时取得, 即横轴.
-	\slsolution{width-mode-hole} \textbf{[主线]} 除 $\chi_k$ 以外的 $\chi_j$ 构成\hyperref[cor:restricted-width]{约束子空间} $X_V$ 的一组正交规范基. 这相当于去掉第 $k$ 根半轴, 将其余半轴按原顺序排列. 由\hyperref[thm:spectral-width]{宽度公式的证明}, 前 $M$ 根半轴所张成的空间仍是最优的, 宽度等于余下序列中第 $M+1$ 根半轴的长度. 因此
+	\slsolution{width-mode-hole} \textbf{[主线]} 除 $\chi_k$ 以外的 $\chi_j$ 构成\hyperref[cor:restricted-width]{约束子空间 (推论~\ref*{cor:restricted-width})} $X_V$ 的一组正交规范基. 这相当于去掉第 $k$ 根半轴, 将其余半轴按原顺序排列. 由\hyperref[thm:spectral-width]{宽度公式的证明 (定理~\ref*{thm:spectral-width})}, 前 $M$ 根半轴所张成的空间仍是最优的, 宽度等于余下序列中第 $M+1$ 根半轴的长度. 因此
 	\[
 		d_M(K\cap V;V)=
 		\begin{cases}
@@ -955,37 +979,37 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			&=\|a\|^2-\|(I-Q_M)J_Ma\|_{H}^2\ge(1-\varepsilon^2)\|a\|^2.
 		\end{aligned}
 	\]
-	由 Cauchy--Schwarz 得 $\|D_Ma\|\ge(1-\varepsilon^2)\|a\|$. 因而 $D_M$ 可逆, 且 $\|D_M^{-1}\|\le(1-\varepsilon^2)^{-1}$. 当 $\varepsilon=\|(I-Q_M)J_M\|$ 时, 在有限维坐标空间的单位球面上取达到这个范数的向量, 就知 $\lambda_{\min}(D_M)=1-\varepsilon^2$. 由\hyperref[proof:angle-lift]{最短修正的公式}, $R_M^*R_M=D_M^{-1}$, 故
+	由 Cauchy--Schwarz 得 $\|D_Ma\|\ge(1-\varepsilon^2)\|a\|$. 因而 $D_M$ 可逆, 且 $\|D_M^{-1}\|\le(1-\varepsilon^2)^{-1}$. 当 $\varepsilon=\|(I-Q_M)J_M\|$ 时, 在有限维坐标空间的单位球面上取达到这个范数的向量, 就知 $\lambda_{\min}(D_M)=1-\varepsilon^2$. 由\hyperref[proof:angle-lift]{最短修正的公式 (\S\ref*{proof:angle-lift})}, $R_M^*R_M=D_M^{-1}$, 故
 	\[
 		\|R_M\|=(1-\varepsilon^2)^{-1/2}
 		=\beta(E_M,V_M)^{-1}.
 	\]
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
-	\slsolution{width-variable-mesh} \textbf{[拓展]} 记相邻两点之间的开区间为 $J_i$, 长为 $\ell_i$. 在每段上用两个零值, 由\hyperref[thm:energy-domain]{正弦展开}得
+	\slsolution{width-variable-mesh} \textbf{[拓展]} 记相邻两点之间的开区间为 $J_i$, 长为 $\ell_i$. 在每段上用两个零值, 由\hyperref[thm:energy-domain]{正弦展开 (定理~\ref*{thm:energy-domain})}得
 	\[
 		\Ltwonorm{f'}^2
 		\ge\sum_i (\pi/\ell_i)^2\Ltwonorm[L^2(J_i)]{f}^2
 		\ge(\pi/h_M)^2\Ltwonorm{f}^2.
 	\]
-	因为网格包括两个端点, \hyperref[eq:krein-energy]{能量式}没有边界项. 像\hyperref[exa:grid-zeros]{均匀零网格}那样应用 Cauchy--Schwarz 和 Hölder 不等式, 得 $b_M\le(c+\pi^2/h_M^2)^{-\delta/2}$. 若 $h_M\le C/M$, 再用与布点无关的下界 $\lambda_{M+3}^{-\delta/2}$, 即得 $b_M\asymp M^{-\delta}$. 不需要最小间距的下界.
+	因为网格包括两个端点, \hyperref[eq:krein-energy]{能量式~(\ref*{eq:krein-energy})}没有边界项. 像\hyperref[exa:grid-zeros]{均匀零网格 (例~\ref*{exa:grid-zeros})}那样应用 Cauchy--Schwarz 和 Hölder 不等式, 得 $b_M\le(c+\pi^2/h_M^2)^{-\delta/2}$. 若 $h_M\le C/M$, 再用与布点无关的下界 $\lambda_{M+3}^{-\delta/2}$, 即得 $b_M\asymp M^{-\delta}$. 不需要最小间距的下界.
 	\slsolution{left-grid-fraction} \textbf{[拓展]} 固定 $a,R,v$ 后, 网格和的系数变为 $(k-1)/M\to\alpha$. 因而 \eqref{eq:left-grid-balance} 变为 $C_RJ(v)-\alpha I(a,v)$. 由两项的显式积分,
 	\[
 		\frac{J(a)}{I(a,a)}
 		=\frac1\pi\left(1+\frac{\log(1+a)}{\log(1/(1-a))}\right)\longrightarrow\frac1\pi
 		\qquad(a\uparrow1).
 	\]
-	先固定 $a$ 使这个比值小于 $\alpha$, 再依次选小的 $R>0$ 和充分接近 $a$ 的 $v>a$, 上述极限便为负. \hyperref[proof:left-grid-bump]{固定点检验}中取定的归一化函数 $\psi$ 对所有充分大的 $M$ 给出同一个正下界. 取零多项式得 $b_M\le c^{-\delta/2}$.
+	先固定 $a$ 使这个比值小于 $\alpha$, 再依次选小的 $R>0$ 和充分接近 $a$ 的 $v>a$, 上述极限便为负. \hyperref[proof:left-grid-bump]{固定点检验 (\S\ref*{proof:left-grid-bump})}中取定的归一化函数 $\psi$ 对所有充分大的 $M$ 给出同一个正下界. 取零多项式得 $b_M\le c^{-\delta/2}$.
 
 		若还要计入其余满足 $k\ge2$ 的有限多个 $M$, 同一个 $\psi$ 仍属于 $K\cap V_M$. 它在 $[-1,0]$ 上恒为零, 却在 $x_*$ 处非零, 因而不是多项式. 它到有限维闭子空间 $E_M\cap V_M$ 的距离为正. 将这些距离与前面的下界一起取最小值即可.
 
 		以上论证只处理了 $\alpha>1/\pi$. 在 $\alpha=1/\pi$ 时, 对 $0<a<v<1$ 有 $I(a,v)<I(v,v)<\pi J(v)$. 第一个不等式来自积分区间的扩大, 第二个来自上面的比值公式. 此时圆盘估计不再给出负的极限. 另一方向的构造见\hyperref[guide:quantitative]{书末的节点密度问题}.
 
-	\slsolution{width-string} \textbf{[主线]} 由 $r_t\le3/2$ 和\hyperref[thm:energy-domain]{正弦展开}得
+	\slsolution{width-string} \textbf{[主线]} 由 $r_t\le3/2$ 和\hyperref[thm:energy-domain]{正弦展开 (定理~\ref*{thm:energy-domain})}得
 	\[
 		\int_0^\pi r_t|f|^2\,dx\le\tfrac32\Ltwonorm{f}^2\le\tfrac32\Ltwonorm{f'}^2
 		\qquad(f\in \Sobzero{1}(0,\pi)).
 	\]
-	故由 Rayleigh 商可统一取 $c=2/3$. 记 $n=M+1$. 在 $t=0$ 时, $\lambda=n^2$, $u(x)=\sqrt{2/\pi}\sin(nx)$. 因 $\dot\lambda=-\lambda\int_0^\pi\cos(4x)u^2\,dx$, 由\hyperref[sec:width-variation]{宽度变分公式},
+	故由 Rayleigh 商可统一取 $c=2/3$. 记 $n=M+1$. 在 $t=0$ 时, $\lambda=n^2$, $u(x)=\sqrt{2/\pi}\sin(nx)$. 因 $\dot\lambda=-\lambda\int_0^\pi\cos(4x)u^2\,dx$, 由\hyperref[sec:width-variation]{宽度变分公式 (\S\ref*{sec:width-variation})},
 	\[
 		\left.\frac{d}{dt}\log d_M(t)\right|_{t=0}
 		=\frac{\delta}{2\pi}\int_0^\pi\cos(4x)(1-\cos(2nx))\,dx
@@ -996,7 +1020,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\]
 	这里用了余弦的正交性和 $\int_0^\pi\cos^2(4x)\,dx=\pi/2$. 因而对充分接近 $0$ 的负数 $t$, $d_1(t)>d_1(0)$.
 
-	固定 $t\ne0$. 因 $\int_0^\pi r_t\,dx=\pi$ 且 $r_t$ 不是常数, 由\hyperref[sec:regular-width]{宽度首项}和严格的 Cauchy--Schwarz 不等式,
+	固定 $t\ne0$. 因 $\int_0^\pi r_t\,dx=\pi$ 且 $r_t$ 不是常数, 由\hyperref[sec:regular-width]{宽度首项 (\S\ref*{sec:regular-width})}和严格的 Cauchy--Schwarz 不等式,
 	\[
 		\lim_{M\to\infty}\frac{d_M(t)}{d_M(0)}
 		=\left(\frac1\pi\int_0^\pi\sqrt{r_t}\,dx\right)^\delta
@@ -1004,12 +1028,12 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\]
 	当 $t<0$ 时, 增重的两段恰好包含原均匀弦第二个振型的两个波腹. 以这个振型的平方为权, 密度的平均值从 $1$ 增至 $1-t/2$, 等效弦长却缩短了.
 
-	\slsolution{string-samples} \textbf{[主线]} 因 $1\le p\le2$, 由\hyperref[ans:dirichlet-minmax-bound]{Poincar\'e 不等式}可取零移位. 令 $S=\log 2$, $v(s)=u(e^s-1)$, $0\le s\le S$. 因 $ds=dx/(1+x)$, $v'(s)=(1+x)u'(x)$, 有
+	\slsolution{string-samples} \textbf{[主线]} 因 $1\le p\le2$, 由\hyperref[ans:dirichlet-minmax-bound]{Poincar\'e 不等式 (习题~\ref*{ans:dirichlet-minmax-bound} 解答)}可取零移位. 令 $S=\log 2$, $v(s)=u(e^s-1)$, $0\le s\le S$. 因 $ds=dx/(1+x)$, $v'(s)=(1+x)u'(x)$, 有
 	\[
 		\int_0^1(1+x)|u'|^2\,dx=\int_0^S|v'|^2\,ds,\qquad
 		\int_0^1\frac{|u|^2}{1+x}\,dx=\int_0^S|v|^2\,ds.
 	\]
-	换元及其逆都单调且导数有界, 保持绝对连续性和两端零值, 故能量单位球一一对应. 第二式还给出目标空间 $L^2_r(0,1)$ 到 $L^2(0,S)$ 的等距同构. 对能量球中的 $u$, 读数 $u(x_i)=v(s_i)$ 不变, 其中 $s_i=\log(1+x_i)$. 因此只须在 $[0,S]$ 上解\hyperref[thm:nodal-sampling]{均匀弦的恢复问题}.
+	换元及其逆都单调且导数有界, 保持绝对连续性和两端零值, 故能量单位球一一对应. 第二式还给出目标空间 $L^2_r(0,1)$ 到 $L^2(0,S)$ 的等距同构. 对能量球中的 $u$, 读数 $u(x_i)=v(s_i)$ 不变, 其中 $s_i=\log(1+x_i)$. 因此只须在 $[0,S]$ 上解\hyperref[thm:nodal-sampling]{均匀弦的恢复问题 (定理~\ref*{thm:nodal-sampling})}.
 
 	令 $h=S/(M+1)$. 等分 $s$ 区间, 即取 $s_i=ih$, 得
 	\[
@@ -1041,20 +1065,20 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\[
 		q=x^8-\frac{28}{3}x^6+\frac{98}{3}x^4-\frac{124}{3}x^2.
 	\]
-	 因 $q^{(7)}(1)=40320\ne0$, 首个非零残差对应 $r=3$. 由\hyperref[thm:residual-threshold]{残差判别}, $q\in\Ksp{s}$ 当且仅当 $0\le s<15/2$.
-	\slsolution{higher-gaps} \textbf{[主线]} 由\hyperref[thm:fractional-cofinite]{有限删项的分类}, $s=1/2$ 时闭线性包是全空间, 余维为 $0$. 在 $s=2,5/2$ 的相应空间中均只要求 $f(0)=0$, 余维 $1$. 当 $s=3$ 时还要求 $f''(0)=0$, 余维 $2$. 删去 $p_5$ 不增加条件, 因为三阶导数在原点的取值只有当 $s>7/2$ 时才是连续迹.
-	\slsolution{higher-one-parity} \textbf{[主线]} 偶支保留所有 $m\ge2$, 故两支的倒数和相加后发散. 但奇支的倒数和为 $\sum_{k\ge1}2^{-k}=1$. 补有限项不改变收敛性, 由\hyperref[thm:sparse-muntz]{两支判据}知无法恢复完备性.
+	 因 $q^{(7)}(1)=40320\ne0$, 首个非零残差对应 $r=3$. 由\hyperref[thm:residual-threshold]{残差判别 (定理~\ref*{thm:residual-threshold})}, $q\in\Ksp{s}$ 当且仅当 $0\le s<15/2$.
+	\slsolution{higher-gaps} \textbf{[主线]} 由\hyperref[thm:fractional-cofinite]{有限删项的分类 (定理~\ref*{thm:fractional-cofinite})}, $s=1/2$ 时闭线性包是全空间, 余维为 $0$. 在 $s=2,5/2$ 的相应空间中均只要求 $f(0)=0$, 余维 $1$. 当 $s=3$ 时还要求 $f''(0)=0$, 余维 $2$. 删去 $p_5$ 不增加条件, 因为三阶导数在原点的取值只有当 $s>7/2$ 时才是连续迹.
+	\slsolution{higher-one-parity} \textbf{[主线]} 偶支保留所有 $m\ge2$, 故两支的倒数和相加后发散. 但奇支的倒数和为 $\sum_{k\ge1}2^{-k}=1$. 补有限项不改变收敛性, 由\hyperref[thm:sparse-muntz]{两支判据 (定理~\ref*{thm:sparse-muntz})}知无法恢复完备性.
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
-	\slsolution{higher-width} \textbf{[拓展]} 由\hyperref[thm:all-order-rate]{相容多项式逼近}, $W_M(s)$ 随 $M$ 递增, 并集稠密. 这个并集在 $L$ 下的像是 $\mathbb C^d$ 的稠密线性子空间, 因而是全空间. 取标准基的原像, 有限个原像同时属于某个 $W_{M_0}(s)$. 将标准基映到所选原像, 再作线性延拓, 得到有界右逆 $R:\mathbb C^d\to W_{M_0}(s)$.
+	\slsolution{higher-width} \textbf{[拓展]} 由\hyperref[thm:all-order-rate]{相容多项式逼近 (定理~\ref*{thm:all-order-rate})}, $W_M(s)$ 随 $M$ 递增, 并集稠密. 这个并集在 $L$ 下的像是 $\mathbb C^d$ 的稠密线性子空间, 因而是全空间. 取标准基的原像, 有限个原像同时属于某个 $W_{M_0}(s)$. 将标准基映到所选原像, 再作线性延拓, 得到有界右逆 $R:\mathbb C^d\to W_{M_0}(s)$.
 
 	若 $M\ge M_0$ 且 $Lf=0$, 取 $f$ 在 $W_M(s)$ 中的最佳近似 $q$, 令 $\widetilde q=q-RLq$. 则 $\widetilde q\in W_M(s)\cap\ker L$, 且
 	\[
 		\Knorm{f-\widetilde q}{s}=\Knorm{(I-RL)(f-q)}{s}
 		\le(1+\|RL\|)\Knorm{f-q}{s}.
 	\]
-	由于 $R$ 不随 $M$ 改变, 上界仍为 $O(M^{-\delta})$. 交空间的维数为 $M-d$. 将它代入\hyperref[prop:width-sandwich]{宽度下界}, 得到 $\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$. 这个下界乘以 $M^\delta$ 后趋于 $(2/\pi)^\delta$. 要得到首项常数 $1$, \hyperref[proof:sharp-constraints]{正交修正}只负责保住上界, 还须用满足约束的\hyperref[proof:sharp-packet]{局部振荡函数}给出下界.
+	由于 $R$ 不随 $M$ 改变, 上界仍为 $O(M^{-\delta})$. 交空间的维数为 $M-d$. 将它代入\hyperref[prop:width-sandwich]{宽度下界 (命题~\ref*{prop:width-sandwich})}, 得到 $\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$. 这个下界乘以 $M^\delta$ 后趋于 $(2/\pi)^\delta$. 要得到首项常数 $1$, \hyperref[proof:sharp-constraints]{正交修正 (\S\ref*{proof:sharp-constraints})}只负责保住上界, 还须用满足约束的\hyperref[proof:sharp-packet]{局部振荡函数 (\S\ref*{proof:sharp-packet})}给出下界.
 
-	现在只保留一个条件, 但允许它随 $M$ 改变. 取 $H=\Ksp{s}$ 的单位向量 $z_M\in U_{M+1}^{\mathrm{sp}}\cap W_M(s)^\perp$. \hyperref[thm:spectral-width]{谱初段}有 $M+1$ 维, 正交条件只有 $M$ 个, 所以这样的向量存在. 置 $\alpha_M=\lambda_{M+1}^{-\delta/2}$, 令
+	现在只保留一个条件, 但允许它随 $M$ 改变. 取 $H=\Ksp{s}$ 的单位向量 $z_M\in U_{M+1}^{\mathrm{sp}}\cap W_M(s)^\perp$. \hyperref[thm:spectral-width]{谱初段 (定理~\ref*{thm:spectral-width})}有 $M+1$ 维, 正交条件只有 $M$ 个, 所以这样的向量存在. 置 $\alpha_M=\lambda_{M+1}^{-\delta/2}$, 令
 	\[
 		V_M=\{f\in H:(f,z_M)_H=\alpha_M(f,\phi_1)_H\}.
 	\]
@@ -1064,15 +1088,15 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\[
 		\beta(W_M(s),V_M)=\frac{\alpha_M}{\sqrt{1+\alpha_M^2}}\longrightarrow0.
 	\]
-	$g_M$ 在 $W_M(s)$ 上的正交投影为 $\phi_1$, 在 $W_M(s)\cap V_M$ 上的正交投影为零. 因此误差从 $\alpha_M$ 变为 $\sqrt{1+\alpha_M^2}$, 在\hyperref[lem:constraint-angle]{投影估计}中恰好取等号.
+	$g_M$ 在 $W_M(s)$ 上的正交投影为 $\phi_1$, 在 $W_M(s)\cap V_M$ 上的正交投影为零. 因此误差从 $\alpha_M$ 变为 $\sqrt{1+\alpha_M^2}$, 在\hyperref[lem:constraint-angle]{投影估计 (引理~\ref*{lem:constraint-angle})}中恰好取等号.
 	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<25\baselineskip\newpage\fi
-	\slsolution{four-orders-deletion} \textbf{[主线]} \hyperref[eq:coordinate-curvature]{提取 $p_4$ 系数的公式}给出
+	\slsolution{four-orders-deletion} \textbf{[主线]} \hyperref[eq:coordinate-curvature]{提取 $p_4$ 系数的公式~(\ref*{eq:coordinate-curvature})}给出
 	\[
 		D_-=\{q\in\mathcal P_K:q''(0)=0\}.
 	\]
-	当 $s<7/2$ 时两种操作得到的都是 $D_-$. 由\hyperref[thm:fractional-cofinite]{删项分类}, 在 $s=2,5/2$ 时其闭包是全空间, 在 $s=3$ 时是 $\ker\gamma_2$. 这里 $\gamma_2 f=f''(0)$, 它恰在 $s>5/2$ 时连续.
+	当 $s<7/2$ 时两种操作得到的都是 $D_-$. 由\hyperref[thm:fractional-cofinite]{删项分类 (定理~\ref*{thm:fractional-cofinite})}, 在 $s=2,5/2$ 时其闭包是全空间, 在 $s=3$ 时是 $\ker\gamma_2$. 这里 $\gamma_2 f=f''(0)$, 它恰在 $s>5/2$ 时连续.
 
-	当 $s=7/2$ 时, \hyperref[thm:sparse-threshold]{逐项筛选}只留下 $1,x$, 它们的线性包已闭. 先组合则不同. 由连续嵌入 $\Ksp{7/2}\hookrightarrow\Ksp{3}$ 及 $\gamma_2$ 在三阶的连续性, 它在 $7/2$ 阶仍连续. 故第二个闭包包含在 $\ker\gamma_2$ 中. 反过来, 对任意 $f\in\ker\gamma_2$, 由\hyperref[thm:krein-core-four]{四阶图核心}及有限谱和的稠密性, 取 $v_j\in\mathcal C_4$ 在 $7/2$ 阶逼近 $f$. 因 $q_6\in\mathcal C_4$ 且 $q_6''(0)=14$, 有
+	当 $s=7/2$ 时, \hyperref[thm:sparse-threshold]{逐项筛选 (定理~\ref*{thm:sparse-threshold})}只留下 $1,x$, 它们的线性包已闭. 先组合则不同. 由连续嵌入 $\Ksp{7/2}\hookrightarrow\Ksp{3}$ 及 $\gamma_2$ 在三阶的连续性, 它在 $7/2$ 阶仍连续. 故第二个闭包包含在 $\ker\gamma_2$ 中. 反过来, 对任意 $f\in\ker\gamma_2$, 由\hyperref[thm:krein-core-four]{四阶图核心 (定理~\ref*{thm:krein-core-four})}及有限谱和的稠密性, 取 $v_j\in\mathcal C_4$ 在 $7/2$ 阶逼近 $f$. 因 $q_6\in\mathcal C_4$ 且 $q_6''(0)=14$, 有
 	\[
 		v_j-\frac{v_j''(0)}{14}q_6\in D_-\cap\Ksp{7/2}.
 	\]
@@ -1105,6 +1129,6 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		e_{\ell,N}\asymp_c\left(\frac{\ell+1}{\ell+N+1}\right)^{5/4}.
 	\]
 	三种情形的误差依次与 $N^{-5/4},N^{-5/8},1$ 同阶. 在最后一种情形, 每次都跳过前 $N$ 对, 保留次数的倒数和有界. 这些试探空间并不递增, 与 $\ell=0$ 时的稠密性结论相容.
-	\slsolution{critical-single-mode} \textbf{[拓展]} $\psi_\omega$ 在 $\Ksp{9/2}$ 中的范数为 $1$. 当 $\omega\le b\sqrt N$ 时, 由 \eqref{eq:alternate-mode-bound} 及 $\lambda_\omega\ge\omega^2$, 误差至多为 $C N^{-5/4}\omega^{-1/2}$, 其中 $b$ 可取小于 $1$. 当 $\omega>b\sqrt N$ 时, 用零多项式, 误差至多为 $\lambda_\omega^{-5/4}\le C N^{-5/4}$. 下界只取 $\omega=\pi$, 由\hyperref[proof:alternate-dual]{残量泛函的估计}及 $\|F_N\|\le C_c$ 即得. 整个球允许同时组合多个频率, \hyperref[proof:alternate-critical]{对偶范数的平方}因而包含了临界的调和和式.
-	\slsolution{triangular-caution} \textbf{[拓展]} 由 $e_n=\sum_{j=1}^n v_j$ 知初段相等. $v_j-e_j=-e_{j-1}$ $(j\ge2)$ 弱趋于零, 但前 $n$ 个系数都取 $1$ 时, 系数范数平方为 $n$, 和向量的范数平方只有 $1$, 故无统一下界. 若只换偶数项, 令 $De_{2j}=-e_{2j-1}$, $De_{2j-1}=0$. 则 $\|D\|=1$, $D^2=0$, 所以 $I+D$ 的逆为 $I-D$, 新族是 Riesz 基. 初段仍然相等, 扰动仍弱趋于零. 这与\hyperref[proof:sharp-inverse]{分块替换}中利用的支撑性质相同.
+	\slsolution{critical-single-mode} \textbf{[拓展]} $\psi_\omega$ 在 $\Ksp{9/2}$ 中的范数为 $1$. 当 $\omega\le b\sqrt N$ 时, 由 \eqref{eq:alternate-mode-bound} 及 $\lambda_\omega\ge\omega^2$, 误差至多为 $C N^{-5/4}\omega^{-1/2}$, 其中 $b$ 可取小于 $1$. 当 $\omega>b\sqrt N$ 时, 用零多项式, 误差至多为 $\lambda_\omega^{-5/4}\le C N^{-5/4}$. 下界只取 $\omega=\pi$, 由\hyperref[proof:alternate-dual]{残量泛函的估计 (\S\ref*{proof:alternate-dual})}及 $\|F_N\|\le C_c$ 即得. 整个球允许同时组合多个频率, \hyperref[proof:alternate-critical]{对偶范数的平方 (\S\ref*{proof:alternate-critical})}因而包含了临界的调和和式.
+	\slsolution{triangular-caution} \textbf{[拓展]} 由 $e_n=\sum_{j=1}^n v_j$ 知初段相等. $v_j-e_j=-e_{j-1}$ $(j\ge2)$ 弱趋于零, 但前 $n$ 个系数都取 $1$ 时, 系数范数平方为 $n$, 和向量的范数平方只有 $1$, 故无统一下界. 若只换偶数项, 令 $De_{2j}=-e_{2j-1}$, $De_{2j-1}=0$. 则 $\|D\|=1$, $D^2=0$, 所以 $I+D$ 的逆为 $I-D$, 新族是 Riesz 基. 初段仍然相等, 扰动仍弱趋于零. 这与\hyperref[proof:sharp-inverse]{分块替换 (\S\ref*{proof:sharp-inverse})}中利用的支撑性质相同.
 \end{enumerate}

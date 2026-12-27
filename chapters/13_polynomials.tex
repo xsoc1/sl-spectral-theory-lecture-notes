@@ -2,7 +2,7 @@
 \chapterintro{以 Legendre 多项式为例, 说明正交化保留哪些性质. 在 Krein 模型中区分本征系, 第一左定正交多项式和满足算子边界条件的稀疏族.}{正交多项式一定是本征函数吗? 缺少两个次数, 剩下的多项式还能构成完备族吗?}
 
 \section{先看 Legendre 的低次例子}
-\begin{example}{从首一规范化到右端点归一化}{}
+\begin{example}{从首一规范化到右端点归一化}{legendre-low-degrees}
 	在 $L^2(-1,1)$ 中对 $1,x,x^2,x^3$ 作 Gram--Schmidt 正交化, 再把每个多项式在右端点的值调为 $1$, 得到
 	\[
 		P_0=1,\quad P_1=x,\quad
@@ -11,13 +11,13 @@
 	例如 $x^2$ 与 $x$ 正交, 在常数方向上的投影是 $\tfrac12\int_{-1}^1 x^2\,dx=1/3$.
 	减去投影得到首项系数为 $1$ 的 $x^2-1/3$. 它在 $1$ 处取值 $2/3$, 再乘以 $3/2$ 才得到 $P_2$.
 \end{example}
-\begin{definition}{正交多项式序列}{}
+\begin{definition}{正交多项式序列}{orthogonal-polynomial-sequence}
 	设多项式空间 $\mathbb C[x]$ 上给定正定内积.
 	若 $Q_n$ 次数恰为 $n$, 且 $(Q_n,Q_m)=0$ 对 $n\ne m$ 成立,
 	则称 $\{Q_n\}_{n\ge0}$ 为该内积下的正交多项式序列.
-	规定最高次项系数为 $1$ 称为首一规范化; 将各项除以各自的范数则得到正交规范系.
+	规定最高次项系数为 $1$ 称为首一规范化. 将各项除以各自的范数则得到正交规范系. 在 $[-1,1]$ 上, 若要让每项在右端点取值 $1$, 须先知道那里不是它的零点.
 \end{definition}
-\begin{theorem}{正交化的存在, 唯一性与闭包}{}
+\begin{theorem}{正交化的存在, 唯一性与闭包}{monic-orthogonal-sequence}
 	任意正定多项式内积都决定唯一的首一正交多项式序列. 对每个 $N\ge0$, 有
 	\[
 		\operatorname{span}\{Q_0,\ldots,Q_N\}=\operatorname{span}\{1,x,\ldots,x^N\}.
@@ -35,8 +35,9 @@
 	若 $\widetilde Q_n$ 也是首一正交多项式, 则 $Q_n-\widetilde Q_n$ 的次数小于 $n$, 且与每个低次多项式正交. 它与自身正交, 故为零. 对张成等式两边取并再取闭包, 即得完备性.
 \end{proof}
 
-\section{Legendre 的特殊之处}
-在\hyperref[sec:legendre-scale]{第 11 章}中, 对 $1,x,x^2,\ldots$ 作正交化, 得到的 $L_n$ 恰好是本征函数. 为什么每次增加一个次数, 就多出一个本征方向? 先把计算中用到的两个条件分开: 算子保持每一步的空间, 对称性使新增的正交方向不会偏向旧空间.
+\section{Legendre 的特殊之处}\label{sec:legendre-flag}
+	在\hyperref[sec:legendre-scale]{\S\ref*{sec:legendre-scale}}中, 每增加一个次数, 正交化就给出一个新的本征方向.
+	这与正交化保留每个有限初段的线性包有什么关系?
 
 \begin{proposition}[unbreakable]{逐次增加一维的不变子空间}{invariant-flag}
 	设 $A$ 是 Hilbert 空间中的对称算子, $\{0\}=E_{-1}\subset E_0\subset E_1\subset\cdots\subset D(A)$, $\dim E_n=n+1$. 从每个 $E_n\ominus E_{n-1}$ 取单位向量 $v_n$. 则所有 $v_n$ 都是本征向量, 当且仅当对每个 $n\ge0$ 都有 $AE_n\subset E_n$.
@@ -49,41 +50,47 @@
 	所以 $Av_n$ 落在一维空间 $E_n\ominus E_{n-1}$ 中. 反之, 若各 $v_j$ 都是本征向量, 则 $E_n$ 由 $v_0,\ldots,v_n$ 张成, 所以 $AE_n\subset E_n$.
 \end{proof}
 
-取 $E_n=\mathbb C[x]_{\le n}$, $A=T_{\mathrm{Leg}}$. 多项式满足零通量条件. 对 $n\ge2$,
-\[
-	T_{\mathrm{Leg}} x^n=n(n+1)x^n-n(n-1)x^{n-2},
-\]
-另有 $T_{\mathrm{Leg}}1=0$, $T_{\mathrm{Leg}}x=2x$. 各个 $E_n$ 因而不变. 由上面的命题, 首一正交多项式 $Q_n$ 是本征函数. 比较最高次项, 本征值为 $n(n+1)$.
+	在 $L^2(-1,1)$ 中取 $E_n=\mathbb C[x]_{\le n}$.
+	由\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}及其证明, $T_{\mathrm{Leg}}$ 在多项式上按 $u\mapsto-((1-x^2)u')'$ 作用, 每个 $E_n$ 都不变.
+	这正是\hyperref[prop:invariant-flag]{命题~\ref*{prop:invariant-flag}}中的条件.
+	若改用\hyperref[eq:krein-domain]{式~(\ref*{eq:krein-domain})}的 $A_c$, 则 $x^2$ 的割线斜率为零, 两端导数却为 $-2,2$, 因而连 $E_2\subset D(A_c)$ 都不成立.
 
-能否改用 $P_n(1)=1$ 的规范化? 若 $n\ge1$ 且 $Q_n(1)=0$, 写 $Q_n=(x-1)r$, 则
-$(Q_n,r)_{L^2}=\int_{-1}^1(x-1)|r(x)|^2\,dx<0$,
-与 $\deg r=n-1$ 及正交性矛盾. 故可取 $P_n=Q_n/Q_n(1)$, 其中 $P_0=1$. 于是
-\begin{equation}\label{eq:poly-legendre}
-	-\bigl((1-x^2)P_n'\bigr)'=n(n+1)P_n .
-\end{equation}
-由\hyperref[sec:legendre-scale]{多项式的稠密性}, 这组本征函数在 $L^2(-1,1)$ 中完备.
+	再看同一个 Legendre 方向上的三种规范. 取\hyperref[thm:monic-orthogonal-sequence]{定理~\ref*{thm:monic-orthogonal-sequence}}中的首一多项式 $Q_n$, 内积取 $L^2$ 内积.
+	将 $L_n$ 除以它的正首项系数, 由首一正交多项式的唯一性, 得到的正是 $Q_n$.
+	由 $L_n(1)>0$ 得 $Q_n(1)>0$, 所以
+	\[
+		P_n=\frac{Q_n}{Q_n(1)},\qquad
+		L_n=\frac{Q_n}{\Ltwonorm{Q_n}}=\frac{P_n}{\Ltwonorm{P_n}}.
+	\]
+	将\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}的本征方程写成 $P_n(1)=1$ 的规范就是
+	\begin{equation}\label{eq:poly-legendre}
+		-\bigl((1-x^2)P_n'\bigr)'=n(n+1)P_n.
+	\end{equation}
+	三列多项式张成同一个稠密子空间. 从 $P_n$ 到 $L_n$ 的比例因子见\hyperref[lem:legendre-normalization]{引理~\ref*{lem:legendre-normalization}}.
 
 \begin{remark}{按次数排列与按谱排列}{degree-and-spectrum}
-	不变性给出本征方向, 却没有规定本征值的次序. 这里 $n(n+1)$ 严格递增, 因而次数不超过 $M-1$ 的多项式恰好占据前 $M$ 个谱方向. \hyperref[sec:legendre-width]{第 19 章}将用这一点计算最优误差. 换成 Krein 条件, 先要问每个试探向量是否在算子域内.
+	不变性给出本征方向, 却没有规定本征值的次序. 这里 $n(n+1)$ 严格递增, 因而 $M\ge1$ 时, 次数不超过 $M-1$ 的多项式恰好张成前 $M$ 个谱方向.
+	\hyperref[sec:legendre-width]{\S\ref*{sec:legendre-width}}用这件事计算同维最优误差.
+	\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}则把次数限制用在导数上: 对次数不超过 $M+1$ 的 Krein 相容多项式 $q$, 展开 $q''$ 只需 $L_0,\ldots,L_{M-1}$, 即使 $q$ 本身不是 Krein 本征函数.
 \end{remark}
 
 \section{第一左定空间中的 Krein--Sobolev 多项式}
-	现在回到第 12 章的 $A_c$, $c>0$. 由\hyperref[thm:krein-first-scale]{型域定理}, 第一左定内积 $q_c$ 定义在整个 $\Sob{1}(-1,1)$ 上.
+	现在回到\hyperref[eq:krein-domain]{式~(\ref*{eq:krein-domain})}的 $A_c$, $c>0$. 由\hyperref[thm:krein-first-scale]{定理~\ref*{thm:krein-first-scale}}, 第一左定内积 $q_c$ 定义在整个 $\Sob{1}(-1,1)$ 上.
 \begin{proposition}{普通多项式在第一左定空间中稠密}{polynomials-first-scale}
 	$\mathbb C[x]$ 在 $\Ksp{1}=\Sob{1}(-1,1)$ 中稠密.
 	因而在 $q_c$ 下正交化 $1,x,x^2,\ldots$ 得到一个完备正交多项式序列.
 \end{proposition}
 \begin{proof}
-	要同时逼近 $f\in \Sob{1}$ 和它的导数, 先由上节的稠密性选多项式 $r_m\to f'$ 于 $L^2$.
+	要同时逼近 $f\in \Sob{1}$ 和它的导数, 先由\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}选多项式 $r_m\to f'$ 于 $L^2$.
 	令 $R_m(x)=f(-1)+\int_{-1}^xr_m(t)\,dt$. 则 $R_m$ 是多项式, $(R_m-f)'=r_m-f'$.
 	因为 $R_m-f$ 在左端为零, Cauchy--Schwarz 不等式给出
 	$\sup_x|R_m(x)-f(x)|\le\sqrt2\Ltwonorm[L^2]{r_m-f'}$.
 	故 $R_m\to f$ 于 $\Sob{1}$, 由范数等价也在 $\Ksp{1}$ 中收敛到 $f$.
-	正交化保留每个有限初段的线性包, 因此所得序列完备.
+	由\hyperref[thm:monic-orthogonal-sequence]{定理~\ref*{thm:monic-orthogonal-sequence}}, 所得正交序列完备.
 \end{proof}
 
 	\textbf{等价范数下, 原点取值还由同一个函数表示吗?}
-	\hyperref[prop:energy-point-kernel]{第 4 章的能量空间} $V_E$ 与 $\Ksp{1}$ 都以 $\Sob{1}(-1,1)$ 为底空间. 前者用左端值和导数计量长度. 由端点迹估计和
+	\hyperref[prop:energy-point-kernel]{命题~\ref*{prop:energy-point-kernel} 中的能量空间} $V_E$ 与 $\Ksp{1}$ 都以 $\Sob{1}(-1,1)$ 为底空间. 前者用左端值和导数计量长度. 由端点迹估计 \eqref{eq:trace-epsilon} 和
 	\[
 		\Ltwonorm[L^2]{u}\le\sqrt2\,|u(-1)|+2\Ltwonorm[L^2]{u'}
 	\]
@@ -93,10 +100,10 @@ $(Q_n,r)_{L^2}=\int_{-1}^1(x-1)|r(x)|^2\,dx<0$,
 	\[
 		q_c(x,k)=c\int_{-1}^1xk(x)\,dx=\frac c3,\qquad u(0)=0.
 	\]
-	这说明 $k$ 已不垂直于同一个闭子空间. \hyperref[sec:krein-evaluation]{第 16 章}将用 Green 函数求出新的表示向量和最佳逼近误差.
+	这说明 $k$ 已不垂直于同一个闭子空间. \hyperref[sec:krein-evaluation]{\S\ref*{sec:krein-evaluation}}将用 Green 函数求出新的表示向量和最佳逼近误差.
 
 \begin{example}[unbreakable]{正交多项式不必满足算子边界条件}{}
-	由\hyperref[eq:krein-form]{能量型公式}, $q_c(f,1)=c\int_{-1}^1 f$, $q_c(f,x)=c\int_{-1}^1 xf$.
+	由\hyperref[eq:krein-form]{式~(\ref*{eq:krein-form})}, $q_c(f,1)=c\int_{-1}^1 f$, $q_c(f,x)=c\int_{-1}^1 xf$.
 	第二式中 $\int_{-1}^1 f'=\Delta f$ 恰与边界项抵消.
 	因此 $P_2,P_3$ 在 $q_c$ 下仍与 $1,x$ 正交; 又因一偶一奇, 它们彼此也正交.
 	按 $K_j(1)=1$ 归一化, 前四项仍为
@@ -107,10 +114,9 @@ $(Q_n,r)_{L^2}=\int_{-1}^1(x-1)|r(x)|^2\,dx<0$,
 	但 $K_2'(1)=3$, $K_2'(-1)=-3$, 而 $\Delta K_2=0$.
 	所以 $K_2\in\Ksp{1}$ 却不属于 $D(A_c)$, 更不是 $A_c$ 的本征函数.
 \end{example}
-	Jones--Littlejohn--Quintero Roba 的 2025 年论文第 4 节用 $K_n$ 表示这一族, 取 $K_n(1)=1$.
-	第 4 节定理 3 给出完备性, 第 5 节定理 5 给出显式公式.
+	\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba [14]}第 4 节定义 2 用 $K_n$ 表示这一族, 同节定理 2 (vi) 给出 $K_n(1)=1$.
+	定理 3 给出完备性. 原文第 5 节式 (23) 是偶支公式: 在式 (17) 中取偶数次, 左端应为期刊网页版的 $K_{2n}$, 资料目录所收论文 PDF 第 8 页印作 $K_n$.
 	由首一正交化的唯一性, 同一内积下的首一版本与 $K_n$ 逐项只差一个非零常数.
-	这里的稠密性证明只用到导数的多项式逼近和范数等价.
 
 \section{第二左定域中的原稀疏族}
 \begin{definition}{边界相容稀疏多项式}{}
@@ -131,7 +137,7 @@ $(Q_n,r)_{L^2}=\int_{-1}^1(x-1)|r(x)|^2\,dx<0$,
 	$\mathcal P_K$ 中的每个多项式都唯一表示为它们的有限线性组合.
 \end{theorem}
 \begin{proof}
-	$1,x$ 满足\hyperref[eq:krein-domain]{Krein 边界条件}. 对 $n\ge2$, 偶次成员两端函数值相同,
+	$1,x$ 满足\hyperref[eq:krein-domain]{式~(\ref*{eq:krein-domain}) 中的 Krein 边界条件}. 对 $n\ge2$, 偶次成员两端函数值相同,
 	$p_{2n}'(1)=2n-\frac n{n-1}(2n-2)=0$, 在 $-1$ 处导数也为零.
 	奇次成员则满足
 	\[
@@ -159,43 +165,45 @@ $(Q_n,r)_{L^2}=\int_{-1}^1(x-1)|r(x)|^2\,dx<0$,
 	\]
 	因此 $p_4$ 与 $p_0$ 在这两种内积下都不正交.
 \end{example}
-换用已经满足边界条件的多项式, 障碍又在哪里? $p_4\in D(A_c)$, 但
-\[
-	A_cp_4=cp_4-12x^2+4\notin D(A_c),
-\]
-因为 $x^2$ 不满足 Krein 条件. 因此 $\operatorname{span}\{1,x,p_4\}$ 虽在 $D(A_c)$ 内, 却不是不变子空间. 由\hyperref[prop:invariant-flag]{刚才的判据}, 在 $L^2$ 中依次正交化这三项, 新添的第三个方向不会是本征方向. 同一个计算还说明 $p_4\notin\Ksp{4}$.
-	从第二层到第四层, 究竟在哪一阶失去这个多项式? \hyperref[eq:ch15-threshold]{第 15 章}将由谱系数判定.
+	换用已经满足边界条件的多项式, 障碍又在哪里? $p_4\in D(A_c)$, 但
+	\[
+		A_cp_4=cp_4-12x^2+4\notin D(A_c),
+	\]
+	因为 $x^2$ 不满足 Krein 条件. 因此 $\operatorname{span}\{1,x,p_4\}$ 虽在 $D(A_c)$ 内, 却不是不变子空间.
+	在 $L^2$ 中依次正交化这三项, 前两个方向 $1,x$ 都是本征方向. 若第三个也是, 则由\hyperref[prop:invariant-flag]{命题~\ref*{prop:invariant-flag}}的逆向论证, 三者张成的空间应当不变, 矛盾.
+	同一个计算还说明 $p_4\notin\Ksp{4}$.
+	从第二层到第四层, 究竟在哪一阶失去这个多项式? 第 15 章将由谱系数判定, 见\hyperref[eq:ch15-threshold]{式~(\ref*{eq:ch15-threshold})}.
 
-	\hyperref[src:jones-ii]{Jones 等人的论文}第 6 节 (第 9--10 页) 提出式 \eqref{eq:poly-sparse-family} 中的族, 并问它的线性包在第二左定空间中是否稠密.
+	\hyperref[src:jones-ii]{Jones 等人 [14]}第 6 节 (第 9--10 页) 提出式 \eqref{eq:poly-sparse-family} 中的族, 并问它的线性包在第二左定空间中是否稠密.
 	该文式 (25) 中的 $H_2[-1,1]$ 即本讲义的 $\Ksp{2}$, 不同于普通的 $\Sob{2}(-1,1)$.
-	第 14--16 章所用的\hyperref[guide:manuscripts]{未刊研究手稿}列在书末.
+	第 14--16 章所用的\hyperref[guide:manuscripts]{未刊研究手稿 [17]--[22]}列在书末.
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
 \section{三种问题须分别回答}
-	\hyperref[eq:krein-spectrum-table]{Krein 本征系}给出算子幂的谱坐标, 由它检验一个函数属于哪一层.
-	在第一层, \hyperref[prop:polynomials-first-scale]{对全部单项式作正交化}得到完备正交系 $\{K_n\}$.
+	\hyperref[eq:krein-spectrum-table]{式~(\ref*{eq:krein-spectrum-table}) 中的 Krein 本征系}给出算子幂的谱坐标, 由它检验一个函数属于哪一层.
+	在第一层, \hyperref[prop:polynomials-first-scale]{按命题~\ref*{prop:polynomials-first-scale} 对全部单项式作正交化}得到完备正交系 $\{K_n\}$.
 	在第二层, $x^2,x^3$ 都不满足边界条件. 这里要考察的是 $p_j$ 张成的 $\mathcal P_K$ 在 $\Knorm{\cdot}{2}$ 下的闭包.
 
 	在 $\Ksp{2}$ 中按次数对 $p_j$ 逐项正交化, 每一步都能进行, 因为各项的次数互异.
 	对任意 $M\ge1$, 正交化前后的前 $M$ 项张成同一个空间, 所以新族完备当且仅当 $\mathcal P_K$ 稠密.
-	一旦证明了\hyperref[thm:sparse-density-two]{第 14 章的稠密性定理}, 新族归一化后就是第二左定空间的正交规范基.
+	一旦证明了\hyperref[thm:sparse-density-two]{稠密性定理~\ref*{thm:sparse-density-two}}, 新族归一化后就是第二左定空间的正交规范基.
 
-	原族的坐标性质却不同. 由\hyperref[thm:cofinite-two-traces]{第 16 章的删项判据}, 在第二层删去 $p_4$ 后其余各项仍张成稠密子空间.
-	\hyperref[thm:sparse-not-basis]{第 17 章}由此证明原族既不是 Schauder 基, 也不是 Riesz 基.
-	\hyperref[thm:integrated-basis]{第 18 章}则取次数不低于 $2$ 的正交规范 Legendre 多项式作二阶导数, 积分两次, 再补上 $1,x$.
+	原族的坐标性质却不同. 由\hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces} 的删项判据}, 在第二层删去 $p_4$ 后其余各项仍张成稠密子空间.
+	\hyperref[thm:sparse-not-basis]{定理~\ref*{thm:sparse-not-basis}}由此证明原族既不是 Schauder 基, 也不是 Riesz 基.
+	\hyperref[thm:integrated-basis]{定理~\ref*{thm:integrated-basis}}则取次数不低于 $2$ 的正交规范 Legendre 多项式作二阶导数, 积分两次, 再补上 $1,x$.
 	这样仍保留各步的逼近空间, 新坐标的稳定性则由范数的双边估计保证.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<24\baselineskip\newpage\fi
 \section{习题}
-\noindent 本节习题解答见附录~\ref{app:answers-ch13}.
+	\noindent 本节习题解答见附录~\ref{app:answers-ch13}.
 \begin{enumerate}[label=\slquestionnumber{13.\arabic*},ref=13.\arabic*]
 	\slquestion{monic-legendre} \textbf{[基础]} 在 $L^2(-1,1)$ 中计算次数为 $2,3$ 的首一正交多项式, 并验证它们满足对应的 Legendre 方程.
 	\slquestion{krein-sobolev-orthogonality} \textbf{[主线]} 在第一左定内积中直接验证 $K_2$ 与 $1,x$ 正交, 并判断它是否属于 $\Ksp{2}$.
 	\slquestion{low-degree-krein} \textbf{[主线]} 求所有次数不超过 $5$ 且满足 Krein 边界条件的多项式空间的维数与一组基.
 	\slquestion{polynomial-eigenfunctions} \textbf{[主线]} 证明若非零多项式 $p$ 满足 $-p''+cp=\lambda p$, 则 $\lambda=c$ 且 $p$ 仿射. 解释这对 $K_n$ 的意义.
-	\slquestion{krein-multipliers} \textbf{[拓展]} 由\hyperref[eq:poly-sparse-family]{原稀疏族的公式}知 $xp_{2m}=p_{2m+1}$ ($m\ge2$). 对任意 $p\in\mathcal P_K$, 求 $xp\in\mathcal P_K$ 的充要条件. 哪些 $p$ 还能使 $rp\in\mathcal P_K$ 对每个 $r\in\mathbb C[x]$ 都成立? 将其中次数最低的首一多项式写成原稀疏族的线性组合.
+	\slquestion{krein-multipliers} \textbf{[拓展]} 由\hyperref[eq:poly-sparse-family]{式~(\ref*{eq:poly-sparse-family})}知 $xp_{2m}=p_{2m+1}$ ($m\ge2$). 对任意 $p\in\mathcal P_K$, 求 $xp\in\mathcal P_K$ 的充要条件. 哪些 $p$ 还能使 $rp\in\mathcal P_K$ 对每个 $r\in\mathbb C[x]$ 都成立? 将其中次数最低的首一多项式写成原稀疏族的线性组合.
 \end{enumerate}
-\chaptersummary{正交性取决于内积, 本征性还取决于算子的作用和定义域. 在 Legendre 的例子中, 多项式的正交性给出了微分方程.
+\chaptersummary{正交性取决于内积, 本征性还取决于算子的作用和定义域. 在 Legendre 的例子中, 算子保持每个次数初段, 所以正交化逐个给出本征方向.
 	在 Krein 模型中, $K_n$ 来自第一左定内积的正交化, $p_j$ 则是边界相容多项式空间的代数基.
-	下一章将分别证明原族的线性包在 $\Ksp{2}$ 和 $\Ksp{3}$ 中稠密.}
+	由\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}}和\hyperref[thm:sparse-density-three]{定理~\ref*{thm:sparse-density-three}}, 原族的线性包在 $\Ksp{2}$ 和 $\Ksp{3}$ 中都稠密.}
 \chapterref{Jones--Littlejohn--Quintero Roba, \emph{Krein--Sobolev Orthogonal Polynomials II},
-	Axioms 14 (2025), 115: 第 4 节定义 2 与定理 3, 第 5 节定理 5, 第 6 节第 9--10 页的第二左定空间与稀疏族.}
+	Axioms 14 (2025), 115: 第 4 节定义 2, 定理 2 (vi) 与定理 3, 第 5 节定理 5, 第 6 节第 9--10 页的第二左定空间与稀疏族.}

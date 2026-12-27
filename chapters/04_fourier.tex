@@ -19,7 +19,7 @@
 		q_n(x)=1-(1-x^2)^n,\qquad
 		\Ltwonorm{1-q_n}^2=\int_{-1}^1(1-x^2)^{2n}\,dx .
 	\]
-	右端被积函数不超过 $1$, 除原点外处处趋于零. 由控制收敛定理, $q_n\to1$ 于 $L^2$. 由于 $q_n\in\mathcal P_0$, 闭包包含 $1$, 从而包含 $\mathcal P$. 多项式在 $L^2(I)$ 中稠密, 故结论成立.
+	被积函数不超过 $1$, 除原点外处处趋于零. 由控制收敛定理, $q_n\to1$ 于 $L^2$. 故 $\mathcal P_0$ 的闭包含 $1$, 从而包含 $\mathcal P$. 又 $C[-1,1]$ 在 $L^2(I)$ 中稠密. 由 Weierstrass 逼近定理 (分别逼近实部与虚部) 和 $\Ltwonorm{h}\le\sqrt2\|h\|_\infty$, 多项式也在 $L^2(I)$ 中稠密.
 \end{proof}
 	在多项式上, 点值 $\delta_0(p)=p(0)$ 定义明确. 但 $\delta_0(1-q_n)=1$ 而 $\Ltwonorm{1-q_n}\to0$, 所以这个泛函没有到 $L^2(I)$ 的连续延拓.
 
@@ -55,7 +55,7 @@
 	\]
 	这就证明了闭包等式. 常数函数 $1$ 在 $\operatorname{span}\{k\}$ 上的正交投影是 $k/2$, 故所求距离为 $\|k/2\|_E=1/\sqrt2$.
 \end{proof}
-	最佳近似在闭包中取到, 为 $1-k/2$. 它在原点有折角, 因而没有一个不带常数项的多项式能达到这一距离.
+	最佳近似 $1-k/2$ 在原点有折角, 只在闭包中取到, 不是多项式.
 
 \begin{figure}[H]
 	\centering
@@ -124,7 +124,7 @@
 		(u,k)_E=u(-1)\bigl(k(-1)-k'(-1)\bigr)+u(1)k'(1)
 		+u(0)\bigl(k'(0^-)-k'(0^+)\bigr).
 	\]
-	两端项消失, 原点的导数跳跃留下 $u(0)$. 这就是左 Robin, 右 Neumann 问题的 Green 核在源点 $0$ 的截面. 后面还会从\hyperref[eq:green-formula]{左右齐次解}构造核, 说明它怎样\hyperref[lem:green-evaluation]{表示点值}.
+	两端项消失, 原点的导数跳跃留下 $u(0)$. 这就是左 Robin, 右 Neumann 问题的 Green 核在源点 $0$ 的截面. 后面还会从\hyperref[eq:green-formula]{左右齐次解~(\ref*{eq:green-formula})}构造核, 说明它怎样\hyperref[lem:green-evaluation]{表示点值 (引理~\ref*{lem:green-evaluation})}.
 
 \section{带权空间中的投影与对偶}\label{sec:weighted-projection}
 	设 $r\in C[a,b]$ 且 $r>0$. 在 $L_r^2(a,b)$ 中取 $(f,g)_r=\int_a^b rf\bar g\,dx$. 乘以 $\sqrt r$ 给出到 $L^2(a,b)$ 的酉映射. 若保持函数不变, 则由
@@ -139,6 +139,7 @@
 \begin{theorem}[unbreakable]{Riesz 表示定理 (回顾)}{riesz-representation}
 	每个 $\ell\in H^*$ 唯一写成 $\ell=(\cdot,g)$, 其中 $g\in H$, $\|\ell\|=\|g\|$.
 \end{theorem}
+	式~\eqref{eq:string-energy} 正是投影定理的一个例子. 在 $L^2(a,b)$ 中把 $e'$ 投影到常数子空间, 得到平均斜率 $d$. 这里投影的是导数. 若改为使位移误差最小, 减去的还会是同一条直线吗?
 \begin{example}[unbreakable]{相同的约束, 不同的法向量}{weighted-normal}
 	给定 $h\in L^2(a,b)$, 泛函 $\ell(f)=\int_a^b f\bar h\,dx$ 在普通 $L^2$ 中的表示向量为 $h$, 在 $L_r^2$ 中则是 $h/r$. 在后者中, 当 $h\ne0$ 时,
 	\[
@@ -162,7 +163,7 @@
 	\]
 	其中 $8/45=\Ltwonorm{x^2}^2-\Ltwonorm{1/3}^2=2/5-2/9$.
 \end{example}
-	余项 $h=f-P_Mf$ 满足 $\int_{-1}^1 h=\int_{-1}^1xh=0$. 从左端积分两次, 这两个矩决定\hyperref[lem:affine-second-data]{右端的值和导数}. 在\hyperref[sec:repeat-primitive]{反复积分构造}中, 每次二重积分后都要减去仿射投影, 恢复零矩.
+	对 $f=x^2$, 式~\eqref{eq:string-fix} 减去的是端点连线 $1$, 这里减去的却是 $1/3$. 前者让余项的两个端值为零, 后者让余项 $h=f-P_Mf$ 满足 $\int_{-1}^1h=\int_{-1}^1xh=0$. 从左端积分两次, 这两个矩决定\hyperref[lem:affine-second-data]{引理~\ref*{lem:affine-second-data}} 中右端的值和导数. 在\hyperref[sec:repeat-primitive]{反复积分构造 (\S\ref*{sec:repeat-primitive})}中, 每次二重积分后都要减去仿射投影, 恢复零矩.
 
 \section{哪些正交条件足以确定极限}\label{sec:annihilator-test}
 \begin{theorem}[unbreakable]{Bessel 不等式, 最佳逼近与完备性判据}{orthogonal-completeness}
@@ -180,9 +181,25 @@
 	$P_Nf$ 是前 $N$ 项线性包中的最佳近似. 因 $f-P_Mf\perp M$, 有 $P_Nf=P_NP_Mf$. 给定 $\varepsilon>0$, 由 $M$ 的定义取有限和 $v=\sum_{n=1}^m a_ne_n$ 使 $\|P_Mf-v\|<\varepsilon$. 当 $N\ge m$ 时, 由最佳性得 $\|P_Mf-P_Nf\|\le\|P_Mf-v\|<\varepsilon$, 故 $P_Nf\to P_Mf$. 因此完备性 $M=H$ 等价于对每个 $f\in H$ 都有 Parseval 等式 $\sum_n|c_n|^2=\|f\|^2$.
 \end{theorem}
 
-	对有限个线性约束, 设 $D$ 为 $H$ 的稠密线性子空间, $T:D\to\mathbb C^m$ 线性. 取 $\mathcal G=\ker T$. 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)$ 在 $\operatorname{ran}T$ 上良定义, 由有限维 Riesz 表示得 $(f,g)=(Tf,a)$, $a\in\mathbb C^m$. 反之, 每个关于 $H$ 范数有界的组合 $f\mapsto(Tf,a)$ 都连续延拓到 $H$ 且消去 $\ker T$. 所以 $\overline{\ker T}$ 是这些延拓的公共核, 见\hyperref[lem:finite-dual]{有限约束的连续部分}.
+	现在给稠密子空间 $D\subset H$ 中的向量加上有限个线性条件. 即使每个条件单独看都不连续, 把它们相减却可能得到一个连续泛函 (习题~\ref{ex:paired-point-constraints}). 取闭包时, 要把所有这样的组合一起找出来.
+	\begin{lemma}{有限个约束中能连续延拓的组合}{constraint-combinations}
+		设 $H$ 为 Hilbert 空间, $D$ 为其稠密线性子空间, $T:D\to\mathbb C^m$ 线性. 记
+		\[
+			B=\{a\in\mathbb C^m:f\mapsto(Tf,a)_{\mathbb C^m}\text{ 关于 }H\text{ 的范数有界}\}.
+		\]
+		对 $a\in B$, 用 $g_a\in H$ 表示上述泛函的连续延拓, 即 $(f,g_a)_H=(Tf,a)_{\mathbb C^m}$ 对 $f\in D$ 成立. 则
+		\[
+			(\ker T)^\perp=\{g_a:a\in B\},\qquad
+			\operatorname{codim}_H\overline{\ker T}
+			=\dim B-\dim(\operatorname{ran}T)^\perp .
+		\]
+	\end{lemma}
+	\begin{proof}
+		由定义, 每个 $g_a$ 都垂直于 $\ker T$. 反过来, 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)_H$ 在 $\operatorname{ran}T$ 上良定义, 因为同像向量的差属于 $\ker T$. 在这个有限维空间中用 Riesz 表示, 得到 $a\in\operatorname{ran}T$ 使 $(Tf,a)_{\mathbb C^m}=(f,g)_H$. 因此 $a\in B$ 且 $g_a=g$.
 
-	\hyperref[sec:moment-second]{稀疏多项式完备性的矩证明}从正交补导出矩递推, \hyperref[lem:tail-functional]{高阶删项判据}则从对偶出发找出全部限制.
+		由于 $D$ 稠密, 表示向量唯一. 等式两边都对第二变量共轭线性, 所以 $a\mapsto g_a$ 线性. 它的核恰为 $(\operatorname{ran}T)^\perp\subset B$. 由秩与零度公式即得余维.
+	\end{proof}
+	于是 $\overline{\ker T}$ 是所有这些延拓的公共核. \hyperref[lem:finite-dual]{引理~\ref*{lem:finite-dual}} 将用伴随算子重述这个结论, 识别删去多项式后留下的限制.
 
 \begin{remark}{系数趋零不等于完备}{}
 	Bessel 不等式已给出 $c_n\to0$. 要检验完备性, 须问所有系数都为零时能否推出 $f=0$.
@@ -211,18 +228,15 @@
 \end{proof}
 
 \begin{example}{正弦系数能告诉我们什么}{sine-coefficients}
-	在 $[0,\pi]$ 上, $e_n(x)=\sqrt{2/\pi}\sin(nx)$ 是 $-u''=\lambda u$ 配两端 Dirichlet 条件的正交规范特征函数. 对 $f=1$, 有
-	\[
-		c_n=\sqrt{2/\pi}\,\frac{1-(-1)^n}{n}.
-	\]
-	部分和是最佳平方平均逼近, 极限是 $f$ 到正弦系闭线性包的投影. \hyperref[exa:sine-cosine-bases]{正弦系的完备性}将说明这个投影就是 $f$, 因而 Parseval 等号成立.
+	在 $[0,\pi]$ 上, $e_n(x)=\sqrt{2/\pi}\sin(nx)$ 是 $-u''=\lambda u$ 配两端 Dirichlet 条件的正交规范特征函数. 对 $f=1$, 有 $c_n=\sqrt{2/\pi}\,(1-(-1)^n)/n$.
+	部分和是最佳平方平均逼近, 极限是 $f$ 到正弦系闭线性包的投影. \hyperref[exa:sine-cosine-bases]{正弦系的完备性 (例~\ref*{exa:sine-cosine-bases})}将说明这个投影就是 $f$, 因而 Parseval 等号成立.
 \end{example}
 \begin{remark}{热方程的模态解释}{}
 	若 $0\le\lambda_1<\lambda_2<\cdots$, 热方程把模态系数 $c_n$ 变成 $c_ne^{-\lambda_nt}$. 首个非零系数对应的模态衰减最慢, 零模态不衰减. 要从系数恢复任意 $L^2_r$ 初值, 仍须证明完备性.
 \end{remark}
 
 \section{习题}
-\noindent 可用习题~\ref{ex:double-orthogonal} 和~\ref{ex:orthonormal-weak-zero} 自检正交补与弱收敛, 再用习题~\ref{ex:paired-point-constraints} 和~\ref{ex:finite-annihilator} 检验多重约束. 解答见附录~\ref{app:answers-ch4}.
+\noindent 习题~\ref{ex:paired-point-constraints} 和~\ref{ex:finite-annihilator} 连做, 比较约束的条数与闭包的余维. 解答见附录~\ref{app:answers-ch4}.
 \begin{enumerate}[label=\slquestionnumber{4.\arabic*},ref=4.\arabic*]
 	\slquestion{double-orthogonal} \textbf{[基础]} 设 $M$ 是 Hilbert 空间 $H$ 的线性子空间. 证明 $M^\perp$ 是闭子空间, 并证明 $(M^\perp)^\perp=\overline M$.
 	\slquestion{constant-projection} \textbf{[基础]} 在 $L^2_r(a,b)$ 中求 $f$ 到常数子空间的投影, 并写出最佳逼近误差.
@@ -235,12 +249,7 @@
 		\ell_1(p)=p(0),\qquad \ell_2(p)=p(0)+\int_{-1}^1p(x)\,dx.
 	\]
 	证明两个泛函分别无界, 并求 $\ker\ell_1\cap\ker\ell_2$ 在 $L^2$ 中的闭包.
-	\slquestion{finite-annihilator} \textbf{[拓展]} 设 $D$ 是 Hilbert 空间 $H$ 的稠密线性子空间, $T:D\to\mathbb C^m$ 是线性映射, 可不连续. 证明
-	\[
-		(\ker T)^\perp=\{g\in H:\exists a\in\mathbb C^m,\ 
-			(f,g)_H=(Tf,a)_{\mathbb C^m}\ \text{对所有 }f\in D\}.
-	\]
-	当 $T$ 满射时, 如何由右端可取的 $a$ 求 $\overline{\ker T}$ 的余维?
+	\slquestion{finite-annihilator} \textbf{[拓展]} 沿用习题~\ref{ex:paired-point-constraints}, 取 $Tp=(\ell_1(p),\ell_2(p),\int_{-1}^1p)$. 求使 $(Tp,a)_{\mathbb C^3}$ 关于 $L^2$ 范数有界的所有 $a$, 再找出使它恒为零的 $a$. 为什么有界组合的系数空间是二维的, 而 $\overline{\ker T}$ 的余维是 $1$?
 \end{enumerate}
-\chaptersummary{稠密子空间上的单个线性约束若连续, 则在闭包中保留; 若无界, 则其核仍稠密. 多项式在原点的取值关于 $L^2$ 范数无界, 关于能量范数则由 Green 核的截面表示. 对正则分离问题, 边界形式给出带权正交性, \hyperref[thm:sl-spectral]{谱分解}还将说明全部本征函数的正交补就是预解算子的核.}
-\chapterref{延伸阅读: G. Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 作者在线的 2009 版, \S1.2--\S1.3 (正交基, 投影与 Riesz 表示).}
+\chaptersummary{取闭包时, 保留的是约束的全部连续组合. 多项式在原点的取值关于 $L^2$ 范数无界, 在能量空间中却由 Green 核的截面表示. 分离边界条件给出带权正交性, \hyperref[thm:sl-spectral]{定理~\ref*{thm:sl-spectral}} 将由预解算子的单射性推出完备性.}
+\chapterref{G. Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 2009 年在线版, \S1.2--\S1.3: 正交基, 投影与 Riesz 表示.}

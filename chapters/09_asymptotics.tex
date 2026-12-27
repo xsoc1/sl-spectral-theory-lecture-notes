@@ -21,14 +21,14 @@
 		y(a)\cos\alpha-(py')(a)\sin\alpha=0,\qquad
 		y(b)\cos\beta-(py')(b)\sin\beta=0,
 	\end{equation}
-	其中 $\alpha,\beta\in[0,\pi)$. 零角表示 Dirichlet 条件. 非零角按\hyperref[sec:boundary-dictionary]{原变量的通量约定}换算: $h_a=\cot\alpha$, $h_b=-\cot\beta$.
+	其中 $\alpha,\beta\in[0,\pi)$. 零角表示 Dirichlet 条件. 非零角按\hyperref[sec:boundary-dictionary]{原变量的通量约定 (\S\ref*{sec:boundary-dictionary})}换算: $h_a=\cot\alpha$, $h_b=-\cot\beta$.
 \end{definition}
 
-	在假设 (A) 下, 由\hyperref[thm:sl-spectral]{正则 SL 谱定理}, 特征值都是单重实数, 满足 $\lambda_1<\lambda_2<\cdots$ 且 $\lambda_n\to+\infty$. 相应的特征函数系在 $L^2_r(a,b)$ 中完备. 为估计高频分布, 先确定变换后的区间长度.
+	在假设 (A) 下, 由\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}, 特征值都是单重实数, 满足 $\lambda_1<\lambda_2<\cdots$ 且 $\lambda_n\to+\infty$. 相应的特征函数系在 $L^2_r(a,b)$ 中完备. 为估计高频分布, 先确定变换后的区间长度.
 
 \subsection{Liouville 标准形与 Liouville 长度}
 
-	沿用\hyperref[thm:liouville-explicit]{Liouville 变换}, 令
+	沿用\hyperref[thm:liouville-explicit]{Liouville 变换 (定理~\ref*{thm:liouville-explicit})}, 令
 	\begin{equation}\label{eq:liouville}
 		s(x)=\int_a^x\sqrt{\frac{r(t)}{p(t)}}\,dt,\qquad
 		\LiouLen=s(b),\qquad z(s)=F(s)y(x(s)),
@@ -56,7 +56,7 @@
 \end{remark}
 
 \begin{lemma}{边界条件的变换与酉等价}{liouville-operators}
-	在假设 (A) 下, 记 $A$ 为\hyperref[eq:operator-domain]{正则算子}, 取边界条件 \eqref{eq:bc-original}.
+	在假设 (A) 下, 记 $A$ 为\hyperref[eq:operator-domain]{正则算子~(\ref*{eq:operator-domain})}, 取边界条件 \eqref{eq:bc-original}.
 	映射 $U:L^2_r(a,b)\to L^2(0,\LiouLen)$, $(Uy)(s)=F(s)y(x(s))$, 是酉算子.
 	变换后的两端条件为
 	\begin{equation}\label{eq:bc-transformed}
@@ -75,7 +75,7 @@
 
 \begin{proof}
 	先看环境空间. $s(x)$ 和 $x(s)$ 的导数都有界, 故两个方向的换元都把零测集映成零测集.
-	由\hyperref[cor:liouville-unitary]{换元关系} $F(s(x))^2s'(x)=r(x)$ 得
+	由\hyperref[cor:liouville-unitary]{换元关系 (推论~\ref*{cor:liouville-unitary})} $F(s(x))^2s'(x)=r(x)$ 得
 	\[
 		\Ltwonorm{Uy}^2=\int_a^b F(s(x))^2 |y(x)|^2s'(x)\,dx=\Lrnorm{y}^2.
 	\]
@@ -83,7 +83,7 @@
 	且 $Uy=z$. 这就证明了酉性.
 
 	再看二阶导数. 用 $\chi:I\to J$ 表示两个方向中任一方向的换元, $I,J$ 为相应的开区间.
-	有 $\chi\in C^2(\overline I)$, $0<d\le\chi'\le D$. 对 $u\in \Sob{1}(J)$, 在\hyperref[lem:weak-primitive]{绝对连续代表的积分式}中换元, 得
+	有 $\chi\in C^2(\overline I)$, $0<d\le\chi'\le D$. 对 $u\in \Sob{1}(J)$, 在\hyperref[lem:weak-primitive]{绝对连续代表的积分式 (引理~\ref*{lem:weak-primitive})}中换元, 得
 	\[
 		u(\chi(t))-u(\chi(t_0))
 		=\int_{t_0}^t u'(\chi(v))\chi'(v)\,dv.
@@ -95,7 +95,7 @@
 	将此分别用于 $U$ 中的换元 $x$ 和乘子 $F$, 以及 $U^{-1}$ 中的换元 $s$ 和乘子 $1/(F\circ s)$,
 	便知 $U$ 把 $\Sob{2}(a,b)$ 双射到 $\Sob{2}(0,\LiouLen)$.
 
-	最后核对端点与算子作用. 任取 $y\in \Sob{2}(a,b)$, 令 $z=Uy$. 用\hyperref[thm:sobolev-traces]{连续代表}在对应点写出
+	最后核对端点与算子作用. 任取 $y\in \Sob{2}(a,b)$, 令 $z=Uy$. 用\hyperref[thm:sobolev-traces]{连续代表 (定理~\ref*{thm:sobolev-traces})}在对应点写出
 	\begin{equation}
 		y(x)=\frac{z(s)}{F(s)},\qquad (py')(x)=F(s)z'(s)-F'(s)z(s).
 	\end{equation}
@@ -105,7 +105,7 @@
 		=\begin{pmatrix}1/F(\sigma)&0\\[1mm]-F'(\sigma)&F(\sigma)\end{pmatrix}
 		\begin{pmatrix}z(\sigma)\\[1mm]z'(\sigma)\end{pmatrix}.
 	\end{equation}
-	矩阵的行列式为 $1$. 由\hyperref[sec:liouville-angles]{边界角的变换公式},
+	矩阵的行列式为 $1$. 由\hyperref[sec:liouville-angles]{边界角的变换公式 (\S\ref*{sec:liouville-angles})},
 	\eqref{eq:bc-original} 与 \eqref{eq:bc-transformed} 等价, 这就确定了 $UD(A)$.
 	对 $y\in D(A)$, 再对通量求导, 几乎处处有 $(py')'=s'(x)(Fz''-F''z)$.
 	由 $F^2s'=r$ 得
@@ -127,11 +127,11 @@
 	\begin{equation}
 		\theta(0,\lambda)=\alpha'+k\pi,\qquad k\in\mathbb Z.
 	\end{equation}
-	撇号表示对 $s$ 求导. 振幅 $\rho$ 和连续相位 $\theta$ 来自 $(z',z)$, 而\hyperref[lem:dirichlet-phase-crossing]{原变量的相位}用的是 $(py',y)$. 这里的 $z$ 对应标准形极坐标图中的解 $\varphi$, 下文另用 $\varphi$ 表示缩放相位. 于是
+	撇号表示对 $s$ 求导. 振幅 $\rho$ 和连续相位 $\theta$ 来自 $(z',z)$, 而\hyperref[lem:dirichlet-phase-crossing]{原变量的相位 (引理~\ref*{lem:dirichlet-phase-crossing})}用的是 $(py',y)$. 这里的 $z$ 对应标准形极坐标图中的解 $\varphi$, 下文另用 $\varphi$ 表示缩放相位. 于是
 	\begin{equation}\label{eq:prufer}
 		z(s)=\rho(s)\sin\theta(s),\qquad z'(s)=\rho(s)\cos\theta(s),\qquad \rho(s)>0.
 	\end{equation}
-	由\hyperref[prop:prufer-phase]{标准形的相位方程},
+	由\hyperref[prop:prufer-phase]{标准形的相位方程 (命题~\ref*{prop:prufer-phase})},
 	\begin{equation}\label{eq:phase-eq}
 		\theta'(s)=\cos^2\theta(s)+\bigl[\lambda+Q(s)\bigr]\sin^2\theta(s),
 	\end{equation}
@@ -224,7 +224,7 @@
 \end{lemma}
 
 \begin{proof}
-	在\hyperref[eq:two-phase]{相位方程}中取 $Q_\tau=Q_1+\tau(Q_2-Q_1)$, 记解为 $\theta(s,\tau)$. 在含 $[0,1]$ 的紧参数邻域上, 方程右端及其对 $\theta,\tau$ 的偏导连续有界. 初值 $\alpha'$ 固定, 角速度一致有界, 故相位也一致有界. 由\hyperref[sec:ode-variation]{初值问题的参数变分公式}, $w=\partial_\tau\theta$ 满足
+	在\hyperref[eq:two-phase]{相位方程}中取 $Q_\tau=Q_1+\tau(Q_2-Q_1)$, 记解为 $\theta(s,\tau)$. 在含 $[0,1]$ 的紧参数邻域上, 方程右端及其对 $\theta,\tau$ 的偏导连续有界. 初值 $\alpha'$ 固定, 角速度一致有界, 故相位也一致有界. 由\hyperref[lem:ode-parameter-dependence]{参数变分引理~\ref*{lem:ode-parameter-dependence}}, $w=\partial_\tau\theta$ 满足
 	\begin{equation}\label{eq:variational}
 		w'=a(s)w+b(s),\qquad w(0)=0,
 	\end{equation}
@@ -244,7 +244,7 @@
 \end{proof}
 
 \begin{remark}{固定端点条件后的特征值夹逼}{transformed-bracket}
-	相位比较用的是 $\lambda+Q$. 例如固定 $p,r$ 时, 增大原势 $q$ 会使 \eqref{eq:stdform} 中的 $Q$ 减小, 同一 $\lambda$ 对应的右端相位不增. 改从算子看, 变换后的势是 $-Q$. 记 $\tau_n$ 为 $-z''$ 在 $[0,\LiouLen]$ 上配以\hyperref[eq:bc-transformed]{变换后的两端条件}的第 $n$ 个特征值. 由 $-M\le -Q\le -m$ 和\hyperref[thm:type-monotone]{型序比较},
+	相位比较用的是 $\lambda+Q$. 例如固定 $p,r$ 时, 增大原势 $q$ 会使 \eqref{eq:stdform} 中的 $Q$ 减小, 同一 $\lambda$ 对应的右端相位不增. 改从算子看, 变换后的势是 $-Q$. 记 $\tau_n$ 为 $-z''$ 在 $[0,\LiouLen]$ 上配以\hyperref[eq:bc-transformed]{变换后的两端条件}的第 $n$ 个特征值. 由 $-M\le -Q\le -m$ 和\hyperref[thm:type-monotone]{型序比较 (定理~\ref*{thm:type-monotone})},
 	\[
 		\tau_n-M\le\lambda_n\le\tau_n-m\qquad(n\ge1).
 	\]
@@ -286,7 +286,7 @@
 	所以 $N(\lambda_n)=n$. 对重特征值, $N$ 在该点一次计入整个特征空间的维数;
 	此时 $N(\lambda_n)$ 等于该重特征值最后一次出现的序号, 未必等于 $n$.
 
-	等价地, $N(\lambda)=\dim\operatorname{ran}\Pi_{(-\infty,\lambda]}$, 其中 $\Pi$ 是\hyperref[defn:sl-projection]{谱投影}. 在阈值处取闭端点, 就不会截断一个重特征值的特征空间.
+	等价地, $N(\lambda)=\dim\operatorname{ran}\Pi_{(-\infty,\lambda]}$, 其中 $\Pi$ 是\hyperref[defn:sl-projection]{谱投影 (定义~\ref*{defn:sl-projection})}. 在阈值处取闭端点, 就不会截断一个重特征值的特征空间.
 \end{definition}
 
 \begin{proposition}{计数函数与右端相位的对应}{}
@@ -302,13 +302,13 @@
 		\theta(\LiouLen,\lambda)=\beta'+k\pi,\qquad k\in\mathbb Z.
 	\end{equation}
 	这里计数用的是 $\theta$, 它的初值 $\alpha'$ 与 $\lambda$ 无关; 缩放相位 $\varphi$ 的初值一般会随 $\lambda$ 改变.
-	在假设 (A) 下, $Q$ 连续, 由\hyperref[thm:prufer-parameter]{相位单调性定理},
+	在假设 (A) 下, $Q$ 连续, 由\hyperref[thm:prufer-parameter]{相位单调性定理~\ref*{thm:prufer-parameter}},
 	$\lambda\mapsto\theta(\LiouLen,\lambda)$ 连续且严格递增. 又由 \eqref{eq:thetabounds},
 	$\lambda\to+\infty$ 时 $\theta(\LiouLen,\lambda)\to+\infty$.
 
 	取整数 $k_0$ 使 $\beta'+k_0\pi>\theta(\LiouLen,0)$.
 	则每个整数 $k\ge k_0$ 恰好对应 \eqref{eq:eig-cond} 的一个解 $\lambda^{(k)}$, 这些解随 $k$ 严格递增.
-	由\hyperref[thm:sl-spectral]{正则 SL 谱定理}, 这些特征值都是单重的, 且严格低于 $\lambda^{(k_0)}$ 的特征值只有有限个, 记其个数为 $m_0$.
+	由\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}, 这些特征值都是单重的, 且严格低于 $\lambda^{(k_0)}$ 的特征值只有有限个, 记其个数为 $m_0$.
 	所以 $\lambda^{(k_0)}$ 的序号是 $m_0+1$, 未必是 $k_0$.
 	令 $X=(\theta(\LiouLen,\lambda)-\beta')/\pi$. 对 $\lambda\ge\lambda^{(k_0)}$ 有
 	\begin{equation}
@@ -360,7 +360,7 @@
 \end{theorem}
 
 \begin{proof}
-	由\hyperref[thm:sl-spectral]{正则 SL 谱定理}, 分离问题的特征值单重且严格递增, 故
+	由\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}, 分离问题的特征值单重且严格递增, 故
 	\begin{equation}\label{eq:N-lambda_n}
 		N(\lambda_n)=n,\qquad n=1,2,3,\dots
 	\end{equation}
@@ -470,7 +470,7 @@
 \end{proof}
 
 \begin{corollary}{型域约束与阈值计数}{form-count-constraint}
-	设两个问题在同一 $H$ 中都有\hyperref[thm:form-parseval]{型域的本征展开}, 特征值按重数排列且趋于 $+\infty$. 设 $E$ 是第一个问题的型域, 第二个问题的型域 $E_0$ 是 $E$ 中余维为 $d<\infty$ 的闭子空间. 若 $E_0$ 上的型是 $E$ 上的型 $\mathfrak a$ 的限制, 则
+	设两个问题在同一 $H$ 中都有\hyperref[thm:form-parseval]{型域的本征展开 (定理~\ref*{thm:form-parseval})}, 特征值按重数排列且趋于 $+\infty$. 设 $E$ 是第一个问题的型域, 第二个问题的型域 $E_0$ 是 $E$ 中余维为 $d<\infty$ 的闭子空间. 若 $E_0$ 上的型是 $E$ 上的型 $\mathfrak a$ 的限制, 则
 	\[
 		\lambda_n(E)\le\lambda_n(E_0)\le\lambda_{n+d}(E),\qquad
 		0\le N_E(\lambda)-N_{E_0}(\lambda)\le d
@@ -482,18 +482,18 @@
 	\[
 		\qform{u}-\lambda\|u\|_{H}^2\le0\qquad(u\in L)
 	\]
-	成立的线性子空间 $L\subset E$ 的最大维数. 事实上, \hyperref[defn:sl-projection]{谱投影} $\Pi_{(-\infty,\lambda]}$ 的值域符合要求. 若维数更大, 就有非零向量与这个值域正交. 它的展开中只剩特征值严格大于 $\lambda$ 的项, 故上式左端严格为正. 上式允许等号, 才能计入阈值处的模态.
+	成立的线性子空间 $L\subset E$ 的最大维数. 事实上, \hyperref[defn:sl-projection]{谱投影 (定义~\ref*{defn:sl-projection})} $\Pi_{(-\infty,\lambda]}$ 的值域符合要求. 若维数更大, 就有非零向量与这个值域正交. 它的展开中只剩特征值严格大于 $\lambda$ 的项, 故上式左端严格为正. 上式允许等号, 才能计入阈值处的模态.
 
 	把试探空间限于 $E_0$ 不会增加最大维数. 反过来, 取上面的谱投影值域与 $E_0$ 的交, 至多损失 $d$ 维, 不等式仍成立. 这就证明了计数差的界. 分别在 $\lambda=\lambda_n(E_0)$ 和 $\lambda=\lambda_{n+d}(E)$ 处应用它, 得到两侧的特征值比较.
 \end{proof}
 
 \begin{remark}{由型域余维得到的比较}{}
-	由\hyperref[thm:sobolev-traces]{端点迹的连续性}及仿射插值, $u\mapsto(u(a),u(b))$ 将 $\Sob{1}(a,b)$ 映满 $\mathbb C^2$, 核为 $\Sobzero{1}(a,b)$. 两端 Dirichlet 的型就是 Neumann 型在这个核上的限制. 由\hyperref[cor:form-count-constraint]{余维与计数差的关系},
+	由\hyperref[thm:sobolev-traces]{端点迹的连续性 (定理~\ref*{thm:sobolev-traces})}及仿射插值, $u\mapsto(u(a),u(b))$ 将 $\Sob{1}(a,b)$ 映满 $\mathbb C^2$, 核为 $\Sobzero{1}(a,b)$. 两端 Dirichlet 的型就是 Neumann 型在这个核上的限制. 由\hyperref[cor:form-count-constraint]{余维与计数差的关系},
 	\[
 		\lambda_n^N\le\lambda_n^D\le\lambda_{n+2}^N,\qquad
 		0\le N_N(\lambda)-N_D(\lambda)\le2.
 	\]
-	从\hyperref[thm:courant-fischer]{极小极大原理}看, 任一 $(n+2)$ 维 Neumann 试探空间与零迹空间的交至少有 $n$ 维, 在交中取 $n$ 维子空间不会增大商的最大值. 单凭这两个约束只能得到偏移量 $2$.
+	从\hyperref[thm:courant-fischer]{极小极大原理 (定理~\ref*{thm:courant-fischer})}看, 任一 $(n+2)$ 维 Neumann 试探空间与零迹空间的交至少有 $n$ 维, 在交中取 $n$ 维子空间不会增大商的最大值. 单凭这两个约束只能得到偏移量 $2$.
 \end{remark}
 
 \subsection{Neumann 的零特征值与一般分离边界}
@@ -527,18 +527,18 @@
 	\end{equation}
 	即 \eqref{eq:ratio-limit}.
 
-	由\hyperref[thm:sl-spectral]{分离问题的单重性}, $\lambda_{n+1}>\lambda_n$. 对 $n\ge n_0$, 分母为正, 故比值严格大于 $1$. 结合极限即得 \eqref{eq:ratio-inf}, 而没有一个比值等于 $1$.
+	由\hyperref[thm:sl-spectral]{分离问题的单重性 (定理~\ref*{thm:sl-spectral})}, $\lambda_{n+1}>\lambda_n$. 对 $n\ge n_0$, 分母为正, 故比值严格大于 $1$. 结合极限即得 \eqref{eq:ratio-inf}, 而没有一个比值等于 $1$.
 \end{proof}
 
 \begin{remark}{量词不同的问题}{}
 	上面的极限先固定一个问题, 再让 $n\to\infty$. 若把密度也作为变量, 下确界又该怎样求? 在固定区间 $(a,b)$ 上, 取 $p=1$, $q=0$, 两端 Dirichlet 条件和可测密度 $0<a_0\le r\le A_0$ (几乎处处). 此时 $-y''=\lambda r y$ 是对 $y\in \Sob{2}\cap \Sobzero{1}$ 要求的几乎处处等式. 密度可以跳跃, 解不必处处二次可微.
 \end{remark}
 
-	设 $S$ 是普通 $L^2$ 中两端 Dirichlet 算子 $-d^2/dx^2$ 的逆. 由\hyperref[eq:spectral-resolvent]{预解展开}, $S$ 紧, 正且单射. 在 $H=L^2_r$ 中令 $Tf=S(r f)$. 乘以 $r$ 从 $H$ 到 $L^2$ 有界, 两个范数又等价, 故 $T$ 在 $H$ 上紧. 由
+	设 $S$ 是普通 $L^2$ 中两端 Dirichlet 算子 $-d^2/dx^2$ 的逆. 由\hyperref[eq:spectral-resolvent]{预解展开~(\ref*{eq:spectral-resolvent})}, $S$ 紧, 正且单射. 在 $H=L^2_r$ 中令 $Tf=S(r f)$. 乘以 $r$ 从 $H$ 到 $L^2$ 有界, 两个范数又等价, 故 $T$ 在 $H$ 上紧. 由
 	\[
 		(Tf,g)_r=(S(r f),r g)_{L^2}
 	\]
-	可见 $T$ 自伴, 且 $f\ne0$ 时 $(Tf,f)_r>0$. 由\hyperref[thm:compact-spectral]{紧自伴谱定理}, $T$ 有趋于零的正特征值列. 由 $Tf=\mu f$, $\mu>0$, 得 $f=\mu^{-1}S(r f)\in \Sob{2}\cap \Sobzero{1}$, 且 $-f''=\mu^{-1}r f$. 反过来, 弦的特征值由能量恒等式知为正, 对方程作用 $S$ 即得 $Tf=\lambda^{-1}f$.
+	可见 $T$ 自伴, 且 $f\ne0$ 时 $(Tf,f)_r>0$. 由\hyperref[thm:compact-spectral]{紧自伴谱定理~\ref*{thm:compact-spectral}}, $T$ 有趋于零的正特征值列. 由 $Tf=\mu f$, $\mu>0$, 得 $f=\mu^{-1}S(r f)\in \Sob{2}\cap \Sobzero{1}$, 且 $-f''=\mu^{-1}r f$. 反过来, 弦的特征值由能量恒等式知为正, 对方程作用 $S$ 即得 $Tf=\lambda^{-1}f$.
 
 	左端值为零的解由初始斜率唯一确定. 事实上, 两个同初值解之差 $w$ 满足 $w(x)=-\lambda\int_a^x(x-t)r(t)w(t)\,dt$. 在长度为 $h$ 的首段上, $\max|w|\le|\lambda|A_0h^2\max|w|/2$. 取 $h$ 使系数小于 $1$, 再逐段重复, 得 $w=0$. 所以谱单重, 每个相邻比值都大于 $1$.
 
@@ -563,14 +563,14 @@
 		\mathfrak a(u,v)=\sum_j\int_{I_j}(pu'\overline{v'}+qu\overline v)\,dx
 		+h_a u(a)\overline{v(a)}+h_bu(b)\overline{v(b)},
 	\]
-	其中只保留 Robin 外端的边界项. 在 $V_N$ 中要求每个接口左右两侧的值相等, 得到 $V$; 再要求这些共同值都为零, 得到 $V_D$. 三个空间在分段 $\Sob{1}$ 范数下都闭, 因为各段的端点迹连续. 它们都包含 $\bigoplus_j C_c^\infty(I_j)$, 因而在 $H$ 中稠密. 逐段使用\hyperref[thm:sobolev-traces]{迹估计}, 按\hyperref[eq:form-lower]{型下界的证明}取足够低的共同平移量 $\zeta$, 则 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$ 在三个空间上都是内积, 其范数与分段 $\Sob{1}$ 范数等价.
+	其中只保留 Robin 外端的边界项. 在 $V_N$ 中要求每个接口左右两侧的值相等, 得到 $V$; 再要求这些共同值都为零, 得到 $V_D$. 三个空间在分段 $\Sob{1}$ 范数下都闭, 因为各段的端点迹连续. 它们都包含 $\bigoplus_j C_c^\infty(I_j)$, 因而在 $H$ 中稠密. 逐段使用\hyperref[thm:sobolev-traces]{迹估计 (定理~\ref*{thm:sobolev-traces})}, 按\hyperref[eq:form-lower]{型下界的证明~(\ref*{eq:form-lower})}取足够低的共同平移量 $\zeta$, 则 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$ 在三个空间上都是内积, 其范数与分段 $\Sob{1}$ 范数等价.
 
-	对三个空间只需构造一次嵌入. 记 $J:(V_N,\mathfrak a_\zeta)\to H$ 为包含映射. 它单射且紧: 在每段上用\hyperref[thm:sobolev-compact]{一维紧嵌入}, 有限次抽取子列即可. 对 $E=V_N,V,V_D$, 令 $P_E$ 为 $V_N$ 中到 $E$ 的 $\mathfrak a_\zeta$ 正交投影, $J_E=J|_E$. 由伴随的定义,
+	对三个空间只需构造一次嵌入. 记 $J:(V_N,\mathfrak a_\zeta)\to H$ 为包含映射. 它单射且紧: 在每段上用\hyperref[thm:sobolev-compact]{定理~\ref*{thm:sobolev-compact}}, 有限次抽取子列即可. 对 $E=V_N,V,V_D$, 令 $P_E$ 为 $V_N$ 中到 $E$ 的 $\mathfrak a_\zeta$ 正交投影, $J_E=J|_E$. 由伴随的定义,
 	\[
 		\mathfrak a_\zeta(P_EJ^*h,v)=\mathfrak a_\zeta(J^*h,v)=(h,J_Ev)_r
 		\qquad(h\in H,\ v\in E).
 	\]
-	所以 $J_E^*h=P_EJ^*h$. 仿照\hyperref[prop:form-resolvent]{型域分解}, 在固定的移位量 $\zeta$ 下记
+	所以 $J_E^*h=P_EJ^*h$. 仿照\hyperref[prop:form-resolvent]{型域分解 (命题~\ref*{prop:form-resolvent})}, 在固定的移位量 $\zeta$ 下记
 	\[
 		R_E=J_EJ_E^*=JP_EJ^*:H\to H.
 	\]
@@ -580,7 +580,7 @@
 	\]
 	若右端为零, 则 $h\perp_r J_E(E)$, 由稠密性得 $h=0$. 因此 $R_E$ 单射, 且 $(\operatorname{ran}R_E)^\perp=\ker R_E=\{0\}$.
 
-	在稠密域 $\operatorname{ran}R_E$ 上令 $A_E=R_E^{-1}+\zeta I$. 由 $R_E$ 自伴, 对 $u=R_Eh$, $v=R_Ek$ 有 $(A_Eu,v)_r=(u,A_Ev)_r$. 又 $A_E-\zeta I$ 映满 $H$, 由\hyperref[thm:real-surjectivity]{实满射点判据}知 $A_E$ 自伴, $R_E$ 正是它在 $\zeta$ 处的预解算子. 把 $E$ 中的函数与其在 $H$ 中的像等同, 则
+	在稠密域 $\operatorname{ran}R_E$ 上令 $A_E=R_E^{-1}+\zeta I$. 由 $R_E$ 自伴, 对 $u=R_Eh$, $v=R_Ek$ 有 $(A_Eu,v)_r=(u,A_Ev)_r$. 又 $A_E-\zeta I$ 映满 $H$, 由\hyperref[thm:real-surjectivity]{实满射点判据 (定理~\ref*{thm:real-surjectivity})}知 $A_E$ 自伴, $R_E$ 正是它在 $\zeta$ 处的预解算子. 把 $E$ 中的函数与其在 $H$ 中的像等同, 则
 	\[
 		u\in D(A_E),\quad A_Eu=f
 		\quad\Longleftrightarrow\quad
@@ -588,7 +588,7 @@
 	\]
 	事实上, 两侧都等价于 $u=J_E^*(f-\zeta u)$ 在 $E$ 中成立.
 
-	由\hyperref[thm:compact-spectral]{紧自伴谱定理}, $R_E$ 的正交规范本征基 $(e_n)$ 满足 $R_Ee_n=\mu_ne_n$, $\mu_n>0$, $\mu_n\downarrow0$. 于是 $A_Ee_n=\lambda_ne_n$, 其中 $\lambda_n=\zeta+\mu_n^{-1}$. 将\hyperref[thm:form-parseval]{型 Parseval 恒等式的证明}用于 $J_E$, 得 $e_n/\sqrt{\lambda_n-\zeta}$ 是 $E$ 中的正交规范基. 因而\hyperref[thm:courant-fischer]{极小极大公式}及\hyperref[cor:form-count-constraint]{余维计数估计}都适用.
+	由\hyperref[thm:compact-spectral]{紧自伴谱定理~\ref*{thm:compact-spectral}}, $R_E$ 的正交规范本征基 $(e_n)$ 满足 $R_Ee_n=\mu_ne_n$, $\mu_n>0$, $\mu_n\downarrow0$. 于是 $A_Ee_n=\lambda_ne_n$, 其中 $\lambda_n=\zeta+\mu_n^{-1}$. 将\hyperref[thm:form-parseval]{型 Parseval 恒等式的证明 (定理~\ref*{thm:form-parseval})}用于 $J_E$, 得 $e_n/\sqrt{\lambda_n-\zeta}$ 是 $E$ 中的正交规范基. 因而\hyperref[thm:courant-fischer]{极小极大公式 (定理~\ref*{thm:courant-fischer})}及\hyperref[cor:form-count-constraint]{余维计数估计}都适用.
 
 	现在辨认各个算子的边界条件. 对 $u\in D(A_V)$, 在每段内部用紧支撑光滑函数测试, 得 $-(pu')'+qu=rA_Vu$. 于是每段上 $pu'\in \Sob{1}$, 再乘以 $1/p$ 得 $u'|_{I_j}\in \Sob{1}(I_j)$, 即 $u|_{I_j}\in \Sob{2}(I_j)$. 逐段分部积分时, 内接口 $x_j$ 留下
 	\[
@@ -624,27 +624,27 @@
 \end{proof}
 
 \begin{corollary}{固定一个内点后的 Green 核}{one-point-cut}
-	设全区间满足\hyperref[eq:regular-coefficients]{正则系数条件}, 两端取实分离条件. 在内点 $t$ 加上 $u(t)=0$, 两段在该点各取 Dirichlet 条件. 令 $C_0$ 为原问题在\hyperref[eq:form-lower]{型下界估计}中的常数. 若 $\zeta<-C_0$, 则新问题的 Green 核为
+	设全区间满足\hyperref[eq:regular-coefficients]{正则系数条件~(\ref*{eq:regular-coefficients})}, 两端取实分离条件. 在内点 $t$ 加上 $u(t)=0$, 两段在该点各取 Dirichlet 条件. 令 $C_0$ 为原问题在\hyperref[eq:form-lower]{型下界估计~(\ref*{eq:form-lower})}中的常数. 若 $\zeta<-C_0$, 则新问题的 Green 核为
 	\[
 		G_\zeta^D(x,y)=G_\zeta(x,y)-
 		\frac{G_\zeta(x,t)G_\zeta(t,y)}{G_\zeta(t,t)}.
 	\]
 \end{corollary}
 \begin{proof}
-	这次在原型域 $V$ 中直接投影到 $V_D=\{v\in V:v(t)=0\}$. 只需 $\mathfrak a_\zeta$ 在 $V$ 中给出等价范数, 不必在断开的 Neumann 型域上另取下界. 由\hyperref[lem:green-evaluation]{点值表示}, $V_D$ 正是 $g_t=G_\zeta(\cdot,t)$ 在 $V$ 中的正交补, 且\hyperref[cor:point-energy-min]{分母严格为正}. 设原解为 $u=R_\zeta f$. 按\hyperref[prop:resolvent-cuts]{上面的投影方法}, 只需减去沿 $g_t$ 的分量:
+	这次在原型域 $V$ 中直接投影到 $V_D=\{v\in V:v(t)=0\}$. 只需 $\mathfrak a_\zeta$ 在 $V$ 中给出等价范数, 不必在断开的 Neumann 型域上另取下界. 由\hyperref[lem:green-evaluation]{点值表示 (引理~\ref*{lem:green-evaluation})}, $V_D$ 正是 $g_t=G_\zeta(\cdot,t)$ 在 $V$ 中的正交补, 且\hyperref[cor:point-energy-min]{分母严格为正 (推论~\ref*{cor:point-energy-min})}. 设原解为 $u=R_\zeta f$. 按\hyperref[prop:resolvent-cuts]{上面的投影方法}, 只需减去沿 $g_t$ 的分量:
 	\[
 		u_D=u-\frac{u(t)}{G_\zeta(t,t)}g_t.
 	\]
-	事实上, 右边在 $t$ 处为零, 对任意 $v\in V_D$ 仍有 $\mathfrak a_\zeta(u_D,v)=(f,v)_r$. 将 $u(x)$ 和 $u(t)$ 分别写成\hyperref[eq:green-resolvent]{带权积分}就得到所列的核.
+	事实上, 右边在 $t$ 处为零, 对任意 $v\in V_D$ 仍有 $\mathfrak a_\zeta(u_D,v)=(f,v)_r$. 将 $u(x)$ 和 $u(t)$ 分别写成\hyperref[eq:green-resolvent]{带权积分~(\ref*{eq:green-resolvent})}就得到所列的核.
 \end{proof}
 
-	例如在 $[0,1]$ 上取 $p=r=1$, $q=0$, 两端 Dirichlet, 固定中点 $t=1/2$. 此时由\hyperref[ans:dirichlet-minmax-bound]{Poincar\'e 不等式}, $\int_0^1|u'|^2\,dx$ 在 $V=\Sobzero{1}(0,1)$ 上已经给出等价范数的平方, 上面的投影计算可取 $\zeta=0$. 对 $x\le1/2\le y$, 代入\hyperref[exa:dirichlet-kernel]{Dirichlet 核}得
+	例如在 $[0,1]$ 上取 $p=r=1$, $q=0$, 两端 Dirichlet, 固定中点 $t=1/2$. 此时由\hyperref[ans:dirichlet-minmax-bound]{Poincar\'e 不等式 (习题~\ref*{ans:dirichlet-minmax-bound} 解答)}, $\int_0^1|u'|^2\,dx$ 在 $V=\Sobzero{1}(0,1)$ 上已经给出等价范数的平方, 上面的投影计算可取 $\zeta=0$. 对 $x\le1/2\le y$, 代入\hyperref[exa:dirichlet-kernel]{Dirichlet 核 (例~\ref*{exa:dirichlet-kernel})}得
 	\[
 		G_0^D(x,y)=x(1-y)-\frac{(x/2)((1-y)/2)}{1/4}=0.
 	\]
 	所以一侧的载荷在另一侧不产生位移. 原谱是 $(n\pi)^2$, 固定中点后的两段各有谱 $(2n\pi)^2$. 阈值为 $\pi^2$ 时, 计数从 $1$ 降到 $0$; 阈值为 $4\pi^2$ 时, 两个计数都是 $2$. 预解算子之差的秩为 $1$, 计数差却不必处处为 $1$. 原来的偶数号模态恰在中点为零, 所以两列谱有公共值.
 
-	现在撤去内支点, 改在固定内点 $t$ 测量位移. 在只用读数 $u(t)$ 的方法中, 把刚才减去的那一项 $u(t)G_\zeta(\cdot,t)/G_\zeta(t,t)$ 作为整根弦的近似位移, 能否使能量单位球上的 $L^2_r$ 最坏误差最小? 图~\ref{fig:nodal-string} 显示了中点测量所丢失的信息. 若可以测量 $M$ 个点的位移, 又该怎样选点? 见\hyperref[sec:nodal-recovery]{振型的零点与最佳测点}.
+	现在撤去内支点, 改在固定内点 $t$ 测量位移. 在只用读数 $u(t)$ 的方法中, 把刚才减去的那一项 $u(t)G_\zeta(\cdot,t)/G_\zeta(t,t)$ 作为整根弦的近似位移, 能否使能量单位球上的 $L^2_r$ 最坏误差最小? 图~\ref{fig:nodal-string} 显示了中点测量所丢失的信息. 若可以测量 $M$ 个点的位移, 又该怎样选点? 见\hyperref[sec:nodal-recovery]{\S\ref*{sec:nodal-recovery}} 的\hyperref[thm:nodal-sampling]{定理~\ref*{thm:nodal-sampling}}.
 
 \begin{figure}[H]
 	\centering
@@ -658,13 +658,13 @@
 	有限分段的证明依赖于接口数固定. 将段数增大以逼近一般可积系数时, 计数误差界也随之改变. 仅对每个固定 $n$ 证明特征值收敛, 还不能推出 $n\to\infty$ 时的渐近式.
 
 	奇异端点的分类还要考察可积性条件和最大算子域, 不能只看 $p$ 或 $r$ 在一点的值.
-	\hyperref[sec:bessel-legendre-endpoints]{专题一}以 Bessel 和 Legendre 方程为例, 比较平方可积性、有限能量与端点通量对解的限制.
-	\hyperref[exa:two-extension-scales]{专题二的两种自伴扩张}则说明边界条件怎样影响幂域.
+	\hyperref[sec:bessel-legendre-endpoints]{专题一 \S\ref*{sec:bessel-legendre-endpoints}}以 Bessel 和 Legendre 方程为例, 比较平方可积性、有限能量与端点通量对解的限制.
+	\hyperref[exa:two-extension-scales]{两种自伴扩张 (例~\ref*{exa:two-extension-scales})}则说明边界条件怎样影响幂域.
 
 \section{特征值交错, 区间单调性与零点的运动}\label{sec:interlacing-moving-zeros}
 	对正则分离问题, 只把右端的 Robin 条件换成 Dirichlet 条件, 两列特征值严格交错. 若再让这个 Dirichlet 端点向右移动, 每个固定序号的特征值都严格下降. 反过来, 固定谱参数后也可以问: 端点移到哪里, 给定的数才是第 $n$ 个特征值?
 
-	本节回到原变量 $x$, 只需\hyperref[eq:regular-coefficients]{正则系数条件}. 固定 $[a,b]$ 上的 $p,q,r$ 和\hyperref[eq:bc-original]{左端边界角} $\alpha\in[0,\pi)$. 在 $[a,t]$ 上取原系数的限制, 其中 $a<t\le b$. 按右端条件把第 $n$ 个特征值分别记为
+	本节回到原变量 $x$, 只需\hyperref[eq:regular-coefficients]{正则系数条件~(\ref*{eq:regular-coefficients})}. 固定 $[a,b]$ 上的 $p,q,r$ 和\hyperref[eq:bc-original]{左端边界角} $\alpha\in[0,\pi)$. 在 $[a,t]$ 上取原系数的限制, 其中 $a<t\le b$. 按右端条件把第 $n$ 个特征值分别记为
 	\[
 		\begin{aligned}
 			\delta_n(t)&:\quad y(t)=0,\\
@@ -685,7 +685,7 @@
 	\]
 \end{theorem}
 \begin{proof}
-	固定 $t,h$. 设右 Robin 问题的型域为 $V$, 则右 Dirichlet 问题的型域是 $V_0=\{u\in V:u(t)=0\}$. 仿射函数 $u(x)=(x-a)/(t-a)$ 在左端为零, 不论原左端条件是哪一种, 都属于 $V$. 又 $u(t)=1$, 故 $V_0$ 在 $V$ 中的余维恰为 $1$. 在 $V_0$ 上, \hyperref[eq:sl-form]{边界能量}中的 $h|u(t)|^2$ 消失, 两个 Rayleigh 商相同. 从预解算子看, 这就是\hyperref[ex:form-resolvent-ex]{单端秩一修正}.
+	固定 $t,h$. 设右 Robin 问题的型域为 $V$, 则右 Dirichlet 问题的型域是 $V_0=\{u\in V:u(t)=0\}$. 仿射函数 $u(x)=(x-a)/(t-a)$ 在左端为零, 不论原左端条件是哪一种, 都属于 $V$. 又 $u(t)=1$, 故 $V_0$ 在 $V$ 中的余维恰为 $1$. 在 $V_0$ 上, \hyperref[eq:sl-form]{边界能量~(\ref*{eq:sl-form})}中的 $h|u(t)|^2$ 消失, 两个 Rayleigh 商相同. 从预解算子看, 这就是\hyperref[ex:form-resolvent-ex]{单端秩一修正 (习题~\ref*{ex:form-resolvent-ex})}.
 
 	由\hyperref[cor:form-count-constraint]{余维为一的型域比较}立刻得到 $\nu_n(t;h)\le\delta_n(t)\le\nu_{n+1}(t;h)$.
 
@@ -718,7 +718,7 @@
 	\]
 \end{lemma}
 \begin{proof}
-	在任意紧的 $\lambda$ 区间上, 系统矩阵及其参数导数连续有界, 初值固定且模为 $1$, 解由线性系统的指数估计一致控制. 由\hyperref[sec:ode-variation]{参数变分公式}, $(u,v)$ 对 $\lambda$ 连续可微. 如\hyperref[lem:dirichlet-phase-crossing]{相位穿越引理}中那样接续局部辐角, 得 $\Theta$ 连续可微. 仍有 $(v u_\lambda-u v_\lambda)'=ru^2$, 且左端的 $u_\lambda,v_\lambda$ 均为零, 所以
+	在任意紧的 $\lambda$ 区间上, 系统矩阵及其参数导数连续有界, 初值固定且模为 $1$, 解由线性系统的指数估计一致控制. 由\hyperref[lem:ode-parameter-dependence]{参数变分引理~\ref*{lem:ode-parameter-dependence}}, $(u,v)$ 对 $\lambda$ 连续可微. 如\hyperref[lem:dirichlet-phase-crossing]{相位穿越引理~\ref*{lem:dirichlet-phase-crossing}}中那样接续局部辐角, 得 $\Theta$ 连续可微. 仍有 $(v u_\lambda-u v_\lambda)'=ru^2$, 且左端的 $u_\lambda,v_\lambda$ 均为零, 所以
 	\[
 		\Theta_\lambda(x,\lambda)=
 		\frac{\displaystyle\int_a^x r(s)u(s,\lambda)^2\,ds}{u(x,\lambda)^2+v(x,\lambda)^2}>0
@@ -729,11 +729,11 @@
 
 	要确定第一个相位水平, 先找一个在所有子区间上都没有零点的参数范围. 若左端 Robin 参数为负, 解在左端可以先减小, 不能靠初始斜率判断. 任取 $\mu<\delta_1(b)$. 若 $u(\cdot,\mu)$ 在 $\xi\in(a,b]$ 为零, 就把它在 $[a,\xi]$ 上的限制向右补零到 $b$, 得到 $w$. 它在接合处连续, 弱导数在两段上分别是 $u'$ 和 $0$, 故 $w$ 属于全区间右端取 Dirichlet 条件的型域.
 
-	在 $[a,\xi]$ 上将方程乘以 $u$ 并分部积分. 右端项因 $u(\xi)=0$ 消失, 左端项为 $h_au(a)^2$ (左 Dirichlet 时省去), 故 $\qform{w}=\mu\Lrnorm{w}^2$. 这与\hyperref[thm:courant-fischer]{最低特征值的变分刻画} $\mathcal R[w]\ge\delta_1(b)$ 矛盾.
+	在 $[a,\xi]$ 上将方程乘以 $u$ 并分部积分. 右端项因 $u(\xi)=0$ 消失, 左端项为 $h_au(a)^2$ (左 Dirichlet 时省去), 故 $\qform{w}=\mu\Lrnorm{w}^2$. 这与\hyperref[thm:courant-fischer]{最低特征值的变分刻画 (定理~\ref*{thm:courant-fischer})} $\mathcal R[w]\ge\delta_1(b)$ 矛盾.
 
 	因此当 $\lambda<\delta_1(b)$ 时, 任意 $t\in(a,b]$ 都有 $0<\Theta(t,\lambda)<\pi$. 事实上, 若 $\alpha=0$, 相位从零以正导数出发; 若 $\alpha>0$, 初值已在 $(0,\pi)$ 中. 此后解无零点, 相位就不能离开这个区间.
 
-	固定 $t$. 随 $\lambda$ 增大, $\Theta(t,\lambda)$ 连续且严格递增, 每到一个整数倍 $\pi$ 就得到一个右 Dirichlet 特征值, 反之亦然. 由\hyperref[thm:sl-spectral]{正则谱定理}, 这样的特征值有无穷多个. 相位不能跳过任何中间水平, 因而第一个水平是 $\pi$, 第 $n$ 个就是 $n\pi$.
+	固定 $t$. 随 $\lambda$ 增大, $\Theta(t,\lambda)$ 连续且严格递增, 每到一个整数倍 $\pi$ 就得到一个右 Dirichlet 特征值, 反之亦然. 由\hyperref[thm:sl-spectral]{正则谱定理~\ref*{thm:sl-spectral}}, 这样的特征值有无穷多个. 相位不能跳过任何中间水平, 因而第一个水平是 $\pi$, 第 $n$ 个就是 $n\pi$.
 
 	右 Robin 条件等价于 $\cot\Theta(t,\lambda)=-h$. 由\hyperref[thm:one-end-interlacing]{单端交错定理}, 当 $n\ge2$ 时 $\delta_{n-1}(t)<\nu_n(t;h)<\delta_n(t)$, 所以相位在 $((n-1)\pi,n\pi)$ 中, 只能取 $(n-1)\pi+\beta_h$. 当 $n=1$ 时, 由 $\nu_1(t;h)<\delta_1(t)$ 知相位小于 $\pi$. 取 $\mu<\min\{\delta_1(b),\nu_1(t;h)\}$, 由 $\Theta(t,\mu)>0$ 和参数单调性知该相位也大于零, 故恰为 $\beta_h$.
 \end{proof}
@@ -747,7 +747,7 @@
 
 	在\hyperref[lem:moving-end-phase-index]{相位编号引理}中取 $t=b$. 右端为 Dirichlet 时, 终相位为 $n\pi$; 右端为 Robin 时, 终相位为 $(n-1)\pi+\beta_h\in((n-1)\pi,n\pi)$. 若相位在内部已达到 $n\pi$, 由单向穿越, 此后便始终大于 $n\pi$, 与终相位不超过 $n\pi$ 矛盾. 由连续性, 内部经过的整数倍恰好是 $j\pi$ $(1\le j\le n-1)$, 每个对应一个零点.
 \end{proof}
-	\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理的证明}从低于全谱的参数开始计数, 这里用单端交错找出 Robin 谱支的起始位置. 两种方法都包括零特征值和负特征值. 周期条件把两端耦合起来, 不在这条推论的假设内.
+	\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理~\ref*{thm:dirichlet-oscillation}} 的证明从低于全谱的参数开始计数, 这里用单端交错找出 Robin 谱支的起始位置. 两种方法都包括零特征值和负特征值. 周期条件把两端耦合起来, 不在这条推论的假设内.
 
 \subsection{* 移动端点与追踪零点}\label{sec:motion-of-zeros}
 \begin{theorem}[unbreakable]{移动 Dirichlet 端点与零点速度}{moving-dirichlet-zero-speed}
@@ -777,7 +777,7 @@
 		\quad\Longleftrightarrow\quad \Theta(t,\lambda)=n\pi
 		\quad\Longleftrightarrow\quad \delta_n(t)=\lambda.
 	\]
-	等号 $\lambda=\delta_n(b)$ 对应 $x_n=b$, 此时开区间内恰有 $n-1$ 个零点. 左端也取 Dirichlet 条件时, 这就回到\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理}. 若 $\lambda>\delta_n(b)$, 则 $x_n(\lambda)<b$, 对 $\delta_n(x_n(\lambda))=\lambda$ 求导得 $x_n'(\lambda)=1/\delta_n'(x_n(\lambda))$.
+	等号 $\lambda=\delta_n(b)$ 对应 $x_n=b$, 此时开区间内恰有 $n-1$ 个零点. 左端也取 Dirichlet 条件时, 这就回到\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理~\ref*{thm:dirichlet-oscillation}}. 若 $\lambda>\delta_n(b)$, 则 $x_n(\lambda)<b$, 对 $\delta_n(x_n(\lambda))=\lambda$ 求导得 $x_n'(\lambda)=1/\delta_n'(x_n(\lambda))$.
 \end{proof}
 
 	特别地, 两端均取 Dirichlet 条件时, 对任意两个非退化闭区间 $I\subsetneq J\subset[a,b]$, 同一序号的特征值满足 $\lambda_n^D(J)<\lambda_n^D(I)$. 先向右扩张, 再向左扩张; 后一步作反射 $x\mapsto -x$, 同时反射三个系数, 就化为移动右端的情形. 两步中至少一步移动了端点, 故总比较严格.
@@ -802,7 +802,7 @@
 \end{example}
 
 \begin{remark}{下一章的问题}{}
-	Weyl 公式告诉我们 $\lambda_n$ 随 $n$ 怎样增长. \hyperref[eq:form-parseval]{型展开}又把能量写成带谱权的平方和. 从\hyperref[eq:energy-domain-id]{能量域的刻画}出发, 可以问: 若要连同导数一起逼近, Fourier 系数需要怎样衰减, \hyperref[sec:fourier-boundary-errors]{端点条件对 Fourier 截断}又有什么影响?
+	Weyl 公式告诉我们 $\lambda_n$ 随 $n$ 怎样增长. \hyperref[eq:form-parseval]{型展开~(\ref*{eq:form-parseval})}又把能量写成带谱权的平方和. 从\hyperref[eq:energy-domain-id]{能量域的刻画~(\ref*{eq:energy-domain-id})}出发, 可以问: 若要连同导数一起逼近, Fourier 系数需要怎样衰减, \hyperref[sec:fourier-boundary-errors]{端点条件对 Fourier 截断 (\S\ref*{sec:fourier-boundary-errors})}又有什么影响?
 \end{remark}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
@@ -846,9 +846,9 @@
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 \chaptersummary{对满足假设 (A) 的分离问题, Liouville 变换保留带权范数, 把问题化到长度为 $\LiouLen=\int_a^b\sqrt{r/p}\,dx$ 的区间上. 右端相位每达到一个新的水平 $\beta'+k\pi$ 就计入一个特征值, 因而 $N(\lambda)=\LiouLen\sqrt\lambda/\pi+O(1)$, $\lambda_n=(n\pi/\LiouLen)^2+O(n)$. 由渐近式, 正谱上的相邻比值趋于 $1$; 由单重性, 每个比值都严格大于 $1$, 故下确界为 $1$ 而不取到. 在\hyperref[ans:spectral-ratio]{常系数周期问题}中, 正的重特征值使相邻比值取到 $1$.
 
-	先把断开的 $m$ 段按函数值接合, 再把各接口值固定为零, 每步增加 $m-1$ 个约束. 预解算子之差的秩为 $m-1$, 计数差至多为 $m-1$. 固定段数不改变 Weyl 主项. 奇异端点的例子见\hyperref[sec:bessel-legendre-endpoints]{专题一}. 把一端的 Robin 条件改为 Dirichlet 条件, 两列谱严格交错. 由单端交错确定相位编号后, \hyperref[cor:separated-oscillation]{任意实分离条件下的第 $n$ 个本征函数}都有 $n-1$ 个内部零点, 包括特征值非正的情形.
+	先把断开的 $m$ 段按函数值接合, 再把各接口值固定为零, 每步增加 $m-1$ 个约束. 预解算子之差的秩为 $m-1$, 计数差至多为 $m-1$. 固定段数不改变 Weyl 主项. 奇异端点的例子见\hyperref[sec:bessel-legendre-endpoints]{专题一 \S\ref*{sec:bessel-legendre-endpoints}}. 把一端的 Robin 条件改为 Dirichlet 条件, 两列谱严格交错. 由单端交错确定相位编号后, \hyperref[cor:separated-oscillation]{任意实分离条件下的第 $n$ 个本征函数}都有 $n-1$ 个内部零点, 包括特征值非正的情形.
 
-	用 $M$ 个方向逼近整根弦的位移, 先取哪些振型? 只许测量 $M$ 个内点, 又该选哪些位置? 学过本章即可从\hyperref[defn:kolmogorov-width]{宽度的定义}转到\hyperref[sec:nodal-recovery]{第 19.2.4 节}, 用零点计数和 Green 核解答. 若重新分配密度, \hyperref[ex:width-string]{习题~\ref*{ex:width-string}}将比较单个振型的变分与等效弦长的变化.}
+	用 $M$ 个方向逼近整根弦的位移, 先取哪些振型? 只许测量 $M$ 个内点, 又该选哪些位置? 学过本章即可从\hyperref[defn:kolmogorov-width]{宽度的定义~\ref*{defn:kolmogorov-width}}转到\hyperref[sec:nodal-recovery]{第 19.2.4 节}, 用零点计数和 Green 核解答. 若重新分配密度, \hyperref[ex:width-string]{习题~\ref*{ex:width-string}}将比较单个振型的变分与等效弦长的变化.}
 \chapterref{%
 \begin{itemize}
 	\item A. Zettl, \emph{Sturm--Liouville Theory}, AMS, 2005, Ch.~4 \S4.3: 可积系数 $1/p,q,r\in L^1$ 下的正则问题. 用本章的长度记号, $p,r>0$ 几乎处处时的渐近式为 $\lambda_n/n^2\to(\pi/\LiouLen)^2$.

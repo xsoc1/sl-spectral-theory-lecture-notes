@@ -2,7 +2,7 @@
 \markboth{前言}{前言}
 \addcontentsline{toc}{chapter}{前言}
 
-	把一根弦的两端固定, 用多项式逼近它的形状. 若近似式在端点处有误差, 减去连接这两个端值的直线, 就能把两端重新固定. 可是, 若原来的多项式只在平方平均意义下收敛, 这条直线反而可能破坏收敛. \hyperref[sec:string-correction]{第 1 章}用一个例子说明原因.
+	把一根弦的两端固定, 用多项式逼近它的形状. 若近似式在端点处有误差, 减去连接这两个端值的直线, 就能把两端重新固定. 对于张力恒为 $1$ 且没有附加恢复力的弦, 斜率的平方平均误差只会减小或保持不变 (式~\eqref{eq:string-energy}). 若只在平方平均意义下逼近位移, 减去同一条直线却可能破坏收敛.
 
 	这件小事贯穿全书: 边界条件规定哪些函数可用, 范数决定哪些条件在取极限时仍能保留. 选定自伴实现后, 本征函数给出一组自然的坐标. 如果预先指定另一列函数, 怎样判断它们能逼近谁? 若只能保留有限项, 最好的精度是多少?
 
@@ -10,7 +10,7 @@
 	本书面向系统学过泛函分析的读者. 假定熟悉实变函数、常微分方程, 以及 Banach 与 Hilbert 空间中的对偶、弱收敛、正交投影、基本定理、有界算子的初等谱论和紧自伴谱定理. 一维 Sobolev 空间与迹、无界算子的域和伴随、离散谱演算随问题引入. 不要求预修 PDE、一般谱测度理论或插值理论.
 
 \slsectionstar{两条阅读路线}
-	本书从正则 Sturm--Liouville (SL) 问题出发, 研究正自伴算子生成的左定空间及其中的逼近问题. 奇异端点以 Bessel 和 Legendre 方程为例. 目录中的星号表示这一段证明或专题可以另读.
+	本书从正则 Sturm--Liouville (SL) 问题出发, 研究正自伴算子生成的左定空间及其中的逼近问题. 奇异端点以 Bessel 和 Legendre 方程为例. 星号表示整节或该段可另读, 需要的前文在相应入口说明.
 \begin{center}
 \renewcommand{\arraystretch}{1.36}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.40cm}>{\raggedright\arraybackslash}p{5.75cm}>{\raggedright\arraybackslash}p{5.70cm}@{}}
@@ -27,28 +27,29 @@
 	\hline
 \end{tabular}
 \end{center}
-两条路线在第 19 章会合. 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 如果只能测量有限个点的位移, 测在哪里最好? 路线 A 读完第 9 章就能读\hyperref[sec:nodal-recovery]{第 19.2.4 节}: 只准测 $M$ 个点, 就取第 $M+1$ 个振型的内部零点.
+两条路线在第 19 章会合. 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 若要从 $M$ 个点的位移恢复固定两端的弦, 对移位能量单位球上的最坏平方平均误差, 最佳测点恰是第 $M+1$ 个振型的内部零点. 读完第 9 章, 可直接读\hyperref[sec:nodal-recovery]{第 19.2.4 节}.
 
 \clearpage
 \slsectionstar{沿一个问题回读}
-	删去一个多项式, 一定会失去一个方向吗? 在 $(-1,1)$ 上考虑
+	从一列多项式中删去一项, 一定会失去一个方向吗? 在 $(-1,1)$ 上考虑
 	\[
 		q_n(x)=1-(1-x^2)^n .
 	\]
-	这些多项式在原点都取零, 在 $L^2$ 中却能逼近 $1$. 若范数还控制一阶导数, 原点取值成为连续泛函, 它的\hyperref[prop:energy-point-kernel]{表示向量}就给出一个不可消去的误差.
+	这些多项式在原点都取零, 在 $L^2$ 中却能逼近 $1$. 把原点的值也控制住, 同一目标就留下了正的距离 (\hyperref[prop:energy-point-kernel]{命题~\ref*{prop:energy-point-kernel}}).
 
-\begin{enumerate}
-	\item \textbf{条件在哪里有意义?} \hyperref[sec:annihilator-test]{第 4 章}用正交补识别连续的限制. \hyperref[sec:boundary-dictionary]{第 5 章}把端点条件写进自伴域, 第 6 章从\hyperref[prop:form-resolvent]{型域嵌入}和\hyperref[thm:green-inverse]{Green 核}得到同一个预解算子. 第 16 章再从\hyperref[fig:trace-kernels]{核的跳跃}算出点值与导数值的表示向量.
-	\item \textbf{换算子会改变什么?} 正弦模型用谱权度量正则性. 在\hyperref[sec:legendre-scale]{Legendre 模型}中, 刚度在两端消失, 能量允许更大的斜率. 在\hyperref[ch:krein-model]{Krein 模型}中, 刚度恒定, 却由两端的耦合条件决定哪些多项式属于算子域.
-	\item \textbf{该换坐标还是换空间?} 在第二左定空间中删去 $p_4$ 后仍能逼近它, 说明原坐标无法连续延拓. 比较\hyperref[sec:gram-comparison]{同一空间的两组坐标}, 再比较\hyperref[sec:legendre-width]{同维的两个空间}. 前者关系到展开的稳定性, 后者关系到最佳误差.
-\end{enumerate}
+	\medskip
+	\noindent\textbf{取极限后, 哪些条件还在?}
+	从单个点值推广到有限个条件, 关键是找出能连续延拓的线性组合 (\hyperref[lem:constraint-combinations]{引理~\ref*{lem:constraint-combinations}}). \hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces}} 将这个问题落实到一族具体的多项式上: 在第二左定空间中, 删去 $1$ 会丢失一个方向, 删去 $p_4=x^4-2x^2$ 却不会.
+
+	\medskip
+	\noindent\textbf{同是多项式, 为什么有时按次数截断就最好?}
+	Legendre 算子的刚度在两端消失. 每个多项式都满足零通量条件, 而且按次数正交化就得到本征函数. 换成 Krein 的耦合边界条件, 连 $x^2$ 都不在算子域中. 两种模型的差别反映在同维空间的误差上 (\hyperref[sec:legendre-width]{\S\ref*{sec:legendre-width}}).
+
+	\medskip
+	\noindent\textbf{换一组坐标能改进什么?}
+	对同一个有限维空间, 换基可以使求系数更稳定, 却不改变最佳逼近误差. \hyperref[sec:gram-comparison]{\S\ref*{sec:gram-comparison}} 固定空间比较坐标, \hyperref[sec:width-svd]{\S\ref*{sec:width-svd}} 固定维数比较空间. 同一项 $p_4$ 在不同范数下有多难找回, 则见\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}.
+
 \slsectionstar{习题与选读}
-	各章题号可往返于原题和\hyperref[app:answers]{附录 A}. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 两篇专题的题号分别以 S1、S2 开头.
+	“基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.
 
-	若以弦为主要例子, 可略过\hyperref[sec:column-model]{压杆的力学推导}. 熟悉紧自伴谱定理可从\hyperref[thm:sl-spectral]{第 7.3 节}读起. 读完\hyperref[cor:separated-oscillation]{实分离条件的振荡定理}, 可选读\hyperref[sec:motion-of-zeros]{移动端点}和\hyperref[sec:bessel-legendre-endpoints]{专题一}. 第 11 章会独立建立所需的 Legendre 谱表示. 一般乘法模型与插值见\hyperref[sec:modern-entry]{专题二}.
-
-	初读第 14 章, 先掌握\hyperref[sec:direct-density]{两迹修正}与\hyperref[sec:lower-transfer]{向低阶传递}. 第 16 章读到\hyperref[sec:krein-evaluation]{两种范数下的距离}即可进入第 17 章. 想从矩反求正交障碍, 可将\hyperref[sec:moment-choice]{第 14.5--14.6 节}与\hyperref[sec:moment-entry]{第 16.8--16.12 节}连读, 看\hyperref[prop:formal-transport]{同样两条残差}怎样产生两套递推.
-
-第 18 章先比较投影和截断, \hyperref[sec:fixed-deletion]{固定缺项的常数}与\hyperref[sec:bounded-support]{解析半径}可另读. 走路线 B 时, 在第 19.2.2 节前回看\hyperref[sec:ode-variation]{参数变分方程}、\hyperref[eq:fh-full]{第 8.1--8.4 节}与\hyperref[eq:weyl-count]{第 9.1--9.4 节}; 在第 19.2.4 节前回看\hyperref[thm:dirichlet-oscillation]{振荡定理}与\hyperref[lem:green-evaluation]{点值表示}.
-
-课程可在\hyperref[cor:finite-codim-selection]{第 20.5 节}收束. 初读可略去\hyperref[sec:sharp-width-ratio]{首项常数}和\hyperref[sec:critical-deletion]{临界删项速度}, 后者用到\hyperref[rem:quadratic-interpolation]{专题二的插值公式}. 进一步研读从\hyperref[sec:retained-distance]{三种同维空间的比较}开始, 第 20.6--20.7 节分别讨论\hyperref[sec:alternate-ball]{隔项误差}和\hyperref[sec:stable-support]{换基项数}.
+	主线在\hyperref[cor:finite-codim-selection]{第 20.5 节}收束. 其后的两个选读问题是: 隔项保留会让整个单位球的逼近慢多少? 若要保持每个初段不变, 稳定换基至少要用多少个原成员?

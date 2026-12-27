@@ -161,7 +161,7 @@
 \begin{example}[unbreakable]{同一个常数函数, 两种边界条件}{two-extension-scales}
 	在 $L^2(0,\pi)$ 中令 $S=-d^2/dx^2+1$, $D(S)=C_c^\infty(0,\pi)$.
 	Dirichlet 扩张的第一左定空间是 $\Sobzero{1}$ (第 10 章, 正移位给出等价范数), Neumann 扩张的则是 $\Sob{1}$.
-	事实上, 由\hyperref[lem:fourier-derivative-switch]{正余弦系数的微分关系}, 若 $f\in\Sob{1}$ 的归一化余弦系数为 $f_n$, 则 $f'$ 的正弦系数为 $-nf_n$. 反之, 若 $\sum n^2|f_n|^2<\infty$, 余弦部分和及其导数分别在 $L^2$ 中收敛, 故 $f\in\Sob{1}$.
+	事实上, 由\hyperref[lem:fourier-derivative-switch]{正余弦系数的微分关系 (引理~\ref*{lem:fourier-derivative-switch})}, 若 $f\in\Sob{1}$ 的归一化余弦系数为 $f_n$, 则 $f'$ 的正弦系数为 $-nf_n$. 反之, 若 $\sum n^2|f_n|^2<\infty$, 余弦部分和及其导数分别在 $L^2$ 中收敛, 故 $f\in\Sob{1}$.
 	常数 $1$ 是 Neumann 扩张的本征向量, 对应特征值 $1$, 故属于每一阶. 对 Dirichlet 扩张, 正移位前后的谱权重 $(n^2)^s$ 与 $(n^2+1)^s$ 等价, 因而 \eqref{eq:modern-critical-constant} 中的临界阶仍为 $1/2$.
 \end{example}
 	由闭半有界型的表示定理, 初始能量型的闭包给出 Friedrichs 扩张. 本例中 $C_c^\infty(0,\pi)$ 在范数 $(\int_0^\pi(|f'|^2+|f|^2)\,dx)^{1/2}$ 下的闭包为 $\Sobzero{1}$, 对应 Dirichlet 实现.
@@ -175,11 +175,11 @@
 \noindent 本节习题解答见附录~\ref{app:answers-s2}.
 \begin{enumerate}[label=\slquestionnumber{S2.\arabic*},ref=S2.\arabic*,leftmargin=3.3em]
 	\slquestion{power-multiplier} \textbf{[拓展]} 设 $s\ge0$. 对 $L^2([1,\infty),dx)$ 上的\hyperref[eq:modern-multiplication]{乘法算子} $M_x f=xf$, 求使 $x^{-p}\in\LDsp{s}$ 的实数 $p$.
-	\slquestion{weighted-interpolation} \textbf{[拓展]} 在\hyperref[eq:leftdef-scale]{离散尺度}中取 $s\ge0$, $0\ne f\in\LDsp{s+2}$. 写出\hyperref[eq:modern-holder]{插值不等式} $\LDnorm{f}{s+1}^2\le\LDnorm{f}{s}\LDnorm{f}{s+2}$ 的全部取等条件. 若特征值有重数, 等号是否要求只有一个非零谱系数?
+	\slquestion{weighted-interpolation} \textbf{[拓展]} 在\hyperref[eq:leftdef-scale]{离散尺度~(\ref*{eq:leftdef-scale})}中取 $s\ge0$, $0\ne f\in\LDsp{s+2}$. 写出\hyperref[eq:modern-holder]{插值不等式} $\LDnorm{f}{s+1}^2\le\LDnorm{f}{s}\LDnorm{f}{s+2}$ 的全部取等条件. 若特征值有重数, 等号是否要求只有一个非零谱系数?
 	\slquestion{constant-critical-domain} \textbf{[拓展]} 设 $f(x)=a+bx$, $0<x<\pi$. 按 $n$ 的奇偶性, 用 $f(0),f(\pi)$ 表示正弦系数 $f_n$. 对\hyperref[eq:modern-critical-constant]{Dirichlet 算子} $A_D$, 哪些 $f$ 属于 $D(A_D^{1/8})$? 哪些属于 $D(A_D^{1/4})$? 常数 $1$ 呢?
 	\slquestion{noncompact-multiplier} \textbf{[拓展]} 对习题~\ref{ex:power-multiplier} 中的 $M_x$, 利用 $[1,2]$ 内一列两两不交的正长度区间, 证明 $M_x^{-1}$ 不紧. 与习题~\ref{ex:compact-scale-embedding} 比较, 此时嵌入 $\LDsp{2}\hookrightarrow L^2([1,\infty))$ 是否紧?
 \end{enumerate}
 
 \par\medskip\noindent\phantomsection\bookmark[level=section,dest=\hyperget{currentanchor}{}]{从算例到一般理论}
-{\small\textbf{从算例到一般理论.} 对照\hyperref[src:fg-hl]{Fischbacher 等}定理 1.1, 1.3 和 2.4, 2.6 阅读离散与乘法模型; 分数域见附录 A--B, Hermite 算例见第 4 节. \hyperref[src:frymark-liaw]{Frymark--Liaw}第 3 节猜想 3 询问重数是否保持. \hyperref[thm:leftdef-spectrum]{酉等价}把对应本征空间等距同构地映到一起, 故重数不变, 亦见 Fischbacher 等注 2.5(iii).}
+{\small\textbf{从算例到一般理论.} 对照\hyperref[src:fg-hl]{Fischbacher 等}定理 1.1, 1.3 和 2.4, 2.6 阅读离散与乘法模型; 分数域见附录 A--B, Hermite 算例见第 4 节. \hyperref[src:frymark-liaw]{Frymark--Liaw}第 3 节猜想 3 询问重数是否保持. \hyperref[thm:leftdef-spectrum]{酉等价 (定理~\ref*{thm:leftdef-spectrum})}把对应本征空间等距同构地映到一起, 故重数不变, 亦见 Fischbacher 等注 2.5(iii).}
 \end{slreading}

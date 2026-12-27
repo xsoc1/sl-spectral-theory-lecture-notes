@@ -30,7 +30,7 @@
 		\chi_\varepsilon(x)=\chi\left(\frac{x-\alpha}{\varepsilon}\right)
 		\chi\left(\frac{\beta-x}{\varepsilon}\right)
 	\]
-	支撑在 $[\alpha,\beta]$, 在 $[\alpha+\varepsilon,\beta-\varepsilon]$ 上等于 $1$. 若要\hyperref[lem:zero-trace-cutoff]{截去原点邻域}, 取 $\eta(t)=\chi(|t|-1)$. 它在 $|t|\le1$ 上恒为零, 故在原点也光滑; 在 $|t|\ge2$ 上恒为一. 缩放后 $\eta_\delta(x)=\eta(x/\delta)$ 满足 $\|\eta_\delta^{(j)}\|_\infty=\delta^{-j}\|\eta^{(j)}\|_\infty$ $(\delta>0)$.
+	支撑在 $[\alpha,\beta]$, 在 $[\alpha+\varepsilon,\beta-\varepsilon]$ 上等于 $1$. 若要\hyperref[lem:zero-trace-cutoff]{截去原点邻域 (引理~\ref*{lem:zero-trace-cutoff})}, 取 $\eta(t)=\chi(|t|-1)$. 它在 $|t|\le1$ 上恒为零, 故在原点也光滑; 在 $|t|\ge2$ 上恒为一. 缩放后 $\eta_\delta(x)=\eta(x/\delta)$ 满足 $\|\eta_\delta^{(j)}\|_\infty=\delta^{-j}\|\eta^{(j)}\|_\infty$ $(\delta>0)$.
 
 \begin{lemma}{一维弱导数的积分表示}{weak-primitive}
 	函数 $u\in L^2$ 属于 $\Sob{1}$ 当且仅当它有如下形式的连续代表:
@@ -83,7 +83,7 @@
 \begin{example}{点值的表示元有尖点}{}
 	由\hyperref[lem:weak-primitive]{积分表示}, 能量空间 $V_E$ 作为函数集就是 $\Sob{1}(-1,1)$. 由\hyperref[eq:trace-epsilon]{迹估计}可知 $\|u\|_E^2=|u(-1)|^2+\Ltwonorm{u'}^2\le C\Sobnorm{u}{1}^2$. 反向用 $\|u\|_\infty\le|u(-1)|+\sqrt2\,\Ltwonorm{u'}$ 即可, 故两种范数等价.
 
-	在能量内积下, \hyperref[prop:energy-point-kernel]{原点取值的表示元}是 $k(x)=2+\min\{x,0\}$, $-1\le x\le1$. 由 $k(x)=1+\int_{-1}^x\mathbf1_{(-1,0)}(t)\,dt$ 知 $k\in \Sob{1}$. 它的弱导数在原点两侧分别为 $1$ 和 $0$, 没有连续代表, 故 $k\notin \Sob{2}$. 同样的区别也见于\hyperref[ex:absolute-value-weak]{习题~\ref*{ex:absolute-value-weak}}中的 $|x|$.
+	在能量内积下, \hyperref[prop:energy-point-kernel]{原点取值的表示元 (命题~\ref*{prop:energy-point-kernel})}是 $k(x)=2+\min\{x,0\}$, $-1\le x\le1$. 由 $k(x)=1+\int_{-1}^x\mathbf1_{(-1,0)}(t)\,dt$ 知 $k\in \Sob{1}$. 它的弱导数在原点两侧分别为 $1$ 和 $0$, 没有连续代表, 故 $k\notin \Sob{2}$. 同样的区别也见于\hyperref[ex:absolute-value-weak]{习题~\ref*{ex:absolute-value-weak}}中的 $|x|$.
 \end{example}
 
 \section{紧嵌入与闭的边界约束}
@@ -123,7 +123,7 @@
 		g_n=\psi_n-\Bigl(\int_a^b\psi_n\Bigr)\rho,\qquad
 		u_n(x)=\int_a^xg_n(t)\,dt.
 	\]
-	这是\hyperref[thm:kernel-dichotomy]{修正单个线性条件}的做法. 积分泛函在 $L^2$ 上连续, 所以 $\int_a^b\psi_n\to0$, 仍有 $g_n\to u'$ 于 $L^2$. 而 $\int_a^bg_n=0$ 使 $u_n$ 在两端附近都为零, 所以 $u_n\in C_c^\infty(a,b)$. 由
+	这是\hyperref[thm:kernel-dichotomy]{修正单个线性条件 (定理~\ref*{thm:kernel-dichotomy})}的做法. 积分泛函在 $L^2$ 上连续, 所以 $\int_a^b\psi_n\to0$, 仍有 $g_n\to u'$ 于 $L^2$. 而 $\int_a^bg_n=0$ 使 $u_n$ 在两端附近都为零, 所以 $u_n\in C_c^\infty(a,b)$. 由
 	\[
 		\Ltwonorm{u_n-u}\le(b-a)\Ltwonorm{g_n-u'},\qquad u_n'=g_n,
 	\]
@@ -133,13 +133,13 @@
 \end{proof}
 
 \section{精确的正则算子与边界形式}
-	沿用\hyperref[defn:regular-separated]{正则分离问题}, 在有限区间 $[a,b]$ 上固定实系数
+	沿用\hyperref[defn:regular-separated]{正则分离问题 (定义~\ref*{defn:regular-separated})}, 在有限区间 $[a,b]$ 上固定实系数
 	\begin{equation}\label{eq:regular-coefficients}
 		p\in C^1[a,b],\quad p>0,\qquad q,r\in C[a,b],\quad r>0.
 	\end{equation}
 	\phantomsection\label{sec:boundary-dictionary}
 	\textbf{从边界角到 Robin 参数.}
-	记 $w=pu'$. 按\hyperref[rem:flux-angles]{通量角的约定}, 两端都由 $u\cos\gamma-w\sin\gamma=0$ 取角 $\gamma\in[0,\pi)$. 因而 $(\cos\alpha,\sin\alpha)$ 与 $(K,L)$ 成比例, $(\cos\beta,\sin\beta)$ 则与 $(M,-N)$ 成比例. 两端分别换算:
+	记 $w=pu'$. 按\hyperref[rem:flux-angles]{通量角的约定 (注~\ref*{rem:flux-angles})}, 两端都由 $u\cos\gamma-w\sin\gamma=0$ 取角 $\gamma\in[0,\pi)$. 因而 $(\cos\alpha,\sin\alpha)$ 与 $(K,L)$ 成比例, $(\cos\beta,\sin\beta)$ 则与 $(M,-N)$ 成比例. 两端分别换算:
 	\[
 		\begin{aligned}
 			Ku(a)-Lw(a)=0,\quad L\ne0&:\quad h_a=K/L=\cot\alpha,\\
@@ -151,7 +151,7 @@
 		u(a)=0\ \text{或}\ p(a)u'(a)=h_au(a),\qquad
 		u(b)=0\ \text{或}\ p(b)u'(b)=-h_bu(b).
 	\end{equation}
-	右端的负号来自外法向: 两端向外通量分别为 $-w(a),w(b)$, Robin 条件统一写成 $\text{向外通量}+hu=0$. 若另有 $p,r\in C^2[a,b]$, \hyperref[sec:liouville-angles]{Liouville 变换后的角} $\alpha',\beta'$ 描述的是 $(z,z_s)$. 由 $u=z/F$, $w=Fz_s-F_s z$ 得非零角处 $\cot\gamma'=F_s/F+\cot\gamma/F^2$, 其中 $F(s(x))=(p(x)r(x))^{1/4}$, 各项取对应端点的值.
+	右端的负号来自外法向: 两端向外通量分别为 $-w(a),w(b)$, Robin 条件统一写成 $\text{向外通量}+hu=0$. 若另有 $p,r\in C^2[a,b]$, \hyperref[sec:liouville-angles]{Liouville 变换后的角 (\S\ref*{sec:liouville-angles})} $\alpha',\beta'$ 描述的是 $(z,z_s)$. 由 $u=z/F$, $w=Fz_s-F_s z$ 得非零角处 $\cot\gamma'=F_s/F+\cot\gamma/F^2$, 其中 $F(s(x))=(p(x)r(x))^{1/4}$, 各项取对应端点的值.
 \begin{definition}{算子域与型域}{sl-domains}
 	记 $Lu=-(pu')'+qu$. 在 $H=L^2_r(a,b)$ 中, 按 \eqref{eq:robin-convention} 选定两端条件后, 定义
 	\begin{equation}\label{eq:operator-domain}
@@ -287,7 +287,7 @@
 
 \section{由边界配对求伴随域}
 \begin{definition}{伴随算子}{adjoint-operator}
-	设 $A:D(A)\subset H\to H$ 稠定. 对 $v\in H$, 要求 $u\mapsto(Au,v)_r$ 在 $D(A)$ 上关于 $H$ 范数有界, 它就能唯一连续延拓到 $H$. 按\hyperref[thm:riesz-representation]{Riesz 表示定理}, 这给出如下定义:
+	设 $A:D(A)\subset H\to H$ 稠定. 对 $v\in H$, 要求 $u\mapsto(Au,v)_r$ 在 $D(A)$ 上关于 $H$ 范数有界, 它就能唯一连续延拓到 $H$. 按\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}}, 这给出如下定义:
 	\[
 		D(A^*)=\{v\in H:\exists w\in H,\ (Au,v)_r=(u,w)_r\ \text{对一切 }u\in D(A)\}.
 	\]
@@ -345,7 +345,7 @@
 	\[
 		\mathcal D_p(\Sobzero{2})=\operatorname{span}\{1,s\}^{\perp_2}.
 	\]
-	现在可对 $F_p g\in \Sob{2}$ 分部积分, 得 $(\mathcal D_p u,F_p g)_2=(u,g)_2$. 相减知 $v-F_p g$ 正交于 $\mathcal D_p(\Sobzero{2})$. 有限维空间 $\operatorname{span}\{1,s\}$ 是闭的, 故由\hyperref[ans:double-orthogonal]{二重正交补公式}得
+	现在可对 $F_p g\in \Sob{2}$ 分部积分, 得 $(\mathcal D_p u,F_p g)_2=(u,g)_2$. 相减知 $v-F_p g$ 正交于 $\mathcal D_p(\Sobzero{2})$. 有限维空间 $\operatorname{span}\{1,s\}$ 是闭的, 故由\hyperref[ans:double-orthogonal]{二重正交补公式 (习题~\ref*{ans:double-orthogonal} 解答)}得
 	\[
 		v=F_p g+c_1+c_2s\in \Sob{2},\qquad \mathcal D_p v=g.
 	\]
@@ -366,7 +366,7 @@
 	\[
 		\{u'':u\in \Sobzero{2}(-1,1)\}=\operatorname{span}\{1,x\}^{\perp_2}.
 	\]
-	这正是\hyperref[eq:projection-affine-example]{减去仿射投影}后所有余项组成的空间. \hyperref[lem:affine-second-data]{二重积分构造}将用这两个消失的矩重建满足 Krein 条件的函数.
+	这正是\hyperref[eq:projection-affine-example]{减去仿射投影~(\ref*{eq:projection-affine-example})}后所有余项组成的空间. \hyperref[lem:affine-second-data]{二重积分构造 (引理~\ref*{lem:affine-second-data})}将用这两个消失的矩重建满足 Krein 条件的函数.
 
 	$\omega$ 对第一变量线性, 对第二变量共轭线性, 且 $\omega(Y,X)=-\overline{\omega(X,Y)}$. 这种非退化的斜 Hermitian 形式使 $\mathbb C^4$ 成为 Hermitian 辛空间. 例如取 $X_a=0$, $X_b=(1,i)$, 则 $\omega(X,X)=-2i$; 它并非复双线性的交替形式.
 
@@ -382,10 +382,10 @@
 \begin{example}{周期与反周期是耦合条件}{periodic-domains}
 	取 $\sigma=1$ 或 $-1$. 在 $\Sob{2}$ 中施加 $u(b)=\sigma u(a)$ 和 $p(b)u'(b)=\sigma p(a)u'(a)$, 分别得到周期和反周期问题. 型域为 $V_\sigma=\{u\in \Sob{1}:u(b)=\sigma u(a)\}$. 此时 $E=\{(X,\sigma X):X\in\mathbb C^2\}$ 是二维的, $\sigma\bar\sigma=1$ 使配对中的两端项相消, 所以这两个算子也自伴. 对 $u\in D(S_E),v\in V_\sigma$ 分部积分时, 两端项同样相消, 型中只剩积分项. 上述下界和图范数估计仍成立.
 
-	例如 $[0,\pi]$ 上的 $-u''$ 在周期条件下的特征值为 $0,4,4,16,16,\ldots$, 反周期条件下为 $1,1,9,9,\ldots$. 正频率 $k$ 分别满足 $e^{ik\pi}=1$ 或 $-1$, 每个频率都给出正弦和余弦两个方向. 因而\hyperref[thm:sl-simple-separated]{分离条件下的单重性}不适用于这里.
+	例如 $[0,\pi]$ 上的 $-u''$ 在周期条件下的特征值为 $0,4,4,16,16,\ldots$, 反周期条件下为 $1,1,9,9,\ldots$. 正频率 $k$ 分别满足 $e^{ik\pi}=1$ 或 $-1$, 每个频率都给出正弦和余弦两个方向. 因而\hyperref[thm:sl-simple-separated]{分离条件下的单重性 (定理~\ref*{thm:sl-simple-separated})}不适用于这里.
 \end{example}
 
-	\hyperref[eq:krein-domain]{Krein 条件}也允许两个独立的边界数据, 但可自由指定的是两端的函数值. \hyperref[cor:sl-self-adjoint]{下一章}将用可解性判定自伴.
+	\hyperref[eq:krein-domain]{Krein 条件~(\ref*{eq:krein-domain})}也允许两个独立的边界数据, 但可自由指定的是两端的函数值. \hyperref[cor:sl-self-adjoint]{推论~\ref*{cor:sl-self-adjoint}}将用可解性判定自伴.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<18\baselineskip\newpage\fi
 \section{习题}

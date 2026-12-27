@@ -2,7 +2,7 @@
 \chapterintro{从最小域与仿射零解构造未移位的 Krein 实现. 再作正移位, 求出谱和第一左定空间, 比较端点插值与正交投影.}{若要保留 $-f''=0$ 的全部解, 自伴边界条件还有多少选择? 先移位再求零解会给出同一个域吗?}
 
 \section{先看两个仿射模态}
-	在\hyperref[sec:legendre-scale]{Legendre 模型}中, 每个多项式都满足端点零通量条件. 若刚度恒为 $1$, 让通量为零就要求两端导数都为零, 连 $x$ 也被排除. 如果想同时留下 $1$ 和 $x$ 这两个零解, 边界条件该怎样改?
+	在\hyperref[sec:legendre-scale]{Legendre 模型 (\S\ref*{sec:legendre-scale})}中, 每个多项式都满足端点零通量条件. 若刚度恒为 $1$, 让通量为零就要求两端导数都为零, 连 $x$ 也被排除. 如果想同时留下 $1$ 和 $x$ 这两个零解, 边界条件该怎样改?
 	在 $L^2(-1,1)$ 中考察 $-f''$. 取 $p=r=1$, $q=0$, 由\hyperref[prop:min-max-adjoints]{第 5 章最小与最大算子的伴随关系},
 	\[
 		\begin{aligned}
@@ -12,7 +12,7 @@
 	\]
 	两个算子都按 $f\mapsto-f^{\prime\prime}$ 作用. 这里的 $\Sob{k}$ 是普通 Sobolev 空间, $\Ltwonorm{\cdot}$ 表示 $L^2$ 范数. 最大算子的核是 $\AffSpace=\operatorname{span}\{1,x\}$. 最小算子的核却为零: 两端都取零值的仿射函数只能是零函数.
 
-	由\hyperref[prop:min-max-adjoints]{边界配对判据}, 每个自伴扩张都由一个二维边界数据空间决定. 仿射零解已经有两个自由参数. 它们的边界数据能否直接给出这样一个空间?
+	由\hyperref[prop:min-max-adjoints]{边界配对判据 (命题~\ref*{prop:min-max-adjoints})}, 每个自伴扩张都由一个二维边界数据空间决定. 仿射零解已经有两个自由参数. 它们的边界数据能否直接给出这样一个空间?
 
 \begin{example}{常数与直线同时满足边界条件}{}
 	记 $\Delta f=f(1)-f(-1)$. 每条直线 $f(x)=a+bx$ 都满足
@@ -37,7 +37,7 @@
 	\]
 	若 $f\in \Sob{2}(-1,1)$ 满足上述边界条件, 则 $f-P_{\partial}f$ 的四个端点迹都为零, 故属于 $D(S_{\min})$. 反向包含已由上例证明. 又 $D(S_{\min})\cap\AffSpace=\{0\}$, 所以分解唯一.
 
-	本题的四个端点迹是 $\bdytrace f=(f(-1),f'(-1),f(1),f'(1))$, 令 $E=\bdytrace\AffSpace$. 仿射函数由两个可任意指定的端值唯一确定, 故 $\dim E=2$. 由于 $S_{\max}$ 在 $\AffSpace$ 上为零, \hyperref[eq:lagrange-boundary]{边界配对}在 $E$ 上恒为零. 因此 $E$ 是由仿射零解确定的 Lagrangian 子空间. 由\hyperref[prop:min-max-adjoints]{第 5 章的自伴判据}, 将 $S_{\max}$ 限制在满足 $\bdytrace f\in E$ 的函数上就得到一个自伴算子. 这正是上述域, 其核为 $\AffSpace$.
+	本题的四个端点迹是 $\bdytrace f=(f(-1),f'(-1),f(1),f'(1))$, 令 $E=\bdytrace\AffSpace$. 仿射函数由两个可任意指定的端值唯一确定, 故 $\dim E=2$. 由于 $S_{\max}$ 在 $\AffSpace$ 上为零, \hyperref[eq:lagrange-boundary]{边界配对~(\ref*{eq:lagrange-boundary})}在 $E$ 上恒为零. 因此 $E$ 是由仿射零解确定的 Lagrangian 子空间. 由\hyperref[prop:min-max-adjoints]{第 5 章的自伴判据}, 将 $S_{\max}$ 限制在满足 $\bdytrace f\in E$ 的函数上就得到一个自伴算子. 这正是上述域, 其核为 $\AffSpace$.
 
 	再证唯一性. 只要扩张 $T$ 对称, 就有 $S_{\min}\subseteq T\subseteq T^*\subseteq S_{\max}$. 若它保留 $1,x$ 为零解, 则对 $f\in D(T)$ 用这两个函数测试对称性, 得
 	\[
@@ -101,7 +101,7 @@
 \end{table}
 
 	Dirichlet 一列由\hyperref[eq:energy-domain-id]{第 10 章的正弦展开}平移缩放得到.
-	对 Neumann 一列, 取\hyperref[exa:sine-cosine-bases]{含常数的余弦基}
+	对 Neumann 一列, 取\hyperref[exa:sine-cosine-bases]{含常数的余弦基 (例~\ref*{exa:sine-cosine-bases})}
 	$h_0=1/\sqrt2$, $h_n(x)=\cos(k_n(x+1))$, $k_n=n\pi/2$ ($n\ge1$).
 	记 $f_n=(f,h_n)_{L^2}$, $s_n(x)=\sin(k_n(x+1))$. 因 $s_n(\pm1)=0$, 对 $f\in \Sob{1}$ 分部积分得
 	$(f',s_n)_{L^2}=-k_nf_n$. 由 Parseval 等式,
@@ -133,8 +133,8 @@
 		\int_{-1}^1|f'|^2-\frac{|\Delta f|^2}{2}
 		=\int_{-1}^1|f'-b|^2.
 	\end{equation}
-	这就是 $f'$ 到常数子空间的距离平方, 也等于 $\Ltwonorm{(f-P_{\partial}f)'}^2$. 负的边界项恰好扣除了平均斜率的能量. 右端为零当且仅当 $f'=b$ 几乎处处成立, 即 $f=a+bx$.
-	这一计算只用了 $f$ 的端点值, 不要求 $f'$ 有端点值.
+	这正是把式~\eqref{eq:string-energy} 用于区间 $[-1,1]$ 上的误差 $f$. 由式~\eqref{eq:krein-derivative-variance}, 负边界项扣掉了平均斜率的能量, 剩下的是 $\Ltwonorm{(f-P_{\partial}f)'}^2$. 这里先用端值插出直线, 等价于把 $f'$ 正交投影到常数空间来确定斜率. 整个计算不需要 $f'$ 的端点值.
+	右端为零当且仅当 $f'=b$ 几乎处处成立, 即 $f=a+bx$.
 
 	例如 $f=x$ 时, $\Ltwonorm{f'}^2=2$ 被边界项全部抵消; $f=x^2$ 时, 平均斜率为零, 导数能量 $8/3$ 全部保留.
 	加上 $c\Ltwonorm{f}^2$ 后, 非零仿射函数的能量也严格为正.
@@ -159,11 +159,11 @@
 	\]
 	积分核在对角线上为零, 故 $F_h'(x)=-\int_{-1}^x\cosh(\kappa(x-t))h(t)\,dt$. 两个核在 $-1\le t\le x\le1$ 上都有界, 且 $F_h''=cF_h-h$ 几乎处处成立, 因而 $\Sobnorm{F_h}{2}\le C_c\Ltwonorm{h}$.
 
-	把通解代入 \eqref{eq:krein-domain}, 得到关于 $a,b$ 的二元线性方程组. 由正下界, 齐次问题只有零解, 所以系数矩阵可逆. 它只依赖于 $c$, 右端只含 $F_h$ 的\hyperref[thm:sobolev-traces]{端点迹}, 故 $|a|+|b|\le C_c\Ltwonorm{h}$. 于是 $A_c^{-1}h=f$ 定义了有界映射 $A_c^{-1}:L^2\to \Sob{2}$. 再用\hyperref[thm:sobolev-compact]{紧嵌入} $\Sob{1}\hookrightarrow L^2$, 得 $A_c^{-1}$ 在 $L^2$ 上紧.
+	把通解代入 \eqref{eq:krein-domain}, 得到关于 $a,b$ 的二元线性方程组. 由正下界, 齐次问题只有零解, 所以系数矩阵可逆. 它只依赖于 $c$, 右端只含 $F_h$ 的\hyperref[thm:sobolev-traces]{端点迹 (定理~\ref*{thm:sobolev-traces})}, 故 $|a|+|b|\le C_c\Ltwonorm{h}$. 于是 $A_c^{-1}h=f$ 定义了有界映射 $A_c^{-1}:L^2\to \Sob{2}$. 再用\hyperref[thm:sobolev-compact]{紧嵌入 (定理~\ref*{thm:sobolev-compact})} $\Sob{1}\hookrightarrow L^2$, 得 $A_c^{-1}$ 在 $L^2$ 上紧.
 
 	由 $c\Ltwonorm{f}^2\le(h,f)_{L^2}\le\Ltwonorm{h}\Ltwonorm{f}$ 及 $A_c^{-1}1=1/c$, 得 $\|A_c^{-1}\|_{L^2\to L^2}=1/c$. 作为自伴算子的有界逆, $A_c^{-1}$ 自伴且单射.
 
-	由\hyperref[thm:compact-spectral]{紧自伴谱定理}, $L^2$ 有完备正交规范基 $(e_j)_{j\ge1}$, 满足 $A_c^{-1}e_j=\eta_je_j$, 其中 $\eta_j\ne0$, 每个本征值的重数有限, 且 $\eta_j\to0$. 于是 $e_j=\eta_j^{-1}A_c^{-1}e_j\in D(A_c)$, $A_ce_j=\eta_j^{-1}e_j$. 这些倒数都不小于 $c$, 按重数排列后趋于正无穷. 在\hyperref[proof:leftdef-resolvent-points]{第 11 章的预解点判定}中取 $s=0$, 可知这些倒数就是全部谱点.
+	由\hyperref[thm:compact-spectral]{紧自伴谱定理~\ref*{thm:compact-spectral}}, $L^2$ 有完备正交规范基 $(e_j)_{j\ge1}$, 满足 $A_c^{-1}e_j=\eta_je_j$, 其中 $\eta_j\ne0$, 每个本征值的重数有限, 且 $\eta_j\to0$. 于是 $e_j=\eta_j^{-1}A_c^{-1}e_j\in D(A_c)$, $A_ce_j=\eta_j^{-1}e_j$. 这些倒数都不小于 $c$, 按重数排列后趋于正无穷. 在\hyperref[proof:leftdef-resolvent-points]{第 11 章的预解点判定}中取 $s=0$, 可知这些倒数就是全部谱点.
 \end{proof}
 
 \section{显式谱与奇偶分解}
@@ -202,7 +202,7 @@
 
 \begin{example}{重数二不是两个不同的特征值}{}
 	$1/\sqrt2$ 与 $\sqrt{3/2}\,x$ 是本征值 $c$ 的两个正交规范向量.
-	按\hyperref[eq:counting]{计数函数的定义}, $N(c)=2$, 下一项是 $\lambda_3=c+\pi^2$.
+	按\hyperref[eq:counting]{计数函数的定义~(\ref*{eq:counting})}, $N(c)=2$, 下一项是 $\lambda_3=c+\pi^2$.
 	这两个方向在\hyperref[exa:two-long-axes]{第 19 章的逼近问题}中给出两条等长的最长半轴.
 	分离边界条件下的单重性在这里不再成立.
 \end{example}
@@ -215,7 +215,7 @@
 		q_c(f,g)=\int_{-1}^1(f'\overline{g'}+cf\overline g)\,dx
 		-\frac{\Delta f\overline{\Delta g}}2.
 	\end{equation}
-	由\hyperref[thm:sobolev-traces]{迹定理}, $\Delta f,\Delta g$ 均有意义.
+	由\hyperref[thm:sobolev-traces]{迹定理~\ref*{thm:sobolev-traces}}, $\Delta f,\Delta g$ 均有意义.
 	对 $s\ge0$, 记 $\Ksp{s}=D(A_c^{s/2})$, 相应的内积和范数分别记为 $(\cdot,\cdot)_{s,c}$ 和 $\Knorm{\cdot}{s}$.
 \end{definition}
 \begin{theorem}{第一左定空间与普通 $\Sob{1}$}{krein-first-scale}
@@ -243,7 +243,7 @@
 	代入 $\Ltwonorm{h'}^2\le q_c(f,f)$ 和 $\Ltwonorm{f}^2\le q_c(f,f)/c$, 得 $\Sobnorm{f}{1}^2\le C_c q_c(f,f)$.
 	故两种范数等价, $\Sob{1}$ 在 $q_c$ 下也完备.
 
-	下面仿照\hyperref[thm:form-parseval]{型 Parseval 恒等式}的证明, 但须重新处理耦合边界项. 取 $A_c$ 的 $L^2$ 完备正交规范本征系 $(e_j)_{j\ge1}$, 对应本征值为 $\lambda_j$.
+	下面仿照\hyperref[thm:form-parseval]{定理~\ref*{thm:form-parseval}}的证明, 但须重新处理耦合边界项. 取 $A_c$ 的 $L^2$ 完备正交规范本征系 $(e_j)_{j\ge1}$, 对应本征值为 $\lambda_j$.
 	对 $f\in \Sob{1}$ 分部积分时, 只用 $e_j$ 的边界条件:
 	\[
 		[f\overline{e_j'}]_{-1}^1=\tfrac12\Delta f\overline{\Delta e_j},\qquad
@@ -251,7 +251,7 @@
 	\]
 	第一式中的边界贡献恰与 \eqref{eq:krein-form} 中的边界项抵消. 由第二式, $e_j/\sqrt{\lambda_j}$ 在 $q_c$ 下正交规范.
 	若 $f$ 与它们全都 $q_c$ 正交, 则 $f$ 与全部 $e_j$ 都 $L^2$ 正交, 所以 $f=0$.
-	由\hyperref[thm:orthogonal-completeness]{正交补判据}, 这组向量在 $\Sob{1}$ 中完备. Parseval 等式给出
+	由\hyperref[thm:orthogonal-completeness]{定理~\ref*{thm:orthogonal-completeness}}, 这组向量在 $\Sob{1}$ 中完备. Parseval 等式给出
 	\[
 		q_c(f,f)=\sum_j\lambda_j|(f,e_j)_{L^2}|^2.
 	\]
@@ -265,7 +265,7 @@
 \end{remark}
 
 \subsection{从能量配对恢复两条边界条件}\label{sec:krein-form-recovery}
-	固定 $f\in \Sob{1}$. 与\hyperref[cor:energy-representation]{正弦模型}一样, $f\in D(A_c)$ 当且仅当存在 $w\in L^2$ 使 $q_c(f,g)=(w,g)_{L^2}$ 对所有 $g\in \Sob{1}$ 成立. 这里的测试空间没有零端值限制, 所以还能从配对中恢复端点斜率.
+	固定 $f\in \Sob{1}$. 与\hyperref[cor:energy-representation]{正弦模型 (推论~\ref*{cor:energy-representation})}一样, $f\in D(A_c)$ 当且仅当存在 $w\in L^2$ 使 $q_c(f,g)=(w,g)_{L^2}$ 对所有 $g\in \Sob{1}$ 成立. 这里的测试空间没有零端值限制, 所以还能从配对中恢复端点斜率.
 
 	事实上, 若存在这样的 $w$, 先取 $g\in C_c^\infty(-1,1)$, 得 $f''=cf-w\in L^2$ (弱导数), 故 $f\in \Sob{2}$. 现在对任意 $g\in \Sob{1}$ 分部积分:
 	\[
@@ -288,7 +288,7 @@
 	这里按二次型比较, 即对同一个 $h\in L^2$ 比较两个逆作用于 $h$ 后再与 $h$ 的内积.
 \end{proposition}
 \begin{proof}
-	先证 $q_c(f,f)\le((T+cI)f,f)_{L^2}$ 对 $f\in D(T)$ 成立. 由\hyperref[prop:min-max-adjoints]{伴随关系}, $T\subseteq S_{\max}$, 故 $f\in \Sob{2}$. 令 $z=f-P_{\partial}f\in \Sobzero{1}$. 用\hyperref[prop:zero-trace-closure]{零迹逼近}选 $z_j\in C_c^\infty(-1,1)$ 使 $z_j\to z$ 于 $\Sob{1}$. 各 $z_j$ 都属于 $D(S_{\min})$. 因为 $T\ge0$, 分部积分得
+	先证 $q_c(f,f)\le((T+cI)f,f)_{L^2}$ 对 $f\in D(T)$ 成立. 由\hyperref[prop:min-max-adjoints]{伴随关系 (命题~\ref*{prop:min-max-adjoints})}, $T\subseteq S_{\max}$, 故 $f\in \Sob{2}$. 令 $z=f-P_{\partial}f\in \Sobzero{1}$. 用\hyperref[prop:zero-trace-closure]{零迹逼近 (命题~\ref*{prop:zero-trace-closure})}选 $z_j\in C_c^\infty(-1,1)$ 使 $z_j\to z$ 于 $\Sob{1}$. 各 $z_j$ 都属于 $D(S_{\min})$. 因为 $T\ge0$, 分部积分得
 	\[
 		\begin{aligned}
 			0&\le (T(f-z_j),f-z_j)_{L^2}\\
@@ -298,7 +298,7 @@
 	\]
 	最后一步用到 $f'-z'$ 是常数而 $\int_{-1}^1z'=0$. 由 \eqref{eq:krein-derivative-variance}, 加上 $c\Ltwonorm{f}^2$ 即得所需比较.
 
-	令 $L=T+cI$. 由 $\Ltwonorm{Lf}\ge c\Ltwonorm{f}$ 和\hyperref[lem:selfadjoint-closed]{闭性}, 若 $Lf_j$ 收敛, 则 $f_j$ 也收敛且极限仍在 $D(L)$ 中, 所以 $\operatorname{ran}L$ 闭. 又由\hyperref[thm:real-surjectivity]{实满射点判据证明中的正交关系}, $(\operatorname{ran}L)^\perp=\ker L^*=\ker L=\{0\}$, 故 $L$ 满射且逆有界. 把 $L^{-1}h,L^{-1}k$ 代入 $L$ 的对称性等式, 得 $(L^{-1}h,k)=(h,L^{-1}k)$, 所以 $L^{-1}$ 自伴.
+	令 $L=T+cI$. 由 $\Ltwonorm{Lf}\ge c\Ltwonorm{f}$ 和\hyperref[lem:selfadjoint-closed]{闭性 (引理~\ref*{lem:selfadjoint-closed})}, 若 $Lf_j$ 收敛, 则 $f_j$ 也收敛且极限仍在 $D(L)$ 中, 所以 $\operatorname{ran}L$ 闭. 又由\hyperref[thm:real-surjectivity]{实满射点判据证明中的正交关系 (定理~\ref*{thm:real-surjectivity})}, $(\operatorname{ran}L)^\perp=\ker L^*=\ker L=\{0\}$, 故 $L$ 满射且逆有界. 把 $L^{-1}h,L^{-1}k$ 代入 $L$ 的对称性等式, 得 $(L^{-1}h,k)=(h,L^{-1}k)$, 所以 $L^{-1}$ 自伴.
 
 	给定 $h\in L^2$, 取 $v=L^{-1}h$, $u=A_c^{-1}h$. 由\hyperref[sec:krein-form-recovery]{能量配对公式},
 	\[
@@ -312,9 +312,9 @@
 	这就证明了逆算子的次序.
 \end{proof}
 
-\section{在左定空间中重新实现算子}
+\section{在左定空间中重新实现算子}\label{sec:affine-projections}
 
-	固定移位 $c>0$. 对 $s\ge0$, 由\hyperref[defn:leftdef-operator]{左定算子的定义}, $A_c$ 在 $\Ksp{s}$ 中的实现为
+	固定移位 $c>0$. 对 $s\ge0$, 由\hyperref[defn:leftdef-operator]{左定算子的定义~\ref*{defn:leftdef-operator}}, $A_c$ 在 $\Ksp{s}$ 中的实现为
 	\[
 		D(A_{c,s})=\Ksp{s+2},\qquad A_{c,s}f=A_cf.
 	\]
@@ -335,13 +335,13 @@
 \begin{example}[unbreakable]{同一个多项式的端点插值与正交投影}{two-affine-maps}
 	取 $f(x)=(1-x^2)^2$. 因为 $f(\pm1)=f'(\pm1)=0$, 所以 $f\in\Ksp{2}$.
 	\hyperref[lem:affine-second-data]{第 18 章}用一条直线连接两个端点, 得到 $P_{\partial}f=0$.
-	\hyperref[sec:repeat-primitive]{第 20 章}则要求减去仿射函数后, 余项与 $1,x$ 都正交. 记\hyperref[eq:projection-affine-example]{到仿射函数空间的正交投影}为 $\Pi$. 因为 $f$ 为偶函数, 它在 $x$ 方向的分量为零, 从而
+	\hyperref[sec:repeat-primitive]{第 20 章}则要求减去仿射函数后, 余项与 $1,x$ 都正交. 记\hyperref[eq:projection-affine-example]{到仿射函数空间的正交投影~(\ref*{eq:projection-affine-example})}为 $\Pi$. 因为 $f$ 为偶函数, 它在 $x$ 方向的分量为零, 从而
 	\[
 		\Pi f=\frac{(f,1)_{L^2}}{(1,1)_{L^2}}\,1
 		=\frac12\int_{-1}^1(1-2x^2+x^4)\,dx
 		=1-\frac23+\frac15=\frac8{15}.
 	\]
-	改用左定内积会改变投影吗? 对 $g\in\Ksp{s}$ 和仿射函数 $v$, 由\hyperref[eq:leftdef-scale]{谱权公式}和 $A_cv=cv$ 得
+	改用左定内积会改变投影吗? 对 $g\in\Ksp{s}$ 和仿射函数 $v$, 由\hyperref[eq:leftdef-scale]{谱权公式~(\ref*{eq:leftdef-scale})}和 $A_cv=cv$ 得
 	\[
 		(g,v)_{s,c}=c^s(g,v)_{L^2}.
 	\]
@@ -360,7 +360,7 @@
 \begin{proof}
 	$\Pi$ 是到非零子空间 $\AffSpace$ 的正交投影, 故范数为 $1$. 映射 $v\mapsto(v(-1),v(1))$ 把 $\AffSpace$ 线性双射到 $\mathbb C^2$, 它与其逆在有限维空间上均有界. 因而 $P_{\partial}$ 有界当且仅当两个端点值泛函都有界.
 
-	由\hyperref[eq:krein-spectrum-table]{本征函数表}, 归一化的余弦模态在两端的绝对值均为 $1$. 仅这一支就要求 $\sum_{n\ge1}n^{-2s}<\infty$, 即 $s>1/2$, 这是\hyperref[prop:scale-functional]{有界泛函的谱判据}给出的必要条件.
+	由\hyperref[eq:krein-spectrum-table]{本征函数表}, 归一化的余弦模态在两端的绝对值均为 $1$. 仅这一支就要求 $\sum_{n\ge1}n^{-2s}<\infty$, 即 $s>1/2$, 这是\hyperref[prop:scale-functional]{有界泛函的谱判据 (命题~\ref*{prop:scale-functional})}给出的必要条件.
 
 	为证充分性, 只须控制奇模态的归一化因子. 由 $n\pi<\mu_n<(n+1/2)\pi$, 有
 	\[

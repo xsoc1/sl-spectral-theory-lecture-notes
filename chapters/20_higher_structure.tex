@@ -1,7 +1,7 @@
 \chapter{高阶左定空间中的构造与删项}\label{ch:higher-structure}
 \chapterintro{判定多项式的成员门槛, 构造各整数阶的稳定基. 用原点处的迹与两支倒数和描述删项后的闭包, 再求第二左定空间中隔项保留后的逼近阶与稳定换基的项数下界.}{阶数升高时, 哪些组合还能使用? 删去无穷多项后, 能否逼近每一个缺项? 若能, 逼近一个缺项与逼近整个高阶单位球的误差有何不同?}
 
-	固定 $c>0$. 回到第 15 章的多项式 $q_6=x^6-5x^4+7x^2$. 它满足前两层边界条件, 却不满足第三层, 因而属于 $\Ksp{4}$, 不属于 $\Ksp{6}$. 从哪一阶开始不再属于 $\Ksp{s}$? 关键在于\hyperref[eq:ch15-cos-parts]{分部积分}时第一个不消失的边界项.
+	固定 $c>0$. 回到第 15 章的多项式 $q_6=x^6-5x^4+7x^2$. 它满足前两层边界条件, 却不满足第三层, 因而属于 $\Ksp{4}$, 不属于 $\Ksp{6}$. 从哪一阶开始不再属于 $\Ksp{s}$? 关键在于\hyperref[eq:ch15-cos-parts]{分部积分~(\ref*{eq:ch15-cos-parts})}时第一个不消失的边界项.
 
 \section{第一个非零边界残差决定门槛}
 \begin{theorem}{任意多项式的分数阶判别}{residual-threshold}
@@ -15,7 +15,7 @@
 \begin{proof}
 	对次数 $d\ge2$ 的多项式, 取偶数阶导数使剩余次数为 $2$ 或 $3$. \hyperref[thm:poly-degree-basis]{第 13 章的低次检验}说明这时残差必不为零.
 
-	设 $\mathcal B(q^{(2r)})=(a,b)^{\mathsf T}$. 在\hyperref[eq:ch15-cos-parts]{偶支}和\hyperref[eq:ch15-sin-parts]{奇支}的分部积分公式中, 每用一次公式, 余积分中的函数就多求两次导数, 并在积分前多出因子 $-1/(k\pi)^2$ 或 $-1/\mu_k^2$. 前 $r$ 次的边界项全为零. 第 $r+1$ 次, 偶支出现 $a-b$, 奇支出现 $a+b$. 由\hyperref[eq:ch15-modes]{奇支的归一化公式} $\sin\mu_k/N_k=(-1)^k$ 得
+	设 $\mathcal B(q^{(2r)})=(a,b)^{\mathsf T}$. 在\hyperref[eq:ch15-cos-parts]{偶支~(\ref*{eq:ch15-cos-parts})}和\hyperref[eq:ch15-sin-parts]{奇支~(\ref*{eq:ch15-sin-parts})}的分部积分公式中, 每用一次公式, 余积分中的函数就多求两次导数, 并在积分前多出因子 $-1/(k\pi)^2$ 或 $-1/\mu_k^2$. 前 $r$ 次的边界项全为零. 第 $r+1$ 次, 偶支出现 $a-b$, 奇支出现 $a+b$. 由\hyperref[eq:ch15-modes]{奇支的归一化公式~(\ref*{eq:ch15-modes})} $\sin\mu_k/N_k=(-1)^k$ 得
 	\[
 		\begin{aligned}
 		(q,e_k^{\mathrm e})_2
@@ -24,7 +24,7 @@
 		 &=\frac{(-1)^{k+r}(a+b)}{\mu_k^{2r+2}}+O_q(k^{-2r-4}).
 		\end{aligned}
 	\]
-	这里用到了 $q^{(2r+2)}$ 的谱系数为 $O_q(k^{-2})$. 由于 $(a,b)\ne(0,0)$, $a-b$ 与 $a+b$ 至少有一个非零. 因而\hyperref[eq:ch15-domain-series]{谱范数平方}的高频部分收敛当且仅当 $\sum_k k^{2s-4r-4}$ 收敛. 临界点对应调和级数. 最后, 仿射函数只有特征值 $c$ 的谱分量.
+	这里用到了 $q^{(2r+2)}$ 的谱系数为 $O_q(k^{-2})$. 由于 $(a,b)\ne(0,0)$, $a-b$ 与 $a+b$ 至少有一个非零. 因而\hyperref[eq:ch15-domain-series]{谱范数平方~(\ref*{eq:ch15-domain-series})}的高频部分收敛当且仅当 $\sum_k k^{2s-4r-4}$ 收敛. 临界点对应调和级数. 最后, 仿射函数只有特征值 $c$ 的谱分量.
 \end{proof}
 	对于 $q_6$, 第三层残差为 $(720,-720)^{\mathsf T}$, 故 $r=2$, 门槛恰为 $11/2$. 这就补完了\hyperref[fig:fractional-membership]{图 15.1 中留待细判的区间}. $x^2,p_4,q_6$ 的门槛依次为 $3/2,7/2,11/2$. 每多满足一层边界条件, 就多出因子 $k^{-2}$.
 
@@ -32,7 +32,7 @@
 	\[
 		m(s)=\left\lfloor\frac{s+1/2}{2}\right\rfloor.
 	\]
-	记 $\mathcal C_0=\mathbb C[x]$, $\mathcal C_{2m}=\mathbb C[x]\cap D(A_c^m)$ ($m\ge1$). 对照\hyperref[eq:ch15-integer-domain]{整数幂域判据}, 刚才的结论可以写成
+	记 $\mathcal C_0=\mathbb C[x]$, $\mathcal C_{2m}=\mathbb C[x]\cap D(A_c^m)$ ($m\ge1$). 对照\hyperref[eq:ch15-integer-domain]{整数幂域判据~(\ref*{eq:ch15-integer-domain})}, 刚才的结论可以写成
 	\begin{equation}\label{eq:all-poly-members}
 		\mathbb C[x]\cap\Ksp{s}=\mathcal C_{2m(s)}.
 	\end{equation}
@@ -46,7 +46,7 @@
 	\]
 	$u_2$ 的函数值和导数值在两端都为零, 平均值却非零. 因此 $J_2u_2$ 的两端导数不同, 不满足 Krein 条件.
 
-	记 $\AffSpace=\operatorname{span}\{1,x\}$, $\AffPerp=\AffSpace^{\perp_{L^2}}$, $\AffPerp_t=\AffPerp\cap\Ksp{t}$. 设 $\Pi$ 为 $L^2$ 到 $\AffSpace$ 的正交投影. 由\hyperref[eq:krein-spectrum-table]{谱表}, $\AffSpace$ 是特征值 $c$ 的本征空间, 因此 $\Pi$ 在各阶左定空间中仍是到 $\AffSpace$ 的\hyperref[exa:two-affine-maps]{正交投影}. 令
+	记 $\AffSpace=\operatorname{span}\{1,x\}$, $\AffPerp=\AffSpace^{\perp_{L^2}}$, $\AffPerp_t=\AffPerp\cap\Ksp{t}$. 设 $\Pi$ 为 $L^2$ 到 $\AffSpace$ 的正交投影. 由\hyperref[eq:krein-spectrum-table]{谱表~(\ref*{eq:krein-spectrum-table})}, $\AffSpace$ 是特征值 $c$ 的本征空间, 因此 $\Pi$ 在各阶左定空间中仍是到 $\AffSpace$ 的\hyperref[exa:two-affine-maps]{正交投影 (例~\ref*{exa:two-affine-maps})}. 令
 	\[
 		Sg=(I-\Pi)J_2g,\qquad g\in \AffPerp.
 	\]
@@ -106,14 +106,14 @@
 	\[
 		\mathcal R_m=\operatorname{span}\{x^2,\ldots,x^{2m+1}\}.
 	\]
-	若 $b\in \mathcal R_m$ 且 $T_mb=0$, 则 $b\in\mathcal C_{2m}$. 由上一定理证明中的低次检验, $b$ 只能是仿射函数. 但 $\mathcal R_m$ 不含非零仿射函数, 故 $b=0$. 又 $\dim \mathcal R_m=2m$, 因此 $T_m$ 限制到 $\mathcal R_m$ 后有有界逆 $R_m$. 当 $m=1,2$ 时, 这正是\hyperref[sec:direct-density]{两迹右逆} $R_1$ 与\hyperref[lem:trace-right-inverse]{四迹右逆} $R_2$.
+	若 $b\in \mathcal R_m$ 且 $T_mb=0$, 则 $b\in\mathcal C_{2m}$. 由上一定理证明中的低次检验, $b$ 只能是仿射函数. 但 $\mathcal R_m$ 不含非零仿射函数, 故 $b=0$. 又 $\dim \mathcal R_m=2m$, 因此 $T_m$ 限制到 $\mathcal R_m$ 后有有界逆 $R_m$. 当 $m=1,2$ 时, 这正是\hyperref[sec:direct-density]{两迹右逆 (\S\ref*{sec:direct-density})} $R_1$ 与\hyperref[lem:trace-right-inverse]{四迹右逆 (引理~\ref*{lem:trace-right-inverse})} $R_2$.
 
 	给定 $f\in D(A_c^m)$ 及普通多项式 $b$, 令 $q=b-R_mT_mb$. 因为 $T_mq=0$, 所以 $q\in\mathcal C_{2m}$. 又 $T_m f=0$, 故 $q-f=(I-R_mT_m)(b-f)$. 于是
 	\[
 		\Knorm{q-f}{2m}\le C_{m,c}\Sobnorm{q-f}{2m}
 		\le C_{m,c}(1+\|R_m\|\|T_m\|)\Sobnorm{b-f}{2m}.
 	\]
-	第一个不等式由 $(c-d^2/dx^2)^m$ 的有限展开得到. 这就把\hyperref[lem:trace-right-inverse]{四迹修正}推广到任意层. 修正项的次数至多为 $2m+1$, 故当 $\deg b>2m+1$ 时保留最高次项.
+	第一个不等式由 $(c-d^2/dx^2)^m$ 的有限展开得到. 这就把\hyperref[lem:trace-right-inverse]{四迹修正 (引理~\ref*{lem:trace-right-inverse})}推广到任意层. 修正项的次数至多为 $2m+1$, 故当 $\deg b>2m+1$ 时保留最高次项.
 
 \section{任意非负阶的相容多项式逼近}
 \begin{theorem}[unbreakable]{相容多项式的逼近阶与首项常数}{all-order-rate}
@@ -133,11 +133,11 @@
 	\]
 \end{theorem}
 
-先证 (i). 若只关心能否达到\hyperref[sec:width-order]{同维最优阶}, 读完这一步即可转到\hyperref[sec:fractional-deletion]{删项问题}. 要看 (ii) 中的两个常数从哪里来, 再读\hyperref[sec:sharp-width-ratio]{下一小节}.
+先证 (i). 若只关心能否达到\hyperref[sec:width-order]{同维最优阶 (\S\ref*{sec:width-order})}, 读完这一步即可转到\hyperref[sec:fractional-deletion]{删项问题}. 要看 (ii) 中的两个常数从哪里来, 再读\hyperref[sec:sharp-width-ratio]{下一小节}.
 
 \begin{proof}[定理~\ref{thm:all-order-rate} (i) 的证明]
 	\slproofstep{higher-budget}{(i) 确定次数上限和修正层数.}
-	由\hyperref[eq:all-poly-members]{成员判别}和\hyperref[thm:integer-riesz]{次数计算}, $W_M(s)\subset H$, $\dim W_M(s)=M$. 故\hyperref[eq:exact-width]{宽度公式}给出 $e(K,W_M(s))\ge\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$.
+	由\hyperref[eq:all-poly-members]{成员判别}和\hyperref[thm:integer-riesz]{次数计算}, $W_M(s)\subset H$, $\dim W_M(s)=M$. 故\hyperref[eq:exact-width]{宽度公式~(\ref*{eq:exact-width})}给出 $e(K,W_M(s))\ge\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$.
 
 	例如 $s=3$ 时 $m=1$, 多项式只须满足一层边界条件, 但二阶误差不足以控制三阶误差. 一般地, 多修正一层, 取 $r=m+1$, 就有 $s<2m+3/2<2r$. 记 $D=M+2m-1$. 当 $M\ge4$ 时,
 	\[
@@ -146,7 +146,7 @@
 	前一式给出积分前可用的次数, 后一式保证修正项也不超过次数上限.
 
 	\slproofstep{higher-mode}{(ii) 同时逼近前若干个模态.}
-	沿用\hyperref[lem:mode-replacement]{第 17 章的同时逼近引理}中的 $\tau,\rho$, 令 $N=\lfloor\tau M\rfloor$. 对充分大的 $M$ 和每个 $j\le N$, 引理给出次数至多 $M-3+2r=D$ 的 $b_j$. 因 $\phi_j=\lambda_j^{-s/2}e_j\in D(A_c^r)$, 可作\hyperref[sec:traces-at-m]{多层迹修正} $q_j=b_j-R_rT_rb_j$. 于是 $T_rq_j=0$, 从而 $q_j\in\mathcal C_{2r}\subseteq\mathcal C_{2m}$. 又 $\deg q_j\le D$, 故 $q_j\in W_M(s)$. 由\hyperref[thm:scale-properties]{尺度嵌入}和修正估计,
+	沿用\hyperref[lem:mode-replacement]{第 17 章的同时逼近引理}中的 $\tau,\rho$, 令 $N=\lfloor\tau M\rfloor$. 对充分大的 $M$ 和每个 $j\le N$, 引理给出次数至多 $M-3+2r=D$ 的 $b_j$. 因 $\phi_j=\lambda_j^{-s/2}e_j\in D(A_c^r)$, 可作\hyperref[sec:traces-at-m]{多层迹修正} $q_j=b_j-R_rT_rb_j$. 于是 $T_rq_j=0$, 从而 $q_j\in\mathcal C_{2r}\subseteq\mathcal C_{2m}$. 又 $\deg q_j\le D$, 故 $q_j\in W_M(s)$. 由\hyperref[thm:scale-properties]{尺度嵌入 (定理~\ref*{thm:scale-properties})}和修正估计,
 	\[
 		\Knorm{\phi_j-q_j}{s}
 		\le c^{(s-2r)/2}\Knorm{\phi_j-q_j}{2r}
@@ -155,17 +155,17 @@
 	\]
 
 	\slproofstep{higher-sum}{(iii) 合并谱截断误差与多项式逼近误差.}
-	对 $f\in K$, 将 $S_Nf$ 中的 $\phi_j$ 换成 $q_j$, 所得的和属于 $W_M(s)$. 由\hyperref[prop:two-errors]{适用于任意非负阶的模态替换估计}, 谱和的改变量至多为 $c^{-\delta/2}\sqrt N$ 乘以各项误差的最大值. 因此
+	对 $f\in K$, 将 $S_Nf$ 中的 $\phi_j$ 换成 $q_j$, 所得的和属于 $W_M(s)$. 由\hyperref[prop:two-errors]{适用于任意非负阶的模态替换估计 (命题~\ref*{prop:two-errors})}, 谱和的改变量至多为 $c^{-\delta/2}\sqrt N$ 乘以各项误差的最大值. 因此
 	\[
 		e(K,W_M(s))\le\lambda_{N+1}^{-\delta/2}
 		+C\sqrt N\,M^{2r}\rho^{M-2}=O(M^{-\delta}).
 	\]
-	这里 $N\asymp M$, $r$ 固定且 $0<\rho<1$. 又因 $N\to\infty$, 每个固定的 $\phi_j$ 都能由上述 $q_j$ 逼近. 各 $W_M(s)$ 递增, 故其并的闭包包含所有\hyperref[thm:scale-properties]{有限谱和}, 从而等于 $H$.
+	这里 $N\asymp M$, $r$ 固定且 $0<\rho<1$. 又因 $N\to\infty$, 每个固定的 $\phi_j$ 都能由上述 $q_j$ 逼近. 各 $W_M(s)$ 递增, 故其并的闭包包含所有\hyperref[thm:scale-properties]{有限谱和 (定理~\ref*{thm:scale-properties})}, 从而等于 $H$.
 \end{proof}
 	当 $0\le s<3/2$ 时, $W_M(s)$ 是次数不超过 $M-1$ 的全体多项式, 当 $M\ge3$ 时不同于 $E_M$. 在 $3/2\le s<7/2$ 时两者相等. 到了 $s=4$, $W_M(4)$ 由次数不超过 $M+3$ 的四阶相容组合构成. 一般地, 当 $s\ge7/2$ 时, 逐项筛选原族只剩 $1,x$, 但由\hyperref[thm:poly-degree-basis]{第 13 章的代数等式}, $W_M(s)$ 中的每个多项式仍是原族的有限组合. 此时须对组合后的多项式检验边界条件.
 
 \subsection{* 相容多项式与同维最优空间相差多少}\label{sec:sharp-width-ratio}
-先取 $s=2$, $\delta=1$, $V=H$. 若用前 $M$ 个谱模态, 由\hyperref[eq:exact-width]{宽度公式}和\hyperref[eq:krein-spectrum-table]{两支频率的次序}, 最坏误差约为 $2/(\pi M)$. 用 $E_M$ 时, 误差的首项却是 $1/M$. 即使在同一个 $E_M$ 中把\hyperref[cor:integrated-sharp-projections]{积分截断换成正交投影}, 也消不掉这两者之间的差距.
+先取 $s=2$, $\delta=1$, $V=H$. 若用前 $M$ 个谱模态, 由\hyperref[eq:exact-width]{宽度公式~(\ref*{eq:exact-width})}和\hyperref[eq:krein-spectrum-table]{两支频率的次序~(\ref*{eq:krein-spectrum-table})}, 最坏误差约为 $2/(\pi M)$. 用 $E_M$ 时, 误差的首项却是 $1/M$. 即使在同一个 $E_M$ 中把\hyperref[cor:integrated-sharp-projections]{积分截断换成正交投影 (推论~\ref*{cor:integrated-sharp-projections})}, 也消不掉这两者之间的差距.
 
 为什么分界在频率 $M$ 附近? 写 $x=\cos\theta$. 次数不超过 $M-1$ 的多项式变成频率不超过 $M-1$ 的余弦和, 而 $e^{i\omega x}$ 的相位对 $\theta$ 的导数是 $-\omega\sin\theta$. 当 $\omega$ 比 $M$ 小一个固定比例时, 高频余项容易估计. 当 $\omega$ 比 $M$ 大一个固定比例时, 在 $x=0$ 附近, 这个导数的绝对值就超过了多项式所能提供的全部频率. 上下界将分别利用这两个事实.
 
@@ -184,7 +184,7 @@
 		\psi(\theta)=(\omega/n)\cos\theta\pm\theta,\qquad
 		|\psi'|\ge\varepsilon,
 	\]
-	即得 $O_{\varepsilon,B}(n^{-B})$, 其中正整数 $B$ 可任取. 负频率同样处理. 因而余弦级数绝对一致收敛, 由\hyperref[exa:sine-cosine-bases]{余弦系的完备性}和连续性, 其和就是原函数.
+	即得 $O_{\varepsilon,B}(n^{-B})$, 其中正整数 $B$ 可任取. 负频率同样处理. 因而余弦级数绝对一致收敛, 由\hyperref[exa:sine-cosine-bases]{余弦系的完备性 (例~\ref*{exa:sine-cosine-bases})}和连续性, 其和就是原函数.
 
 	令 $C_n(\cos\theta)=\cos(n\theta)$. 由 $C_0=1$, $C_1=x$ 和 $C_{n+1}=2xC_n-C_{n-1}$, 得到 $n$ 次 Chebyshev 多项式. 为了随后修正端点数据, 还要控制导数. 对 $n\ge1$,
 	\[
@@ -194,14 +194,14 @@
 	\]
 	最后一步是有限几何求和, 两端取连续延拓. 从 $\|C_n\|_\infty=1$ 出发归纳, 得 $\|C_n^{(k)}\|_\infty\le n^{2k}$. 因此保留 $n<M$ 的余弦项后, 对任意固定的 $k$ 和 $A>0$, 只要 $B>2k+A+1$, 余项及其前 $k$ 阶导数都由 $C\sum_{n\ge M} n^{2k-B}=O(M^{-A})$ 控制. 这也说明逐项对 $x$ 求导是允许的.
 
-	回到\hyperref[eq:ch15-modes]{两支实模态}. 对频率 $\omega_j=\sqrt{\lambda_j-c}\le(1-\varepsilon)M$ 的每个 $\phi_j=\lambda_j^{-s/2}e_j$, 将上述多项式按正弦或余弦的表达式组合, 得到次数至多 $M-1$ 的 $b_j$. 两支的归一化因子一致有界, 两个仿射模态则可原样保留. 取 $r=m+1$, 上述估计给出 $\Sobnorm{\phi_j-b_j}{2r}=O(M^{-A})$. 因 $\phi_j\in D(A_c^r)$, 可用\hyperref[sec:traces-at-m]{多层迹修正}取
+	回到\hyperref[eq:ch15-modes]{两支实模态~(\ref*{eq:ch15-modes})}. 对频率 $\omega_j=\sqrt{\lambda_j-c}\le(1-\varepsilon)M$ 的每个 $\phi_j=\lambda_j^{-s/2}e_j$, 将上述多项式按正弦或余弦的表达式组合, 得到次数至多 $M-1$ 的 $b_j$. 两支的归一化因子一致有界, 两个仿射模态则可原样保留. 取 $r=m+1$, 上述估计给出 $\Sobnorm{\phi_j-b_j}{2r}=O(M^{-A})$. 因 $\phi_j\in D(A_c^r)$, 可用\hyperref[sec:traces-at-m]{多层迹修正}取
 	\[
 		q_j=b_j-R_rT_r b_j,\qquad
 		\Knorm{\phi_j-q_j}{s}\le C\Sobnorm{\phi_j-b_j}{2r}.
 	\]
-	对充分大的 $M$, 有 $2r+1\le M-1$. 所以 $\deg q_j\le M-1$, 即使 $m=0$ 也没有超过次数上限. 又因 $r\ge1$, $q_j$ 同时满足第一层边界条件. 由\hyperref[thm:poly-degree-basis]{原族的代数基性质}, 两种选择下都有 $q_j\in Z_M$.
+	对充分大的 $M$, 有 $2r+1\le M-1$. 所以 $\deg q_j\le M-1$, 即使 $m=0$ 也没有超过次数上限. 又因 $r\ge1$, $q_j$ 同时满足第一层边界条件. 由\hyperref[thm:poly-degree-basis]{原族的代数基性质 (定理~\ref*{thm:poly-degree-basis})}, 两种选择下都有 $q_j\in Z_M$.
 
-	这些模态共有 $O(M)$ 个. 如\hyperref[proof:higher-sum]{上面的谱和估计}, 将它们的误差合在一起至多是 $O(M^{1/2-A})$. 对其余频率直接用\hyperref[thm:spectral-tail]{谱尾估计}, 得
+	这些模态共有 $O(M)$ 个. 如\hyperref[proof:higher-sum]{上面的谱和估计}, 将它们的误差合在一起至多是 $O(M^{1/2-A})$. 对其余频率直接用\hyperref[thm:spectral-tail]{谱尾估计 (定理~\ref*{thm:spectral-tail})}, 得
 	\[
 		e(K,Z_M)\le \bigl(c+(1-\varepsilon)^2M^2\bigr)^{-\delta/2}
 		+O(M^{1/2-A}).
@@ -209,7 +209,7 @@
 	取 $A>\delta+1/2$, 即得 $\limsup M^\delta e(K,Z_M)\le(1-\varepsilon)^{-\delta}$.
 
 	\slproofstep[subsubsection]{sharp-constraints}{(3) 固定有限个条件怎样影响上界?}
-	若 $d=0$, 上界已经得到. 若 $d>0$, 由 (i) 或\hyperref[prop:polynomial-rate]{完整初段的逼近估计}, $Z_M$ 递增且并集稠密. 对固定的 $V$, \hyperref[lem:constraint-angle]{约束方向的投影估计}给出 $\beta(Z_M,V)\to1$. 因而对充分大的 $M$, $P_{V^\perp}Z_M=V^\perp$, 从而 $\dim(Z_M\cap V)=M-d$. 对 $K\cap V$ 中的函数逐一比较误差, 得
+	若 $d=0$, 上界已经得到. 若 $d>0$, 由 (i) 或\hyperref[prop:polynomial-rate]{完整初段的逼近估计 (命题~\ref*{prop:polynomial-rate})}, $Z_M$ 递增且并集稠密. 对固定的 $V$, \hyperref[lem:constraint-angle]{约束方向的投影估计 (引理~\ref*{lem:constraint-angle})}给出 $\beta(Z_M,V)\to1$. 因而对充分大的 $M$, $P_{V^\perp}Z_M=V^\perp$, 从而 $\dim(Z_M\cap V)=M-d$. 对 $K\cap V$ 中的函数逐一比较误差, 得
 	\[
 		e(K\cap V,Z_M\cap V)
 		\le\beta(Z_M,V)^{-1}e(K\cap V,Z_M)
@@ -271,7 +271,7 @@
 	\]
 	故 $M^\delta e(K\cap V,Z_M\cap V)$ 的下极限至少为 $(1+\varepsilon)^{-\delta}$. 结合上界, 再令 $\varepsilon\downarrow0$, 即得第一个极限.
 
-	最后由\hyperref[prop:width-sandwich]{宽度夹逼}及 $\sqrt{\lambda_j}\sim\pi j/2$,
+	最后由\hyperref[prop:width-sandwich]{宽度夹逼 (命题~\ref*{prop:width-sandwich})}及 $\sqrt{\lambda_j}\sim\pi j/2$,
 	\[
 		\lambda_{M+1}^{-\delta/2}\le d_{M-d}(K\cap V;V)
 		\le \lambda_{M-d+1}^{-\delta/2}\sim (2/\pi)^\delta M^{-\delta}.
@@ -279,7 +279,7 @@
 	左端也有同一首项, 因为 $d$ 固定. 这就给出了第二个极限.
 \end{proof}
 
-$V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于零. 若约束随 $M$ 改变, 即使只有\hyperref[ex:higher-width]{一个条件}, 误差也可能不趋于零. \hyperref[thm:half-sampling]{采样问题}中还要考虑节点的数目和分布.
+$V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于零. 若约束随 $M$ 改变, 即使只有\hyperref[ex:higher-width]{一个条件}, 误差也可能不趋于零. \hyperref[thm:half-sampling]{采样问题 (定理~\ref*{thm:half-sampling})}中还要考虑节点的数目和分布.
 
 \section{删项后的闭包怎样随阶数改变}\label{sec:fractional-deletion}
 	以下回到原稀疏族, 限定 $0\le s<7/2$. 第 18 章说明提取 $p_4$ 的系数要看 $q''(0)$. 现在让 $s$ 从 $2$ 逐渐增大. 一旦 $f\mapsto f^{\prime\prime}(0)$ 在 $\Ksp{s}$ 中连续, 删去 $p_4$ 后的所有极限都满足 $f^{\prime\prime}(0)=0$. 这一变化发生在哪一阶?
@@ -292,7 +292,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\end{equation}
 	\hyperref[prop:scale-functional]{第 11 章的对偶判据}说明, 只须检查左边的级数. 它收敛时, 就是这个泛函的范数平方.
 
-	由\hyperref[eq:ch15-modes]{显式模态}, $j$ 为偶数时只有余弦支贡献高频项, $j$ 为奇数时只有正弦支贡献高频项. 相应分支的第 $k$ 项与 $k^{2j-2s}$ 同阶, 故须且只须 $s>j+1/2$. 等号处的级数发散.
+	由\hyperref[eq:ch15-modes]{显式模态~(\ref*{eq:ch15-modes})}, $j$ 为偶数时只有余弦支贡献高频项, $j$ 为奇数时只有正弦支贡献高频项. 相应分支的第 $k$ 项与 $k^{2j-2s}$ 同阶, 故须且只须 $s>j+1/2$. 等号处的级数发散.
 
 	若 $s>j+1/2$, 把 $|e_n^{(j)}(0)|$ 换成 $\|e_n^{(j)}\|_\infty$ 后级数仍收敛. 再用 Cauchy--Schwarz, 可知谱级数及其直至 $j$ 阶的导数级数都一致收敛. 因此连续延拓得到的正是函数的连续代表在原点的普通导数. 记这个迹为 $\gamma_j f=f^{(j)}(0)$.
 
@@ -310,18 +310,18 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 \end{lemma}
 \begin{proof}
 	\slproofstep[subsubsection]{tail-finite-jet}{(i) 先在多项式上消元.}
-	由\hyperref[thm:sparse-window]{原族的完备性定理}, $\mathcal P_K$ 是 $\Ksp{s}$ 的稠密子空间. 在 $\mathcal P_K$ 上考虑与第 16 章相同的\hyperref[sec:origin-jet]{原点迹映射}
+	由\hyperref[thm:sparse-window]{原族的完备性定理~\ref*{thm:sparse-window}}, $\mathcal P_K$ 是 $\Ksp{s}$ 的稠密子空间. 在 $\mathcal P_K$ 上考虑与第 16 章相同的\hyperref[sec:origin-jet]{原点迹映射 (\S\ref*{sec:origin-jet})}
 	\[
 		\origtrace_L q=\bigl(q(0),q'(0),\ldots,q^{(L-1)}(0)\bigr).
 	\]
-	\hyperref[lem:tail-algebra]{尾部代数等式}给出 $\ker \origtrace_L=\mathcal T_{m_0}$. 由\hyperref[lem:finite-dual]{有限个条件的对偶判据}, 存在常数 $a_j$ 使
+	\hyperref[lem:tail-algebra]{尾部代数等式 (引理~\ref*{lem:tail-algebra})}给出 $\ker \origtrace_L=\mathcal T_{m_0}$. 由\hyperref[lem:finite-dual]{引理~\ref*{lem:finite-dual}}, 存在常数 $a_j$ 使
 	\[
 		\Lambda(q)=\sum_{j=0}^{L-1}a_j q^{(j)}(0),\qquad q\in\mathcal P_K.
 	\]
 	到此只知道这个组合连续. 上一小节的频率检验针对的是有限谱和, 而非多项式. 要使用它, 还须把同一个等式传到每个本征函数上.
 
 	\slproofstep[subsubsection]{tail-mode-transfer}{(ii) 把多项式上的等式推广到本征函数.}
-	给定一个模态 $e_n$, 令 $b_D$ 为它在原点的 $D$ 次 Taylor 多项式. 每个本征函数都是仿射函数, 或者是正弦或余弦函数的常数倍. 它们的 Taylor 级数连同任意固定阶导数都在 $[-1,1]$ 上一致收敛. 取第 15 章的\hyperref[lem:trace-right-inverse]{四迹右逆}, 置 $q_D=b_D-R_2 T_2 b_D$. 因 $T_2 e_n=0$, 修正项是固定次数的多项式且各系数趋于零. 所以 $q_D^{(j)}\to e_n^{(j)}$ 一致成立, 其中 $0\le j\le\max(4,L-1)$. 同时 $q_D-e_n\in D(A_c^2)$, 四阶微分表达式给出 $\Knorm{q_D-e_n}{4}\to0$, 从而也在 $\Ksp{s}$ 中收敛.
+	给定一个模态 $e_n$, 令 $b_D$ 为它在原点的 $D$ 次 Taylor 多项式. 每个本征函数都是仿射函数, 或者是正弦或余弦函数的常数倍. 它们的 Taylor 级数连同任意固定阶导数都在 $[-1,1]$ 上一致收敛. 取第 15 章的\hyperref[lem:trace-right-inverse]{四迹右逆 (引理~\ref*{lem:trace-right-inverse})}, 置 $q_D=b_D-R_2 T_2 b_D$. 因 $T_2 e_n=0$, 修正项是固定次数的多项式且各系数趋于零. 所以 $q_D^{(j)}\to e_n^{(j)}$ 一致成立, 其中 $0\le j\le\max(4,L-1)$. 同时 $q_D-e_n\in D(A_c^2)$, 四阶微分表达式给出 $\Knorm{q_D-e_n}{4}\to0$, 从而也在 $\Ksp{s}$ 中收敛.
 
 	对 $q_D$ 的等式取极限, 便有 $\Lambda(e_n)=\sum_{j<L}a_je_n^{(j)}(0)$. 这里用了两种收敛性: 左边靠左定范数收敛, 右边靠各阶导数一致收敛. 此时还不知道右边各项在左定范数下是否连续.
 
@@ -351,10 +351,10 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 \end{proof}
 	例如只删 $p_4$, 余下的族在 $s=5/2$ 时仍完备, 在 $s=3$ 时闭线性包却是超平面 $f''(0)=0$. 差别在于二阶导数迹是否连续.
 
-	若只删 $p_5$, 表中没有附加条件, 故对所有 $0\le s<7/2$, 余下的多项式在 $\Ksp{s}$ 中构成完备族. 对原族作任意逐项非零缩放和重排, 这个事实依然成立. 假如所得序列是 Schauder 基, 提取对应于 $p_5$ 那一项的\hyperref[thm:sparse-not-basis]{连续坐标泛函}就在稠密子空间上为零, 却在这一项上取值 $1$. 这个矛盾也排除了 Riesz 基的可能.
+	若只删 $p_5$, 表中没有附加条件, 故对所有 $0\le s<7/2$, 余下的多项式在 $\Ksp{s}$ 中构成完备族. 对原族作任意逐项非零缩放和重排, 这个事实依然成立. 假如所得序列是 Schauder 基, 提取对应于 $p_5$ 那一项的\hyperref[thm:sparse-not-basis]{连续坐标泛函 (定理~\ref*{thm:sparse-not-basis})}就在稠密子空间上为零, 却在这一项上取值 $1$. 这个矛盾也排除了 Riesz 基的可能.
 
 \subsection{* 在临界阶恢复四次成员有多慢}\label{sec:critical-deletion}
-在\hyperref[thm:fractional-cofinite]{删项表}中, $s=5/2$ 和 $s=2$ 落在同一行. 可是, 从前 $M$ 个成员中删去 $p_4$ 后, 用其余成员逼近它, 两种范数下的误差却相差很远. 本节要把两个量联系起来: 一是 $q''$ 的次数, 二是它的原点值在给定范数下能有多大. 比较两种算子的分数幂时会用到\hyperref[rem:quadratic-interpolation]{专题二的二次插值公式}.
+在\hyperref[thm:fractional-cofinite]{删项表}中, $s=5/2$ 和 $s=2$ 落在同一行. 可是, 从前 $M$ 个成员中删去 $p_4$ 后, 用其余成员逼近它, 两种范数下的误差却相差很远. 本节要把两个量联系起来: 一是 $q''$ 的次数, 二是它的原点值在给定范数下能有多大. 比较两种算子的分数幂时会用到\hyperref[rem:quadratic-interpolation]{二次插值公式 (注~\ref*{rem:quadratic-interpolation})}.
 
 \begin{corollary}[unbreakable]{临界阶的删项距离}{critical-p-four}
 	固定 $c>0$. 对 $M\ge3$, 令 $F_{M,4}$ 为从 $E_M$ 的原成员中删去 $p_4$ 后其余成员的线性包, 记
@@ -368,14 +368,14 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 \end{corollary}
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
 \begin{proof}
-	在 $E_M$ 上取 $\Ksp{5/2}$ 的范数, 记 $\gamma_{2,M}q=q''(0)$. 由\hyperref[eq:coordinate-curvature]{四次成员的坐标公式}, $\ell_{M,4}=-\gamma_{2,M}/4$. \hyperref[sec:coordinate-distance]{距离的倒数公式}只用到了有限维正交投影, 因而
+	在 $E_M$ 上取 $\Ksp{5/2}$ 的范数, 记 $\gamma_{2,M}q=q''(0)$. 由\hyperref[eq:coordinate-curvature]{四次成员的坐标公式~(\ref*{eq:coordinate-curvature})}, $\ell_{M,4}=-\gamma_{2,M}/4$. \hyperref[sec:coordinate-distance]{距离的倒数公式 (\S\ref*{sec:coordinate-distance})}只用到了有限维正交投影, 因而
 	\[
 		d_{M,4}^{(5/2)}=\frac4{\|\gamma_{2,M}\|}.
 	\]
-	奇部的二阶导数在原点为零. 由\hyperref[eq:ch15-modes]{谱的奇偶分解}, 取偶部不会增大范数, 也不会离开 $E_M$. 求上界时只须考虑偶多项式.
+	奇部的二阶导数在原点为零. 由\hyperref[eq:ch15-modes]{谱的奇偶分解~(\ref*{eq:ch15-modes})}, 取偶部不会增大范数, 也不会离开 $E_M$. 求上界时只须考虑偶多项式.
 
 	\slproofstep[subsubsection]{critical-form}{(i) 借 Legendre 能量控制二阶导数.}
-	为什么换算子? $q''$ 是次数至多 $M-1$ 的多项式, 它的 Legendre 展开到此为止, 而 Krein 展开通常有无穷多项. 取 $B_c=T_{\mathrm{Leg}}+cI$. 将\hyperref[thm:legendre-weighted-scale]{Legendre 型}的移位从 $1$ 换到 $c$, 即在型值上加 $(c-1)\Ltwonorm{v}^2$. 对每个偶函数 $v\in\Sob{1}(-1,1)$, 因 $\Delta v=0$, 由\hyperref[eq:krein-form]{Krein 型}得
+	为什么换算子? $q''$ 是次数至多 $M-1$ 的多项式, 它的 Legendre 展开到此为止, 而 Krein 展开通常有无穷多项. 取 $B_c=T_{\mathrm{Leg}}+cI$. 将\hyperref[thm:legendre-weighted-scale]{Legendre 型 (定理~\ref*{thm:legendre-weighted-scale})}的移位从 $1$ 换到 $c$, 即在型值上加 $(c-1)\Ltwonorm{v}^2$. 对每个偶函数 $v\in\Sob{1}(-1,1)$, 因 $\Delta v=0$, 由\hyperref[eq:krein-form]{Krein 型~(\ref*{eq:krein-form})}得
 	\[
 		\Ltwonorm{B_c^{1/2}v}^2
 		=c\Ltwonorm{v}^2+\int_{-1}^1(1-x^2)|v'|^2
@@ -386,7 +386,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 		K_S(t,g)^2=\inf_{v\in D(S^{1/2})}
 		\bigl(\Ltwonorm{g-v}^2+t^2\Ltwonorm{S^{1/2}v}^2\bigr),
 	\]
-	其中 $g,v$ 都取偶函数. 由型域包含及上式, $K_{B_c}\le K_{A_c}$. \hyperref[rem:quadratic-interpolation]{二次插值公式}中取 $a=0,b=1,\theta=1/2$, 得
+	其中 $g,v$ 都取偶函数. 由型域包含及上式, $K_{B_c}\le K_{A_c}$. \hyperref[rem:quadratic-interpolation]{二次插值公式 (注~\ref*{rem:quadratic-interpolation})}中取 $a=0,b=1,\theta=1/2$, 得
 	\[
 		\int_0^\infty K_S(t,g)^2\,\frac{dt}{t^2}
 		=\frac\pi2\Ltwonorm{S^{1/4}g}^2.
@@ -405,13 +405,13 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 		\Ltwonorm{B_c^{1/4}q''}^2
 		\sum_{n=0}^{M-1}\frac{|L_n(0)|^2}{\sqrt{c+n(n+1)}} .
 	\]
-	奇数项为零. 由\hyperref[lem:legendre-origin]{原点值公式}和 Stirling 公式,
+	奇数项为零. 由\hyperref[lem:legendre-origin]{原点值公式 (引理~\ref*{lem:legendre-origin})}和 Stirling 公式,
 	$|L_{2k}(0)|^2=\tfrac{4k+1}{2}(4^{-k}\binom{2k}{k})^2\to2/\pi$.
 	所以第 $2k$ 项与 $1/(\pi k)$ 渐近等价. 求和到 $k=\lfloor(M-1)/2\rfloor$, 得
 	$\limsup_{M\to\infty}\|\gamma_{2,M}\|^2/\log M\le1/\pi$.
 
 	\slproofstep[subsubsection]{critical-modes}{(iii) 用余弦模态达到同一个首项.}
-	反方向先在 Krein 谱初段上找使 $|f''(0)|$ 最大的单位向量. 取\hyperref[proof:rate-balance]{低频截断比例} $\tau>0$, 令 $N=\lfloor\tau M\rfloor$, $l=\lfloor(N-1)/2\rfloor$. 由\hyperref[eq:krein-spectrum-table]{频率次序}, 第 $k$ 个正频率余弦排在全谱的第 $2k+1$ 位, 故前 $N$ 个模态中有 $l$ 个这样的余弦. 它们在 $\Ksp{5/2}$ 中的单位向量及二阶导数的平方和为
+	反方向先在 Krein 谱初段上找使 $|f''(0)|$ 最大的单位向量. 取\hyperref[proof:rate-balance]{低频截断比例 (\S\ref*{proof:rate-balance})} $\tau>0$, 令 $N=\lfloor\tau M\rfloor$, $l=\lfloor(N-1)/2\rfloor$. 由\hyperref[eq:krein-spectrum-table]{频率次序~(\ref*{eq:krein-spectrum-table})}, 第 $k$ 个正频率余弦排在全谱的第 $2k+1$ 位, 故前 $N$ 个模态中有 $l$ 个这样的余弦. 它们在 $\Ksp{5/2}$ 中的单位向量及二阶导数的平方和为
 	\[
 		v_k(x)=(c+k^2\pi^2)^{-5/4}\cos(k\pi x),\qquad
 		S_l=\sum_{k=1}^l|v_k''(0)|^2
@@ -430,7 +430,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	临界阶的收敛本身还不足以控制二阶导数的原点值. 上式却给出第四层收敛, 先\hyperref[thm:scale-properties]{嵌入第三层}, 此时 \eqref{eq:interior-jet} 中的二阶迹连续. 因此 $\Knorm{q_M}{5/2}=1+o(1)$, $q_M''(0)=\sqrt{S_l}+o(1)$. 因而 $\liminf_{M\to\infty}\|\gamma_{2,M}\|^2/\log M\ge1/\pi$. 结合上界及距离公式即得结论.
 \end{proof}
 
-在第二层, \hyperref[cor:fixed-deletion-limit]{同一距离}渐近于 $4\sqrt{\pi/M}$. 在临界阶, 分母中的 $M$ 换成了 $\log M$. 到第三层, $F_{M,4}$ 递增且并集的闭包为 $\ker\gamma_2$, 距离便趋于 $4/\|\gamma_2\|_{(\Ksp{3})^*}>0$. 三种情形的差别, 归根到底是同一个取值泛函在逐渐扩大的有限维空间上增长得有多快.
+在第二层, \hyperref[cor:fixed-deletion-limit]{同一距离 (推论~\ref*{cor:fixed-deletion-limit})}渐近于 $4\sqrt{\pi/M}$. 在临界阶, 分母中的 $M$ 换成了 $\log M$. 到第三层, $F_{M,4}$ 递增且并集的闭包为 $\ker\gamma_2$, 距离便趋于 $4/\|\gamma_2\|_{(\Ksp{3})^*}>0$. 三种情形的差别, 归根到底是同一个取值泛函在逐渐扩大的有限维空间上增长得有多快.
 
 \section{删去无穷多项时分别检查奇偶两支}\label{sec:muntz-sparse}
 	保留 $1,x$, 在 $p_{2m},p_{2m+1}$ 中只保留 $m$ 为偶数的项. 此时无论从哪里开始, 总有无穷多项缺失. 但 $\sum_{k\ge1}1/(2k)$ 仍发散. 下面说明, 这个发散条件如何使缺失的高次多项式重新出现在闭线性包中.
@@ -498,7 +498,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	在右端, $b'(1)=2g(1)-2g(1)=0$. 偶支的两端导数都为零, 奇支的两端导数都等于 $b(1)$. 这恰好分别等于各自两端函数值之差的一半, 所以 $\mathcal Bv=0$.
 
 	\slproofstep[subsubsection]{power-bound}{(iii) 估计左定范数.}
-	\hyperref[eq:ch15-cos-parts]{余弦支}与\hyperref[eq:ch15-sin-parts]{正弦支}的分部积分公式对 $C^4$ 函数同样成立. 第一次的边界项由 $\mathcal Bv=0$ 消去, 第二次的边界项和余积分都受 $C\|v\|_{C^4}$ 控制. 故两支归一化系数的绝对值均不超过 $Ck^{-4}\Ltwonorm{h}$, 仿射系数也受 $C\Ltwonorm{h}$ 控制. 所以
+	\hyperref[eq:ch15-cos-parts]{余弦支~(\ref*{eq:ch15-cos-parts})}与\hyperref[eq:ch15-sin-parts]{正弦支~(\ref*{eq:ch15-sin-parts})}的分部积分公式对 $C^4$ 函数同样成立. 第一次的边界项由 $\mathcal Bv=0$ 消去, 第二次的边界项和余积分都受 $C\|v\|_{C^4}$ 控制. 故两支归一化系数的绝对值均不超过 $Ck^{-4}\Ltwonorm{h}$, 仿射系数也受 $C\Ltwonorm{h}$ 控制. 所以
 	\[
 		\Knorm{v}{s}^2\le C_{s,c}\left(1+\sum_{k\ge1}k^{2s-8}\right)\Ltwonorm{h}^2.
 	\]
@@ -588,7 +588,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 		\Ksp{2},\quad\ker\gamma_0,\quad\ker\gamma_1,\quad
 		\ker\gamma_0\cap\ker\gamma_1.
 	\]
-	回到开头的三个超平面. 第一个允许逐项筛选. 第二个筛选后留下两个零迹, 在这个超平面内\hyperref[exa:mixed-trace-space]{还差一个方向}. 第三个筛选后只留下奇支, 其闭包在全空间中余维无穷, 在余维为一的零均值空间内也就仍差无穷多个方向. 若\hyperref[thm:finite-recombination]{先组合再满足约束}, 三个超平面却都能得到稠密逼近.
+	回到开头的三个超平面. 第一个允许逐项筛选. 第二个筛选后留下两个零迹, 在这个超平面内\hyperref[exa:mixed-trace-space]{还差一个方向 (例~\ref*{exa:mixed-trace-space})}. 第三个筛选后只留下奇支, 其闭包在全空间中余维无穷, 在余维为一的零均值空间内也就仍差无穷多个方向. 若\hyperref[thm:finite-recombination]{先组合再满足约束 (定理~\ref*{thm:finite-recombination})}, 三个超平面却都能得到稠密逼近.
 
 	\textbf{从完备性到误差.} 至此可以回答第 1 章提出的问题: 先看范数能控制哪些迹, 再看选出的函数族能否实现所需的修正. 本章的\hyperref[thm:fractional-cofinite]{删项表}、\hyperref[thm:sparse-muntz]{两支判据}和\hyperref[cor:finite-codim-selection]{筛选分类}分别处理有限个缺项, 无穷多个缺项和额外约束. 作为课程的收尾, 可先做\hyperref[ex:higher-gaps]{习题~\ref*{ex:higher-gaps}}和\hyperref[ex:four-orders-deletion]{习题~\ref*{ex:four-orders-deletion}}.
 
@@ -607,14 +607,14 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\hline
 	试探空间 & 最高多项式次数 & 最坏误差 \\
 	\hline
-	前 $2N+2$ 个\hyperref[thm:spectral-width]{谱模态}张成的空间 & --- & $\sim 1/(\pi N)$ \\
+	前 $2N+2$ 个\hyperref[thm:spectral-width]{谱模态 (定理~\ref*{thm:spectral-width})}张成的空间 & --- & $\sim 1/(\pi N)$ \\
 	原稀疏族的\hyperref[sec:sharp-width-ratio]{完整初段} $E_{2N+2}$ & $2N+3$ & $\sim 1/(2N)$ \\
 	\hyperref[prop:alternate-ball]{隔项保留}的多项式空间 $U_N$ & $4N+1$ & $\asymp N^{-1/2}$ \\
 	\hline
 \end{tabular}
 \end{center}
 
-	第一行由\hyperref[eq:krein-spectrum-table]{谱表}给出: 误差为 $\lambda_{2N+3}^{-1/2}=(c+(N+1)^2\pi^2)^{-1/2}$. 第二行用\hyperref[sec:sharp-width-ratio]{相容多项式的首项公式}, 与第一行之比趋于 $\pi/2$. 第三行的最高次数几乎加倍, 误差却衰减得更慢. 要解释这一行, 先算 $p_6,p_7$ 到 $U_N$ 的距离, 再看\hyperref[sec:alternate-ball]{整个球上的误差}. 若更关心保留初段的换基, 读完\hyperref[thm:retained-distance]{第 20.6.2 节的乘积估计}后可转到\hyperref[sec:stable-support]{第 20.7 节}.
+	第一行由\hyperref[eq:krein-spectrum-table]{谱表~(\ref*{eq:krein-spectrum-table})}给出: 误差为 $\lambda_{2N+3}^{-1/2}=(c+(N+1)^2\pi^2)^{-1/2}$. 第二行用\hyperref[sec:sharp-width-ratio]{相容多项式的首项公式}, 与第一行之比趋于 $\pi/2$. 第三行的最高次数几乎加倍, 误差却衰减得更慢. 要解释这一行, 先算 $p_6,p_7$ 到 $U_N$ 的距离, 再看\hyperref[sec:alternate-ball]{整个球上的误差}. 若更关心保留初段的换基, 读完\hyperref[thm:retained-distance]{第 20.6.2 节的乘积估计}后可转到\hyperref[sec:stable-support]{第 20.7 节}.
 
 \subsection{怎样从一个原成员得到一个单项式}
 	先看偶支. 对 $p_6=x^6-\tfrac32 x^4$, 有
@@ -652,12 +652,12 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	常数与多项式的次数无关.
 \end{lemma}
 \begin{proof}
-	仿射项的等式直接可得. 由\hyperref[eq:poly-sparse-family]{原稀疏族的定义},
+	仿射项的等式直接可得. 由\hyperref[eq:poly-sparse-family]{原稀疏族的定义~(\ref*{eq:poly-sparse-family})},
 	\[
 		p_j=x^j-\frac{j-\epsilon}{j-2-\epsilon}x^{j-2},
 		\qquad xp_j'-\epsilon p_j=(j-\epsilon)x^{j-2}(x^2-1).
 	\]
-	将后式除以 $x^2-1$, 再按 \eqref{eq:strip-monomial} 的两种情形计算即得 \eqref{eq:strip-image}. 由\hyperref[thm:poly-degree-basis]{原族的代数基性质}, $T_\epsilon^{\mathrm{red}} f$ 确实是多项式. 在 $(0,r)$ 上有 $1-x^2\ge1-r$. 用 \eqref{eq:strip-monomial} 的最后一行和\hyperref[lem:two-local-traces]{第二左定范数与普通 Sobolev 范数的等价性}, 得到第一条估计.
+	将后式除以 $x^2-1$, 再按 \eqref{eq:strip-monomial} 的两种情形计算即得 \eqref{eq:strip-image}. 由\hyperref[thm:poly-degree-basis]{原族的代数基性质 (定理~\ref*{thm:poly-degree-basis})}, $T_\epsilon^{\mathrm{red}} f$ 确实是多项式. 在 $(0,r)$ 上有 $1-x^2\ge1-r$. 用 \eqref{eq:strip-monomial} 的最后一行和\hyperref[lem:two-local-traces]{第二左定范数与普通 Sobolev 范数的等价性}, 得到第一条估计.
 
 	反向估计要在整个区间上积分. 写 $h=T_\epsilon^{\mathrm{red}} f$. 偶支的 $f'/(x^2-1)$ 和奇支的 $(xf'-f)/(x^2-1)$ 在原点都取零. 由定义积分一次, 得
 	\[
@@ -744,7 +744,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	以上估计都固定了目标次数 $n$. 例如缩放时出现的 $2^{7/2-n}$ 就随 $n$ 而变. 要像\hyperref[thm:spectral-width]{第 19 章}那样对整个高阶单位球取上确界, 还需要对不同目标同时有效的估计.
 
 \subsection{固定缺项能给整个球带来什么限制}\label{sec:retained-ball}
-	在 $\Ksp{2}$ 中用 $U_N$ 逼近高阶单位球时, 单个目标就能给出最坏误差的下界. 但目标必须在球内. 例如 $p_6$ 不属于 $\Ksp{4}$, 而\hyperref[exa:q6-cancellation]{相容组合} $q_6=p_6-\tfrac72p_4$ 属于这个空间. 因 $p_4\in U_N$, 有
+	在 $\Ksp{2}$ 中用 $U_N$ 逼近高阶单位球时, 单个目标就能给出最坏误差的下界. 但目标必须在球内. 例如 $p_6$ 不属于 $\Ksp{4}$, 而\hyperref[exa:q6-cancellation]{相容组合 (例~\ref*{exa:q6-cancellation})} $q_6=p_6-\tfrac72p_4$ 属于这个空间. 因 $p_4\in U_N$, 有
 	\[
 		\operatorname{dist}_{2,c}(q_6,U_N)
 		=\operatorname{dist}_{2,c}(p_6,U_N).
@@ -760,7 +760,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	其中 $C_{c,\delta}>0$. 仅用这个下界, 在 $\delta>5/4$ 时就能排除 $U_N$ 的阶最优性.
 \end{corollary}
 \begin{proof}
-	由\hyperref[thm:spectral-tail]{谱尾估计}, 有限谱投影在 $K$ 上一致逼近恒等映射, 而每个投影的像是有限维空间中的有界集, 能用有限个任意小的球覆盖. 所以给定 $\varepsilon>0$, $K$ 在第二左定范数下有有限的 $\varepsilon$ 网. 由于 $U_N$ 递增且并集稠密, 充分大的同一个 $N$ 可使每个网点到 $U_N$ 的距离都小于 $\varepsilon$. 故 $e(K,U_N)\le2\varepsilon$. 又 $\dim U_N=2N+2$, 由\hyperref[thm:spectral-width]{宽度定理}有 $e(K,U_N)\ge d_{2N+2}(K;\Ksp{2})\asymp_{c,\delta} N^{-\delta}$.
+	由\hyperref[thm:spectral-tail]{谱尾估计 (定理~\ref*{thm:spectral-tail})}, 有限谱投影在 $K$ 上一致逼近恒等映射, 而每个投影的像是有限维空间中的有界集, 能用有限个任意小的球覆盖. 所以给定 $\varepsilon>0$, $K$ 在第二左定范数下有有限的 $\varepsilon$ 网. 由于 $U_N$ 递增且并集稠密, 充分大的同一个 $N$ 可使每个网点到 $U_N$ 的距离都小于 $\varepsilon$. 故 $e(K,U_N)\le2\varepsilon$. 又 $\dim U_N=2N+2$, 由\hyperref[thm:spectral-width]{宽度定理~\ref*{thm:spectral-width}}有 $e(K,U_N)\ge d_{2N+2}(K;\Ksp{2})\asymp_{c,\delta} N^{-\delta}$.
 
 	下面构造一个与 $N$ 无关的目标, 给出另一项下界. 令 $m=m(2+\delta)$ 为 \eqref{eq:all-poly-members} 所需的相容层数. 偶多项式 $q$ 满足这些条件当且仅当 $q^{(2h+1)}(1)=0$ $(0\le h<m)$.
 
@@ -785,8 +785,8 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	其余有限多个 $N$ 由宽度下界一并处理. 当 $\delta>5/4$ 时, 这个下界与同维宽度之比趋于无穷.
 \end{proof}
 
-\subsection{* 隔项保留时整个单位球的精确误差阶}\label{sec:alternate-ball}
-	一个固定缺项能否代表整个球上最难逼近的函数? 取 $\delta=1$. 在 $\Ksp{2}$ 中, 逼近 $p_6$ 的误差为 $N^{-5/4}$ 阶, 而维数为 $2N+2$ 的\hyperref[thm:spectral-width]{最优子空间}逼近三阶单位球的误差为 $N^{-1}$ 阶. 下面将证明, 用 $U_N$ 逼近这个球, 误差却只有 $N^{-1/2}$ 阶. 困难来自随 $N$ 一起增加的一批频率.
+\subsection{隔项保留时整个单位球的精确误差阶}\label{sec:alternate-ball}
+	一个固定缺项能否代表整个球上最难逼近的函数? 取 $\delta=1$. 在 $\Ksp{2}$ 中, 逼近 $p_6$ 的误差为 $N^{-5/4}$ 阶, 而维数为 $2N+2$ 的\hyperref[thm:spectral-width]{最优子空间 (定理~\ref*{thm:spectral-width})}逼近三阶单位球的误差为 $N^{-1}$ 阶. 下面将证明, 用 $U_N$ 逼近这个球, 误差却只有 $N^{-1/2}$ 阶. 困难来自随 $N$ 一起增加的一批频率.
 
 	证明的两边要用不同的办法. 求上界时, 可以逐个选择近似, 再将误差按谱权合并. 求下界时, 各模态的残量可能彼此抵消. 我们将寻找一个在 $U_N$ 上为零的连续泛函, 用同一个方向检验全部低频余弦, 再在源空间的单位球上选择系数.
 
@@ -797,7 +797,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 	仿射部分被消去. 偶支最先缺的是 $x^2$, 奇支最先缺的是 $x^3$. 先看这个缺口怎样影响一个本征函数.
 
-	从\hyperref[eq:ch15-modes]{谱表}中取一个非仿射的 $L^2$ 单位模态 $e_\omega$, 频率 $\omega$ 在偶支为 $k\pi$, 在奇支为 $\mu_k$, $k\ge1$. 记
+	从\hyperref[eq:ch15-modes]{谱表~(\ref*{eq:ch15-modes})}中取一个非仿射的 $L^2$ 单位模态 $e_\omega$, 频率 $\omega$ 在偶支为 $k\pi$, 在奇支为 $\mu_k$, $k\ge1$. 记
 	\[
 		\lambda_\omega=c+\omega^2,\qquad \phi_\omega=e_\omega/\lambda_\omega,\qquad
 		h=T_\epsilon^{\mathrm{red}}\phi_\omega.
@@ -898,7 +898,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 \end{proposition}
 \begin{proof}
 	\slproofstep[subsubsection]{alternate-upper}{(i) 截断频率应怎样选择?}
-	仿射分量已在 $U_N$ 中. 写其余分量为 $\sum_\omega b_\omega\phi_\omega$, 则对 $f\in K$ 有 $\sum_\omega\lambda_\omega^\delta|b_\omega|^2\le1$. 取上引理中的 $b$, 对 $\omega>b\sqrt N$ 直接舍去, \hyperref[thm:spectral-tail]{谱尾}的第二左定范数至多为 $(c+b^2N)^{-\delta/2}$. 对其余各项用 \eqref{eq:alternate-mode-bound} 和加权 Cauchy--Schwarz 不等式, 得
+	仿射分量已在 $U_N$ 中. 写其余分量为 $\sum_\omega b_\omega\phi_\omega$, 则对 $f\in K$ 有 $\sum_\omega\lambda_\omega^\delta|b_\omega|^2\le1$. 取上引理中的 $b$, 对 $\omega>b\sqrt N$ 直接舍去, \hyperref[thm:spectral-tail]{谱尾 (定理~\ref*{thm:spectral-tail})}的第二左定范数至多为 $(c+b^2N)^{-\delta/2}$. 对其余各项用 \eqref{eq:alternate-mode-bound} 和加权 Cauchy--Schwarz 不等式, 得
 	\[
 		\begin{aligned}
 			e(K,U_N)&\le C N^{-\delta/2}+
@@ -937,7 +937,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 
 	\slproofstep[subsubsection]{alternate-critical}{(iii) 在高阶球上取对偶范数.}
-	由 $F_N(q)=0$ ($q\in U_N$), 有 $|F_N(f)|\le C_c\operatorname{dist}_{2,c}(f,U_N)$. 向量 $\lambda_{k\pi}^{-\delta/2}\phi_{k\pi}$ 在 $\Ksp{2+\delta}$ 中正交规范. 只在上一步的有限个方向上取单位球, 由\hyperref[prop:scale-functional]{泛函的谱范数公式}得
+	由 $F_N(q)=0$ ($q\in U_N$), 有 $|F_N(f)|\le C_c\operatorname{dist}_{2,c}(f,U_N)$. 向量 $\lambda_{k\pi}^{-\delta/2}\phi_{k\pi}$ 在 $\Ksp{2+\delta}$ 中正交规范. 只在上一步的有限个方向上取单位球, 由\hyperref[prop:scale-functional]{泛函的谱范数公式 (命题~\ref*{prop:scale-functional})}得
 	\[
 		C_c^2 e(K,U_N)^2
 		\ge\sum_{k\le b\sqrt N/\pi}\lambda_{k\pi}^{-\delta}|F_N(\phi_{k\pi})|^2
@@ -945,7 +945,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 	实际使这个有限维泛函达到范数的方向也很明确. 记 $\psi_k=\lambda_{k\pi}^{-\delta/2}\phi_{k\pi}$, $a_k=F_N(\psi_k)$. 将 $\sum_{k\le b\sqrt N/\pi}\overline{a_k}\psi_k$ 在高阶空间中归一化, 就得到所需的检验向量. 能够合并各模态的贡献, 关键在于共用一个泛函.
 
-	当 $\delta$ 小于、等于或大于 $5/2$ 时, 上式最右边的和式依次与 $N^{(5-2\delta)/2}$、$\log N$ 和 $1$ 同阶. 开平方后, 三种情形都能控制 (i) 的谱尾, 从而得到 \eqref{eq:alternate-rate}. 由\hyperref[eq:exact-width]{宽度公式}, 同维宽度为 $\lambda_{2N+3}^{-\delta/2}=(c+(N+1)^2\pi^2)^{-\delta/2}$, 在三种情形下都比这里的误差衰减得快.
+	当 $\delta$ 小于、等于或大于 $5/2$ 时, 上式最右边的和式依次与 $N^{(5-2\delta)/2}$、$\log N$ 和 $1$ 同阶. 开平方后, 三种情形都能控制 (i) 的谱尾, 从而得到 \eqref{eq:alternate-rate}. 由\hyperref[eq:exact-width]{宽度公式~(\ref*{eq:exact-width})}, 同维宽度为 $\lambda_{2N+3}^{-\delta/2}=(c+(N+1)^2\pi^2)^{-\delta/2}$, 在三种情形下都比这里的误差衰减得快.
 \end{proof}
 
 	\hyperref[cor:retained-ball]{固定缺项的下界}在 $\delta>5/2$ 时给出了正确的阶. 在临界点, 合并前约 $\sqrt N$ 个余弦模态的贡献, 平方和中的调和级数就给出了额外的 $\sqrt{\log N}$ 因子. 整个证明只在第二左定空间里量距离, 所以即使 $2+\delta\ge7/2$, 也不要求 $U_N$ 包含在高阶空间中. 至于临界点的首项常数及补回 $p_6,p_7$ 的效果, 见\hyperref[guide:quantitative]{书末的隔项保留问题}.
@@ -953,7 +953,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 \section{* 保留每个初段的稳定换基需要多少项}\label{sec:stable-support}
 	\hyperref[thm:no-bounded-support]{第 18 章}证明, 在第二左定空间中构成 Riesz 基时, 每个新向量所用的原成员数不可能有统一上界. 若进一步要求换基前后的每个初段张成同一空间 $E_M$, 第 $M$ 个向量至少要用多少项?
 
-	先看\hyperref[thm:integrated-basis]{积分 Legendre 基}. 当 $M\ge3$ 时, $u_{M-1}$ 的次数为 $M+1$, 由\hyperref[prop:integrated-band]{三项展开}知它和 $x^{M+1}$ 同奇偶. 因此写回原稀疏族时, 最多用到 $M/2+O(1)$ 项. 下面先证明, 在同奇偶的原成员中至多能省去 $O(\sqrt M)$ 项, 再构造一组基, 让这个节省量在无穷多个初段上达到平方根阶.
+	先看\hyperref[thm:integrated-basis]{积分 Legendre 基 (定理~\ref*{thm:integrated-basis})}. 当 $M\ge3$ 时, $u_{M-1}$ 的次数为 $M+1$, 由\hyperref[prop:integrated-band]{三项展开 (命题~\ref*{prop:integrated-band})}知它和 $x^{M+1}$ 同奇偶. 因此写回原稀疏族时, 最多用到 $M/2+O(1)$ 项. 下面先证明, 在同奇偶的原成员中至多能省去 $O(\sqrt M)$ 项, 再构造一组基, 让这个节省量在无穷多个初段上达到平方根阶.
 
 \subsection{消去指定次数而不增大加权范数}\label{sec:weighted-elimination}
 	用 $T_\epsilon^{\mathrm{red}}$ 把原成员化为单项式时, 困难在于 $x=1$ 附近的两个分母. 将 \eqref{eq:strip-monomial} 乘以 $(1-x^2)^2$, 得
@@ -998,7 +998,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 		\Knormbig{\sum_{j=1}^M z_jv_j}{2}^2
 		\le b\sum_{j=1}^M|z_j|^2.
 	\]
-	记 $\kappa_M$ 为 $v_M$ 在原稀疏族的\hyperref[thm:poly-degree-basis]{唯一有限表示}中非零系数的个数. 则存在只依赖 $a,b,c$ 的常数 $C$, 使充分大的 $M$ 满足
+	记 $\kappa_M$ 为 $v_M$ 在原稀疏族的\hyperref[thm:poly-degree-basis]{唯一有限表示 (定理~\ref*{thm:poly-degree-basis})}中非零系数的个数. 则存在只依赖 $a,b,c$ 的常数 $C$, 使充分大的 $M$ 满足
 	\begin{equation}\label{eq:sharp-support-bound}
 		\kappa_M\ge \frac M2-C\sqrt M.
 	\end{equation}
@@ -1008,13 +1008,13 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 
 \begin{proof}
 	\slproofstep[subsubsection]{support-leading}{(i) 用稳定性控制最高次项.}
-	记 $[x^k]q$ 为 $q$ 的 $k$ 次项系数. 由\hyperref[lem:legendre-normalization]{Legendre 归一化公式}, 写
+	记 $[x^k]q$ 为 $q$ 的 $k$ 次项系数. 由\hyperref[lem:legendre-normalization]{Legendre 归一化公式 (引理~\ref*{lem:legendre-normalization})}, 写
 	\[
 		\eta_k=[x^k]L_k=\sqrt{\frac{2k+1}{2}}\,2^{-k}\binom{2k}{k},
 		\qquad
 		\frac{\eta_{k+1}}{\eta_k}=\frac{\sqrt{(2k+1)(2k+3)}}{k+1}.
 	\]
-	这个比值在 $1$ 与 $2$ 之间. 取 $M\ge5$. 由\hyperref[eq:integrated-sections]{初段相等}, 可写 $u_{M-1}=\sum_{j=1}^M z_jv_j$. 记 \eqref{eq:integrated-riesz} 中的上界为 $\beta$. 则
+	这个比值在 $1$ 与 $2$ 之间. 取 $M\ge5$. 由\hyperref[eq:integrated-sections]{初段相等~(\ref*{eq:integrated-sections})}, 可写 $u_{M-1}=\sum_{j=1}^M z_jv_j$. 记 \eqref{eq:integrated-riesz} 中的上界为 $\beta$. 则
 	\[
 		a|z_M|^2\le\Knorm{u_{M-1}}{2}^2\le\beta.
 	\]
@@ -1091,7 +1091,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 \end{proof}
 
-	特别地, $u_{M-1}$ 至多含三个 Legendre 分量, 写回原稀疏族时的项数却满足 $\kappa_M\sim M/2$. 前一种展开说明 \hyperref[prop:integrated-band]{Gram 矩阵有带宽上界}, 后一个数则衡量换回原族坐标的代价.
+	特别地, $u_{M-1}$ 至多含三个 Legendre 分量, 写回原稀疏族时的项数却满足 $\kappa_M\sim M/2$. 前一种展开说明 \hyperref[prop:integrated-band]{Gram 矩阵有带宽上界 (命题~\ref*{prop:integrated-band})}, 后一个数则衡量换回原族坐标的代价.
 
 \subsection{怎样在无穷多个初段上省去平方根阶的项数}\label{sec:support-sharpness}
 	如果从低次开始删, 每个因子都接近 $1$. 删去约 $\sqrt d$ 个最低次数, 乘积还可以保持有界. 这提示我们先找出一个可替换的向量. 然而逐个替换时有界, 一起替换后却可能失去稳定性. 保持每个初段意味着换基矩阵是上三角的. 有限初段上对角元全为 $1$ 只保证可逆, 要得到 Riesz 基还须控制所有初段的算子范数和逆范数.
@@ -1142,7 +1142,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 	所以距离趋于零. $h_M$ 与整个试探空间正交且范数一致有界, 故 $(h_M,x^p)_{L^2(0,1)}\to0$. 由多项式稠密性和一致有界性, $h_M\rightharpoonup0$, 进而 $y_M=Jh_M\rightharpoonup0$ 于 $\Ksp{2}$.
 
-	记 $\mathcal U:\ell^2\to\Ksp{2}$ 为\hyperref[thm:integrated-basis]{积分基的合成同构}, 即 $\mathcal U e_M=u_{M-1}$, 此处 $e_M$ 是 $\ell^2$ 的第 $M$ 个坐标向量. 令 $w_M=\mathcal U^{-1}y_M-e_M$. 由 (i), $w_M$ 只在第 $M$ 个坐标之前有支撑. 又 $e_M\rightharpoonup0$, 故 $w_M\rightharpoonup0$. 记 $P_m$ 为前 $m$ 个坐标的正交投影, $P_0=0$. 从 $M_0=0$ 起, 依次选取奇数 $M_j>M_{j-1}$, 使
+	记 $\mathcal U:\ell^2\to\Ksp{2}$ 为\hyperref[thm:integrated-basis]{积分基的合成同构 (定理~\ref*{thm:integrated-basis})}, 即 $\mathcal U e_M=u_{M-1}$, 此处 $e_M$ 是 $\ell^2$ 的第 $M$ 个坐标向量. 令 $w_M=\mathcal U^{-1}y_M-e_M$. 由 (i), $w_M$ 只在第 $M$ 个坐标之前有支撑. 又 $e_M\rightharpoonup0$, 故 $w_M\rightharpoonup0$. 记 $P_m$ 为前 $m$ 个坐标的正交投影, $P_0=0$. 从 $M_0=0$ 起, 依次选取奇数 $M_j>M_{j-1}$, 使
 	\[
 		\|P_{M_{j-1}}w_{M_j}\|_{\ell^2}\le2^{-j}.
 	\]
@@ -1160,7 +1160,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 	有界可逆: 第一个因子用几何级数求逆, 第二个的逆为 $I-D$.
 
-	取 $v_M=\mathcal U(I+R+D)e_M$. 由\hyperref[thm:riesz-gram]{Riesz 基判据}, 这是一组 Riesz 基. 变换在每个初段上都是对角元为 $1$ 的上三角矩阵, 因而保持每个 $E_M$. 未选中的向量仍为 $u_{M-1}$, 选中的向量则是 $v_{M_j}=y_{M_j}$. 由 (i) 的项数估计,
+	取 $v_M=\mathcal U(I+R+D)e_M$. 由\hyperref[thm:riesz-gram]{Riesz 基判据 (定理~\ref*{thm:riesz-gram})}, 这是一组 Riesz 基. 变换在每个初段上都是对角元为 $1$ 的上三角矩阵, 因而保持每个 $E_M$. 未选中的向量仍为 $u_{M-1}$, 选中的向量则是 $v_{M_j}=y_{M_j}$. 由 (i) 的项数估计,
 	\[
 		\kappa_{M_j}\le\frac{M_j-1}{2}-\lfloor\sqrt{M_j-3}\rfloor
 		\le\frac{M_j}{2}-\frac12\sqrt{M_j}
@@ -1199,7 +1199,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 
 	在第二层, 删去 $p_4$ 后的距离按 $M^{-1/2}$ 衰减. 到 $s=5/2$ 时仍能逼近它, 却只有\hyperref[cor:critical-p-four]{对数速度}; 当 $5/2<s<7/2$ 时, 连续的二阶迹留下了正距离. 这些都是针对一个成员的结论.
 
-	对整个高阶单位球, 回看\hyperref[sec:retained-distance]{三种同维空间的比较}. 对 $E_{2N+2}$ 换用\hyperref[thm:integrated-basis]{积分 Legendre 基}, 坐标变得稳定, 最佳逼近误差不变; 即使改用\hyperref[cor:integrated-sharp-projections]{直接截断}, 误差首项也不变. 换成 $U_N$ 则改变了空间. 对每个 $\delta>0$, 它在第二层逼近高出 $\delta$ 阶的单位球时都\hyperref[eq:alternate-rate]{达不到同维最优阶}.
+	对整个高阶单位球, 回看\hyperref[sec:retained-distance]{三种同维空间的比较}. 对 $E_{2N+2}$ 换用\hyperref[thm:integrated-basis]{积分 Legendre 基 (定理~\ref*{thm:integrated-basis})}, 坐标变得稳定, 最佳逼近误差不变; 即使改用\hyperref[cor:integrated-sharp-projections]{直接截断 (推论~\ref*{cor:integrated-sharp-projections})}, 误差首项也不变. 换成 $U_N$ 则改变了空间. 对每个 $\delta>0$, 它在第二层逼近高出 $\delta$ 阶的单位球时都\hyperref[eq:alternate-rate]{达不到同维最优阶}.
 
 	若要保持每个初段并得到一组 Riesz 基, 第 $M$ 个新向量至少需要 $M/2-O(\sqrt M)$ 个原成员. \hyperref[thm:support-sharpness]{沿子列的构造}说明平方根阶的余项无法统一改小. 但同一组基能否在每一步都省下这么多项? 可对照书末\hyperref[guide:quantitative]{三个定量问题的后续进展}.}
-\chapterref{成员判别和积分构造分别承接\hyperref[eq:ch15-modes]{谱表}与\hyperref[thm:integrated-basis]{积分 Legendre 基}. 本章用\hyperref[lem:monomial-distance]{单项式距离公式}证明两支判据, 再将同一公式用于隔项保留和稳定换基.}
+\chapterref{成员判别和积分构造分别承接\hyperref[eq:ch15-modes]{谱表~(\ref*{eq:ch15-modes})}与\hyperref[thm:integrated-basis]{积分 Legendre 基 (定理~\ref*{thm:integrated-basis})}. 本章用\hyperref[lem:monomial-distance]{单项式距离公式}证明两支判据, 再将同一公式用于隔项保留和稳定换基.}

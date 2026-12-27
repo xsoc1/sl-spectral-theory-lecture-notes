@@ -5,16 +5,16 @@
 	\phantomsection\label{sec:left-definite-terminology}
 	\textbf{这里的左定指什么?} 在经典 Sturm--Liouville 问题中, 右端的权 $r>0$ 使 $(f,g)_r=\int_a^b f\overline g\,r\,dx$ 成为正定内积, 这称为右定. 传统的左定问题强调方程左端的能量为正, 右端的权甚至可以变号. 这时上述积分不再给出正定内积.
 
-	本书采用\hyperref[src:littlejohn-wellman]{Littlejohn 与 Wellman}的算子论约定: 先给定 Hilbert 空间 $H$ 及其中的自伴算子 $A\ge cI$, $c>0$, 再用 $A$ 的幂定义新的内积. 例如在 $L^2(0,\pi)$ 中, 两端 Dirichlet 的 $-u''$ 右端权为 $1$, 同时又能用 $\int_0^\pi |u'|^2\,dx$ 度量能量. 两种看法可以用在同一问题上. 关于术语, 参阅\hyperref[src:fg-hl]{Fischbacher 等}第 1 节注 1.2.
+	本书采用\hyperref[src:littlejohn-wellman]{Littlejohn 与 Wellman [12]}的算子论约定: 先给定 Hilbert 空间 $H$ 及其中的自伴算子 $A\ge cI$, $c>0$, 再用 $A$ 的幂定义新的内积. 例如在 $L^2(0,\pi)$ 中, 两端 Dirichlet 的 $-u''$ 右端权为 $1$, 同时又能用 $\int_0^\pi |u'|^2\,dx$ 度量能量. 两种看法可以用在同一问题上. 关于术语, 参阅\hyperref[src:fg-hl]{Fischbacher 等 [13]}第 1 节注 1.2.
 
 \begin{example}{同一组模态在各层的长度}{}
-	在\hyperref[eq:energy-domain-id]{第 10 章的正弦模型}中, 写 $e_n(x)=\sqrt{2/\pi}\sin nx$, $u_n=(u,e_n)_{L^2}$. 让 $s$ 依次取 $0,1,2$, 要求 $\sum n^{2s}|u_n|^2<\infty$, 就依次选出 $L^2(0,\pi)$, $\Sobzero{1}(0,\pi)$ 和 $D(A_D)$. 和式分别是 $\Ltwonorm[L^2]{u}^2$, $\Ltwonorm[L^2]{u'}^2$ 和 $\Ltwonorm[L^2]{A_Du}^2$. 每一层中 $e_n$ 仍两两正交, 长度却变为 $n^s$, 故单位向量是 $n^{-s}e_n$.
+	在\hyperref[eq:energy-domain-id]{式~(\ref*{eq:energy-domain-id}) 的正弦模型}中, 写 $e_n(x)=\sqrt{2/\pi}\sin nx$, $u_n=(u,e_n)_{L^2}$. 让 $s$ 依次取 $0,1,2$, 要求 $\sum n^{2s}|u_n|^2<\infty$, 就依次选出 $L^2(0,\pi)$, $\Sobzero{1}(0,\pi)$ 和 $D(A_D)$. 和式分别是 $\Ltwonorm[L^2]{u}^2$, $\Ltwonorm[L^2]{u'}^2$ 和 $\Ltwonorm[L^2]{A_Du}^2$. 每一层中 $e_n$ 仍两两正交, 长度却变为 $n^s$, 故单位向量是 $n^{-s}e_n$.
 \end{example}
 	权重 $n^{2s}$ 就是本征值的 $s$ 次幂. 以下固定复 Hilbert 空间 $H$ 和其中的自伴算子 $A\ge cI$, $c>0$. 假定 $A$ 有完备正交规范本征系 $(e_n)_{n\ge1}$, 且按重数排列时
 	\[
 		Ae_n=\lambda_ne_n,\qquad c\le\lambda_1\le\lambda_2\le\cdots,\qquad\lambda_n\to\infty.
 	\]
-	\hyperref[thm:sl-spectral]{正则 SL 谱定理}保证第 6--7 章的正则问题经适当移位后满足这些条件. 记 $u_n=(u,e_n)_H$, $P_Nu=\sum_{n=1}^Nu_ne_n$, $\mathcal E=\operatorname{span}\{e_n:n\ge1\}$. $\mathcal E$ 的元素称为有限谱和.
+	\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}保证第 6--7 章的正则问题经适当移位后满足这些条件. 记 $u_n=(u,e_n)_H$, $P_Nu=\sum_{n=1}^Nu_ne_n$, $\mathcal E=\operatorname{span}\{e_n:n\ge1\}$. $\mathcal E$ 的元素称为有限谱和.
 
 \subsection{从有限谱和恢复算子域}
 	在 $\mathcal E$ 上知道 $Ae_n=\lambda_ne_n$ 还不够. 要由此恢复 $A$, 必须同时控制 $P_Nu$ 和 $AP_Nu$ 的极限.
@@ -26,15 +26,15 @@
 	\[
 		(Az,v)=\lim_j(Az,v_j)=\lim_j(z,Av_j)=(z,w).
 	\]
-	由\hyperref[defn:adjoint-operator]{伴随的定义}, $v\in D(A^*)$ 且 $A^*v=w$. 自伴性即给出结论.
+	由\hyperref[defn:adjoint-operator]{定义~\ref*{defn:adjoint-operator}}, $v\in D(A^*)$ 且 $A^*v=w$. 自伴性即给出结论.
 \end{proof}
 
-	由此可在当前假设下恢复\hyperref[eq:spectral-domain]{第 7 章的谱系数域}:
+	由此可在当前假设下恢复\hyperref[eq:spectral-domain]{式~(\ref*{eq:spectral-domain}) 的谱系数域}:
 	\[
 		D(A)=\left\{u\in H:\sum_n\lambda_n^2|u_n|^2<\infty\right\},
 		\qquad Au=\sum_n\lambda_nu_ne_n.
 	\]
-	确实, 若 $u\in D(A)$, 则 $(Au,e_n)_H=(u,Ae_n)_H=\lambda_nu_n$, 对 $Au$ 用 Parseval 等式即得必要性. 反之若加权平方和有限, 则 $P_Nu\to u$, $AP_Nu\to\sum_n\lambda_nu_ne_n$ 于 $H$, 由\hyperref[lem:selfadjoint-closed]{闭性}得到充分性. 因而只把 $A$ 限制到 $\mathcal E$, 再在 $H\oplus H$ 中取图的闭包, 就得到 $A$ 的图.
+	确实, 若 $u\in D(A)$, 则 $(Au,e_n)_H=(u,Ae_n)_H=\lambda_nu_n$, 对 $Au$ 用 Parseval 等式即得必要性. 反之若加权平方和有限, 则 $P_Nu\to u$, $AP_Nu\to\sum_n\lambda_nu_ne_n$ 于 $H$, 由\hyperref[lem:selfadjoint-closed]{引理~\ref*{lem:selfadjoint-closed}}得到充分性. 因而只把 $A$ 限制到 $\mathcal E$, 再在 $H\oplus H$ 中取图的闭包, 就得到 $A$ 的图.
 
 \subsection{离散谱演算与乘积的定义域}
 
@@ -68,7 +68,7 @@
 \begin{proof}
 	定义域含 $\mathcal E$. 若 $u^{(j)}\to u$, $m(A)u^{(j)}\to w$ 于 $H$, 则逐个坐标取极限得 $w_n=m_nu_n$. 因为 $w\in H$, 这就保证 $u\in D(m(A))$ 且 $m(A)u=w$.
 
-	若 $v\in D(m(A)^*)$, $m(A)^*v=w$, 将 $e_n$ 代入\hyperref[defn:adjoint-operator]{伴随的定义}, 得 $m_n\overline{v_n}=\overline{w_n}$. 故 $(\overline{m_n}v_n)_n\in\ell^2$. 反之若此条件成立, 则对每个 $u\in D(m(A))$ 都有
+	若 $v\in D(m(A)^*)$, $m(A)^*v=w$, 将 $e_n$ 代入\hyperref[defn:adjoint-operator]{定义~\ref*{defn:adjoint-operator}}中的伴随恒等式, 得 $m_n\overline{v_n}=\overline{w_n}$. 故 $(\overline{m_n}v_n)_n\in\ell^2$. 反之若此条件成立, 则对每个 $u\in D(m(A))$ 都有
 	\[
 		(m(A)u,v)_H=\sum_n m_nu_n\overline{v_n}
 		=(u,\overline{m}(A)v)_H.
@@ -81,14 +81,14 @@
 	\[
 		AA^{-1}=I_H,\qquad A^{-1}A=I_H\big|_{D(A)}.
 	\]
-	第二式的右边只定义在 $D(A)$ 上. 例如\hyperref[exa:energy-form-only]{第 10 章的有限能量位移}就不能先作用 $A_D$. 两个算子相等要求定义域相等且在该域上作用相同.
+	第二式的右边只定义在 $D(A)$ 上. 例如\hyperref[exa:energy-form-only]{例~\ref*{exa:energy-form-only} 中的有限能量位移}就不能先作用 $A_D$. 两个算子相等要求定义域相等且在该域上作用相同.
 
 	若 $\alpha,\beta\ge0$, 则 $\lambda_n^{2\beta}\le c^{-2\alpha}\lambda_n^{2(\alpha+\beta)}$. 此时较高的权重已保证中间向量存在, 所以
 	\[
 		A^\alpha A^\beta=A^{\alpha+\beta},\qquad
 		D(A^\alpha A^\beta)=D(A^{\alpha+\beta}).
 	\]
-	特别地, 对正整数 $k$, 谱幂 $A^k$ 与 $A$ 连续作用 $k$ 次所得的算子有相同的定义域和作用. 零次幂是恒等算子. 对实数 $\alpha$, 谱幂的乘子实值, 故由\hyperref[lem:spectral-product]{伴随公式}知 $A^\alpha$ 自伴.
+	特别地, 对正整数 $k$, 谱幂 $A^k$ 与 $A$ 连续作用 $k$ 次所得的算子有相同的定义域和作用. 零次幂是恒等算子. 对实数 $\alpha$, 谱幂的乘子实值, 故由\hyperref[lem:spectral-product]{引理~\ref*{lem:spectral-product} 的伴随公式}知 $A^\alpha$ 自伴.
 
 \subsection{同一个函数能上到哪一层}
 \begin{example}{固定一个函数, 改变所在的层}{}
@@ -106,7 +106,7 @@
 	若还要求 $A_Df$ 与 $f$ 同属 $\LDsp{s}$, 就得对 $A_Df$ 的系数再作一次检验.
 \end{example}
 
-	式 \eqref{eq:leftdef-scale} 中只对 $u,v$ 各作用一次 $A^{s/2}$. 例如对式 \eqref{eq:sine-same-vector} 中的 $f$, $(f,f)_{\LDsp{2}}$ 有意义, 但 $(A_D^2f,f)_{L^2}$ 没有意义, 因为 $f\notin\LDsp{4}$. 这与\hyperref[cor:energy-representation]{能量配对的表示问题}相同.
+	式 \eqref{eq:leftdef-scale} 中只对 $u,v$ 各作用一次 $A^{s/2}$. 例如对式 \eqref{eq:sine-same-vector} 中的 $f$, $(f,f)_{\LDsp{2}}$ 有意义, 但 $(A_D^2f,f)_{L^2}$ 没有意义, 因为 $f\notin\LDsp{4}$. 这与\hyperref[cor:energy-representation]{推论~\ref*{cor:energy-representation} 中能量配对的表示问题}相同.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 \section{完备性, 嵌入与传输}
@@ -138,7 +138,7 @@
 	这给出了在指定两层之间的作用公式. 若把 $A^{(s-t)/2}$ 看成 $H$ 中的算子, 它的最大定义域是 $\LDsp{\max\{s-t,0\}}$, 未必就是这里的出发空间 $\LDsp{s}$.
 \end{proof}
 \begin{remark}{同一个向量与同一个长度}{}
-	若 $t>s$, 第 $t$ 层的单位向量 $\lambda_n^{-t/2}e_n$ 经 $U_s^{-1}U_t$ 变为第 $s$ 层的单位向量 $\lambda_n^{-s/2}e_n$. 经恒等嵌入则仍是原向量, 长度变为 $\lambda_n^{-(t-s)/2}\to0$. 所以两种范数在公共子空间 $\LDsp{t}$ 上不等价. 这些长度正是\hyperref[thm:spectral-width]{第 19 章计算宽度}时用到的椭球半轴长.
+	若 $t>s$, 第 $t$ 层的单位向量 $\lambda_n^{-t/2}e_n$ 经 $U_s^{-1}U_t$ 变为第 $s$ 层的单位向量 $\lambda_n^{-s/2}e_n$. 经恒等嵌入则仍是原向量, 长度变为 $\lambda_n^{-(t-s)/2}\to0$. 所以两种范数在公共子空间 $\LDsp{t}$ 上不等价. 这些长度正是\hyperref[thm:spectral-width]{定理~\ref*{thm:spectral-width} 计算宽度}时用到的椭球半轴长.
 \end{remark}
 \begin{example}{把逼近问题搬回原空间}{}
 	给定 $f_j\in\LDsp{2}$, 有
@@ -149,7 +149,7 @@
 	\]
 	事实上, 对任意 $u\in\LDsp{2}$ 和有限线性组合 $p=\sum_j a_jf_j$, 有 $\LDnorm{u-p}{2}=\|Au-\sum_j a_jAf_j\|_H$.
 	当 $u$ 遍历 $\LDsp{2}$ 时, $Au$ 遍历 $H$. 这一论证不要求 $f_j$ 是本征向量,
-	所以也能用于\hyperref[thm:sparse-density-two]{第 14 章的多项式族}. 换成 $\LDsp{s+2}$ 和 $\LDsp{s}$ 后, 同一个证明给出\hyperref[lem:shift-down]{下降两阶的等价关系}.
+	所以也能用于\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two} 中的多项式族}. 换成 $\LDsp{s+2}$ 和 $\LDsp{s}$ 后, 同一个论证给出\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down} 中下降两阶的等价关系}.
 \end{example}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
@@ -169,7 +169,7 @@
 	\[
 		D(A_s)=\{u\in D(A)\cap\LDsp{s}:Au\in\LDsp{s}\}.
 	\]
-	事实上, 右边要求 $\sum_n\lambda_n^s|\lambda_nu_n|^2<\infty$, 即 $u\in\LDsp{s+2}$. 反之由这一条件和\hyperref[thm:scale-properties]{嵌入关系}可知 $u\in\LDsp{2}\cap\LDsp{s}$, 从而 $Au$ 有定义且属于 $\LDsp{s}$. 例如 $\LDsp{2}=D(A)$, 而 $D(A_2)=\LDsp{4}$, 后者要求 $u$ 和 $Au$ 都在 $D(A)$ 中.
+	事实上, 右边要求 $\sum_n\lambda_n^s|\lambda_nu_n|^2<\infty$, 即 $u\in\LDsp{s+2}$. 反之由这一条件和\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties} (ii)}可知 $u\in\LDsp{2}\cap\LDsp{s}$, 从而 $Au$ 有定义且属于 $\LDsp{s}$. 例如 $\LDsp{2}=D(A)$, 而 $D(A_2)=\LDsp{4}$, 后者要求 $u$ 和 $Au$ 都在 $D(A)$ 中.
 
 \begin{example}{继续检查同一个函数的算子像}{leftdef-same-image}
 	对式 \eqref{eq:sine-same-vector} 中的 $f$, 作用一次 $A=A_D$ 得
@@ -193,7 +193,7 @@
 	\[
 		Af(x)=\frac{\pi-x}{\sqrt{2\pi}}\quad\text{于 }L^2(0,\pi).
 	\]
-	右端连续代表在 $0$ 处非零, 因而不在 $\Sobzero{1}$ 中. 它正是\hyperref[prop:fourier-critical-pair]{第 10 章的直线}反射并缩放后的结果, 因为反射 $x\mapsto\pi-x$ 只把第 $n$ 个正弦系数乘以 $(-1)^{n+1}$.
+	右端连续代表在 $0$ 处非零, 因而不在 $\Sobzero{1}$ 中. 它正是\hyperref[prop:fourier-critical-pair]{命题~\ref*{prop:fourier-critical-pair} 中的直线}反射并缩放后的结果, 因为反射 $x\mapsto\pi-x$ 只把第 $n$ 个正弦系数乘以 $(-1)^{n+1}$.
 \end{example}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<11\baselineskip\newpage\fi
@@ -208,7 +208,7 @@
 \end{theorem}
 \begin{proof}
 	\slproofstep{leftdef-transport-domain}{(i) 搬运基底与定义域.}
-	由\hyperref[thm:scale-properties]{尺度定理}, $U_s\colon\LDsp{s}\to H$ 是酉映射.
+	由\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties} (iii)}, $U_s\colon\LDsp{s}\to H$ 是酉映射.
 	令 $\phi_n=U_s^{-1}e_n=\lambda_n^{-s/2}e_n$, 则 $\{\phi_n\}$ 是 $\LDsp{s}$ 的完备正交规范系, 且 $A_s\phi_n=\lambda_n\phi_n$.
 	若 $u=\sum_n a_n\phi_n$, 则 $u_n=\lambda_n^{-s/2}a_n$, $U_su=\sum_n a_ne_n$.
 	于是
@@ -228,7 +228,7 @@
 	\[
 		\sum_n\lambda_n^2|(v,\phi_n)_{\LDsp{s}}|^2=\sum_n|(w,\phi_n)_{\LDsp{s}}|^2=\LDnorm{w}{s}^2<\infty.
 	\]
-	由\hyperref[proof:leftdef-transport-domain]{(i) 的定义域判据}, $v\in D(A_s)$, 故 $A_s^*=A_s$. 对 $u\in D(A_s)$, 有 $(A_su,u)_{\LDsp{s}}=\sum_n\lambda_n|a_n|^2\ge c\LDnorm{u}{s}^2$.
+	由\hyperref[proof:leftdef-transport-domain]{本证明 (i) 的定义域判据}, $v\in D(A_s)$, 故 $A_s^*=A_s$. 对 $u\in D(A_s)$, 有 $(A_su,u)_{\LDsp{s}}=\sum_n\lambda_n|a_n|^2\ge c\LDnorm{u}{s}^2$.
 
 	\slproofstep{leftdef-resolvent-points}{(iii) 判定预解点.}
 	若 $z\in\mathbb C$ 不等于任何 $\lambda_n$, 则由 $\lambda_n\to\infty$ 得 $d=\inf_n|\lambda_n-z|>0$.
@@ -237,7 +237,7 @@
 	故 $u=\sum_n a_n\phi_n\in D(A_s)$ 是唯一解, 且 $\LDnorm{u}{s}\le d^{-1}\LDnorm{v}{s}$.
 	每个 $\lambda_n$ 又是本征值, 因而这就列出了全部谱点. 取 $s=0$ 即得 $A$ 的谱.
 \end{proof}
-	由\hyperref[proof:leftdef-transport-domain]{定义域的对应关系}, 对任一预解点 $z$ 有
+	由\hyperref[proof:leftdef-transport-domain]{定理~\ref*{thm:leftdef-spectrum} 证明 (i) 中的定义域对应关系}, 对任一预解点 $z$ 有
 	\[
 		(A_s-zI)^{-1}=U_s^{-1}(A-zI)^{-1}U_s\quad\text{在 }\LDsp{s}\text{ 上}.
 	\]
@@ -250,7 +250,7 @@
 \begin{example}{零模态使纯能量退化}{}
 	在 $(0,\pi)$ 上取 Neumann 算子 $A_Nu=-u''$, $u'(0)=u'(\pi)=0$. 按非负本征值逐项开平方, 常数模态仍对应零, 故 $\Ltwonorm[L^2]{A_N^{1/2}1}=0$.
 	若限制到零均值子空间, 就去掉了常数方向; 若改取 $A_N+\delta I$, $\delta>0$, 则保留这个方向, 让它的本征值变为 $\delta$.
-	\hyperref[defn:fourier-weighted-pair]{第 10 章的余弦范数}只给常数项另配权重 $1$, 而移位给每个本征值都加上 $\delta$.
+	\hyperref[defn:fourier-weighted-pair]{定义~\ref*{defn:fourier-weighted-pair} 中的余弦范数}只给常数项另配权重 $1$, 而移位给每个本征值都加上 $\delta$.
 \end{example}
 \begin{proposition}{固定正移位不改变各层的集合}{scale-positive-shift}
 	若 $A\ge cI$, $c>0$, $\delta>0$, 则对每个固定的 $s\ge0$, 由 $A$ 与 $A+\delta I$
@@ -267,21 +267,53 @@
 	这里的等价常数可以依赖固定的 $s,c,\delta$.
 \end{proof}
 	这里始终先固定算子的实现. 若改换边界条件, 本征系也可能改变, 便不能只比较同一组系数的权重.
-	若没有完备的离散本征系, \hyperref[eq:modern-multiplication]{专题二的乘法模型}将用加权积分代替级数. 从一般自伴算子过渡到这种模型还需要一般谱定理.
+	若没有完备的离散本征系, \hyperref[eq:modern-multiplication]{式~(\ref*{eq:modern-multiplication}) 的乘法模型}将用加权积分代替级数. 从一般自伴算子过渡到这种模型还需要一般谱定理.
 
 \subsection{Legendre 算子: 端点退化怎样改变能量空间}\label{sec:legendre-scale}
-在正弦模型里, 第一层要求导数平方可积. 把弦的刚度换成 $p(x)=1-x^2$ 后, 函数在端点附近可以陡到什么程度? 先试 $f(x)=\sqrt{1-x}$. 虽然 $|f'|^2=1/(4(1-x))$ 不可积, 但 $p|f'|^2=(1+x)/4$ 可积. 要判定它属于哪一层, 须先选定自伴实现.
+	在区间 $J=(-1,1)$ 上取 $p(x)=1-x^2$. 试把 $f(x)=\sqrt{1-x}$ 当作弦的位移.
+	虽然 $|f'|^2=1/(4(1-x))$ 不可积, 但 $p|f'|^2=(1+x)/4$ 可积.
+	怎样从谱权看出这种区别? 先在多项式上考察 $\mathcal L u=-(pu')'$.
 
-在 $J=(-1,1)$ 上取 $L^2(J;dx)$ 内积, 令 $L_n$ 为 $n$ 次实正交多项式, 首项系数取正, 范数为 $1$ ($n\ge0$). 用 Gram--Schmidt 得到这一列, 用 Weierstrass 逼近定理和连续函数在 $L^2$ 中的稠密性即知它完备. 在多项式上, $\mathcal L u=-(pu')'$ 由分部积分知是对称的, 且不提高次数. 所以 $\mathcal L L_n$ 与次数低于 $n$ 的多项式都正交. 比较首项, 得
-\[
-	\mathcal L L_n=n(n+1)L_n .
-\]
-把 $T_{\mathrm{Leg}}$ 定义为这组基上乘以 $n(n+1)$ 的自伴算子, 定义域由 $\sum_{n\ge0}n^2(n+1)^2|(u,L_n)_{L^2}|^2<\infty$ 确定. 取\hyperref[thm:scale-properties]{谱尺度}时用 $A_{\mathrm{Leg}}=T_{\mathrm{Leg}}+I$. 这正是\hyperref[thm:legendre-zero-flux]{专题一的零通量实现}及其正移位. 以下只用对角表示, 不需要预读专题一. 记 $u_n=(u,L_n)_{L^2}$, 则
-\[
-	\mathcal H_{\mathrm{Leg}}^s=D(A_{\mathrm{Leg}}^{s/2}),\qquad
-	\|u\|_{s,\mathrm{Leg}}^2=\sum_{n\ge0}(1+n(n+1))^s|u_n|^2.
-\]
-次数 $n$ 从零开始, 对应的谱序号是 $n+1$.
+\begin{lemma}{Legendre 多项式的正交规范化与本征方程}{legendre-polynomial-basis}
+	在 $L^2(J;dx)$ 中依次正交化 $1,x,x^2,\ldots$, 取首项系数为正的实单位向量 $L_n$ ($\deg L_n=n$).
+	则 $(L_n)_{n\ge0}$ 是正交规范基, 且
+	\[
+		\mathcal L L_n=\mu_n L_n,\qquad \mu_n=n(n+1),\qquad L_n(1)>0.
+	\]
+\end{lemma}
+\begin{proof}
+	前 $n+1$ 项张成 $\mathbb C[x]_{\le n}$. 因多项式在 $L^2(J)$ 中稠密
+	(见\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}), 这组向量完备.
+	由 $\mathcal L u=-pu''+2xu'$ 知 $\mathcal L$ 不提高次数.
+	又因 $p(\pm1)=0$, 对任意多项式 $u,v$ 有
+	\[
+		(\mathcal L u,v)_{L^2}=\int_J p\,u'\overline{v'}=(u,\mathcal L v)_{L^2}.
+	\]
+	故 $\mathcal L L_n$ 与所有次数小于 $n$ 的多项式正交, 只能是 $L_n$ 的倍数.
+	比较 $x^n$ 的系数, 倍数为 $n(n-1)+2n=\mu_n$.
+	若 $L_n$ 在某个 $a\ge1$ 处为零, 写 $L_n=(x-a)r$, 则
+	$(L_n,r)_{L^2}=\int_J(x-a)|r|^2<0$, 与正交性矛盾.
+	由首项系数为正即得 $L_n(1)>0$.
+\end{proof}
+
+	端点归一化的 Legendre 多项式记为 $P_n=L_n/L_n(1)$, 故 $L_n=P_n/\Ltwonorm{P_n}$.
+	为与 $P_n$ 区别, 在本例中用 $S_Nu=\sum_{n=0}^N u_nL_n$ 表示谱部分和, 其中 $u_n=(u,L_n)_{L^2}$.
+	定义
+	\[
+		D(T_{\mathrm{Leg}})=\left\{u\in L^2(J):\sum_{n\ge0}\mu_n^2|u_n|^2<\infty\right\},
+		\qquad T_{\mathrm{Leg}}u=\sum_{n\ge0}\mu_nu_nL_n.
+	\]
+	\hyperref[lem:spectral-product]{引理~\ref*{lem:spectral-product}}证明中的伴随计算只用到正交规范基和乘子的最大定义域, 无须先有一个自伴算子.
+	伴随就是在最大域上按共轭乘子作用的算子. 这里 $\mu_n$ 为非负实数, 故 $T_{\mathrm{Leg}}$ 自伴且非负, 在多项式上与 $\mathcal L$ 一致.
+
+	取 $A_{\mathrm{Leg}}=T_{\mathrm{Leg}}+I$. 常数方向的本征值从 $0$ 变成 $1$, 此时 $A_{\mathrm{Leg}}\ge I$, 可用\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties}}构造尺度.
+	次数 $n$ 对应的谱序号是 $n+1$. 由\hyperref[defn:discrete-calculus]{定义~\ref*{defn:discrete-calculus}}, 对 $s\ge0$ 有
+	\begin{equation}\label{eq:legendre-shifted-scale}
+		\mathcal H_{\mathrm{Leg}}^s=D(A_{\mathrm{Leg}}^{s/2}),\qquad
+		\|u\|_{s,\mathrm{Leg}}^2=\sum_{n\ge0}(1+\mu_n)^s|u_n|^2.
+	\end{equation}
+	\hyperref[thm:legendre-zero-flux]{定理~\ref*{thm:legendre-zero-flux}}从两端零通量得到同一个 $T_{\mathrm{Leg}}$.
+	下面直接从式 \eqref{eq:legendre-shifted-scale} 推出端点条件.
 
 \begin{theorem}[unbreakable]{Legendre 的前两层加权空间}{legendre-weighted-scale}
 	记 $AC_{\mathrm{loc}}$ 为在开区间的每个紧子区间上绝对连续. 在 $J=(-1,1)$ 上有
@@ -304,8 +336,10 @@
 \end{theorem}
 
 \begin{proof}
-	\slproofstep[subsubsection]{legendre-energy}{(i) 为什么第二层的一阶项系数是四?}
-	先取多项式. 第一层的内积由 $(u,v)_{1,\mathrm{Leg}}=(A_{\mathrm{Leg}}u,v)_{L^2}$ 分部积分得到. 第二式要展开 $(A_{\mathrm{Leg}}u,A_{\mathrm{Leg}}v)_{L^2}$. 两个交叉项各给出一份 $\int_J p\,u'\overline{v'}$. 其余的导数项为
+	\slproofstep[subsubsection]{legendre-energy}{(i) 从谱部分和得到加权导数.}
+	先取多项式 $u,v$. 第一层的公式由 $(A_{\mathrm{Leg}}u,v)_{L^2}$ 分部积分得到.
+	第二层要展开 $(A_{\mathrm{Leg}}u,A_{\mathrm{Leg}}v)_{L^2}$.
+	两个交叉项各给出一份 $\int_J p\,u'\overline{v'}$. 此外,
 	\[
 		\begin{aligned}
 			\int_J(pu')'\overline{(pv')'}
@@ -314,47 +348,81 @@
 			&=\int_J p^2 u''\overline{v''}-\int_J pp''u'\overline{v'}.
 		\end{aligned}
 	\]
-	因 $p(\pm1)=0$ 且 $p''=-2$, 这里又得到两份.
+	分部积分时 $pp'$ 在两端取零, 又 $p''=-2$, 故一阶项的系数共为 $4$.
 
-	对第 $j$ 层 ($j=1,2$) 中的 $u$ 取有限 Legendre 和. 它们在该层收敛到 $u$, 因而由刚证的公式, 函数和相应的加权导数各自在 $L^2$ 中收敛. 在任意紧子区间上 $p$ 有正下界, 故在那里还按普通 $\Sob{j}$ 范数收敛. 由\hyperref[thm:sobolev-traces]{Sobolev 完备性}及\hyperref[lem:weak-primitive]{弱导数的积分表示}, 极限的导数正是 $u$ 的局部导数. 这给出两条集合等式从左到右的包含, 对两个自变量取极限也就得到内积公式.
+	若 $u\in\mathcal H_{\mathrm{Leg}}^j$ ($j=1,2$), 由式 \eqref{eq:legendre-shifted-scale} 的尾和知 $S_Nu$ 在该层收敛到 $u$.
+	把多项式的范数公式用于两个部分和之差, 得 $p^{k/2}(S_Nu)^{(k)}$ 在 $L^2(J)$ 中收敛, $0\le k\le j$.
+	任取紧子区间 $K\subset J$, 因 $\min_K p>0$, 部分和在 $K$ 上按普通 $\Sob{j}$ 范数也是 Cauchy 列.
+	由\hyperref[thm:sobolev-traces]{定理~\ref*{thm:sobolev-traces}}的完备性, 其极限是 $u|_K$, 各阶导数收敛到相应的弱导数.
+	由\hyperref[lem:weak-primitive]{引理~\ref*{lem:weak-primitive}}, 低于 $j$ 阶的导数 (包括 $u$) 各有绝对连续代表, 在重叠区间上由连续性相符.
+	用这样的区间穷尽 $J$, 可知上述加权极限正是 $p^{k/2}u^{(k)}$.
+	这给出两条从左到右的包含. 对 $u,v$ 的部分和同时取极限, 即得两层的内积公式.
 
-	\slproofstep[subsubsection]{legendre-energy-one}{(ii) 从有限能量回到谱系数.}
-	设 $u$ 满足第一行右端条件. 在 $0$ 与 $x$ 之间积分, 得
+	\slproofstep[subsubsection]{legendre-energy-one}{(ii) 从有限能量回到第一层.}
+	设 $u\in L^2\cap AC_{\mathrm{loc}}$ 且 $\sqrt p\,u'\in L^2$. 在 $0$ 与 $x$ 之间用 Cauchy--Schwarz 不等式, 得
 	\[
 		|u(x)-u(0)|\le\Ltwonorm{\sqrt p\,u'}
 		\left|\int_0^x\frac{dt}{1-t^2}\right|^{1/2}
 		=\Ltwonorm{\sqrt p\,u'}\left(\frac12\log\frac{1+|x|}{1-|x|}\right)^{1/2}.
 	\]
-	因此对每个多项式 $v$, $pu\overline{v'}$ 在两端都趋于零. 先在内部积分再趋向端点, 得
+	所以 $pu$ 在两端都趋于零. 对任一多项式 $v$, 先在内部闭区间上分部积分, 再让两端趋于 $-1,1$.
+	边界项 $pu\overline{v'}$ 趋于零, 各积分都绝对收敛, 因而
 	\[
-		\int_J u\bar v+\int_J p\,u'\overline{v'}
-		=(u,A_{\mathrm{Leg}}v)_{L^2}.
+		(u,A_{\mathrm{Leg}}v)_{L^2}=\int_J u\bar v+\int_J p\,u'\overline{v'}.
 	\]
-	两个积分均绝对收敛. 取 $v=\sum_{n=0}^N u_nL_n$, 右端恰为 $\|v\|_{1,\mathrm{Leg}}^2$. 左端按两个积分一起用 Cauchy--Schwarz, 即得
-	\[
-		\sum_{n=0}^N (1+n(n+1))|u_n|^2\le \Ltwonorm{u}^2+\Ltwonorm{\sqrt p\,u'}^2.
-	\]
-	令 $N\to\infty$ 即得 $u\in\mathcal H_{\mathrm{Leg}}^1$.
+	取 $v=S_Nu$, 左边为 $\|v\|_{1,\mathrm{Leg}}^2$. 由 (i) 和 Cauchy--Schwarz 不等式, 右边的绝对值不超过
+	$(\Ltwonorm{u}^2+\Ltwonorm{\sqrt p\,u'}^2)^{1/2}\|v\|_{1,\mathrm{Leg}}$.
+	故 $\sum_{n=0}^N(1+\mu_n)|u_n|^2$ 有与 $N$ 无关的上界, 即 $u\in\mathcal H_{\mathrm{Leg}}^1$.
 
-	\slproofstep[subsubsection]{legendre-energy-two}{(iii) 只控制加权二阶导数, 通量为何自动为零?}
-	设 $u$ 满足第二行右端条件. 先证 $u'\in L^2$. 在右半区间记 $g(t)=u'(1-t)$, $0<t\le1$. 由于 $p(1-t)=t(2-t)\ge t$, 有 $tg'\in L^2(0,1)$. 记 $X_\varepsilon=\Ltwonorm[L^2(\varepsilon,1)]{g}$. 对 $(t|g|^2)'$ 积分得
+	\slproofstep[subsubsection]{legendre-energy-two}{(iii) 从加权二阶导数恢复零通量和第二层.}
+	设 $u\in L^2$, $u,u'\in AC_{\mathrm{loc}}$, $pu''\in L^2$. 先证 $u'\in L^2$.
+	在两半区间分别取 $g(t)=u'(1-t)$ 和 $g(t)=u'(t-1)$, $0<t\le1$.
+	因 $p(\pm(1-t))=t(2-t)\ge t$, 两种情形下都有 $B=\Ltwonorm[L^2(0,1)]{tg'}<\infty$.
+	记 $X_\varepsilon=\Ltwonorm[L^2(\varepsilon,1)]{g}$. 在 $[\varepsilon,1]$ 上对 $(t|g|^2)'$ 积分, 得
 	\[
 		X_\varepsilon^2
 		=|g(1)|^2-\varepsilon|g(\varepsilon)|^2
 		-2\operatorname{Re}\int_\varepsilon^1 tg'\bar g
-		\le |g(1)|^2+2\Ltwonorm[L^2(0,1)]{tg'}X_\varepsilon.
+		\le |u'(0)|^2+2BX_\varepsilon.
 	\]
-	这个二次不等式给出与 $\varepsilon$ 无关的上界. 左半区间改取 $g(t)=u'(t-1)$ 即可. 现在 $pu'\in \Sob{1}(J)$, 因为 $(pu')'=p'u'+pu''\in L^2$. 若某端通量非零, 连续性会使该端附近 $|u'|\ge C/p$ ($C>0$), 与 $u'\in L^2$ 矛盾.
+	于是 $X_\varepsilon\le B+\sqrt{B^2+|u'(0)|^2}$. 令 $\varepsilon\downarrow0$, 单调收敛给出 $u'\in L^2(J)$.
 
-	令 $h=u-(pu')'\in L^2$. 由零通量及 (ii) 中的分部积分, $(h,L_n)_{L^2}=(1+n(n+1))u_n$. Parseval 等式给出 $u\in D(A_{\mathrm{Leg}})=\mathcal H_{\mathrm{Leg}}^2$ 且 $A_{\mathrm{Leg}}u=h$.
+	任取 $\phi\in C_c^\infty(J)$, 在包含其支撑的内部区间上用绝对连续性分部积分, 得 $\int_J u\phi'=-\int_J u'\phi$.
+	所以 $u'$ 也是全区间上的弱导数, $u\in\Sob{1}(J)$.
+	同样, $w=pu'\in L^2(J)\cap AC_{\mathrm{loc}}$ 的弱导数是 $p'u'+pu''\in L^2(J)$.
+	由\hyperref[lem:weak-primitive]{引理~\ref*{lem:weak-primitive}}, $u,w$ 在 $[-1,1]$ 上都有有界的绝对连续代表.
+	若 $w$ 在某端非零, 则该端附近 $|u'|\ge C/p$ ($C>0$), 与 $u'\in L^2$ 矛盾. 故 $w(-1)=w(1)=0$.
+
+	令 $h=u-w'\in L^2(J)$. 两次应用式 \eqref{eq:sobolev-ibp}, 得
+	\[
+		\begin{aligned}
+			(h,L_n)_{L^2}
+			&=(u,L_n)_{L^2}-[w\overline{L_n}]_{-1}^1
+				+\int_J p\,u'\overline{L_n'}\\
+			&=(u,L_n-(pL_n')')_{L^2}+[u p\,\overline{L_n'}]_{-1}^1
+			=(1+\mu_n)u_n.
+		\end{aligned}
+	\]
+	第一次用的是 $w$ 的零迹, 第二次用的是 $u$ 有界且 $p(\pm1)=0$.
+	由 Parseval 等式, $\sum_{n\ge0}(1+\mu_n)^2|u_n|^2=\Ltwonorm{h}^2$.
+	故 $u\in\mathcal H_{\mathrm{Leg}}^2=D(A_{\mathrm{Leg}})$, 且 $A_{\mathrm{Leg}}u=h$.
 \end{proof}
 
-回到 $f(x)=\sqrt{1-x}$. 现在可以确认 $\|f\|_{1,\mathrm{Leg}}^2=2+1/2=5/2$, 但 $f\notin\Sob{1}(J)$. 由 $0\le p\le1$ 和这个例子, $\Sob{1}(J)\subsetneq\mathcal H_{\mathrm{Leg}}^1$. 进一步把 $A_{\mathrm{Leg}}$ 实现在第一层中, 按\hyperref[eq:leftdef-operator]{左定算子的定义}, 其定义域却是 $\mathcal H_{\mathrm{Leg}}^3$, 即要求 $u\in D(A_{\mathrm{Leg}})$ 且 $u-(pu')'\in\mathcal H_{\mathrm{Leg}}^1$. \hyperref[ex:legendre-power-endpoint]{习题~\ref*{ex:legendre-power-endpoint}}将用同一个幂函数检验这三个条件.
+	回到 $f(x)=\sqrt{1-x}$. 现在有 $\|f\|_{1,\mathrm{Leg}}^2=2+1/2=5/2$, 但 $f\notin\Sob{1}(J)$.
+	结合 $0\le p\le1$, 得 $\Sob{1}(J)\subsetneq\mathcal H_{\mathrm{Leg}}^1$.
+	又 $pf''=-(1+x)/(4\sqrt{1-x})\notin L^2$, 故 $f$ 不在第二层.
+	若把 $A_{\mathrm{Leg}}$ 实现在第一层中, 由式 \eqref{eq:leftdef-operator}, 算子域是 $\mathcal H_{\mathrm{Leg}}^3$:
+	除了 $u\in D(A_{\mathrm{Leg}})$, 还要求 $u-(pu')'\in\mathcal H_{\mathrm{Leg}}^1$.
+	\hyperref[ex:legendre-power-endpoint]{习题~\ref*{ex:legendre-power-endpoint}}用幂函数检验这三个条件.
 
-在这个模型中, 退化的刚度既容许较大的端点斜率, 又使全部多项式满足零通量条件. \hyperref[ch:krein-model]{下一章}把刚度换成常数, 改由耦合的边界条件挑选多项式. 到那时, 连 $x^2$ 都要重新检验.
+	在这个模型中, 每个多项式都满足零通量条件, 按次数截断正好就是按谱截断.
+	\hyperref[sec:legendre-width]{\S\ref*{sec:legendre-width}}将据此求出多项式逼近的最优误差.
+	换成\hyperref[ch:krein-model]{第~\ref*{ch:krein-model}~章}的 Krein 耦合条件 \eqref{eq:krein-domain}, 连 $x^2$ 都不再属于算子域.
+	不过在\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}中, 我们仍能借用这里的第一层能量:
+	在偶函数上比较两种型, 再用有限 Legendre 展开估计多项式二阶导数的原点值.
 
 \subsection{从有限谱和检验连续性}
-	\hyperref[prop:energy-point-kernel]{第 4 章的点值表示向量}是从能量内积算出来的. 若只知道泛函在每个 $e_n$ 上的值, 能否用这些数判断它在哪一层连续, 并求出相应的表示向量?
+	\hyperref[prop:energy-point-kernel]{命题~\ref*{prop:energy-point-kernel} 中的点值表示向量}是从能量内积算出来的. 若只知道泛函在每个 $e_n$ 上的值, 能否用这些数判断它在哪一层连续, 并求出相应的表示向量?
 
 \begin{proposition}[unbreakable]{左定尺度上有界泛函的谱判据}{scale-functional}
 	设 $s\ge0$, $\ell\colon\mathcal E\to\mathbb C$ 是有限谱和上的线性泛函, $b_n=\ell(e_n)$. 则 $\ell$ 能连续延拓到 $\LDsp{s}$ 当且仅当
@@ -370,39 +438,93 @@
 	对 $u\in\LDsp{s}$, 有 $\ell(u)=(u,k_s)_{\LDsp{s}}=\sum_n u_nb_n$, 最后一个级数绝对收敛.
 \end{proposition}
 \begin{proof}
-	先在 $E_N=\operatorname{span}\{e_1,\ldots,e_N\}$ 上求范数. 对 $u\in E_N$, 由\hyperref[eq:leftdef-scale]{内积公式},
+	先在 $E_N=\operatorname{span}\{e_1,\ldots,e_N\}$ 上求范数. 对 $u\in E_N$, 由\hyperref[eq:leftdef-scale]{式~(\ref*{eq:leftdef-scale})},
 	\[
 		\ell(u)=\sum_{n\le N}u_nb_n=(u,k_{s,N})_{\LDsp{s}},\qquad
 		k_{s,N}=\sum_{n\le N}\lambda_n^{-s}\overline{b_n}\,e_n.
 	\]
-	共轭出现在表示向量的系数上, 因为内积对第一变量线性. 由\hyperref[thm:riesz-representation]{Riesz 表示定理},
+	共轭出现在表示向量的系数上, 因为内积对第一变量线性. 由\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}},
 	\[
 		\|\ell|_{E_N}\|^2=\LDnorm{k_{s,N}}{s}^2=\sum_{n\le N}\lambda_n^{-s}|b_n|^2,
 	\]
 	其中 $E_N$ 取第 $s$ 层范数. 连续延拓若存在, 这些部分和必有共同上界.
 
-	反之, 若级数收敛, 则 $\LDnorm{k_{s,M}-k_{s,N}}{s}^2$ 是相应的一段尾和, 所以 $k_{s,N}\to k_s$ 于 $\LDsp{s}$. 泛函 $u\mapsto(u,k_s)_{\LDsp{s}}$ 在 $\mathcal E$ 上与 $\ell$ 一致, 由\hyperref[thm:scale-properties]{稠密性}知延拓唯一. 令 $N\to\infty$ 得范数公式. 又 $k_{s,N}$ 正是 $\ell P_N$ 在整个 $\LDsp{s}$ 上的表示向量, 故截断误差满足
+	反之, 若级数收敛, 则 $\LDnorm{k_{s,M}-k_{s,N}}{s}^2$ 是相应的一段尾和, 所以 $k_{s,N}\to k_s$ 于 $\LDsp{s}$. 泛函 $u\mapsto(u,k_s)_{\LDsp{s}}$ 在 $\mathcal E$ 上与 $\ell$ 一致, 由\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties} (i)}知延拓唯一. 令 $N\to\infty$ 得范数公式. 又 $k_{s,N}$ 正是 $\ell P_N$ 在整个 $\LDsp{s}$ 上的表示向量, 故截断误差满足
 	\[
 		\|\ell-\ell P_N\|_{\LDsp{s}^*}^2=\LDnorm{k_s-k_{s,N}}{s}^2=\sum_{n>N}\lambda_n^{-s}|b_n|^2.
 	\]
 	最后将 Cauchy--Schwarz 不等式用于 $(\lambda_n^{s/2}|u_n|)_n$ 与 $(\lambda_n^{-s/2}|b_n|)_n$, 即得绝对收敛.
 \end{proof}
-	若级数发散, 则对充分大的 $N$ 可取 $v_N=k_{s,N}/\LDnorm{k_{s,N}}{s}^2$. 此时 $\ell(v_N)=1$ 而 $\LDnorm{v_N}{s}\to0$. 对任一有限谱和 $u$, $u-\ell(u)v_N$ 都在 $\ker\ell$ 中且趋于 $u$. 因而 $\ker\ell$ 在 $\LDsp{s}$ 中稠密. 由\hyperref[thm:kernel-dichotomy]{单个泛函的核闭包判据}, 若非零的 $\ell$ 可以连续延拓, 则核的闭包恰是 $k_s^\perp$, 与这里的情形不同.
+	若级数发散, 则对充分大的 $N$ 可取 $v_N=k_{s,N}/\LDnorm{k_{s,N}}{s}^2$. 此时 $\ell(v_N)=1$ 而 $\LDnorm{v_N}{s}\to0$. 对任一有限谱和 $u$, $u-\ell(u)v_N$ 都在 $\ker\ell$ 中且趋于 $u$. 因而 $\ker\ell$ 在 $\LDsp{s}$ 中稠密. 由\hyperref[thm:kernel-dichotomy]{定理~\ref*{thm:kernel-dichotomy} 的核闭包判据}, 若非零的 $\ell$ 可以连续延拓, 则核的闭包恰是 $k_s^\perp$, 与这里的情形不同.
 
 \subsection{右端点值的临界阶}
-	取 $A=A_N+I$, 记 $h_0=1/\sqrt\pi$, $h_n=\sqrt{2/\pi}\cos nx$ ($n\ge1$). 对有限余弦和令 $\ell(u)=u(\pi)$. 按频率编号, $e_{n+1}=h_n$, $\lambda_{n+1}=1+n^2$ ($n\ge0$). \hyperref[prop:scale-functional]{谱判据}中的和为
+	取 $A=A_N+I$, 记 $h_0=1/\sqrt\pi$, $h_n=\sqrt{2/\pi}\cos nx$ ($n\ge1$). 对有限余弦和令 $\ell(u)=u(\pi)$. 按频率编号, $e_{n+1}=h_n$, $\lambda_{n+1}=1+n^2$ ($n\ge0$). \hyperref[prop:scale-functional]{命题~\ref*{prop:scale-functional}}中的和为
 	\[
 		\frac1\pi+\frac2\pi\sum_{n\ge1}(1+n^2)^{-s},
 	\]
 	恰在 $s>1/2$ 时收敛. 此时把 $|h_n(\pi)|$ 换成 $\|h_n\|_\infty$ 也不改变这个和. 因而由同一 Cauchy--Schwarz 估计, 每个 $u\in\LDsp{s}$ 的余弦级数绝对一致收敛, 其和给出 $u$ 的连续代表. 这才说明延拓的值确实是该代表的端点值.
 
-	在 $s=0$ 时, 前 $N+1$ 个模态上的表示向量正是\hyperref[eq:fourier-curvature-defect]{第 10 章的核} $K_N(\cdot,\pi)$, 范数平方为 $(2N+1)/\pi$. 在 $s=1$ 时, 表示向量的频率 $n$ 对应的余弦系数变为 $h_n(\pi)/(1+n^2)$, 可以在能量范数中求和. \hyperref[eq:interior-jet]{第 20 章}将用同一判据检验内点处的各阶导数值.
+	在 $s=0$ 时, 前 $N+1$ 个模态上的表示向量正是\hyperref[eq:fourier-curvature-defect]{式~(\ref*{eq:fourier-curvature-defect}) 中的核} $K_N(\cdot,\pi)$, 范数平方为 $(2N+1)/\pi$. 在 $s=1$ 时, 表示向量的频率 $n$ 对应的余弦系数变为 $h_n(\pi)/(1+n^2)$, 可以在能量范数中求和. 第 20 章将用同一判据检验内点处的各阶导数值, 见\hyperref[eq:interior-jet]{式~(\ref*{eq:interior-jet})}.
 
-	回到\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理}. 第一模态 $\sin x$ 在 $(0,\pi)$ 内为正, 但它在靠近端点时可以任意小. 要防止近似函数在端点附近多出零点, 只控制函数值就够了吗? \hyperref[ex:scale-functional-ex]{习题 11.5} 先检验端点导数的连续性, \hyperref[ex:sine-zero-stability]{习题 11.6} 再考察它对零点数的影响.
+	回看定理~\ref{thm:dirichlet-oscillation}. 第一振型 $\sin x$ 在 $(0,\pi)$ 内为正, 却在两端趋于零. 只控制函数值能防止多出零点吗? 习题~\ref{ex:scale-functional-ex} 和~\ref{ex:sine-zero-stability} 将端点导数的连续性与零点数联系起来.
+
+\subsection{* Legendre 整数层的导数项怎样产生}\label{sec:legendre-integer-energy}
+	\hyperref[thm:legendre-weighted-scale]{定理~\ref*{thm:legendre-weighted-scale}}中第二层的三个系数是 $1,4,1$.
+	逐层展开会产生许多交叉项. 能否改从本征方程求出下一层的系数?
+
+\begin{proposition}{Legendre 整数层的加权内积}{legendre-integer-energy}
+	在 $J=(-1,1)$ 上取 $p=1-x^2$, $A=A_{\mathrm{Leg}}=T_{\mathrm{Leg}}+I$.
+	令 $a_{0,0}=1$, 当 $k<0$ 或 $k>m$ 时令 $a_{m,k}=0$, 并递推
+	\begin{equation}\label{eq:legendre-integer-coefficients}
+		a_{m+1,k}=a_{m,k-1}+\bigl(1+k(k+1)\bigr)a_{m,k}\qquad(0\le k\le m+1).
+	\end{equation}
+	对整数 $m\ge0$ 和 $u,v\in D(A^{m/2})$, 有
+	\[
+		(u,v)_{m,\mathrm{Leg}}
+		=\sum_{k=0}^m a_{m,k}\int_J p^k u^{(k)}\overline{v^{(k)}}.
+	\]
+	这里取局部弱导数, 各项的 $p^{k/2}u^{(k)},p^{k/2}v^{(k)}$ 都属于 $L^2(J)$.
+\end{proposition}
+\begin{proof}
+	记 $\mu_n=n(n+1)$. 对\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}中的方程 $-pL_n''+2xL_n'=\mu_n L_n$ 求 $k$ 次导数.
+	令 $w=L_n^{(k)}$, 由 $p'=-2x$, $p''=-2$ 得
+	\[
+		-pw''+2(k+1)xw'=(\mu_n-\mu_k)w,\qquad
+		-(p^{k+1}w')'=(\mu_n-\mu_k)p^kw.
+	\]
+	第一式中移到右边的零阶项系数为 $2\binom{k}{2}+2k=k(k+1)$. 乘以 $p^k$ 就得到第二式.
+	用 $\overline{L_j^{(k)}}$ 乘第二式后积分. 因 $p^{k+1}$ 在两端为零, 分部积分将第 $k+1$ 阶配对化为第 $k$ 阶配对乘以 $\mu_n-\mu_k$.
+	从正交规范性出发, 归纳得
+	\begin{equation}\label{eq:legendre-derivative-pair}
+		\int_J p^k L_n^{(k)}\overline{L_j^{(k)}}
+		=\delta_{nj}F_k(\mu_n),\qquad
+		F_k(t)=\prod_{\ell=0}^{k-1}(t-\mu_\ell),\quad F_0=1.
+	\end{equation}
+	当 $k>n$ 时乘积含零因子, 与左边一致.
+
+	由 $(1+t)F_k(t)=F_{k+1}(t)+(1+\mu_k)F_k(t)$ 和式 \eqref{eq:legendre-integer-coefficients}, 归纳得
+	$(1+t)^m=\sum_{k=0}^m a_{m,k}F_k(t)$.
+	将式 \eqref{eq:legendre-derivative-pair} 乘 $a_{m,k}$ 再对 $0\le k\le m$ 求和, 得 $(1+\mu_n)^m\delta_{nj}=(L_n,L_j)_{m,\mathrm{Leg}}$.
+	由线性和共轭线性, 所求公式对任意两个多项式成立.
+
+	递推还给出 $a_{m,k}>0$ ($0\le k\le m$).
+	对 $u\in D(A^{m/2})$, 由式 \eqref{eq:legendre-shifted-scale}, 谱部分和 $S_Nu$ 在第 $m$ 层收敛到 $u$.
+	将多项式公式用于两个部分和之差, 可知 $p^{k/2}(S_Nu)^{(k)}$ 在 $L^2(J)$ 中有极限 $g_k$.
+	对任意 $\phi\in C_c^\infty(J)$, 因 $p$ 在其支撑上有正下界,
+	\[
+		\int_J p^{-k/2}g_k\phi
+		=\lim_{N\to\infty}\int_J(S_Nu)^{(k)}\phi
+		=(-1)^k\int_J u\phi^{(k)}.
+	\]
+	这就确定了 $g_k=p^{k/2}u^{(k)}$. 对 $v$ 同理, 两边取极限即得结论.
+\end{proof}
+
+	前两次递推给出 $(1,1)$ 和 $(1,4,1)$, 再递推一次得到 $(1,13,11,1)$.
+	反过来, 从导数条件判定谱域还需分析端点, 如定理~\ref{thm:legendre-weighted-scale} 证明的\hyperref[proof:legendre-energy-one]{(ii)} 和\hyperref[proof:legendre-energy-two]{(iii)}.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<29\baselineskip\newpage\fi
 \section{习题}
-\noindent 本节习题解答见附录~\ref{app:answers-ch11}.
+	\noindent 本节习题解答见附录~\ref{app:answers-ch11}.
 \begin{enumerate}[label=\slquestionnumber{11.\arabic*},ref=11.\arabic*]
 	\slquestion{weighted-inner-product} \textbf{[主线]} 对 $s\ge0$, $u\in\LDsp{2s}$, $v\in\LDsp{s}$, 证明
 	$(u,v)_{\LDsp{s}}=(A^su,v)_H$. 当 $s>0$ 时, 为什么不能只要求 $u\in\LDsp{s}$?
@@ -420,9 +542,9 @@
 	计算 $\LDnorm{u_N-\sin x}{3/2}$ 和 $u_N'(0)$. 证明 $u_N$ 还一致收敛到 $\sin x$, 却在 $N$ 充分大时有内部零点.
 	\slquestion{legendre-power-endpoint} \textbf{[主线]} 取 $f_\alpha(x)=(1-x)^\alpha$, $\alpha>0$. 它何时属于 $\mathcal H_{\mathrm{Leg}}^1$, 何时属于 $D(A_{\mathrm{Leg}})$, 又何时属于第一左定空间中算子的定义域? 最后一问请单独检验 $\alpha=1$.
 \end{enumerate}
-\chaptersummary{在离散谱演算中, 两个乘子相乘还要检查中间向量是否存在. 第 $s$ 层的范数平方用权重 $\lambda_n^s$, 连续线性泛函的范数平方用倒数权重 $\lambda_n^{-s}$. 酉映射 $U_s$ 同时把 $\LDsp{s}$ 和 $D(A_s)=\LDsp{s+2}$ 送到 $H$ 和 $D(A)$, 因而保持全部谱点及重数. 恒等嵌入保留同一个向量, 一般不保持它的长度. 退化系数的影响在\hyperref[sec:legendre-scale]{Legendre 模型}中最清楚: 第一层只控制加权的一阶导数, 第二层的条件却自动保证端点零通量.}
-\chapterref{一般理论见\hyperref[src:fg-hl]{Fischbacher--Gesztesy--Hagelstein--Littlejohn},
+\chaptersummary{在离散谱演算中, 两个乘子相乘还要检查中间向量是否存在. 第 $s$ 层的范数平方用权重 $\lambda_n^s$, 连续线性泛函的范数平方用倒数权重 $\lambda_n^{-s}$. 酉映射 $U_s$ 同时把 $\LDsp{s}$ 和 $D(A_s)=\LDsp{s+2}$ 送到 $H$ 和 $D(A)$, 因而保持全部谱点及重数. 恒等嵌入保留同一个向量, 一般不保持它的长度. 退化系数的影响在\hyperref[sec:legendre-scale]{\S\ref*{sec:legendre-scale} 的 Legendre 模型}中最清楚: 第一层只控制加权的一阶导数, 第二层的条件却自动保证端点零通量.}
+\chapterref{一般理论见\hyperref[src:fg-hl]{Fischbacher--Gesztesy--Hagelstein--Littlejohn [13]},
 	arXiv:2408.01514v1, 定理 1.1, 1.3 与第 2 节定理 2.4.
-	\hyperref[src:frymark-liaw]{Frymark--Liaw}, \emph{Perspectives on General Left-Definite Theory},
+	\hyperref[src:frymark-liaw]{Frymark--Liaw [15]}, \emph{Perspectives on General Left-Definite Theory},
 	arXiv:2012.01014v1, 第 3 节定义 1, 推论 1 和定理 1 分别讨论左定空间, 算子域和本征系的完备性.
 	本章在离散谱情形下用系数直接证明这些性质. 移位 Legendre 实现及其域可对照前一篇文献第 1 节式 (1.11)--(1.14).}

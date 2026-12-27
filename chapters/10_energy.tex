@@ -12,7 +12,7 @@
 	\]
 	弦的位移趋于零, 快速振荡却仍储存着弹性能量. 更确切地说, $u_N'$ 是正交规范列, 在 $L^2$ 中弱收敛到零, 但不依范数收敛到零.
 \end{example}
-	在 $L^2(0,\pi)$ 中, 写 $u_n=(u,e_n)_{L^2}$. 由\hyperref[exa:sine-cosine-bases]{正弦基的完备性}, $u=\sum_{n\ge1}u_ne_n$ 且 $\Ltwonorm[L^2]{u}^2=\sum_n|u_n|^2$. 若 $u$ 是有限正弦和, 求导一次得到余弦和, 再求导一次又得到正弦和. 由正交性,
+	在 $L^2(0,\pi)$ 中, 写 $u_n=(u,e_n)_{L^2}$. 由\hyperref[exa:sine-cosine-bases]{正弦基的完备性 (例~\ref*{exa:sine-cosine-bases})}, $u=\sum_{n\ge1}u_ne_n$ 且 $\Ltwonorm[L^2]{u}^2=\sum_n|u_n|^2$. 若 $u$ 是有限正弦和, 求导一次得到余弦和, 再求导一次又得到正弦和. 由正交性,
 	\begin{equation}\label{eq:energy-finite}
 		\Ltwonorm[L^2]{u'}^2=\sum n^2|u_n|^2,\qquad
 		\Ltwonorm[L^2]{u''}^2=\sum n^4|u_n|^2.
@@ -51,18 +51,18 @@
 	在这两个域上分别有 $\Ltwonorm[L^2]{\Lambda_D^{1/2}u}=\Ltwonorm[L^2]{u'}$ 和 $\Ltwonorm[L^2]{\Lambda_D u}=\Ltwonorm[L^2]{u''}$. 因而 $\Lambda_D$ 就是两端取 Dirichlet 条件的算子 $A_D$.
 \end{theorem}
 \begin{proof}
-	先看一阶导数. 设 $u\in \Sobzero{1}$. 对 $n\ge1$ 用\hyperref[eq:sobolev-ibp]{分部积分公式}, 两端的 $u$ 值都为零, 故
+	先看一阶导数. 设 $u\in \Sobzero{1}$. 对 $n\ge1$ 用\hyperref[eq:sobolev-ibp]{分部积分公式~(\ref*{eq:sobolev-ibp})}, 两端的 $u$ 值都为零, 故
 	\[
 		\left(u',\sqrt{2/\pi}\cos nx\right)_{L^2}=nu_n,
 		\qquad \int_0^\pi u'(x)\,dx=0.
 	\]
-	由\hyperref[exa:sine-cosine-bases]{Neumann 问题的完备性}, 常数 $1/\sqrt\pi$ 与 $\sqrt{2/\pi}\cos nx$ ($n\ge1$) 构成 $L^2$ 的正交规范基. 在 $u'$ 的展开中, 常数方向的系数为零. 对 $u'$ 用 Parseval 恒等式得 $\Ltwonorm[L^2]{u'}^2=\sum n^2|u_n|^2$, 所以 $u\in D(\Lambda_D^{1/2})$.
+	由\hyperref[exa:sine-cosine-bases]{Neumann 问题的完备性 (例~\ref*{exa:sine-cosine-bases})}, 常数 $1/\sqrt\pi$ 与 $\sqrt{2/\pi}\cos nx$ ($n\ge1$) 构成 $L^2$ 的正交规范基. 在 $u'$ 的展开中, 常数方向的系数为零. 对 $u'$ 用 Parseval 恒等式得 $\Ltwonorm[L^2]{u'}^2=\sum n^2|u_n|^2$, 所以 $u\in D(\Lambda_D^{1/2})$.
 
 	反过来, 若 $\sum n^2|u_n|^2<\infty$, 则对部分和 $S_Nu=\sum_{n=1}^Nu_ne_n$ 用 \eqref{eq:energy-finite}, 得
 	\[
 		\Sobnorm{S_Mu-S_Nu}{1}^2=\sum_{n=N+1}^M(1+n^2)|u_n|^2\qquad(M>N).
 	\]
-	右端对 $M>N$ 一致趋于零. 由\hyperref[thm:sobolev-traces]{Sobolev 空间的完备性}, 部分和有 $\Sob{1}$ 极限, 而 $L^2$ 极限已知为 $u$. 又由迹的连续性, $S_Nu$ 的两个零端值在极限中保持, 即 $u\in \Sobzero{1}$.
+	右端对 $M>N$ 一致趋于零. 由\hyperref[thm:sobolev-traces]{Sobolev 空间的完备性 (定理~\ref*{thm:sobolev-traces})}, 部分和有 $\Sob{1}$ 极限, 而 $L^2$ 极限已知为 $u$. 又由迹的连续性, $S_Nu$ 的两个零端值在极限中保持, 即 $u\in \Sobzero{1}$.
 
 	再看二阶导数. 设 $u\in \Sob{2}\cap \Sobzero{1}$. 第一次分部积分用 $e_n$ 的零端值, 第二次用 $u$ 的零端值, 得
 	\[
@@ -70,7 +70,7 @@
 	\]
 	由 Parseval 恒等式, $\sum n^4|u_n|^2=\Ltwonorm[L^2]{u''}^2<\infty$. 反之若此和有限, 上面部分和之差的估计中再加上 $\sum_{n=N+1}^M n^4|u_n|^2$, 就得到 $\Sob{2}$ 范数平方. 故 $S_Nu\to u$ 于 $\Sob{2}$, 仍有 $u(0)=u(\pi)=0$. 对 $-(S_Nu)''$ 取 $L^2$ 极限得 $-u''=\sum n^2u_ne_n=\Lambda_D u$.
 \end{proof}
-	式 \eqref{eq:energy-domain-id} 把\hyperref[eq:form-parseval]{型域的谱展开}与\hyperref[eq:spectral-domain]{算子域的谱展开}放在一起: 前者用本征值 $n^2$, 后者用它的平方 $n^4$. 由 $1\le n^2\le n^4$, 在 $\Sobzero{1}$ 上有 Poincar\'e 不等式 $\Ltwonorm[L^2]{u}\le\Ltwonorm[L^2]{u'}$, 在 $D(A_D)$ 上还有 $\Ltwonorm[L^2]{u'}\le\Ltwonorm[L^2]{u''}$. 因而 $\Ltwonorm[L^2]{u'}$ 与 $\Ltwonorm[L^2]{u''}$ 在各自的域上分别等价于 $\Sob{1}$ 与 $\Sob{2}$ 范数. 上述部分和证明还说明: 从同一个有限正弦和空间出发, 按能量范数完备化得到 $\Sobzero{1}$, 按 $A_D$ 的图范数完备化则得到 $D(A_D)$.
+	式 \eqref{eq:energy-domain-id} 把\hyperref[eq:form-parseval]{型域的谱展开~(\ref*{eq:form-parseval})}与\hyperref[eq:spectral-domain]{算子域的谱展开~(\ref*{eq:spectral-domain})}放在一起: 前者用本征值 $n^2$, 后者用它的平方 $n^4$. 由 $1\le n^2\le n^4$, 在 $\Sobzero{1}$ 上有 Poincar\'e 不等式 $\Ltwonorm[L^2]{u}\le\Ltwonorm[L^2]{u'}$, 在 $D(A_D)$ 上还有 $\Ltwonorm[L^2]{u'}\le\Ltwonorm[L^2]{u''}$. 因而 $\Ltwonorm[L^2]{u'}$ 与 $\Ltwonorm[L^2]{u''}$ 在各自的域上分别等价于 $\Sob{1}$ 与 $\Sob{2}$ 范数. 上述部分和证明还说明: 从同一个有限正弦和空间出发, 按能量范数完备化得到 $\Sobzero{1}$, 按 $A_D$ 的图范数完备化则得到 $D(A_D)$.
 
 	现在也能解释求导与开平方为何只差一次换基. 令
 	\[
@@ -92,7 +92,7 @@
 	当且仅当 $u\in D(A_D)$, 此时 $w=A_Du$.
 \end{corollary}
 \begin{proof}
-	取 $v=e_n$ 得 $w_n=n^2u_n$. 因而 $\sum n^4|u_n|^2=\Ltwonorm[L^2]{w}^2<\infty$, 由 \eqref{eq:energy-domain-id} 得到必要性和 $w$ 的表达式. 反之, 若 $u\in D(A_D)$, 则对 $v\in \Sobzero{1}$ 用\hyperref[eq:operator-form]{算子与型的关系}即可.
+	取 $v=e_n$ 得 $w_n=n^2u_n$. 因而 $\sum n^4|u_n|^2=\Ltwonorm[L^2]{w}^2<\infty$, 由 \eqref{eq:energy-domain-id} 得到必要性和 $w$ 的表达式. 反之, 若 $u\in D(A_D)$, 则对 $v\in \Sobzero{1}$ 用\hyperref[eq:operator-form]{算子与型的关系~(\ref*{eq:operator-form})}即可.
 \end{proof}
 \begin{example}{能量有限却没有二阶 $L^2$ 导数}{energy-form-only}
 	令 $u=\sum_{n\ge1}n^{-2}e_n$. 因为 $\sum n^2n^{-4}<\infty$ 而 $\sum n^4n^{-4}=\infty$, 所以 $u\in \Sobzero{1}\setminus D(A_D)$. 对 $u$ 的部分和有
@@ -141,7 +141,7 @@
 	它有任意阶普通导数. 缺少的是第二次作用所需的边界条件.
 \end{example}
 \begin{remark}{本章的边界}{}
-	式 \eqref{eq:energy-integer-domain} 适用于常系数 Dirichlet 模型. 改变边界条件或系数, 幂域须重新计算. 非整数阶则可直接用谱权定义, 无需先解释分数阶导数. \hyperref[eq:leftdef-scale]{第 11 章}将对有正下界的离散谱自伴算子定义非负实数阶左定空间, \hyperref[defn:sobolev-differences]{专题二}再与普通分数 Sobolev 空间比较.
+	式 \eqref{eq:energy-integer-domain} 适用于常系数 Dirichlet 模型. 改变边界条件或系数, 幂域须重新计算. 非整数阶则可直接用谱权定义, 无需先解释分数阶导数. \hyperref[eq:leftdef-scale]{第 11 章}将对有正下界的离散谱自伴算子定义非负实数阶左定空间, \hyperref[defn:sobolev-differences]{定义~\ref*{defn:sobolev-differences}}再与普通分数 Sobolev 空间比较.
 \end{remark}
 
 \section{Fourier 截断能保留几阶导数}\label{sec:fourier-boundary-errors}
@@ -157,7 +157,7 @@
 		S_Nu=\sum_{n=1}^N(u,e_n)_{L^2}e_n,\qquad
 		C_Nu=\sum_{n=0}^N(u,h_n)_{L^2}h_n.
 	\]
-	两个投影都保留从 $1$ 到 $N$ 的频率. $C_N$ 还保留频率为零的常数模态, 共 $N+1$ 项. 由\hyperref[exa:sine-cosine-bases]{两组基的完备性}, 对每个 $u\in L^2(0,\pi)$, 两列投影都在 $L^2$ 中趋于 $u$.
+	两个投影都保留从 $1$ 到 $N$ 的频率. $C_N$ 还保留频率为零的常数模态, 共 $N+1$ 项. 由\hyperref[exa:sine-cosine-bases]{两组基的完备性 (例~\ref*{exa:sine-cosine-bases})}, 对每个 $u\in L^2(0,\pi)$, 两列投影都在 $L^2$ 中趋于 $u$.
 
 \begin{lemma}[unbreakable]{求导与两种截断的交换公式}{fourier-derivative-switch}
 	对 $u\in \Sob{1}(0,\pi)$ 和 $N\ge1$, 有
@@ -170,7 +170,7 @@
 	其中 $K_N(x,t)=\sum_{n=0}^N h_n(x)h_n(t)$.
 \end{lemma}
 \begin{proof}
-	对 $n\ge1$, 有 $e_n'=nh_n$, $h_n'=-ne_n$. 用\hyperref[eq:sobolev-ibp]{分部积分公式}把导数从 $u$ 移到基函数上. 因 $e_n$ 在两端为零, 得 $(u',e_n)_{L^2}=-n(u,h_n)_{L^2}$. 乘以 $e_n(x)$ 再从 $1$ 加到 $N$ 即得第一式. 换成 $h_n$ 时, 边界项保留下来:
+	对 $n\ge1$, 有 $e_n'=nh_n$, $h_n'=-ne_n$. 用\hyperref[eq:sobolev-ibp]{分部积分公式~(\ref*{eq:sobolev-ibp})}把导数从 $u$ 移到基函数上. 因 $e_n$ 在两端为零, 得 $(u',e_n)_{L^2}=-n(u,h_n)_{L^2}$. 乘以 $e_n(x)$ 再从 $1$ 加到 $N$ 即得第一式. 换成 $h_n$ 时, 边界项保留下来:
 	\[
 		(u',h_n)_{L^2}=u(\pi)h_n(\pi)-u(0)h_n(0)+n(u,e_n)_{L^2}.
 	\]
@@ -210,7 +210,7 @@
 	特别地, $C_Nf\to f$ 于 $\Sob{1}(0,\pi)$, 但不在 $C^1[0,\pi]$ 中收敛到 $f$.
 \end{proposition}
 \begin{proof}
-	两个平方误差由\hyperref[thm:orthogonal-completeness]{Parseval 等式}直接得到.
+	两个平方误差由\hyperref[thm:orthogonal-completeness]{Parseval 等式 (定理~\ref*{thm:orthogonal-completeness})}直接得到.
 	余弦级数由 $\sum 2/n^2$ 控制, 一致极限连续, 又在 $L^2$ 中等于 $f$, 故处处等于 $f$.
 	在 $x=\pi$ 处, 每个余弦尾项都等于 $2/n^2$, 所以三角不等式给出的上界恰在这里取到.
 	同一点的每个正弦项都为零, 斜率误差便是 $\pi$.
@@ -419,7 +419,7 @@
 	\]
 	由于 $u-U_N=w-C_Nw$, 零阶, 一阶和二阶误差分别是 $w-C_Nw$, $w'-S_N(w')$ 和 $w''-C_N(w'')$, 都在 $L^2$ 中趋于零. 又因 $b''$ 是常数, $C_N(b'')=b''$, 故 $w''-C_N(w'')=u''-C_N(u'')$.
 
-	若 $u$ 的两端斜率都为零, 则 $b=0$, 这就证明了未经修正的截断也收敛. 反之, 每个 $C_Nu$ 在两端的斜率都是零. 若 $C_Nu\to u$ 于 $\Sob{2}$, 则由\hyperref[thm:sobolev-traces]{导数迹的连续性}得 $u'(0)=u'(\pi)=0$.
+	若 $u$ 的两端斜率都为零, 则 $b=0$, 这就证明了未经修正的截断也收敛. 反之, 每个 $C_Nu$ 在两端的斜率都是零. 若 $C_Nu\to u$ 于 $\Sob{2}$, 则由\hyperref[thm:sobolev-traces]{导数迹的连续性 (定理~\ref*{thm:sobolev-traces})}得 $u'(0)=u'(\pi)=0$.
 \end{proof}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
@@ -434,7 +434,7 @@
 	\]
 	修正项 $b$ 并非余弦多项式. 只要仍限于有限余弦和, 即使重新选择所有系数, 也无法在 $\Sob{2}$ 中逼近这个 $u$: 两端斜率始终是零.
 \end{example}
-	同样是多项式, 为什么 $g=x$ 的正弦系数按 $1/n$ 衰减, $f=x^2/2$ 的余弦系数却按 $1/n^2$ 衰减? 对前者分部积分一次便留下 $g(\pi)$, 对后者要分部积分两次才留下 $f'(\pi)$. 换成\hyperref[eq:modern-critical-constant]{专题二中的常数函数} $1$, 正弦展开中两端的贡献在偶数频率上抵消, 临界阶仍为 $1/2$. \hyperref[thm:residual-threshold]{第 20 章}在 Krein 模型中也用第一个不消失的边界项判断临界阶, 但所用的边界条件不同.
+	同样是多项式, 为什么 $g=x$ 的正弦系数按 $1/n$ 衰减, $f=x^2/2$ 的余弦系数却按 $1/n^2$ 衰减? 对前者分部积分一次便留下 $g(\pi)$, 对后者要分部积分两次才留下 $f'(\pi)$. 换成\hyperref[eq:modern-critical-constant]{专题二中的常数函数~(\ref*{eq:modern-critical-constant})} $1$, 正弦展开中两端的贡献在偶数频率上抵消, 临界阶仍为 $1/2$. \hyperref[thm:residual-threshold]{第 20 章}在 Krein 模型中也用第一个不消失的边界项判断临界阶, 但所用的边界条件不同.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<24\baselineskip\newpage\fi
 \section{习题}

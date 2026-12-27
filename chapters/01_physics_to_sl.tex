@@ -18,14 +18,14 @@
 		(Ay,v)_r=\int_a^b (p y'\overline{v'}+qy\bar v)\,dx-[py'\bar v]_a^b.
 	\end{equation}
 	这里内积的权恰好消去了 $A$ 中的 $r^{-1}$. 先取 $q=0$. 若两端固定 ($y=0$) 或两端自由 ($py'=0$), 取 $v=y$ 时边界项消失. 对非零振型就有
-	\begin{equation}
+	\begin{equation}\label{eq:string-quotient}
 		\lambda=\frac{\int_a^b p|y'|^2\,dx}{\int_a^b r|y|^2\,dx}.
 	\end{equation}
-	分子为零恰好要求 $y$ 是常数. 因此两端固定时每个特征值都为正, 两端自由时则有整根弦平移的零模态. 边界条件通过\hyperref[eq:operator-domain]{算子定义域}进入谱问题. 确定 $A$ 的\hyperref[cor:sl-self-adjoint]{自伴实现}后, \hyperref[thm:sl-spectral]{正则 SL 谱定理}将给出任意 $L^2_r$ 位形的模态展开. 再看\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}: 保持总质量重新分配密度, 少数振型和高频逼近会同向变化吗?
+	分子为零恰好要求 $y$ 是常数. 因此两端固定时每个特征值都为正, 两端自由时则容许整根弦平移的零模态. 由\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}, 任意 $L^2_r$ 位形都可按振型展开. 若不用振型而用多项式, 平方平均误差很小的位形还会在两端固定吗?
 
 	\phantomsection\label{sec:string-correction}
 	\textbf{用多项式逼近时怎样保持端点条件?} 设 $f\in C[a,b]$, $f(a)=f(b)=0$. 用多项式 $v$ 逼近 $f$ 时, 可减去连接 $v$ 两个端点的直线. 记 $\tau=(x-a)/(b-a)$, 取
-	\begin{equation}
+	\begin{equation}\label{eq:string-fix}
 		w(x)=v(x)-(1-\tau)v(a)-\tau v(b).
 	\end{equation}
 	于是 $w(a)=w(b)=0$. 两个端点的误差都不超过 $\|v-f\|_\infty$, 而 $1-\tau,\tau$ 是非负的且和为 $1$, 故
@@ -37,11 +37,26 @@
 		\|v_j\|_2^2=\frac{b-a}{2j+1}\longrightarrow0,\qquad
 		w_j(x)=\tau^j-\tau\longrightarrow -\tau\quad\text{于 } L^2(a,b).
 	\end{equation}
-	因为 $v_j(b)=1$, 被减去的直线始终不变. 这里 $r$ 有正的下界和有限的上界, 所以换成带权 $L^2_r$ 范数, 这两个极限也不变. 在后面的 Krein 模型中, 约束还涉及端点的导数. 这时用哪种范数才能控制\hyperref[sec:traces-at-m]{边界修正}? 修正后能达到怎样的\hyperref[thm:all-order-rate]{逼近精度}?
+	因为 $v_j(b)=1$, 被减去的直线始终不变. 由 $r$ 的正下界和有限上界, 换成带权 $L^2_r$ 范数, 这两个极限也不变.
+
+	\textbf{若控制弦的弹性能呢?} 取 $p=1$, $q=0$, 设 $f$ 绝对连续且 $f'\in L^2(a,b)$, 仍有 $f(a)=f(b)=0$. 以下计算也允许 $v$ 是任意绝对连续且 $v'\in L^2(a,b)$ 的函数. 记 $e=v-f$. 式~\eqref{eq:string-fix} 减去的直线斜率恰好是 $e'$ 的平均值:
+	\[
+		d=\frac{e(b)-e(a)}{b-a}=\frac1{b-a}\int_a^b e'(x)\,dx .
+	\]
+	于是 $(w-f)'=e'-d$ 与常数正交. 勾股等式给出
+	\begin{equation}\label{eq:string-energy}
+		\Ltwonorm{(w-f)'}^2
+		=\Ltwonorm{e'}^2-\frac{|e(b)-e(a)|^2}{b-a}.
+	\end{equation}
+	修正只扣去平均斜率的能量. 又因 $(w-f)(a)=0$, 从 $a$ 积分并用 Cauchy--Schwarz 不等式得
+	$\|w-f\|_\infty\le\sqrt{b-a}\,\Ltwonorm{(w-f)'}$.
+	所以只要 $v'$ 在 $L^2$ 中趋于 $f'$, 修正后的位形就一致趋于 $f$, 导数也在 $L^2$ 中趋于 $f'$. 这正是\hyperref[defn:weak-derivative]{定义~\ref*{defn:weak-derivative}} 中 $\Sob{1}$ 范数下的收敛.
+
+	同一条直线在后面还会出现. 在 $[-1,1]$ 上, 式~\eqref{eq:krein-derivative-variance} 用它解释 Krein 能量中的负边界项. 若还知道若干内点的位移, 逐段连接这些点得到的折线能把误差降到多小? 见\hyperref[thm:nodal-sampling]{定理~\ref*{thm:nodal-sampling}}.
 
 \section{* 压杆的临界载荷}\label{sec:column-model}
 
-\subsection{问题描述}
+\subsection{简支杆的弯曲平衡}
 
 	设长为 $l$ 的均匀细直杆两端简支, 即端点不能横向移动, 但可以自由转动, 支座不传递弯矩. 两端各受沿原轴线的压力 $P\ge0$, 杆上没有横向分布载荷. 以原轴线为 $x$ 轴, 向上量挠度 $y(x)$. 直杆 $y=0$ 始终平衡. 压力多大时才会出现弯曲的平衡形状?
 
@@ -62,76 +77,36 @@
 	\caption{简支压杆的第一阶屈曲模态.}
 \end{figure}
 
-\subsection{小挠度近似与曲率}
-
-	弯矩要区分弯曲方向. 约定 $y''<0$ 时有向曲率 $\kappa_{\mathrm b}$ 为正, 则
+\subsection{从弯矩到临界载荷}
+	取 $y''<0$ 时有向曲率为正. 在小斜率近似下, Euler--Bernoulli 梁的弯矩与曲率满足
 	\begin{equation}
-		\kappa_{\mathrm b}=-\frac{y''}{(1+(y')^2)^{3/2}},\qquad
-		\kappa=|\kappa_{\mathrm b}|=\frac1\rho,
+		M=EI\kappa_{\mathrm b},\qquad
+		\kappa_{\mathrm b}=-\frac{y''}{(1+(y')^2)^{3/2}}\approx-y''.
 	\end{equation}
-	其中 $\rho$ 是曲率半径. 在 $|y'|\ll1$ 时取 $\kappa_{\mathrm b}\approx-y''$.
-
-\subsection{Euler--Bernoulli 梁的应变, 应力与弯矩}
-
-	按 Euler--Bernoulli 假设, 横截面变形后仍为平面且垂直于杆轴. 只看弯曲引起的伸缩, 从过形心的中性轴向上量有向距离 $\eta$. 当 $\kappa_{\mathrm b}>0$ 时, 同一微小圆心角所对的纤维长度与中性层长度之比为 $(\rho+\eta)/\rho$. 反向弯曲时应变变号. 由此及胡克定律, 弯曲应变与正应力为
+	这里 $E$ 为杨氏模量, $I=\int_A\eta^2\,dA$ 为截面惯性矩, $\eta$ 是截面内一点到中性轴的有向距离. 在 $x$ 处截开, 对左段绕截面形心取矩. 取使上侧受拉的内弯矩为正, 由平衡得 $M=Py$. 代入线性近似便有
 	\begin{equation}
-		\varepsilon_{\mathrm b}=\eta\kappa_{\mathrm b},\qquad
-		\sigma_{\mathrm b}=E\eta\kappa_{\mathrm b},
+		-EI\,y''=Py,\qquad y(0)=y(l)=0 .
 	\end{equation}
-	其中 $E$ 为杨氏模量. 在左段的右截面上以顺时针力矩为正, 上侧受拉贡献正弯矩. 均匀轴向应力的合矩因 $\int_A\eta\,dA=0$ 而消失. 因此
+	简支端的弯矩也随端值一同消失. 若 $EI$ 为正常数, 令 $k=\sqrt{P/(EI)}$. 由两端零值条件 (习题~\ref{ex:beam-buckling}), 非零挠度对应于
 	\begin{equation}
-		M=\int_A\eta\sigma_{\mathrm b}\,dA=EI\kappa_{\mathrm b},\qquad
-		I=\int_A\eta^2\,dA.
+		\lambda_n=k_n^2=\left(\frac{n\pi}{l}\right)^2,\qquad
+		P_n=EI\lambda_n,\qquad n=1,2,\ldots .
 	\end{equation}
-	截面惯性矩 $I$ 衡量材料相对于形心轴的分布, $EI$ 就是抗弯刚度.
-
-\subsection{受压杆的平衡方程}
-
-	在 $x$ 处截开, 对左段绕截面形心取矩. 左端压力的力臂是挠度的绝对值, 按上述符号约定有
+	\begin{remark}{屈曲与临界载荷}{}
+		当 $0\le P<P_1$ 时只有直杆平衡解. 在 $P_1=\pi^2EI/l^2$ 处首次出现非零挠度 $A\sin(\pi x/l)$. 线性模型确定了临界载荷和屈曲形状, 没有确定幅值 $A$.
+	\end{remark}
+	若 $EI$ 随位置改变且始终为正, 力矩平衡仍给出 $M=Py$. 把压杆和弦的方程并列:
 	\begin{equation}
-		M(x)-Py(x)=0.
+		-y''=P(EI)^{-1}y,\qquad -(py')'+qy=\omega^2 r y .
 	\end{equation}
-	代入线性化的弯矩 $M=-EIy''$, 得
-	\begin{equation}
-		-EI\,y''=Py,\qquad y(0)=y(l)=0.
-	\end{equation}
-	简支端的弯矩由 $M=Py$ 自动为零. 反过来, 把常刚度杆的四阶方程积分两次也得到同一问题:
-	\begin{equation}
-		EIy''''+Py''=0\quad\Longrightarrow\quad EIy''+Py=C_0+C_1x.
-	\end{equation}
-	两端都有 $y=y''=0$, 故右边的仿射函数恒为零.
-
-	对常数 $EI>0$, 引入非负波数 $k$:
-	\begin{equation}
-		k^2=\frac{P}{EI},\qquad y''+k^2y=0.
-	\end{equation}
-	当 $k=0$ 时, 两端为零的仿射函数只能是零函数. 当 $k>0$ 时, 左端条件去掉余弦项, 右端条件要求
-	\begin{equation}
-		y(x)=A\sin(kx),\qquad A\sin(kl)=0.
-	\end{equation}
-	于是 $A\ne0$ 时 $kl=n\pi$. 若取 $\lambda=k^2$ 为谱参数, 允许非零挠度的压力为
-	\begin{equation}
-		\lambda_n=\left(\frac{n\pi}{l}\right)^2,\qquad P_n=EI\lambda_n,\qquad n=1,2,\ldots.
-	\end{equation}
-
-\begin{remark}{物理动机: 屈曲与临界载荷}{}
-	当 $0\le P<P_1$ 时只有直杆平衡解. 在 $P_1=\pi^2EI/l^2$ 处首次出现非零挠度 $A\sin(\pi x/l)$. 线性模型确定了临界载荷和屈曲形状, 没有确定幅值 $A$.
-\end{remark}
-
-\subsection{从常系数到变系数: SL 问题}
-
-	若抗弯刚度 $EI$ 随位置改变, 力矩平衡仍给出 $M=Py$. 与\hyperref[ex:string-separation]{弦的分离变量}对照, 两个谱问题分别为
-	\begin{equation}
-		-y''=P(EI)^{-1}y,\qquad -(py')'+qy=\omega^2 r y.
-	\end{equation}
-	在左式中以载荷 $P$ 作谱参数, 刚度的倒数作权; 在右式中以角频率的平方作谱参数, 线密度作权, 张力在导数项内.
+	压杆以载荷 $P$ 为谱参数, 刚度的倒数作权. 弦以角频率的平方为谱参数, 线密度作权, 张力则在导数项内.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 \section{正则 Sturm--Liouville 问题}
 
 \subsection{方程与边界条件}
 
-	一般 SL 方程允许任意连续实势 $q$. 当 $p=r=1$ 时, 方程为 $y''+(\lambda-q)y=0$. 在\hyperref[thm:liouville-explicit]{Liouville 标准形} $z''+[\lambda+Q(s)]z=0$ 中, 此时 $s=x-a$, $Q(s)=-q(x(s))$. 后面将用 Prüfer 相位读出右端条件, 再用\hyperref[thm:sturm-separation]{分离定理}比较零点.
+	一般 SL 方程允许任意连续实势 $q$. 当 $p=r=1$ 时, 方程为 $y''+(\lambda-q)y=0$. 在\hyperref[thm:liouville-explicit]{Liouville 标准形 (定理~\ref*{thm:liouville-explicit})} $z''+[\lambda+Q(s)]z=0$ 中, 此时 $s=x-a$, $Q(s)=-q(x(s))$. 后面将用 Prüfer 相位读出右端条件, 再用\hyperref[thm:sturm-separation]{分离定理~\ref*{thm:sturm-separation}}比较零点.
 
 \begin{definition}{正则 SL 问题}{regular-separated}
 	在有限区间 $[a,b]$ 上给定实系数 $p\in C^1[a,b]$, $q,r\in C[a,b]$,
@@ -167,17 +142,17 @@
 		y(a)\cos\alpha-(py')(a)\sin\alpha=0,\qquad
 		y(b)\cos\beta-(py')(b)\sin\beta=0.
 	\end{equation}
-	在端点 $e=a,b$ 分别取 $\gamma=\alpha,\beta$. 对实解, 这就是要求向量 $((py')(e),y(e))$ 落在 $(\cos\gamma,\sin\gamma)$ 张成的直线上. 当 $\gamma=0$ 时 $y(e)=0$; 否则 $(py')(e)=y(e)\cot\gamma$. \hyperref[sec:liouville-angles]{换元时要变换这条直线}, 再读出新的角.
+	在端点 $e=a,b$ 分别取 $\gamma=\alpha,\beta$. 对实解, 这就是要求向量 $((py')(e),y(e))$ 落在 $(\cos\gamma,\sin\gamma)$ 张成的直线上. 当 $\gamma=0$ 时 $y(e)=0$; 否则 $(py')(e)=y(e)\cot\gamma$. \hyperref[sec:liouville-angles]{换元时要变换这条直线 (\S\ref*{sec:liouville-angles})}, 再读出新的角.
 \end{remark}
 
 \begin{remark}{物理动机: 边界条件的含义}{}
-	固定弦端要求 $y=0$ (Dirichlet), 自由端要求 $py'=0$ (Neumann). 若两个无质量的端点各接一根弹簧, 则弦对左端的横向力为 $(py')(a)$, 对右端为 $-(py')(b)$. 与弹簧的恢复力平衡得到\hyperref[eq:robin-convention]{Robin 条件}
+	固定弦端要求 $y=0$ (Dirichlet), 自由端要求 $py'=0$ (Neumann). 若两个无质量的端点各接一根弹簧, 则弦对左端的横向力为 $(py')(a)$, 对右端为 $-(py')(b)$. 与弹簧的恢复力平衡得到\hyperref[eq:robin-convention]{Robin 条件~(\ref*{eq:robin-convention})}
 	\[
 		(py')(a)=h_a y(a),\qquad (py')(b)=-h_b y(b).
 	\]
 	因此弹簧刚度 $h_a=\cot\alpha$, $h_b=-\cot\beta$. 在一般的实 Robin 条件中, $h_a,h_b$ 也可以取负值. 周期条件 $y(a)=y(b)$, $(py')(a)=(py')(b)$ 把两端连在一起, 不属于分离条件. 只有 $p(a)=p(b)$ 时, 通量相等才等价于 $y'(a)=y'(b)$.
 
-	分部积分还给出\hyperref[thm:sl-simple-separated]{不同特征值的振型正交}. 静态问题若可逆, \hyperref[eq:green-formula]{Green 核的对称性}表示交换施力点和测量点后响应不变.
+	分部积分还给出\hyperref[thm:sl-simple-separated]{不同特征值的振型正交 (定理~\ref*{thm:sl-simple-separated})}. 静态问题若可逆, Green 核的对称性 (\hyperref[eq:green-formula]{式~(\ref*{eq:green-formula})})表示交换施力点和测量点后响应不变.
 \end{remark}
 
 % Reserve room for the subsection title and the opening example.
@@ -231,7 +206,7 @@
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<26\baselineskip\newpage\fi
 \section{习题}
-	\noindent 本节习题解答见附录~\ref{app:answers-ch1}. 习题~\ref{ex:beam-buckling}--\ref{ex:exact-curvature} 可作力学模型的自检. 课堂可从\hyperref[ex:string-separation]{分离变量}开始, 再用\hyperref[ex:separated-wronskian]{端点数据}检验边界项.
+\noindent 先做弦与端点条件的习题~\ref{ex:string-separation}--\ref{ex:dirichlet-neumann}. 选读压杆模型时, 可用习题~\ref{ex:beam-buckling}--\ref{ex:exact-curvature} 自检. 解答见附录~\ref{app:answers-ch1}.
 
 \begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
 	\slquestion{beam-buckling} \textbf{[基础]} 设 $k\ge0$. 证明简支压杆问题有非零解当且仅当
@@ -265,7 +240,7 @@
 	由左端条件得 $y=A\sin(\mu x)$, 右端要求 $\cos(\mu\pi)=0$.
 \end{slhints}
 
-\chaptersummary{弦的线密度给出内积的权. 当 $q=0$ 时, 端点条件决定是否容许常数零模态. 简支杆的首次屈曲则由最低特征值确定. 对一般正则 SL 方程, 实分离条件使分部积分的边界项为实数, 从而保证特征值为实数. 若改用多项式逼近, 还要检验所用的范数能否控制端点误差.}
+\chaptersummary{弦的线密度给出内积的权. 当 $q=0$ 时, 端点条件决定是否容许常数零模态. 简支杆的首次屈曲则由最低特征值确定. 对一般正则 SL 方程, 实分离条件使分部积分的边界项为实数, 从而保证特征值为实数. 减去连接端值的直线能降低或保持斜率误差, 却可能破坏平方平均收敛. 若保持弦的总质量而改变线密度, 最初几个振型与高频振型的逼近效果会同向变化吗? 见习题~\ref{ex:width-string}.}
 
 \chapterref{%
 \begin{itemize}

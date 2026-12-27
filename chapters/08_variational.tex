@@ -1,9 +1,9 @@
 \chapter{变分原理, 系数单调性与方向导数}\label{ch:variational}
 \chapterintro{用同一组本征函数计算能量, 比较特征值, 再由点值泛函求 Green 核的展开和预解算子的迹.}{截断展开时, 怎样用模态的能量控制点值误差? 改变刚度, 势或密度时, 怎样判断各阶特征值的变化方向?}
 
-	\hyperref[defn:projection-kernel]{正弦部分和}在区间中点可以无界. 在移位能量单位球上, 却能用同一个截断阶数控制所有点的误差. 差别在于同一个模态在两个空间中的长度不同.
+	\hyperref[defn:projection-kernel]{正弦部分和 (定义~\ref*{defn:projection-kernel})}在区间中点可以无界. 在移位能量单位球上, 却能用同一个截断阶数控制所有点的误差. 差别在于同一个模态在两个空间中的长度不同.
 
-	取\hyperref[eq:regular-coefficients]{正则系数}与\hyperref[eq:robin-convention]{分离边界条件}, 记 $H=L^2_r(a,b)$. 型域 $V$ 只要求 Dirichlet 端点的值为零, Robin 参数通过\hyperref[eq:sl-form]{型的边界项}进入能量. 取\hyperref[thm:sl-spectral]{正交规范本征基} $(e_n)_{n\ge1}$, 特征值按重数从小到大排列. 周期和反周期问题用\hyperref[exa:periodic-domains]{各自的型域}, 也有下面的型展开和极小极大公式. 对参数求导时则要用分离问题的单重性.
+	沿用\hyperref[sec:boundary-dictionary]{\S\ref*{sec:boundary-dictionary}} 的正则系数与分离边界条件, 记 $H=L^2_r(a,b)$. 型域 $V$ 只要求 Dirichlet 端点的值为零, Robin 参数通过式~\eqref{eq:sl-form} 的边界项进入能量. 按\hyperref[thm:sl-spectral]{定理~\ref*{thm:sl-spectral}} 取正交规范本征基 $(e_n)_{n\ge1}$, 特征值按重数从小到大排列. 周期和反周期问题用\hyperref[exa:periodic-domains]{各自的型域 (例~\ref*{exa:periodic-domains})}, 也有下面的型展开和极小极大公式. 对参数求导时则要用分离问题的单重性.
 
 \section{型域中的谱展开}
 \begin{definition}{Rayleigh 商与型驻点}{}
@@ -14,7 +14,7 @@
 	若对每个 $v\in V$, 函数 $t\mapsto\mathcal R[u+tv]$ 和 $t\mapsto\mathcal R[u+itv]$ 在实数 $t=0$ 处的导数都为零, 就称 $u$ 为 Rayleigh 商的驻点.
 \end{definition}
 \begin{theorem}{型 Parseval 恒等式}{form-parseval}
-	取 $\zeta<-C_0$, 其中 $C_0$ 来自\hyperref[eq:form-lower]{型下界}. 令 $\alpha_n=\lambda_n-\zeta>0$, $c_n=(u,e_n)_r$. 对每个 $u\in V$ 有
+	取 $\zeta<-C_0$, 其中 $C_0$ 来自\hyperref[eq:form-lower]{型下界~(\ref*{eq:form-lower})}. 令 $\alpha_n=\lambda_n-\zeta>0$, $c_n=(u,e_n)_r$. 对每个 $u\in V$ 有
 	\begin{equation}\label{eq:form-parseval}
 		\qform{u}-\zeta\Lrnorm{u}^2=\sum_{n=1}^\infty\alpha_n|c_n|^2,
 		\qquad \qform{u}=\sum_{n=1}^\infty\lambda_n|c_n|^2.
@@ -22,7 +22,7 @@
 	部分和 $\sum_{n=1}^N c_ne_n$ 在型范数下收敛到 $u$, 因而也在 $\Sob{1}$ 中收敛到 $u$. 对一般的 $u\in H$, 有 $u\in V$ 当且仅当 $\sum_n\alpha_n|c_n|^2<\infty$.
 \end{theorem}
 \begin{proof}
-	在 $V$ 中取内积 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$. 由\hyperref[eq:form-lower]{型下界}与迹估计, 对应的范数等价于 $\Sob{1}$ 范数. 记包含映射为 $J:(V,\mathfrak a_\zeta)\to H$. 由\hyperref[prop:form-resolvent]{型域分解}及\hyperref[eq:spectral-resolvent]{预解展开},
+	在 $V$ 中取内积 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$. 由\hyperref[eq:form-lower]{型下界~(\ref*{eq:form-lower})}与迹估计, 对应的范数等价于 $\Sob{1}$ 范数. 记包含映射为 $J:(V,\mathfrak a_\zeta)\to H$. 由\hyperref[prop:form-resolvent]{型域分解 (命题~\ref*{prop:form-resolvent})}及\hyperref[eq:spectral-resolvent]{预解展开~(\ref*{eq:spectral-resolvent})},
 	\[
 		JJ^*e_n=R_\zeta e_n=\alpha_n^{-1}e_n.
 	\]
@@ -31,9 +31,9 @@
 		\mathfrak a_\zeta(u,e_n)=\alpha_n\mathfrak a_\zeta(u,J^*e_n)
 		=\alpha_n(Ju,e_n)_r.
 	\]
-	也可把 $e_n$ 放在\hyperref[eq:operator-form]{算子与型的恒等式}的第一位再取共轭, 得到同一公式. 两种写法都不对一般的 $u\in V$ 作用 $A$.
+	也可把 $e_n$ 放在\hyperref[eq:operator-form]{算子与型的恒等式~(\ref*{eq:operator-form})}的第一位再取共轭, 得到同一公式. 两种写法都不对一般的 $u\in V$ 作用 $A$.
 
-	取 $u=e_j$ 知 $f_n=e_n/\sqrt{\alpha_n}$ 在 $V$ 中正交规范. 若 $u$ 与所有 $f_n$ 型正交, 则 $Ju$ 与所有 $e_n$ 在 $H$ 中正交, 由\hyperref[thm:sl-spectral]{完备性}知 $Ju=0$, 故 $u=0$. 因此 $(f_n)$ 是 $V$ 的\hyperref[thm:orthogonal-completeness]{正交规范基}.
+	取 $u=e_j$ 知 $f_n=e_n/\sqrt{\alpha_n}$ 在 $V$ 中正交规范. 若 $u$ 与所有 $f_n$ 型正交, 则 $Ju$ 与所有 $e_n$ 在 $H$ 中正交, 由\hyperref[thm:sl-spectral]{完备性 (定理~\ref*{thm:sl-spectral})}知 $Ju=0$, 故 $u=0$. 因此 $(f_n)$ 是 $V$ 的\hyperref[thm:orthogonal-completeness]{正交规范基 (定理~\ref*{thm:orthogonal-completeness})}.
 
 	在 $V$ 中展开 $u$ 时, 第 $n$ 个系数是 $\mathfrak a_\zeta(u,f_n)=\sqrt{\alpha_n}c_n$. 于是
 	\[
@@ -45,18 +45,18 @@
 	反过来, 若 $u\in H$ 且加权平方和有限, 则部分和在 $V$ 中构成 Cauchy 列, 收敛到某个 $v\in V$. 由 $J$ 连续, 它们在 $H$ 中收敛到 $Jv$. 但在 $H$ 中极限是 $u$, 故 $u=Jv\in V$.
 \end{proof}
 
-	沿用\hyperref[defn:sl-projection]{按项截断的记号} $P_N$, 也用它表示在 $V$ 上的限制. 给定移位后的能量上界, 用多少项才能在 $H$ 中达到指定精度? 由上式,
+	沿用\hyperref[defn:sl-projection]{按项截断的记号 (定义~\ref*{defn:sl-projection})} $P_N$, 也用它表示在 $V$ 上的限制. 给定移位后的能量上界, 用多少项才能在 $H$ 中达到指定精度? 由上式,
 	\[
 		\Lrnorm{(I-P_N)Ju}^2=\sum_{n>N}|c_n|^2
 		\le\frac{1}{\alpha_{N+1}}\sum_{n>N}\alpha_n|c_n|^2.
 	\]
-	取 $u=f_{N+1}$ 即达等号. 因而 $\|(I-P_N)J\|_{V\to H}=1/\sqrt{\alpha_{N+1}}$, 平方恰是\hyperref[prop:spectral-pole]{预解算子的截断误差}. 以上从本征基得到型展开和截断误差, 只用到 $J$ 是连续的包含映射, $JJ^*$ 有完备正交规范本征基且本征值依次为 $\alpha_n^{-1}\downarrow0$. \hyperref[prop:piecewise-weyl]{分段问题}也能这样处理.
+	取 $u=f_{N+1}$ 即达等号. 因而 $\|(I-P_N)J\|_{V\to H}=1/\sqrt{\alpha_{N+1}}$, 平方恰是\hyperref[prop:spectral-pole]{预解算子的截断误差 (命题~\ref*{prop:spectral-pole})}. 以上从本征基得到型展开和截断误差, 只用到 $J$ 是连续的包含映射, $JJ^*$ 有完备正交规范本征基且本征值依次为 $\alpha_n^{-1}\downarrow0$. \hyperref[prop:piecewise-weyl]{分段问题 (命题~\ref*{prop:piecewise-weyl})}也能这样处理.
 
 \begin{corollary}{型域与绝对一致收敛}{form-absolute}
 	若 $u\in V$, 则 $\sum_n c_ne_n$ 在 $[a,b]$ 上一致收敛到 $u$ 的连续代表, 且 $\sum_n|c_ne_n(x)|$ 也一致收敛. 导数级数在 $L^2$ 中收敛到 $u'$.
 \end{corollary}
 \begin{proof}
-	\hyperref[thm:form-parseval]{型 Parseval 定理}给出 $\Sob{1}$ 收敛, 所以导数在 $L^2$ 中收敛. 由\hyperref[thm:sobolev-compact]{一维连续嵌入}和型范数等价性, 有 $\|v\|_\infty\le C\|v\|_{\mathfrak a_\zeta}$, 故函数值一致收敛.
+	\hyperref[thm:form-parseval]{型 Parseval 定理}给出 $\Sob{1}$ 收敛, 所以导数在 $L^2$ 中收敛. 由\hyperref[thm:sobolev-compact]{一维连续嵌入 (定理~\ref*{thm:sobolev-compact})}和型范数等价性, 有 $\|v\|_\infty\le C\|v\|_{\mathfrak a_\zeta}$, 故函数值一致收敛.
 
 	为控制绝对值级数的尾和, 固定 $x$, 选取模为 $1$ 的复数 $\varepsilon_n$, 使 $\varepsilon_nc_ne_n(x)=|c_ne_n(x)|$. 改变系数的相位不改变型范数, 因此
 	\[
@@ -120,9 +120,9 @@
 	\begin{equation}\label{eq:weak-eigen}
 		\mathfrak a(u,v)=\lambda(u,v)_r\quad(v\in V).
 	\end{equation}
-	把 \eqref{eq:weak-eigen} 两边同时减去 $\zeta(u,v)_r$, 就有 $u=(\lambda-\zeta)J^*Ju$ 于 $V$. 作用 $J$ 并用\hyperref[prop:form-resolvent]{型分解}得 $Ju=(\lambda-\zeta)R_\zeta Ju$. 因而 $Ju\in D(A)$, 再作用 $A-\zeta I$ 得 $Au=\lambda u$.
+	把 \eqref{eq:weak-eigen} 两边同时减去 $\zeta(u,v)_r$, 就有 $u=(\lambda-\zeta)J^*Ju$ 于 $V$. 作用 $J$ 并用\hyperref[prop:form-resolvent]{型分解 (命题~\ref*{prop:form-resolvent})}得 $Ju=(\lambda-\zeta)R_\zeta Ju$. 因而 $Ju\in D(A)$, 再作用 $A-\zeta I$ 得 $Au=\lambda u$.
 
-	这也可由\hyperref[proof:weak-boundary-recovery]{弱解的正则性和端点测试}直接看出. 反之, 对 $u\in D(A)$, $Au=\lambda u$ 代入\hyperref[eq:operator-form]{算子与型的恒等式}即得弱方程, 从而得到驻点条件.
+	这也可由\hyperref[proof:weak-boundary-recovery]{弱解的正则性和端点测试 (\S\ref*{proof:weak-boundary-recovery})}直接看出. 反之, 对 $u\in D(A)$, $Au=\lambda u$ 代入\hyperref[eq:operator-form]{算子与型的恒等式~(\ref*{eq:operator-form})}即得弱方程, 从而得到驻点条件.
 \end{proof}
 \begin{remark}{能量等式不是特征方程}{}
 	对任意非零 $u\in V$, 只要令 $\lambda=\mathcal R[u]$, 就有 $\qform{u}=\lambda\Lrnorm{u}^2$. 这只检验了 \eqref{eq:weak-eigen} 中的 $v=u$. 要判定 $u$ 是否为本征函数, 还须检验所有 $v\in V$.
@@ -158,7 +158,7 @@
 		Y=\binom{y}{p_ty'},\qquad Y'=M(x,\lambda,t)Y,\qquad
 		M=\begin{pmatrix}0&1/p_t\\q_t-\lambda r_t&0\end{pmatrix}.
 	\]
-	左端为 Dirichlet 时取 $Y(a)=(0,1)^{\mathsf T}$, 为 Robin 时取 $Y(a)=(1,h_a(t))^{\mathsf T}$. 初值为 $C^1$ 且与 $\lambda$ 无关. 在紧参数邻域上, $p_t$ 一致远离零, 故 $M$ 及其参数偏导连续有界, 解由 $\|Y(a)\|e^{(b-a)\sup\|M\|}$ 一致控制. 由\hyperref[sec:ode-variation]{初值问题的参数变分公式}, $Y$ 关于 $(\lambda,t)$ 在 $C([a,b];\mathbb R^2)$ 中连续可微.
+	左端为 Dirichlet 时取 $Y(a)=(0,1)^{\mathsf T}$, 为 Robin 时取 $Y(a)=(1,h_a(t))^{\mathsf T}$. 初值为 $C^1$ 且与 $\lambda$ 无关. 在紧参数邻域上, $p_t$ 一致远离零, 故 $M$ 及其参数偏导连续有界, 解由 $\|Y(a)\|e^{(b-a)\sup\|M\|}$ 一致控制. 由\hyperref[lem:ode-parameter-dependence]{参数变分引理~\ref*{lem:ode-parameter-dependence}}, $Y$ 关于 $(\lambda,t)$ 在 $C([a,b];\mathbb R^2)$ 中连续可微.
 
 	还要控制空间导数. 由
 	\[
@@ -181,7 +181,7 @@
 	\]
 	左边严格为正, 故 $F_\lambda\ne0$. 实隐函数定理给出局部唯一的 $C^1$ 特征支 $\lambda(t)$. 沿这条支记 $y_t=y(\cdot,\lambda(t),t)$. 因 $r_t,y_t$ 在 $C[a,b]$ 中连续可微, $m(t)=\int_a^b r_ty_t^2\,dx$ 是正的 $C^1$ 函数. 所以 $u_t=y_t/\sqrt{m(t)}$ 在 $\Sob{2}$ 中仍连续可微.
 
-	怎样确认这个根仍是第 $n$ 个? 尽管内积和算子域可以变化, 极小极大公式中的试探空间仍取自同一个 $V$. 固定参数 $s$, 在其紧邻域内由\hyperref[eq:form-lower]{型下界的证明}选取共同的 $\zeta$, 使 $P_t[u]=\mathfrak a_t(u,u)-\zeta\|u\|_{r_t}^2$ 一致控制 $\Sobnorm{u}{1}^2$. 系数连续且端点迹有界, 因而
+	怎样确认这个根仍是第 $n$ 个? 尽管内积和算子域可以变化, 极小极大公式中的试探空间仍取自同一个 $V$. 固定参数 $s$, 在其紧邻域内由\hyperref[eq:form-lower]{型下界的证明~(\ref*{eq:form-lower})}选取共同的 $\zeta$, 使 $P_t[u]=\mathfrak a_t(u,u)-\zeta\|u\|_{r_t}^2$ 一致控制 $\Sobnorm{u}{1}^2$. 系数连续且端点迹有界, 因而
 	\[
 		|P_t[u]-P_s[u]|\le\varepsilon P_s[u],\qquad
 		\bigl|\|u\|_{r_t}^2-\|u\|_{r_s}^2\bigr|\le\varepsilon\|u\|_{r_s}^2,
@@ -212,7 +212,7 @@
 	这里 $u_t$ 在 $\Sob{2}$ 中可微, 且 $V$ 是 $\Sob{1}$ 的固定闭子空间, 故 $\dot u\in V$, 可以用作测试函数. 对归一化条件求导得 $2\int r_tu\dot u=-\int\dot r\,u^2$. 代回上式, 含 $\dot u$ 的项就消去了. 展开 $\dot{\mathfrak a}_t(u,u)$ 即得 \eqref{eq:fh-full}.
 \end{proof}
 \begin{remark}{固定的是哪一种 Robin 参数}{}
-	按\hyperref[sec:boundary-dictionary]{两端的通量约定}, 若固定 $p_t(a)u'(a)=h_au(a)$ 中的 $h_a$, 扰动 $p$ 时没有 $\dot h_a$ 项. 若固定 $u'(a)=\eta_au(a)$ 中的 $\eta_a$, 则 $h_a(t)=p_t(a)\eta_a$, 要保留 $\dot h_a=\dot p_t(a)\eta_a$. 右端若固定 $u'(b)=-\eta_bu(b)$, 同样有 $\dot h_b=\dot p_t(b)\eta_b$. 这也说明为什么只要求 $\dot u\in V$: 对随参数变化的 Robin 条件求导, $\dot u$ 一般不再满足原边界条件.
+	按\hyperref[sec:boundary-dictionary]{两端的通量约定 (\S\ref*{sec:boundary-dictionary})}, 若固定 $p_t(a)u'(a)=h_au(a)$ 中的 $h_a$, 扰动 $p$ 时没有 $\dot h_a$ 项. 若固定 $u'(a)=\eta_au(a)$ 中的 $\eta_a$, 则 $h_a(t)=p_t(a)\eta_a$, 要保留 $\dot h_a=\dot p_t(a)\eta_a$. 右端若固定 $u'(b)=-\eta_bu(b)$, 同样有 $\dot h_b=\dot p_t(b)\eta_b$. 这也说明为什么只要求 $\dot u\in V$: 对随参数变化的 Robin 条件求导, $\dot u$ 一般不再满足原边界条件.
 \end{remark}
 
 \section{严格性: 哪个积分必须为正}
@@ -253,7 +253,7 @@
 
 
 \begin{example}[unbreakable]{局部增大刚度可以保持非恒定模态不变}{local-stiffness-example}
-	在 $[0,1]$ 上取两端 Neumann 条件. 在 $(0,1)$ 内选取两个互不相交的开区间 $I,J$, 用\hyperref[sec:smooth-cutoff]{光滑截断}取非负且不恒为零的 $\eta\in C_c^\infty(I)$ 和 $\chi\in C_c^\infty(J)$, 向外补零. 令 $y=1+\eta$, $p_1=r=1$, $q=y''/y$. 则 $y>0$ 且 $-y''+qy=0$. 在 $J$ 上有 $y'=0$, 因而把刚度改成 $p_2=1+\chi$ 后, 仍有 $-(p_2y')'+qy=0$.
+	在 $[0,1]$ 上取两端 Neumann 条件. 在 $(0,1)$ 内选取两个互不相交的开区间 $I,J$, 用\hyperref[sec:smooth-cutoff]{光滑截断 (\S\ref*{sec:smooth-cutoff})}取非负且不恒为零的 $\eta\in C_c^\infty(I)$ 和 $\chi\in C_c^\infty(J)$, 向外补零. 令 $y=1+\eta$, $p_1=r=1$, $q=y''/y$. 则 $y>0$ 且 $-y''+qy=0$. 在 $J$ 上有 $y'=0$, 因而把刚度改成 $p_2=1+\chi$ 后, 仍有 $-(p_2y')'+qy=0$.
 
 	两次的最低特征值都是零. 事实上, 对任意 $v\in \Sob{1}(0,1)$,
 	\[
@@ -276,11 +276,11 @@
 \section{Green 函数展开与预解算子的迹}\label{sec:green-expansion-trace}
 	若预解核的展开在闭正方形上绝对且一致收敛, 便可沿对角线积分求迹.
 
-	但\hyperref[eq:spectral-resolvent]{预解展开}只给出 $H$ 中的等式. 即使改动核在整条对角线上的值, 积分算子也不变. 怎样确定这些值? 先在型域中表示点值泛函.
+	但\hyperref[eq:spectral-resolvent]{预解展开~(\ref*{eq:spectral-resolvent})}只给出 $H$ 中的等式. 即使改动核在整条对角线上的值, 积分算子也不变. 怎样确定这些值? 先在型域中表示点值泛函.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\fi
 \subsection{点值的表示元与核的对角线}
-	沿用\hyperref[eq:regular-coefficients]{正则系数}和\hyperref[eq:robin-convention]{分离边界条件}, 记 $H=L^2_r(a,b)$, $d\mu(t)=r(t)\,dt$. 取 $\zeta<-C_0$, 其中 $C_0$ 来自\hyperref[eq:form-lower]{型下界}. 在型域 $V$ 上用内积 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$, 记 $\alpha_n=\lambda_n-\zeta$.
+	沿用\hyperref[eq:regular-coefficients]{正则系数~(\ref*{eq:regular-coefficients})}和\hyperref[eq:robin-convention]{分离边界条件~(\ref*{eq:robin-convention})}, 记 $H=L^2_r(a,b)$, $d\mu(t)=r(t)\,dt$. 取 $\zeta<-C_0$, 其中 $C_0$ 来自\hyperref[eq:form-lower]{型下界~(\ref*{eq:form-lower})}. 在型域 $V$ 上用内积 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$, 记 $\alpha_n=\lambda_n-\zeta$.
 
 \begin{lemma}[unbreakable]{Green 核的截面表示点值}{green-evaluation}
 	对每个 $t\in[a,b]$, 令 $g_t=G_\zeta(\cdot,t)$. 则 $g_t\in V$, 且
@@ -290,22 +290,22 @@
 	\]
 \end{lemma}
 \begin{proof}
-	由\hyperref[thm:sobolev-compact]{一维连续嵌入}与型范数等价性,
-	$|u(t)|\le C\|u\|_{\mathfrak a_\zeta}$. 在 Hilbert 空间 $V$ 中应用\hyperref[thm:riesz-representation]{Riesz 表示定理}, 得到唯一的 $h_t\in V$ 使 $u(t)=\mathfrak a_\zeta(u,h_t)$.
+	由\hyperref[thm:sobolev-compact]{一维连续嵌入 (定理~\ref*{thm:sobolev-compact})}与型范数等价性,
+	$|u(t)|\le C\|u\|_{\mathfrak a_\zeta}$. 在 Hilbert 空间 $V$ 中应用\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}}, 得到唯一的 $h_t\in V$ 使 $u(t)=\mathfrak a_\zeta(u,h_t)$.
 
-	对任意 $f\in H$, 取 $u=J^*f$. 由\hyperref[prop:form-resolvent]{型分解}, 它在 $H$ 中的像是 $R_\zeta f$. 取连续代表并用伴随恒等式, 得
+	对任意 $f\in H$, 取 $u=J^*f$. 由\hyperref[prop:form-resolvent]{型分解 (命题~\ref*{prop:form-resolvent})}, 它在 $H$ 中的像是 $R_\zeta f$. 取连续代表并用伴随恒等式, 得
 	\[
 		(R_\zeta f)(t)=\mathfrak a_\zeta(J^*f,h_t)=(f,Jh_t)_r.
 	\]
-	这一步也就是将\hyperref[eq:operator-form]{算子与型的恒等式}用于 $R_\zeta f$ 和 $h_t$. 与\hyperref[eq:green-resolvent]{Green 积分公式}对照得
+	这一步也就是将\hyperref[eq:operator-form]{算子与型的恒等式~(\ref*{eq:operator-form})}用于 $R_\zeta f$ 和 $h_t$. 与\hyperref[eq:green-resolvent]{Green 积分公式~(\ref*{eq:green-resolvent})}对照得
 	\[
 		\int_a^b f(x)\overline{h_t(x)}\,d\mu(x)
 		=(R_\zeta f)(t)
 		=\int_a^b G_\zeta(t,x)f(x)\,d\mu(x).
 	\]
-	因 $f$ 任意, $\overline{h_t(x)}=G_\zeta(t,x)$ 几乎处处成立. 两边连续且 $r>0$, 等式处处成立. \hyperref[eq:green-formula]{左右解公式}给出核的实对称性, 故 $h_t(x)=G_\zeta(x,t)=g_t(x)$. 再令 $u=g_t$ 即得对角线公式.
+	因 $f$ 任意, $\overline{h_t(x)}=G_\zeta(t,x)$ 几乎处处成立. 两边连续且 $r>0$, 等式处处成立. \hyperref[eq:green-formula]{左右解公式~(\ref*{eq:green-formula})}给出核的实对称性, 故 $h_t(x)=G_\zeta(x,t)=g_t(x)$. 再令 $u=g_t$ 即得对角线公式.
 \end{proof}
-	在 Dirichlet 端点, 点值泛函在 $V$ 上恒为零, 相应的核截面也是零. 若 $t$ 在内部, \hyperref[eq:green-jump]{导数跳量}为 $-1/p(t)$, 所以 $g_t$ 在型域中却不在算子域中.
+	在 Dirichlet 端点, 点值泛函在 $V$ 上恒为零, 相应的核截面也是零. 若 $t$ 在内部, \hyperref[eq:green-jump]{导数跳量~(\ref*{eq:green-jump})}为 $-1/p(t)$, 所以 $g_t$ 在型域中却不在算子域中.
 
 \begin{corollary}{指定一点的值所需的最小能量}{point-energy-min}
 	设 $t$ 是内点或 Robin 端点. 则 $G_\zeta(t,t)>0$, 且
@@ -370,12 +370,12 @@
 	误差泛函的范数平方就是 $\|(I-P_N)g_t\|_{\mathfrak a_\zeta}^2$. 由\hyperref[thm:green-uniform-expansion]{核展开的证明}, 这正是 $d_N(t)$. 若它非零, 取归一化的 $(I-P_N)g_t$ 即达上界. 再对 $t$ 取上确界, 用 $d_N$ 的连续性和一致收敛性即得结论.
 \end{proof}
 
-	回到\hyperref[defn:projection-kernel]{正弦部分和}. 在 $(0,\pi)$ 上取 $p=r=1$, $q=0$, 两端 Dirichlet, 用 $\int_0^\pi(|u'|^2+|u|^2)\,dx$ 作范数平方, 即 $\zeta=-1$ (此处可取 $C_0=0$). 在 $t=\pi/2$ 处, 原来每个奇数项对点值泛函范数平方的贡献都是 $2/\pi$, 现在要除以相应的模态能量 $n^2+1$. 因而
+	回到\hyperref[defn:projection-kernel]{正弦部分和 (定义~\ref*{defn:projection-kernel})}. 在 $(0,\pi)$ 上取 $p=r=1$, $q=0$, 两端 Dirichlet, 用 $\int_0^\pi(|u'|^2+|u|^2)\,dx$ 作范数平方, 即 $\zeta=-1$ (此处可取 $C_0=0$). 在 $t=\pi/2$ 处, 原来每个奇数项对点值泛函范数平方的贡献都是 $2/\pi$, 现在要除以相应的模态能量 $n^2+1$. 因而
 	\[
 		d_N(\pi/2)=\frac2\pi\sum_{\substack{n>N\\n\text{ 为奇数}}}\frac1{n^2+1},
 		\qquad \max_{[0,\pi]}d_N\le\frac2\pi\sum_{n>N}\frac1{n^2}\le\frac2{\pi N}.
 	\]
-	仅取 $N<n\le2N$ 中的奇数项就给出常数倍的 $1/N$ 下界. 所以能量单位球上的最坏一致误差与 $N^{-1/2}$ 同阶. 此时点值连续, 由\hyperref[thm:kernel-dichotomy]{单泛函闭包定理}和\hyperref[thm:form-parseval]{型域中的稠密性}, 在中点为零的有限正弦和的型闭包恰为 $\{u\in \Sobzero{1}:u(\pi/2)=0\}$.
+	仅取 $N<n\le2N$ 中的奇数项就给出常数倍的 $1/N$ 下界. 所以能量单位球上的最坏一致误差与 $N^{-1/2}$ 同阶. 此时点值连续, 由\hyperref[thm:kernel-dichotomy]{单泛函闭包定理~\ref*{thm:kernel-dichotomy}}和\hyperref[thm:form-parseval]{型域中的稠密性}, 在中点为零的有限正弦和的型闭包恰为 $\{u\in \Sobzero{1}:u(\pi/2)=0\}$.
 
 \subsection{复预解参数与迹公式}
 	对 $z\in\rho(A)$, 记 $R_z=(A-zI)^{-1}$. 若对任意正交规范基 $(w_j)$, 对角和 $\sum_j(R_zw_j,w_j)_r$ 绝对收敛且与基无关, 就把这个共同的值记为 $\operatorname{tr}R_z$, 称为 $R_z$ 的迹. 这里的迹是一个数, 与函数在端点的迹含义不同.
@@ -404,7 +404,7 @@
 	\]
 	这里没有用到特征值的增长速度.
 
-	现取非空紧集 $K\subset\rho(A)$. 由\hyperref[cor:resolvent-distance]{预解集的刻画}, $d=\operatorname{dist}(K,\sigma(A))>0$. 用 $\alpha_n=(\lambda_n-z)+(z-\zeta)$, 取 $C_K=1+\max_{z\in K}|z-\zeta|/d$, 即得
+	现取非空紧集 $K\subset\rho(A)$. 由\hyperref[cor:resolvent-distance]{预解集的刻画 (推论~\ref*{cor:resolvent-distance})}, $d=\operatorname{dist}(K,\sigma(A))>0$. 用 $\alpha_n=(\lambda_n-z)+(z-\zeta)$, 取 $C_K=1+\max_{z\in K}|z-\zeta|/d$, 即得
 	\[
 		\frac1{|\lambda_n-z|}\le\frac{C_K}{\alpha_n}
 		\qquad(n\ge1,\ z\in K).
@@ -415,7 +415,7 @@
 	\[
 		\sum_n\frac{(f,e_n)_r}{\lambda_n-z}e_n(x)
 	\]
-	关于 $x$ 一致收敛. 由\hyperref[eq:spectral-resolvent]{预解算子的谱公式}, 它在 $H$ 中等于 $R_zf$. 又 $R_zf\in D(A)$ 有连续代表, 故等式处处成立. 由展开还可读出 $G_z(x,t)=\overline{G_{\bar z}(t,x)}$.
+	关于 $x$ 一致收敛. 由\hyperref[eq:spectral-resolvent]{预解算子的谱公式~(\ref*{eq:spectral-resolvent})}, 它在 $H$ 中等于 $R_zf$. 又 $R_zf\in D(A)$ 有连续代表, 故等式处处成立. 由展开还可读出 $G_z(x,t)=\overline{G_{\bar z}(t,x)}$.
 
 	最后换用任意正交规范基 $(w_j)$. 展开每个 $w_j$, 得
 	\[
@@ -432,11 +432,11 @@
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<14\baselineskip\newpage\fi
 \subsection{用常密度弦计算级数}
 \begin{example}{Dirichlet 核给出的带参数求和公式}{dirichlet-trace-sum}
-	在 $[0,1]$ 取 $p=1$, $q=0$, $r=\rho>0$ 为常数, 两端取 Dirichlet 条件. 由\hyperref[exa:sine-cosine-bases]{正弦基的计算}, $\lambda_n=n^2\pi^2/\rho$, $e_n(x)=\sqrt{2/\rho}\sin(n\pi x)$. 取 $\kappa>0$ 和 $z=-\kappa^2/\rho$, 则 $(A-zI)y=f$ 化为
+	在 $[0,1]$ 取 $p=1$, $q=0$, $r=\rho>0$ 为常数, 两端取 Dirichlet 条件. 由\hyperref[exa:sine-cosine-bases]{正弦基的计算 (例~\ref*{exa:sine-cosine-bases})}, $\lambda_n=n^2\pi^2/\rho$, $e_n(x)=\sqrt{2/\rho}\sin(n\pi x)$. 取 $\kappa>0$ 和 $z=-\kappa^2/\rho$, 则 $(A-zI)y=f$ 化为
 	\[
 		-y''+\kappa^2y=\rho f.
 	\]
-	左右解取 $\sinh(\kappa x)$ 与 $\sinh(\kappa(1-x))$, 在 $x=0$ 算得 $D=-\kappa\sinh\kappa$. 由\hyperref[eq:green-formula]{Green 核公式}, 当 $x\le t$ 时,
+	左右解取 $\sinh(\kappa x)$ 与 $\sinh(\kappa(1-x))$, 在 $x=0$ 算得 $D=-\kappa\sinh\kappa$. 由\hyperref[eq:green-formula]{Green 核公式~(\ref*{eq:green-formula})}, 当 $x\le t$ 时,
 	\[
 		G_z(x,t)=\frac{\sinh(\kappa x)\sinh(\kappa(1-t))}{\kappa\sinh\kappa}.
 	\]
@@ -468,13 +468,13 @@
 \end{example}
 
 \begin{example}[unbreakable]{原点值, 最小能量与迹}{energy-string-point}
-	回到\hyperref[prop:energy-point-kernel]{能量空间中的原点值问题}. 在 $[-1,1]$ 上取 $p=r=1$, $q=0$, $u'(-1)=u(-1)$, $u'(1)=0$. 此时 $V=\Sob{1}(-1,1)$,
+	回到\hyperref[prop:energy-point-kernel]{能量空间中的原点值问题 (命题~\ref*{prop:energy-point-kernel})}. 在 $[-1,1]$ 上取 $p=r=1$, $q=0$, $u'(-1)=u(-1)$, $u'(1)=0$. 此时 $V=\Sob{1}(-1,1)$,
 	\[
 		\qform{u}=|u(-1)|^2+\int_{-1}^1|u'|^2\,dx.
 	\]
-	这里可直接取 $\zeta=0$. 事实上, $|u(x)|\le |u(-1)|+\sqrt2\Ltwonorm{u'}$, 再用\hyperref[thm:sobolev-traces]{迹估计}, 知 $\qform{u}^{1/2}$ 与 $\Sob{1}$ 范数等价. 特别地 $\lambda_1>0$. 因而零是预解点, 用 $\mathfrak a$ 作内积时, 由 \eqref{eq:operator-form} 有 $\mathfrak a(R_0f,v)=(f,v)_r$, 上面的点值表示与最小能量公式仍适用.
+	这里可直接取 $\zeta=0$. 事实上, $|u(x)|\le |u(-1)|+\sqrt2\Ltwonorm{u'}$, 再用\hyperref[thm:sobolev-traces]{迹估计 (定理~\ref*{thm:sobolev-traces})}, 知 $\qform{u}^{1/2}$ 与 $\Sob{1}$ 范数等价. 特别地 $\lambda_1>0$. 因而零是预解点, 用 $\mathfrak a$ 作内积时, 由 \eqref{eq:operator-form} 有 $\mathfrak a(R_0f,v)=(f,v)_r$, 上面的点值表示与最小能量公式仍适用.
 
-	代入\hyperref[exa:origin-green]{混合边界条件的核}, 得
+	代入\hyperref[exa:origin-green]{混合边界条件的核 (例~\ref*{exa:origin-green})}, 得
 	\[
 		G_0(x,t)=2+\min(x,t),\qquad G_0(x,0)=2+\min(x,0).
 	\]
@@ -497,9 +497,9 @@
 	\slquestion{local-stiffness} \textbf{[拓展]} 证明局部增加刚度的例子中的平方恒等式, 并说明为什么即使特征函数非常数, 局部增加刚度也未必使特征值严格增大.
 	\slquestion{mixed-green-sum} \textbf{[主线]} 在 $[0,1]$ 上取算子 $-u''$, 边界条件为 $u(0)=u'(1)=0$. 求谱参数为零时的 Green 核, 再由迹公式求 $\sum_{n\ge1}(n-1/2)^{-2}$.
 \end{enumerate}
-\chaptersummary{固定实数 $\zeta<-C_0$. 由 $R_\zeta=JJ^*$ 得 $J^*e_n=e_n/(\lambda_n-\zeta)$. 因而移位能量就是以 $\lambda_n-\zeta$ 为权的系数平方和. 给 $n$ 维试探空间加上 $n-1$ 个正交条件, 得到极小极大公式. \hyperref[thm:spectral-width]{谱宽度定理}也用到这个维数论证.
+\chaptersummary{固定实数 $\zeta<-C_0$. 由 $R_\zeta=JJ^*$ 得 $J^*e_n=e_n/(\lambda_n-\zeta)$. 因而移位能量就是以 $\lambda_n-\zeta$ 为权的系数平方和. 给 $n$ 维试探空间加上 $n-1$ 个正交条件, 得到极小极大公式. \hyperref[thm:spectral-width]{谱宽度定理~\ref*{thm:spectral-width}}也用到这个维数论证.
 
 	在 $(V,\mathfrak a_\zeta)$ 上, 点值泛函 $u\mapsto u(x)$ 的范数平方为 $G_\zeta(x,x)$. 从对角展开中减去前 $N$ 项, 得到能量单位球上最坏点值误差的平方. 沿整条对角线按 $r(x)\,dx$ 积分, 得 $\operatorname{tr}R_\zeta=\int_a^b G_\zeta(x,x)r(x)\,dx$.
 
-	对正则分离问题, 在 $H$ 中用前 $N$ 项逼近移位能量单位球, 最坏误差是 $(\lambda_{N+1}-\zeta)^{-1/2}$. 换一个 $N$ 维空间能否减小误差? 让能量和权随系数变化, 保持 $\zeta$ 低于各型的共同下界, \hyperref[eq:fh-full]{Feynman--Hellmann 公式}怎样给出最优误差的变化率? 在 $p,r\in C^2[a,b]$ 时, 见\hyperref[sec:regular-width]{正则分离问题的宽度与变分}, 其中移位为 $\sigma=-\zeta$.}
+	对正则分离问题, 在 $H$ 中用前 $N$ 项逼近移位能量单位球, 最坏误差是 $(\lambda_{N+1}-\zeta)^{-1/2}$. 换一个 $N$ 维空间能否减小误差? 让能量和权随系数变化, 保持 $\zeta$ 低于各型的共同下界, \hyperref[eq:fh-full]{Feynman--Hellmann 公式}怎样给出最优误差的变化率? 在 $p,r\in C^2[a,b]$ 时, 见\hyperref[sec:regular-width]{\S\ref*{sec:regular-width}} 的宽度变分公式, 其中移位为 $\sigma=-\zeta$.}
 \chapterref{极小极大原理可参阅 G. Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 作者公开的 2009 年版, \S4.3, 定理 4.10. 本章从型展开出发, 试探空间取在型域中.}

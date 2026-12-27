@@ -1,5 +1,5 @@
 \chapter{边界相容多项式与稳定基}\label{ch:stable-polynomials}
-\chapterintro{在第二左定空间中构造一组多项式基, 比较直接截断和正交投影的误差, 再从 $p_4$ 出发, 计算删去固定的 $p_n$ ($n\ge4$) 后的最佳逼近误差.}{不改变各步的逼近空间, 能否换一组多项式, 使 Gram 矩阵的最小特征值始终远离零?}
+\chapterintro{在第二左定空间中构造稳定基, 比较截断与投影, 计算删去一个固定高阶成员的最佳误差.}{保持每一步的逼近空间不变, 能否使 Gram 矩阵的最小特征值始终远离零?}
 
 	固定 $c>0$, 取\hyperref[eq:krein-domain]{第 12 章的 Krein 实现} $A_cf=-f''+cf$.
 	本章中 $L^2$ 指 $L^2(-1,1)$, $\Ltwonorm{\cdot}$ 是它的范数.
@@ -14,7 +14,7 @@
 	能否反过来, 先选好一列正交的二阶导数, 再积分得到所需的多项式?
 
 \section{两端的迹和二阶导数决定整个函数}
-	对 $f\in\Ksp{2}$, 令 $a+bx$ 为 $f$ 的\hyperref[exa:two-affine-maps]{端点插值}直线. Krein 边界条件恰好保证它还匹配两端的导数:
+	对 $f\in\Ksp{2}$, 令 $a+bx$ 为 $f$ 的\hyperref[exa:two-affine-maps]{端点插值直线 (例~\ref*{exa:two-affine-maps})}. Krein 边界条件恰好保证它还匹配两端的导数:
 	\[
 		a=\frac{f(1)+f(-1)}2,\qquad b=\frac{f(1)-f(-1)}2=f'(-1)=f'(1).
 	\]
@@ -47,7 +47,7 @@
 		(J_2g)'(1)=\int_{-1}^1g(t)\,dt,\qquad
 		(J_2g)(1)=\int_{-1}^1(1-t)g(t)\,dt.
 	\]
-	这两个数同时为零, 等价于 $g$ 的零阶矩和一阶矩都为零, 即 $g\in \AffPerp$. 这正是\hyperref[eq:projection-affine-example]{仿射正交投影}为零的条件.
+	这两个数同时为零, 等价于 $g$ 的零阶矩和一阶矩都为零, 即 $g\in \AffPerp$. 这正是\hyperref[eq:projection-affine-example]{仿射正交投影~(\ref*{eq:projection-affine-example})}为零的条件.
 	若 $f\in D(A_c)$, 则 $f-a(f)-b(f)x$ 与 $J_2(f'')$ 有相同的二阶导数和左端初值, 故两者相等.
 	由右端的两个零值知 $f''\in \AffPerp$. 反之, 给定 $g\in \AffPerp$ 和任意 $a,b$, 式 \eqref{eq:affine-reconstruction} 的右边满足 Krein 条件, 并且经 $\Phi$ 恰好回到 $(a,b,g)$. 这就证明了双射性.
 
@@ -63,7 +63,7 @@
 	\]
 	这给出 \eqref{eq:affine-data-bounds} 的上界. 至此 $\Phi^{-1}:Y\to\Ksp{2}$ 已是两个 Hilbert 空间之间的有界线性双射, 由有界逆定理, $\Phi$ 自动有界.
 
-	为了看清下界怎样依赖于 $c$, 再作一次直接估计. \hyperref[eq:krein-energy]{未移位能量非负}给出
+	为了看清下界怎样依赖于 $c$, 再作一次直接估计. \hyperref[eq:krein-energy]{未移位能量非负~(\ref*{eq:krein-energy})}给出
 	\[
 		\Ltwonorm{A_cf}^2=\Ltwonorm{f''}^2+2c(A_0f,f)_{L^2}+c^2\Ltwonorm{f}^2
 		\ge\Ltwonorm{g}^2+c^2\Ltwonorm{f}^2.
@@ -92,12 +92,11 @@
 
 	记 $I_n=\int_{-1}^1(1-x^2)^n\,dx$. 对 $n\ge1$, 将 $x(1-x^2)^n$ 的导数从 $-1$ 积到 $1$, 得
 	$I_n=2n(I_{n-1}-I_n)$. 由 $I_0=2$ 递推得 $I_n=2^{2n+1}(n!)^2/(2n+1)!$.
-	把刚才的分部积分用于 $P_n$ 自身, 由其首项得到
+	对 $P_n$ 自身分部积分, 由首项算出归一化所需的范数:
 	\[
 		\Ltwonorm{P_n}^2=\frac{P_n^{(n)}}{2^n n!}I_n
-		=2^{-2n}\binom{2n}{n}I_n=\frac2{2n+1}.
+		=2^{-2n}\binom{2n}{n}I_n=\frac2{2n+1}.\qedhere
 	\]
-	由此得到 $L_n$ 的归一化常数.
 \end{proof}
 
 \begin{definition}{两次积分得到的多项式族}{integrated-polynomials}
@@ -136,7 +135,7 @@
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	由\hyperref[eq:poly-legendre]{第 13 章证明的完备性}, $\{L_n:n\ge0\}$ 是 $L^2$ 的正交规范基.
+	由\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}, $\{L_n:n\ge0\}$ 是 $L^2$ 的正交规范基.
 	因 $L_0,L_1$ 张成全部仿射函数, $\{L_n:n\ge2\}$ 正好是 $\AffPerp$ 的正交规范基.
 	在 $\mathbb C^2\oplus \AffPerp$ 中, $\Phi u_0,\Phi u_1$ 是前两个坐标向量, $\Phi u_n=(0,0,L_n)$ ($n\ge2$).
 	把 $\Phi f$ 的正交展开经\hyperref[lem:affine-second-data]{有界的逆映射}送回去, 便得到 \eqref{eq:integrated-series} 在第二左定范数中的收敛性.
@@ -188,7 +187,7 @@
 	取 $n=2$ 可知, 从 $M=7$ 起半带宽恰为 $4$. 特征值界来自 \eqref{eq:integrated-riesz} 对矩阵二次型的控制.
 \end{proof}
 
-	式 \eqref{eq:integrated-three-terms} 的三项是按 Legendre 系计算的. 若把 $u_n$ 写回\hyperref[eq:poly-sparse-family]{原族} $p_j$, 所用项数甚至没有统一上界.
+	式 \eqref{eq:integrated-three-terms} 的三项是按 Legendre 系计算的. 若把 $u_n$ 写回\hyperref[eq:poly-sparse-family]{原族~(\ref*{eq:poly-sparse-family})} $p_j$, 所用项数甚至没有统一上界.
 	事实上, 展开 $(x^2-1)^n$ 后, 其中的 $x^{2j}$ 只要 $2j\ge n$, 在 \hyperref[eq:legendre-rodrigues]{Rodrigues 公式}中就给出一个非零项 $x^{2j-n}$, 不同 $j$ 之间不会抵消.
 	所以 $u_n''=L_n$ 有 $\lfloor n/2\rfloor+1$ 个非零单项式.
 	每个 $p_j''$ 最多只有两个, 因而表示 $u_n$ 至少要用 $(\lfloor n/2\rfloor+1)/2$ 个原成员.
@@ -196,7 +195,7 @@
 \section{两种稳定的有限逼近}
 	给定 $f\in\Ksp{2}$, 可以把它正交投影到 $E_M$, 也可以直接截取\hyperref[eq:integrated-series]{积分基展开}的前 $M$ 项. 这两种算法用的是同一个空间. 要看清它们的区别, 还须分清换一组基和换一个投影各自改变了什么.
 
-先固定空间, 比较坐标. 若两组基的对应向量同向, 只差长度, 逐项归一化就能使它们重合. 对\hyperref[eq:ch14-family]{原稀疏族}和\hyperref[eq:integrated-polynomials]{积分基}也会如此吗? 在 $E_M$ 中分别取两族的前 $M$ 项, 记它们的 Gram 矩阵为 $G_M,\widehat G_M$. 对正定矩阵 $G$, 其谱条件数定义为
+先固定空间, 比较坐标. 若两组基的对应向量同向, 只差长度, 逐项归一化就能使它们重合. 对\hyperref[eq:ch14-family]{原稀疏族~(\ref*{eq:ch14-family})}和\hyperref[eq:integrated-polynomials]{积分基}也会如此吗? 在 $E_M$ 中分别取两族的前 $M$ 项, 记它们的 Gram 矩阵为 $G_M,\widehat G_M$. 对正定矩阵 $G$, 其谱条件数定义为
 \[
 	\operatorname{cond}_2(G)=\frac{\lambda_{\max}(G)}{\lambda_{\min}(G)}.
 \]
@@ -248,7 +247,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 		t_M(f)^2=\sum_{n=M}^{\infty}|(f'',L_n)_{L^2}|^2.
 	\]
 	取 $t_M(f)\ge0$. 当 $M=2$ 时, 有限和为空. 在 $\Phi$ 给出的数据空间中, $\Pi_M$ 对应正交截断, 所以 $\Knorm{\Pi_M f}{2}\le\sqrt{\beta/\alpha}\,\Knorm{f}{2}$.
-	它是\hyperref[lem:schauder-projections]{部分和投影}, 一般不是第二左定内积下的正交投影. 例如 $\Pi_2u_2=0$, 但 $u_2$ 与 $1$ 不正交:
+	它是\hyperref[lem:schauder-projections]{部分和投影 (引理~\ref*{lem:schauder-projections})}, 一般不是第二左定内积下的正交投影. 例如 $\Pi_2u_2=0$, 但 $u_2$ 与 $1$ 不正交:
 	\[
 		(u_2,1)_{2,c}=(-L_2+cu_2,c)_{L^2}=c^2\int_{-1}^1u_2(x)\,dx>0.
 	\]
@@ -274,10 +273,10 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 			(f'',L_j)_{L^2},&j\ge2.
 		\end{cases}
 	\]
-	这给出第一式, 取 $f=u_i$ 即得双正交性. 对 $Q_Mf\in E_M$ 用第一式, 再由 $Q_M$ 自伴将它移到内积的第二个位置, 便得第二式. 由\hyperref[thm:riesz-representation]{Riesz 表示定理}, 两个系数泛函之差的范数正是 $\Knorm{(I-Q_M)u_j^\#}{2}$. 对固定的 $u_j^\#$, 由\hyperref[thm:gram-best]{正交投影的收敛性}知这个数趋于零.
+	这给出第一式, 取 $f=u_i$ 即得双正交性. 对 $Q_Mf\in E_M$ 用第一式, 再由 $Q_M$ 自伴将它移到内积的第二个位置, 便得第二式. 由\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}}, 两个系数泛函之差的范数正是 $\Knorm{(I-Q_M)u_j^\#}{2}$. 对固定的 $u_j^\#$, 由\hyperref[thm:gram-best]{正交投影的收敛性 (定理~\ref*{thm:gram-best})}知这个数趋于零.
 \end{proof}
 
-	同一个 $Q_M f$, 写成积分基的线性组合时, 每个固定坐标都在整个单位球上一致收敛. 写回原族时, 即使 $f$ 固定, $p_4$ 的系数也\hyperref[lem:moving-p4]{可能无界}.
+	同一个 $Q_M f$, 写成积分基的线性组合时, 每个固定坐标都在整个单位球上一致收敛. 写回原族时, 即使 $f$ 固定, $p_4$ 的系数也\hyperref[lem:moving-p4]{可能无界 (引理~\ref*{lem:moving-p4})}.
 
 \begin{corollary}{从导数的尾和读出逼近误差}{integrated-approximation}
 	对 $M\ge2$, $f\in\Ksp{2}$, 有
@@ -318,7 +317,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 \begin{proof}
 	\slproofstep[subsubsection]{integrated-cross}{(i) 估计跨过截断位置的内积.}
 	取 $f\in\Ksp{2}$ 和 $h\in E_M$, 记 $\xi_j=(f'',L_j)_{L^2}$, $\eta_i=(h'',L_i)_{L^2}$ ($i,j\ge2$).
-	由\hyperref[eq:krein-energy]{未移位能量非负}, 对每个 $v\in\Ksp{2}$ 有
+	由\hyperref[eq:krein-energy]{未移位能量非负~(\ref*{eq:krein-energy})}, 对每个 $v\in\Ksp{2}$ 有
 	\[
 		\Knorm{v}{2}^2=\Ltwonorm{v''}^2+2c(A_0v,v)_{L^2}+c^2\Ltwonorm{v}^2
 		\ge\Ltwonorm{v''}^2.
@@ -431,7 +430,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 		\frac{\sqrt{D_M}}{4\sqrt\beta}\le\|\ell_{M,4}\|
 		\le\frac{\sqrt{D_M}}{4\sqrt\alpha}.
 	\]
-	这就证明了第一项. 再用\hyperref[sec:coordinate-distance]{坐标范数与删项距离的倒数关系} $d_{M,4}=1/\|\ell_{M,4}\|$ 即得第二项.
+	这就证明了第一项. 再用\hyperref[sec:coordinate-distance]{坐标范数与删项距离的倒数关系 (\S\ref*{sec:coordinate-distance})} $d_{M,4}=1/\|\ell_{M,4}\|$ 即得第二项.
 \end{proof}
 
 	上面的表示向量还能回答一个更具体的问题: 删去 $p_4$ 后, 怎样用余下的多项式逼近它?
@@ -447,7 +446,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	可见 $v_M$ 达到了正确的误差量级, 却未必在每一步都是最佳近似.
 
 \begin{example}{原族坐标发散的一个具体函数}{coordinate-divergence}
-	\hyperref[lem:moving-p4]{一致有界原理}保证某个固定函数的投影会出现无界的 $p_4$ 坐标. 现在可以写出这样的函数:
+	\hyperref[lem:moving-p4]{一致有界原理 (引理~\ref*{lem:moving-p4})}保证某个固定函数的投影会出现无界的 $p_4$ 坐标. 现在可以写出这样的函数:
 	\[
 		f=\sum_{k=1}^{\infty}\frac{L_{2k}(0)}{k}\,u_{2k}.
 	\]
@@ -479,7 +478,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 		F_{M,n}=\operatorname{span}\{p_j:j\in\mathcal D_M,\ j\ne n\},\qquad
 		d_{M,n}=\inf_{v\in F_{M,n}}\Knorm{p_n-v}{2}.
 	\]
-	由\hyperref[thm:poly-degree-basis]{原族展开的唯一性}, 可定义线性泛函 $\ell_{M,n}:E_M\to\mathbb C$: 若 $q=\sum_{j\in\mathcal D_M}z_jp_j$, 则 $\ell_{M,n}(q)=z_n$.
+	由\hyperref[thm:poly-degree-basis]{原族展开的唯一性 (定理~\ref*{thm:poly-degree-basis})}, 可定义线性泛函 $\ell_{M,n}:E_M\to\mathbb C$: 若 $q=\sum_{j\in\mathcal D_M}z_jp_j$, 则 $\ell_{M,n}(q)=z_n$.
 
 \begin{corollary}{完整初段中固定一个缺项的距离极限}{fixed-deletion-limit}
 	固定 $c>0$ 和整数 $n\ge4$, 取 $\epsilon\in\{0,1\}$ 使 $n\equiv\epsilon\pmod2$. 当 $M\ge n-1$ 且 $M\to\infty$ 时,
@@ -498,7 +497,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	\slproofstep[subsubsection]{deletion-eliminate}{(i) 从低次项逐次消元.}
 	记 $a_j=[x^j]q$ 为普通单项式的系数, 约定 $z_{2+\epsilon}=0$. 令
 	$\mathcal J_n=\{j\in\mathbb Z:2\le j\le n-2,\ j\equiv n\pmod2\}$.
-	由\hyperref[eq:poly-sparse-family]{原族的两项公式}, 对 $j\in\mathcal J_n$ 有
+	由\hyperref[eq:poly-sparse-family]{原族的两项公式~(\ref*{eq:poly-sparse-family})}, 对 $j\in\mathcal J_n$ 有
 	\[
 		(j-\epsilon)a_j=(j-\epsilon)z_j-(j+2-\epsilon)z_{j+2}.
 	\]
@@ -556,13 +555,13 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	\]
 	分母非零, 因为 $\ell_{M,n}(p_n)=1$. 对每个固定的 $k$, $R_{M,n}$ 的 $L_k$ 系数从某一项起不变, 而 $\Ltwonorm{R_{M,n}}\to\infty$. 故 $(g_M,L_k)_{L^2}\to0$. 由 $\Ltwonorm{g_M}=1$ 及 Legendre 系的完备性, 先用有限和逼近任意检验向量, 得 $g_M\rightharpoonup0$ 于 $L^2$.
 
-	$J_2:L^2\to L^2$ 的核 $\max\{x-t,0\}$ 在闭正方形上连续, 由\hyperref[thm:resolvent-compact-positive]{连续核的有限秩逼近}知 $J_2$ 紧. 因而 $\Ltwonorm{J_2g_M}\to0$, 于是
+	$J_2:L^2\to L^2$ 的核 $\max\{x-t,0\}$ 在闭正方形上连续, 由\hyperref[thm:resolvent-compact-positive]{连续核的有限秩逼近 (定理~\ref*{thm:resolvent-compact-positive})}知 $J_2$ 紧. 因而 $\Ltwonorm{J_2g_M}\to0$, 于是
 	\[
 		\Knorm{q_M}{2}=\Ltwonorm{-g_M+cJ_2g_M}\to1,\qquad
 		\ell_{M,n}(q_M)=\Ltwonorm{R_{M,n}}.
 	\]
 	因此 $\|\ell_{M,n}\|\ge\Ltwonorm{R_{M,n}}/\Knorm{q_M}{2}$, 结合上界即知 $\|\ell_{M,n}\|\sim\Ltwonorm{R_{M,n}}$.
-	又 $\ell_{M,n}(q)=1$ 的解集恰为 $p_n-F_{M,n}$, 由\hyperref[sec:coordinate-distance]{坐标范数与删项距离的倒数关系}, $d_{M,n}=1/\|\ell_{M,n}\|$. 代入第二步的等价式即得结论.
+	又 $\ell_{M,n}(q)=1$ 的解集恰为 $p_n-F_{M,n}$, 由\hyperref[sec:coordinate-distance]{坐标范数与删项距离的倒数关系 (\S\ref*{sec:coordinate-distance})}, $d_{M,n}=1/\|\ell_{M,n}\|$. 代入第二步的等价式即得结论.
 \end{proof}
 
 	当 $n=4$ 时, $R_{M,4}=-k_M/4$. 将上面构造的 $q_M$ 除以它的 $p_4$ 系数, 正好得到 $-4J_2k_M/D_M=p_4-v_M$. 因此\hyperref[thm:coordinate-growth]{四次坐标估计}之后构造的 $v_M$ 还满足 $\Knorm{p_4-v_M}{2}/d_{M,4}\to1$.
@@ -578,7 +577,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	积分基\hyperref[eq:integrated-sections]{逐步保留了原来的逼近空间} $E_M$. 若放弃这一要求, 能否在整个 $\Ksp{2}$ 中构造一组 Riesz 基, 使各个基向量所用的原成员数有统一上界?
 
 	这里要分清三种稀疏性. 由\hyperref[prop:integrated-band]{三项公式和带宽估计}, $u_n$ ($n\ge2$) 只含三个 Legendre 分量, 它在 Gram 矩阵中对应的一行至多有五个非零元.
-	第三种计数要把 $u_n$ \hyperref[thm:poly-degree-basis]{唯一地写成原族的有限线性组合}, 再数其中非零的 $p_k$ 系数. 由前面对 $u_n''=L_n$ 中单项式的计数, 这个数至少为 $(\lfloor n/2\rfloor+1)/2$, 随 $n$ 趋于无穷.
+	第三种计数要把 $u_n$ \hyperref[thm:poly-degree-basis]{唯一地写成原族的有限线性组合 (定理~\ref*{thm:poly-degree-basis})}, 再数其中非零的 $p_k$ 系数. 由前面对 $u_n''=L_n$ 中单项式的计数, 这个数至少为 $(\lfloor n/2\rfloor+1)/2$, 随 $n$ 趋于无穷.
 
 	每个 $p_k$ 至多含两个普通单项式. 若只用少数原成员, 出现的幂次也就不多.
 	上节用\hyperref[eq:coordinate-curvature]{原点处的二阶导数}提取 $p_4$ 的系数. 若已知多项式中可能出现的幂次, 能否只用几个函数值读出各次幂的系数?
@@ -606,7 +605,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 \end{theorem}
 \begin{proof}
 	\slproofstep{dyadic-extraction}{(i) 对同一次幂共用一组取值点.}
-	令 $D=2K$, 记 $a_{jm}=[x^m]v_j$, $S_j=\{m\ge0:a_{jm}\ne0\}$. 由\hyperref[eq:poly-sparse-family]{原族的公式}, $|S_j|\le D$.
+	令 $D=2K$, 记 $a_{jm}=[x^m]v_j$, $S_j=\{m\ge0:a_{jm}\ne0\}$. 由\hyperref[eq:poly-sparse-family]{原族的公式~(\ref*{eq:poly-sparse-family})}, $|S_j|\le D$.
 	\hyperref[exa:dyadic-interpolation]{两项的例子}用了 $1,1/2$ 两个点. 为提取高次项, 要避免相邻的 $2^{-m}$ 和 $2^{-m-1}$ 靠得太近.
 	固定整数 $m\ge0$, 取 $\tau=(m+1)/(m+2)$. 对所有 $j$ 都在同一组点上取值:
 	\[
@@ -676,11 +675,11 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	\]
 	右边在单位圆盘内解析. 对实数 $-1<x<1$, 由第二步的点值连续性, 左边等于 $(T\xi)(x)$. 这些实点上的值唯一确定幂级数的系数.
 
-	取非零的 $h\in C_c^\infty(1/3,2/3)$, 向外补零. 它在两端附近恒为零, 满足\hyperref[eq:krein-domain]{Krein 边界条件}, 故 $h\in\Ksp{2}$.
+	取非零的 $h\in C_c^\infty(1/3,2/3)$, 向外补零. 它在两端附近恒为零, 满足\hyperref[eq:krein-domain]{Krein 边界条件~(\ref*{eq:krein-domain})}, 故 $h\in\Ksp{2}$.
 	若 $h=T\xi$, 则 $F$ 在原点附近的实区间上为零, 由幂级数的唯一性, 所有系数都为零. 于是 $h$ 在整个 $(-1,1)$ 上为零, 矛盾.
 
 	因此 $T$ 不满射. 若另有统一的 Gram 下界 $A>0$, 对部分和取极限便得 $\Knorm{T\xi}{2}\ge\sqrt A\|\xi\|_{\ell^2}$. 值域中收敛列的原像必为 Cauchy 列, 故值域闭.
-	若 $(v_j)$ 又完备, 值域包含稠密的有限线性包, 就只能是整个空间. 这说明\hyperref[thm:riesz-gram]{Riesz 基判据}中的三个条件不能同时成立.
+	若 $(v_j)$ 又完备, 值域包含稠密的有限线性包, 就只能是整个空间. 这说明\hyperref[thm:riesz-gram]{Riesz 基判据 (定理~\ref*{thm:riesz-gram})}中的三个条件不能同时成立.
 
 	\slproofstep{sparse-radius}{(iv) 检验收敛半径的下界.}
 	取 $K=1$, $v_j=j^{-3}p_{4j}$, $\xi_j=1/j$ ($j\ge1$). 由 $p_{4j}=x^{4j}-\frac{2j}{2j-1}x^{4j-2}$, 在 $[-1,1]$ 上有 $|p_{4j}|\le3$ 和 $|p_{4j}''|\le3(4j)^2$.
@@ -693,7 +692,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 
 	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
 	完备性和统一上界却可以同时成立. 例如取 $w_j=2^{-j}p_{\nu_j}/\Knorm{p_{\nu_j}}{2}$ ($j\ge1$).
-	逐项非零缩放保留了\hyperref[thm:sparse-density-two]{原族的完备性}, 而对有限和有
+	逐项非零缩放保留了\hyperref[thm:sparse-density-two]{原族的完备性 (定理~\ref*{thm:sparse-density-two})}, 而对有限和有
 	\[
 		\Knormbig{\sum_j\xi_j w_j}{2}
 		\le\sum_j|\xi_j|2^{-j}\le\|\xi\|_{\ell^2}/\sqrt3.
@@ -701,7 +700,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	但 $\Knorm{w_j}{2}=2^{-j}\to0$, 只取一项就能排除统一的正下界. 此时有限线性组合虽然稠密, 用 $\ell^2$ 系数合成的函数却不能遍及整个空间.
 
 	若要求一组 Riesz 基对每个 $M$ 都满足 $\operatorname{span}\{v_1,\ldots,v_M\}=E_M$, 那么第 $M$ 个向量 $v_M$ 至少要用多少个原成员?
-	\hyperref[thm:section-support]{第 20 章给出逐项下界}, 并\hyperref[thm:support-sharpness]{构造一组基}说明余项的阶不能再改小.
+	\hyperref[thm:section-support]{第 20 章给出逐项下界}, 并\hyperref[thm:support-sharpness]{构造一组基 (定理~\ref*{thm:support-sharpness})}说明余项的阶不能再改小.
 
 \section{习题}
 \noindent 本节习题解答见附录~\ref{app:answers-ch18}.
@@ -716,6 +715,6 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	新基的 Gram 矩阵有固定带宽和统一谱界. \hyperref[cor:integrated-sharp-projections]{直接截断与正交投影之差}的范数渐近于 $c/(2M^2)$, 两种误差之比的上确界只比 $1$ 多 $M^{-4}$ 阶. 由\hyperref[prop:integrated-dual]{双正交表示}, 最佳近似在新基中的每个固定坐标都在单位球上一致收敛.
 	在原族中, 对每个固定的 $n\ge4$, 完整初段上的坐标范数 $\|\ell_{M,n}\|$ 却与 $M^{n-7/2}$ 同阶, 其倒数正是\hyperref[cor:fixed-deletion-limit]{删项距离}.
 	在 Gram 上界下, 若各向量所用的原成员数一致有界, 则用 $\ell^2$ 系数合成的函数在 $(-1,1)$ 上都等于它在原点的 Taylor 级数, 收敛半径的最佳统一下界为 $1$. 因而即使不要求逐步保留 $E_M$, 这样的序列也\hyperref[thm:no-bounded-support]{不能构成 Riesz 基}.}
-\chapterref{可对照\hyperref[thm:riesz-gram]{统一 Gram 界判据}与\hyperref[thm:coordinate-growth]{坐标范数估计}, 比较控制全部系数和控制一个系数的区别.
+\chapterref{可对照\hyperref[thm:riesz-gram]{统一 Gram 界判据 (定理~\ref*{thm:riesz-gram})}与\hyperref[thm:coordinate-growth]{坐标范数估计}, 比较控制全部系数和控制一个系数的区别.
 	\hyperref[ch:widths]{第 19 章}把 $E_M$ 与其他同维空间比较, 讨论最优宽度.
 	阅读\hyperref[ch:higher-structure]{第 20 章}的高阶构造时, 可先回看\hyperref[lem:affine-second-data]{端点数据与消失矩的对应}, 再考察多次积分后需要恢复哪些边界数据.}

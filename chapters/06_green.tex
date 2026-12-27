@@ -1,17 +1,17 @@
 \chapter{Green 函数, 紧预解式与自伴性}\label{ch:green-resolvent}
 \chapterintro{先在型域中用 Riesz 表示求解, 再从左右解直接构造同一个紧预解算子.}{型域中没有规定 Robin 导数条件, 解为什么仍满足它? 在 Green 核中, 哪一项产生了给定的右端?}
 
-	沿用\hyperref[eq:regular-coefficients]{正则系数}与\hyperref[sec:boundary-dictionary]{分离边界条件}. 在 $H=L^2_r(a,b)$ 中取\hyperref[eq:operator-domain]{算子} $Au=r^{-1}Lu$, $Lu=-(pu')'+qu$. 给定 $f\in H$ 和实参数 $\zeta$, 求 $u\in D(A)$ 使
+	沿用\hyperref[sec:boundary-dictionary]{\S\ref*{sec:boundary-dictionary}} 的正则系数与分离边界条件. 在 $H=L^2_r(a,b)$ 中取算子 \hyperref[eq:operator-domain]{(\ref*{eq:operator-domain})} $Au=r^{-1}Lu$, $Lu=-(pu')'+qu$. 给定 $f\in H$ 和实参数 $\zeta$, 求 $u\in D(A)$ 使
 	\[
 		(A-\zeta I)u=f,\qquad\text{即}\qquad -(pu')'+(q-\zeta r)u=rf.
 	\]
-	\hyperref[prop:min-max-adjoints]{边界配对}回答哪些域使算子自伴, 却没有写出给定 $f$ 时的解. 若关心解的能量, 可先在型域中求它; 若关心源点 $t$ 对位置 $x$ 的影响, 可直接拼接两个齐次解. 下面不预先使用自伴性.
+	\hyperref[prop:min-max-adjoints]{边界配对 (命题~\ref*{prop:min-max-adjoints})}回答哪些域使算子自伴, 却没有写出给定 $f$ 时的解. 若关心解的能量, 可先在型域中求它; 若关心源点 $t$ 对位置 $x$ 的影响, 可直接拼接两个齐次解. 下面不预先使用自伴性.
 
 \section{由型域的紧嵌入求预解算子}
 \begin{definition}{预解集与谱}{resolvent-set}
 	设 $A$ 是闭稠定算子. 若 $A-zI:D(A)\to H$ 是双射且其逆作为 $H\to H$ 的算子有界, 就称 $z$ 为预解点. 全体预解点组成预解集 $\rho(A)$, 其补集 $\sigma(A)=\mathbb C\setminus\rho(A)$ 称为谱. 记预解算子 $R_z=(A-zI)^{-1}$. 若某个 $R_z$ 紧, 就说 $A$ 有紧预解式. 此时所有预解算子都紧, 见\hyperref[ex:resolvent-identity]{习题~\ref*{ex:resolvent-identity}}.
 \end{definition}
-	固定实数 $\zeta<-C_0$, 其中 $C_0$ 来自\hyperref[eq:form-lower]{型的下界估计}. 对 $u\in D(A)$, 由\hyperref[eq:operator-form]{能量恒等式},
+	固定实数 $\zeta<-C_0$, 其中 $C_0$ 来自\hyperref[eq:form-lower]{型的下界估计~(\ref*{eq:form-lower})}. 对 $u\in D(A)$, 由\hyperref[eq:operator-form]{能量恒等式~(\ref*{eq:operator-form})},
 	\[
 		((A-\zeta I)u,u)_r=\qform{u}-\zeta\Lrnorm{u}^2
 		\ge(-C_0-\zeta)\Lrnorm{u}^2.
@@ -23,7 +23,7 @@
 		\mathfrak a_\zeta(u,v)=(f,v)_r\quad(v\in V),\qquad
 		\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r.
 	\]
-	若只要求 $u\in V$ 且上式成立, 就称 $u$ 为弱解. 这里的 $V$ 是\hyperref[defn:sl-domains]{型域}, 可以在 Robin 端点自由选取测试函数的值.
+	若只要求 $u\in V$ 且上式成立, 就称 $u$ 为弱解. 这里的 $V$ 是\hyperref[defn:sl-domains]{型域 (定义~\ref*{defn:sl-domains})}, 可以在 Robin 端点自由选取测试函数的值.
 
 \begin{proposition}{型域嵌入与预解算子的分解}{form-resolvent}
 	设 $\zeta<-C_0$. 包含映射 $J:(V,\mathfrak a_\zeta)\to H$, $Jv=v$, 是值域稠密的紧嵌入. 对每个 $f\in H$, 唯一弱解为 $J^*f$. 它属于 $D(A)$, 且
@@ -35,9 +35,9 @@
 \end{proposition}
 \begin{proof}
 	\slproofstep{weak-solution-by-adjoint}{(i) 在型域中求解.}
-	由\hyperref[lem:shifted-form]{平移型的估计}, $V$ 在 $\mathfrak a_\zeta$ 下完备, 且型范数与 $\Sob{1}$ 范数等价. 由\hyperref[thm:sobolev-compact]{一维紧嵌入}知 $J$ 紧, 而 $JV$ 含有 $C_c^\infty(a,b)$, 故在 $H$ 中稠密.
+	由\hyperref[lem:shifted-form]{平移型的估计 (引理~\ref*{lem:shifted-form})}, $V$ 在 $\mathfrak a_\zeta$ 下完备, 且型范数与 $\Sob{1}$ 范数等价. 由\hyperref[thm:sobolev-compact]{定理~\ref*{thm:sobolev-compact}}知 $J$ 紧, 而 $JV$ 含有 $C_c^\infty(a,b)$, 故在 $H$ 中稠密.
 
-	固定 $f\in H$. 对 $V$ 上的有界线性泛函 $v\mapsto(Jv,f)_r$ 用\hyperref[thm:riesz-representation]{Riesz 表示定理}, 得唯一的 $u=J^*f\in V$ 使
+	固定 $f\in H$. 对 $V$ 上的有界线性泛函 $v\mapsto(Jv,f)_r$ 用\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}}, 得唯一的 $u=J^*f\in V$ 使
 	\[
 		\mathfrak a_\zeta(v,u)=(Jv,f)_r\quad(v\in V).
 	\]
@@ -52,14 +52,14 @@
 	\[
 		\int_a^b pu'\phi'\,dx=\int_a^b\bigl(rf-(q-\zeta r)u\bigr)\phi\,dx.
 	\]
-	由\hyperref[defn:weak-derivative]{弱导数的定义}, $(pu')'=(q-\zeta r)u-rf\in L^2$. 已知 $pu'\in L^2$, 故 $pu'\in \Sob{1}$. 乘以 $1/p\in C^1$ 得 $u'\in \Sob{1}$, 即 $u\in \Sob{2}$. 至此只知道 $Lu-\zeta ru=rf$, 尚未检验 Robin 条件.
+	由\hyperref[defn:weak-derivative]{弱导数的定义~\ref*{defn:weak-derivative}}, $(pu')'=(q-\zeta r)u-rf\in L^2$. 已知 $pu'\in L^2$, 故 $pu'\in \Sob{1}$. 乘以 $1/p\in C^1$ 得 $u'\in \Sob{1}$, 即 $u\in \Sob{2}$. 至此只知道 $Lu-\zeta ru=rf$, 尚未检验 Robin 条件.
 
-	再让 $v$ 遍历 $V$. 对 $\int pu'\overline{v'}$ 用\hyperref[eq:sobolev-ibp]{分部积分公式}, 消去内部积分后得到
+	再让 $v$ 遍历 $V$. 对 $\int pu'\overline{v'}$ 用\hyperref[eq:sobolev-ibp]{分部积分公式~(\ref*{eq:sobolev-ibp})}, 消去内部积分后得到
 	\[
 		\bigl(h_au(a)-p(a)u'(a)\bigr)\overline{v(a)}
 		+\bigl(h_bu(b)+p(b)u'(b)\bigr)\overline{v(b)}=0.
 	\]
-	Dirichlet 端点的项省去, 该端条件已由 $u\in V$ 保证. 在每个 Robin 端点, 选取仿射函数 $v$ 使它在该端为 $1$, 另一端为 $0$. 这就给出\hyperref[eq:robin-convention]{该端的通量条件}. 因此 $u\in D(A)$ 且 $(A-\zeta I)u=f$.
+	Dirichlet 端点的项省去, 该端条件已由 $u\in V$ 保证. 在每个 Robin 端点, 选取仿射函数 $v$ 使它在该端为 $1$, 另一端为 $0$. 这就给出\hyperref[eq:robin-convention]{该端的通量条件~(\ref*{eq:robin-convention})}. 因此 $u\in D(A)$ 且 $(A-\zeta I)u=f$.
 
 	\slproofstep{form-two-sided-inverse}{(iii) 把解看作原空间中的向量.}
 	$J$ 把弱解送回 $H$, 故 $(A-\zeta I)JJ^*=I$. 由单射性, 对 $w\in D(A)$ 又有 $JJ^*(A-\zeta I)w=w$. 因 $J$ 紧且 $(JJ^*)^*=JJ^*$, 双侧逆紧且自伴. 又有
@@ -67,14 +67,14 @@
 		(JJ^*f,f)_r=\|J^*f\|_{\mathfrak a_\zeta}^2,\qquad
 		\ker J^*=(JV)^\perp=\{0\}.
 	\]
-	这就给出了严格正性. 进一步, 把 $Au=f+\zeta u$ 代入\hyperref[eq:graph-h2]{图范数估计}, 再用本节开头对 $\Lrnorm{u}$ 的估计, 得
+	这就给出了严格正性. 进一步, 把 $Au=f+\zeta u$ 代入\hyperref[eq:graph-h2]{图范数估计~(\ref*{eq:graph-h2})}, 再用本节开头对 $\Lrnorm{u}$ 的估计, 得
 	\[
 		\Sobnorm{u}{2}\le C\bigl(\Lrnorm{f}+(1+|\zeta|)\Lrnorm{u}\bigr)\le C_\zeta\Lrnorm{f}.
 	\]
 	其中 $C_\zeta$ 与 $f$ 无关.
 \end{proof}
 
-	在 $V$ 中, 由双侧逆的性质知 $\operatorname{ran}J^*=D(A)$. 其型正交补为 $\ker J=\{0\}$, 故 $D(A)$ 在 $V$ 中稠密. 若有 Robin 端点, 这与\hyperref[prop:zero-trace-closure]{紧支撑函数的逼近}不同. 例如在\hyperref[eq:mixed-domain-example]{混合模型}中, 直线 $x$ 可由 $D(A)$ 中的函数按型范数逼近, 却不能由紧支撑函数逼近, 因为后者在右端的零值会保留下来.
+	在 $V$ 中, 由双侧逆的性质知 $\operatorname{ran}J^*=D(A)$. 其型正交补为 $\ker J=\{0\}$, 故 $D(A)$ 在 $V$ 中稠密. 若有 Robin 端点, 这与\hyperref[prop:zero-trace-closure]{紧支撑函数的逼近 (命题~\ref*{prop:zero-trace-closure})}不同. 例如在\hyperref[eq:mixed-domain-example]{混合模型~(\ref*{eq:mixed-domain-example})}中, 直线 $x$ 可由 $D(A)$ 中的函数按型范数逼近, 却不能由紧支撑函数逼近, 因为后者在右端的零值会保留下来.
 
 \section{Green 核及其测度约定}
 	要算出点源的响应, 从两端分别解齐次方程.
@@ -136,13 +136,13 @@
 	这里取左极限减右极限, 与 \eqref{eq:green-jump} 的跳量相反.
 \end{proof}
 
-	对内点 $t$, 截面 $G_\zeta(\cdot,t)$ 连续且分段 $C^1$, 在 Dirichlet 端点为零, 所以属于 $V$. 但由 \eqref{eq:green-jump}, 它不属于 $\Sob{2}$. 点源不能由 $H$ 中的函数表示: 取在 $t$ 处为 $1$, 值在 $[0,1]$ 内且支撑缩到 $t$ 的\hyperref[sec:smooth-cutoff]{光滑截断函数}, 它们的 $H$ 范数趋于零, 点值却不变.
+	对内点 $t$, 截面 $G_\zeta(\cdot,t)$ 连续且分段 $C^1$, 在 Dirichlet 端点为零, 所以属于 $V$. 但由 \eqref{eq:green-jump}, 它不属于 $\Sob{2}$. 点源不能由 $H$ 中的函数表示: 取在 $t$ 处为 $1$, 值在 $[0,1]$ 内且支撑缩到 $t$ 的\hyperref[sec:smooth-cutoff]{光滑截断函数 (\S\ref*{sec:smooth-cutoff})}, 它们的 $H$ 范数趋于零, 点值却不变.
 
-	对 $v\in V$, 由 $G_\zeta$ 为实值, 可把上面的分段积分用于 $v$. 两个外端项恰与\hyperref[eq:sl-form]{型中的边界项}抵消, 得
+	对 $v\in V$, 由 $G_\zeta$ 为实值, 可把上面的分段积分用于 $v$. 两个外端项恰与\hyperref[eq:sl-form]{型中的边界项~(\ref*{eq:sl-form})}抵消, 得
 	\[
 		\mathfrak a_\zeta\bigl(v,G_\zeta(\cdot,t)\bigr)=v(t).
 	\]
-	这把\hyperref[prop:energy-point-kernel]{原点的表示公式}推广到一般内点. \hyperref[lem:green-evaluation]{点值表示引理}还将处理端点.
+	这把\hyperref[prop:energy-point-kernel]{原点的表示公式 (命题~\ref*{prop:energy-point-kernel})}推广到一般内点. \hyperref[lem:green-evaluation]{点值表示引理~\ref*{lem:green-evaluation}}还将处理端点.
 
 \begin{figure}[H]
 	\centering
@@ -184,7 +184,7 @@
 	反过来, 对 $u\in D(A)$, 差 $u-T(A-\zeta I)u$ 属于 $D(A)$ 且满足齐次方程. 由单射性, $T(A-\zeta I)u=u$.
 \end{proof}
 
-	因此 \eqref{eq:green-resolvent} 给出的 $T$ 也是 $R_\zeta$. 取\hyperref[lem:weak-primitive]{连续代表}后, 对每个 $x\in[a,b]$ 都有
+	因此 \eqref{eq:green-resolvent} 给出的 $T$ 也是 $R_\zeta$. 取\hyperref[lem:weak-primitive]{连续代表 (引理~\ref*{lem:weak-primitive})}后, 对每个 $x\in[a,b]$ 都有
 	\[
 		(J^*f)(x)=\int_a^bG_\zeta(x,t)f(t)r(t)\,dt.
 	\]
@@ -218,18 +218,18 @@
 	\[
 		g-u\in\ker(A^*-\zeta I)=\operatorname{ran}(A-\zeta I)^\perp=\{0\}.
 	\]
-	中间等号来自\hyperref[defn:adjoint-operator]{伴随的定义}: $w$ 与值域正交恰指对一切 $v\in D(A)$ 有 $(Av,w)=(v,\bar\zeta w)$, 而 $\bar\zeta=\zeta$. 因而 $g=u\in D(A)$, 即 $A^*\subseteq A$.
+	中间等号来自\hyperref[defn:adjoint-operator]{伴随的定义~\ref*{defn:adjoint-operator}}: $w$ 与值域正交恰指对一切 $v\in D(A)$ 有 $(Av,w)=(v,\bar\zeta w)$, 而 $\bar\zeta=\zeta$. 因而 $g=u\in D(A)$, 即 $A^*\subseteq A$.
 \end{proof}
 \begin{corollary}{正则分离问题自伴}{sl-self-adjoint}
-	\hyperref[eq:operator-domain]{正则分离问题的算子} $A$ 自伴, 且当 $\zeta<-C_0$ 时预解算子 $R_\zeta$ 紧.
+	\hyperref[eq:operator-domain]{正则分离问题的算子~(\ref*{eq:operator-domain})} $A$ 自伴, 且当 $\zeta<-C_0$ 时预解算子 $R_\zeta$ 紧.
 \end{corollary}
 \begin{proof}
-	由\hyperref[thm:boundary-energy]{能量恒等式}知稠定算子 $A$ 对称. \hyperref[prop:form-resolvent]{型域分解}或\hyperref[thm:green-inverse]{Green 公式}都给出满射性, 故可用\hyperref[thm:real-surjectivity]{实满射点判据}. 紧性来自 $J$ 的紧性或\hyperref[thm:resolvent-compact-positive]{连续核的有限秩逼近}.
+	由\hyperref[thm:boundary-energy]{能量恒等式 (定理~\ref*{thm:boundary-energy})}知稠定算子 $A$ 对称. \hyperref[prop:form-resolvent]{型域分解}或\hyperref[thm:green-inverse]{Green 公式}都给出满射性, 故可用\hyperref[thm:real-surjectivity]{实满射点判据}. 紧性来自 $J$ 的紧性或\hyperref[thm:resolvent-compact-positive]{连续核的有限秩逼近}.
 \end{proof}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
 \begin{proposition}{周期与反周期问题的紧预解式}{coupled-resolvent}
-	\hyperref[exa:periodic-domains]{周期和反周期算子}也自伴且有紧预解式.
+	\hyperref[exa:periodic-domains]{周期和反周期算子 (例~\ref*{exa:periodic-domains})}也自伴且有紧预解式.
 \end{proposition}
 \begin{proof}
 	固定 $\sigma\in\{1,-1\}$, 取实数 $\zeta$ 低于相应的型下界. 在\hyperref[prop:form-resolvent]{变分法}中, 改用闭子空间 $V_\sigma$ 和不带边界项的型. 此时 $J$ 仍紧, 值域仍含测试函数. 恢复 $u\in \Sob{2}$ 后, 分部积分给出
@@ -252,10 +252,10 @@
 
 	由于 $\Phi,\Phi^{-1}$ 在闭区间上有界, $d$ 绝对连续且 $\|d\|_\infty\le C\Lrnorm{f}$. 再用固定矩阵 $(\Phi(b)-\sigma I)^{-1}$, 得 $|c|+\|Y\|_\infty\le C\Lrnorm{f}$. 由 $Y$ 的第二分量为 $py'$ 和 $(py')'=(q-\zeta r)y-rf$, 得 $\Sobnorm{y}{2}\le C\Lrnorm{f}$.
 
-	这给出满射性, 再由\hyperref[thm:sobolev-compact]{紧嵌入}知逆算子紧. 自伴性已由\hyperref[exa:periodic-domains]{两端配对相消及边界空间的维数}给出.
+	这给出满射性, 再由\hyperref[thm:sobolev-compact]{紧嵌入 (定理~\ref*{thm:sobolev-compact})}知逆算子紧. 自伴性已由\hyperref[exa:periodic-domains]{两端配对相消及边界空间的维数 (例~\ref*{exa:periodic-domains})}给出.
 \end{proof}
 
-	\textbf{三种方法各需要什么?} 用\hyperref[prop:min-max-adjoints]{边界配对}判定自伴域时, 先要证明最小算子与最大算子互为伴随, 且 $D(S_{\min})=\ker\bdytrace$. 再用最大域上的 Lagrange 恒等式和迹映射的满射性, 就能把分离或耦合条件下的自伴性归结为 $E=E^\omega$. \hyperref[eq:green-formula]{左右解的乘积公式}利用了每端各有一条独立条件; 周期条件下, 要改为同时匹配两端. \hyperref[prop:form-resolvent]{型域分解}中改变的是 $V$ 或端点能量, 求弱解的步骤不变.
+	\textbf{三种方法各需要什么?} 用\hyperref[prop:min-max-adjoints]{边界配对 (命题~\ref*{prop:min-max-adjoints})}判定自伴域时, 先要证明最小算子与最大算子互为伴随, 且 $D(S_{\min})=\ker\bdytrace$. 再用最大域上的 Lagrange 恒等式和迹映射的满射性, 就能把分离或耦合条件下的自伴性归结为 $E=E^\omega$. \hyperref[eq:green-formula]{左右解的乘积公式}利用了每端各有一条独立条件; 周期条件下, 要改为同时匹配两端. \hyperref[prop:form-resolvent]{型域分解}中改变的是 $V$ 或端点能量, 求弱解的步骤不变.
 
 	在高维, 只要平移后的 Hermitian 型使 $V$ 成为 Hilbert 空间, $J:V\to H$ 是连续稠密嵌入, 同样可用 $J^*f$ 求弱解. 要把 $JJ^*$ 认作指定算子的预解算子, 须证明弱方程与该算子域上的方程等价. 要从分解推出紧性, 还须验证 $J$ 紧; 连续积分核的存在也须另证.
 
@@ -284,7 +284,7 @@
 	\[
 		G_0(x,t)=2+\min\{x,t\},\qquad G_0(x,0)=2+\min\{x,0\}.
 	\]
-	因此\hyperref[prop:energy-point-kernel]{原点取值的表示元}正是这个核在 $t=0$ 的截面, 它的导数跳量是 $-1$. 任意内点 $t$ 的情形可与\hyperref[ans:evaluation-energy]{能量内积下的直接计算}对照.
+	因此\hyperref[prop:energy-point-kernel]{原点取值的表示元 (命题~\ref*{prop:energy-point-kernel})}正是这个核在 $t=0$ 的截面, 它的导数跳量是 $-1$. 任意内点 $t$ 的情形可与\hyperref[ans:evaluation-energy]{能量内积下的直接计算 (习题~\ref*{ans:evaluation-energy} 解答)}对照.
 \end{example}
 
 \section{习题}
@@ -302,5 +302,5 @@
 	\]
 	并说明这个差是非负的秩一算子. 在\hyperref[ex:robin-green]{习题~\ref*{ex:robin-green}}的模型中, 说明为什么可取 $\zeta=0$, 再用两个显式核核对公式.
 \end{enumerate}
-\chaptersummary{取 $\zeta<-C_0$. 在型域中, $J^*f$ 是弱解, 内部测试恢复两阶导数, 端点测试恢复 Robin 条件, 故 $R_\zeta=JJ^*$. 从左右解出发, 通量跳量 $-1$ 使 Green 积分给出同一个逆. 对这个紧自伴逆作谱分解, 就能构造\hyperref[thm:sl-spectral]{原问题的本征基}.}
+\chaptersummary{取 $\zeta<-C_0$. 在型域中, $J^*f$ 是弱解, 内部测试恢复两阶导数, 端点测试恢复 Robin 条件, 故 $R_\zeta=JJ^*$. 从左右解出发, 通量跳量 $-1$ 使 Green 积分给出同一个逆. 对这个紧自伴逆作谱分解, 就能构造\hyperref[thm:sl-spectral]{原问题的本征基 (定理~\ref*{thm:sl-spectral})}.}
 \chapterref{延伸阅读: G. Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 作者在线的 2009 版, \S2.4 (预解式), \S6.3 (Hilbert--Schmidt 算子), \S9.1 (Sturm--Liouville 算子).}
