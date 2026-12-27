@@ -452,7 +452,7 @@
 	\[
 		-y''+\kappa^2y=\rho f.
 	\]
-	左右解取 $\sinh(\kappa x)$ 与 $\sinh(\kappa(1-x))$, 在 $x=0$ 算得 $D=-\kappa\sinh\kappa$. 由\hyperref[eq:green-formula]{Green 核公式~(\ref*{eq:green-formula})}, 当 $x\le t$ 时,
+	取 $\varphi(x)=\sinh(\kappa x)$, $\psi(x)=\sinh(\kappa(1-x))$. 在 $x=0$, \hyperref[lem:green-wronskian]{加权 Wronskian} 为 $W_p=-\varphi'(0)\psi(0)=-\kappa\sinh\kappa$. 由\hyperref[eq:green-formula]{Green 核公式~(\ref*{eq:green-formula})}, 当 $x\le t$ 时,
 	\[
 		G_z(x,t)=\frac{\sinh(\kappa x)\sinh(\kappa(1-t))}{\kappa\sinh\kappa}.
 	\]
@@ -518,4 +518,4 @@
 	在 $(V,\mathfrak a_\zeta)$ 上, 点值泛函 $u\mapsto u(x)$ 的范数平方为 $G_\zeta(x,x)$. 从对角展开中减去前 $N$ 项, 得到能量单位球上最坏点值误差的平方. 沿整条对角线按 $r(x)\,dx$ 积分, 得 $\operatorname{tr}R_\zeta=\int_a^b G_\zeta(x,x)r(x)\,dx$.
 
 	对正则分离问题, 在 $H$ 中用前 $N$ 项逼近移位能量单位球, 最坏误差是 $(\lambda_{N+1}-\zeta)^{-1/2}$. 换一个 $N$ 维空间能否减小误差? 让能量和权随系数变化, 保持 $\zeta$ 低于各型的共同下界, \hyperref[eq:fh-full]{Feynman--Hellmann 公式}怎样给出最优误差的变化率? 在 $p,r\in C^2[a,b]$ 时, 见\hyperref[sec:regular-width]{\S\ref*{sec:regular-width}} 的宽度变分公式, 其中移位为 $\sigma=-\zeta$.}
-\chapterref{极小极大原理可参阅 G. Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 作者公开的 2009 年版, \S4.3, 定理 4.10. 本章从型展开出发, 试探空间取在型域中.}
+\chapterref{极小极大原理可参阅 \hyperref[src:teschl-quantum]{Teschl [\ref*{src:teschl-quantum}]}, \S4.3, 定理 4.10. 本章从型展开出发, 试探空间取在型域中.}

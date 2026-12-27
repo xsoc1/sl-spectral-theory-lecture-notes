@@ -156,34 +156,23 @@
 
 	初读可直接进入\hyperref[ch:fractional-membership]{第~\ref*{ch:fractional-membership} 章}, 看为什么第四层需要修正四个迹.
 
-\section{* 只准用指定成员时, 怎样寻找正交障碍}\label{sec:moment-choice}
-	假如删去 $p_4$, 再用\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 的投影修正 $x^4$, 会得到什么? 因 $\mathcal Bx^4=(4,-4)^{\mathsf T}$,
+\section{* 删去一项, 少了哪条矩方程}\label{sec:moment-choice}
+	删去 $p_4$ 后, 用\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 的方法修正 $x^4$ 恰好又把它送了回来:
 	\[
-		x^4-R_1\mathcal Bx^4=x^4-2x^2=p_4.
+		\mathcal Bx^4=(4,-4)^{\mathsf T},\qquad x^4-R_1\mathcal Bx^4=x^4-2x^2=p_4.
 	\]
-	修正恰好把删去的一项送了回来. 边界相容只能保证结果落在 $\mathcal P_K$ 中. 由\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}}, 在第二层能否用余下的成员逼近 $p_4$, 等价于余下的族是否完备. \hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces}} 将用原点处的迹回答这个问题. 这里先看怎样写出余下的正交条件.
+	由\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}}, 余下的族在第二层完备, 当且仅当它还能逼近 $p_4$. \hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces}} 将用原点迹判定这一点. 这里看删项怎样改变正交方程.
 
-	若 $f\in\Ksp{2}$, 内积 $(f,p_4)_{2,c}$ 有定义, 却不能按 $p_4=x^4-2x^2$ 拆成两个矩: $x^4,x^2$ 各自都不满足边界条件. 改在低阶空间中取 $g=A_cf$, 则
+	\phantomsection\label{proof:sparse-lower-to-l2}取 $r=0,1$, $f\in\Ksp{r+2}$. 因 $x^4,x^2$ 都不在 $D(A_c)$ 中, 不能把 $(f,p_4)_{r+2,c}$ 拆成两个矩. 由\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down}}, 对保留的指标集 $J\subseteq\mathcal D$,
 	\[
-		(f,p_n)_{2,c}=(g,A_cp_n)_{L^2}.
+		f\perp\{p_n:n\in J\}
+		\quad\Longleftrightarrow\quad
+		(w,A_cp_n)_{r,c}=0\quad(n\in J),\qquad w=A_cf.
 	\]
-	右边的 $A_cp_n$ 可以按单项式展开. 删去一个成员就少一条方程, 但所有保留的方程仍须由同一个 $g$ 满足.
-
-	一般地, 对 $r\ge0$ 令 $U=A_c:\Ksp{r+2}\to\Ksp{r}$. 由\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down}}, 对任意 $f\in\Ksp{r+2}$ 和 $h\in\Ksp{r}$ 有
-	\[
-		(Uf,h)_{r,c}=(Uf,UU^{-1}h)_{r,c}=(f,U^{-1}h)_{r+2,c}.
-	\]
-	故 $U^*=U^{-1}$. 对 $\mathcal G\subset\Ksp{r+2}$, 取 $h$ 遍历 $U\mathcal G$, 得到
-	\[
-		\mathcal G^\perp=U^{-1}\bigl((U\mathcal G)^\perp\bigr).
-	\]
-	左边在上层取正交补, 右边先在下层取正交补再送回上层. 这就把\hyperref[sec:annihilator-test]{\S\ref*{sec:annihilator-test}} 的正交补判据传到下层. 这里 $U^*$ 是两个 Hilbert 空间之间的伴随; $A_c^*=A_c$ 说的是同一个 $L^2$ 空间中的自伴实现.
-
-\section{* 矩递推的解能否由同一个向量表示}\label{sec:moment-argument}
-	另证\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}} 和\hyperref[thm:sparse-density-three]{定理~\ref*{thm:sparse-density-three}} 时, 两层都要检验像族 $\{A_cp_n:n\in\mathcal D\}$ 的正交补. 对 $n\ge4$, 保留 $p_n$ 的两项结构, 可以免去展开 $A_cp_n$ 后的三项递推.
+	在 $\Ksp{r}$ 中可以逐项展开 $A_cp_n$. 由\hyperref[sec:annihilator-test]{正交补判据}, 子族完备当且仅当这些方程在 $\Ksp{r}$ 中只有零解.
 
 \subsection{从形式微分式得到一阶递推}\label{sec:moment-growth}
-	取 $r=0$ 或 $1$, 设 $w\in\Ksp{r}$ 正交于全部 $A_cp_n$. 两个低阶空间都包含所有单项式. 固定 $\varepsilon=0$ (偶支) 或 $1$ (奇支), 对 $j\ge0$ 记
+	设 $w$ 满足上述正交方程. 固定 $\varepsilon=0$ (偶支) 或 $1$ (奇支), 对 $j\ge0$ 记
 	\[
 		X_j=x^{2j+\varepsilon},\qquad m_j=(w,X_j)_{r,c},\qquad
 		\gamma_j=(2j+\varepsilon)(2j+\varepsilon-1).
@@ -199,12 +188,14 @@
 	\[
 		d_j=(w,L_{\mathrm{poly}}X_j)_{r,c}=cm_j-\gamma_jm_{j-1}\quad(j\ge1).
 	\]
-	由 $A_cp_\varepsilon=cX_0$ 得 $m_0=0$, 从而 $d_1=cm_1$. 对 $j\ge2$, 由 $(w,A_cp_{2j+\varepsilon})_{r,c}=0$ 得到左式, 再由 $d_j/j$ 恒定得到右式:
+	保留 $p_\varepsilon$ 就有 $m_0=0$, 因为 $A_cp_\varepsilon=cX_0$. 对 $j\ge2$, 保留 $p_{2j+\varepsilon}$ 恰好要求 $d_j/j=d_{j-1}/(j-1)$. 例如只删 $p_4$, 偶支就少了 $d_2=2d_1$ 这一式, $d_j/j$ 仍从 $j=2$ 起恒定 (习题~\ref{ex:growth-initial-terms}).
+
+	\phantomsection\label{sec:moment-argument}现在取 $J=\mathcal D$, 另证\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}} 和\hyperref[thm:sparse-density-three]{定理~\ref*{thm:sparse-density-three}}. 两支都有 $d_1=cm_1$, 故
 	\begin{equation}\label{eq:ch14-coeff-difference}
 		d_j=\frac j{j-1}d_{j-1}\quad(j\ge2),\qquad
 		d_j=jd_1=cjm_1\quad(j\ge1).
 	\end{equation}
-	现在从 $cm_j=d_j+\gamma_jm_{j-1}$ 求回 $m_j$. 先看形式初值 $m_1=1$.
+	由 $cm_j=d_j+\gamma_jm_{j-1}$ 求回 $m_j$. 先取形式初值 $m_1=1$.
 
 \begin{lemma}[unbreakable]{归一化解的阶乘增长}{moment-growth}
 	对上述任一支, 令 $u_j=u_j^{(\varepsilon)}$,
@@ -220,15 +211,15 @@
 	从 $u_1>u_0=0$ 出发, 若 $u_j>u_{j-1}\ge0$, 则 $\gamma_{j+1}u_j>\gamma_j u_{j-1}$, 代入递推得 $u_{j+1}>u_j$. 对 $j\ge2$, $\gamma_j\ge2j(2j-1)\ge4j$, 故 $u_j\ge(4j/c)u_{j-1}$. 连乘即得式~\eqref{eq:ch14-growth}. 右端除以任意固定幂 $j^\alpha$ 后, 相邻项之比仍趋于无穷.
 \end{proof}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 	对任意 $m_1\in\mathbb C$, 由式~\eqref{eq:ch14-coeff-difference} 逐项归纳得
 	\begin{equation}\label{eq:ch14-moment-recurrence}
 		m_0=0,\qquad m_j=jm_1+\frac{\gamma_j}{c}m_{j-1}
 		=m_1u_j^{(\varepsilon)}\quad(j\ge1).
 	\end{equation}
-	全程不必除以 $m_1$. 初值为零时整支为零, 否则 $|m_j|=|m_1|u_j^{(\varepsilon)}$.
 
 \begin{remark}[unbreakable]{递推的形式解和函数的矩}{formal-moments}
-	偶支和奇支的 $m_1$ 分别是二次矩和三次矩. 两者任取, 反代都满足正交条件给出的标量方程. 例如取 $1,0$ 就有一列非零形式矩. 它们能否由同一个向量表示? \hyperref[ex:unbounded-formal-moments]{习题~\ref*{ex:unbounded-formal-moments}} 把这个问题写成泛函的有界性问题.
+	两支的 $m_1$ 分别是二次矩和三次矩. 任取这两个数 (例如 $1,0$), 反代都满足全部标量方程. \hyperref[ex:unbounded-formal-moments]{习题~\ref*{ex:unbounded-formal-moments}} 用泛函的有界性检验它们能否由同一个 $w$ 表示.
 \end{remark}
 
 \subsection{第二和第三层的矩证明}\label{sec:moment-second}
@@ -254,16 +245,15 @@
 \end{proof}
 
 \begin{proof}[两层完备性的矩证明]
-	\slproofstep[subsubsection]{sparse-lower-to-l2}{(i) 下降两阶.}
-	若 $f\in\Ksp{r+2}$ ($r=0,1$) 正交于原族, 则由\hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}}, $w=A_cf$ 正交于全部 $A_cp_n$. 故式~\eqref{eq:ch14-moment-recurrence} 适用于它的两支矩.
-
-	\slproofstep[subsubsection]{sparse-exclude-free-moments}{(ii) 排除非零初值.}
-	若某支 $m_1\ne0$, \hyperref[lem:moment-growth]{引理~\ref*{lem:moment-growth}} 给出 $|m_j|\ge |m_1|(4/c)^{j-1}j!$. 但对 $k=2j+\varepsilon$, \hyperref[lem:moments-form]{引理~\ref*{lem:moments-form}} 的两个上界至多按 $\sqrt{j+1}$ 增长, 矛盾.
-
-	\slproofstep[subsubsection]{sparse-zero-vector}{(iii) 从零矩回到原空间.}
-	两支矩全为零, 故 $w$ 正交于稠密的多项式空间, 只能为零. 由\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down}} 得 $f=0$, 再由\hyperref[thm:orthogonal-completeness]{定理~\ref*{thm:orthogonal-completeness}} 得两层的完备性.
+	设 $f\in\Ksp{r+2}$ 正交于原族, $r=0,1$. \phantomsection\label{proof:sparse-exclude-free-moments}若 $w=A_cf$ 的某一支有 $m_1\ne0$, 则由式~\eqref{eq:ch14-moment-recurrence} 和\hyperref[lem:moment-growth]{引理~\ref*{lem:moment-growth}},
+	\[
+		|m_j|=|m_1|u_j^{(\varepsilon)}\ge |m_1|(4/c)^{j-1}j!.
+	\]
+	但\hyperref[lem:moments-form]{引理~\ref*{lem:moments-form}} 取 $k=2j+\varepsilon$ 给出 $|m_j|=O_{c,w}(\sqrt{j+1})$, 矛盾. \phantomsection\label{proof:sparse-zero-vector}故两支矩全为零, 由多项式稠密性得 $w=0$, 从而 $f=0$. 再用\hyperref[thm:orthogonal-completeness]{定理~\ref*{thm:orthogonal-completeness}} 即得结论.
 \end{proof}
 
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<27\baselineskip\newpage\fi
 \section{习题}
 	\noindent 本节习题解答见附录~\ref{app:answers-ch14}.
 	\begin{enumerate}[label=\slquestionnumber{14.\arabic*},ref=14.\arabic*]
@@ -286,8 +276,8 @@
 \chaptersummary{
 	\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 用 $x^2,x^3$ 修正端点残差, 再由式~\eqref{eq:ch14-algebra} 回到原族的线性包. 第二和第三层只需同一对修正方向. 向低阶传递时, 先用有限谱和逼近目标.
 
-	若只许用指定成员, 端点修正可能引回删去的项. \hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}} 把正交条件传到低阶空间, \hyperref[sec:moment-argument]{\S\ref*{sec:moment-argument}} 再用矩的大小检验初值. 在含有全部多项式的空间里直接用 $p_n$ 作测试, 则得到\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 中的另一套矩. \hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}} 将用两个端点修正系数联系这两套矩.
+	\hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}} 中每个保留的高次成员给出一条相邻关系. 对全族, 式~\eqref{eq:ch14-growth} 的阶乘下界与两层的矩估计一起排除了非零初值. 若直接用 $p_n$ 而非 $A_cp_n$ 作测试, 则得到\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 的另一套递推. \hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}} 将用形式逆联系二者.
 
 	怎样在同一批有限维空间中取得稳定坐标? \hyperref[thm:integrated-basis]{定理~\ref*{thm:integrated-basis}} 将改用端点数据和二阶导数的 Legendre 展开.
 }
-\chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba [14]} 第 6 节式 (25) 给出第二左定空间, 该节末尾提出指定多项式族的稠密性问题. 第一左定空间的正交系见该文第 4 节定理 3. 两层的矩方法可对照未刊手稿\hyperref[src:bve-h2]{[17] 第 2--4 节}和\hyperref[src:bve-h3]{[18] 第 2--5 节}.}
+\chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba [\ref*{src:jones-ii}]} 第 6 节式 (25) 给出第二左定空间, 该节末尾提出指定多项式族的稠密性问题. 第一左定空间的正交系见该文第 4 节定理 3. 两层的矩方法可对照未刊手稿\hyperref[src:bve-h2]{[\ref*{src:bve-h2}] 第 2--4 节}和\hyperref[src:bve-h3]{[\ref*{src:bve-h3}] 第 2--5 节}.}

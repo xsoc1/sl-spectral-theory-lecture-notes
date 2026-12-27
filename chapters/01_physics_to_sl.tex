@@ -56,9 +56,7 @@
 
 \section{* 压杆的临界载荷}\label{sec:column-model}
 
-\subsection{简支杆的弯曲平衡}
-
-	设长为 $l$ 的均匀细直杆两端简支, 即端点不能横向移动, 但可以自由转动, 支座不传递弯矩. 两端各受沿原轴线的压力 $P\ge0$, 杆上没有横向分布载荷. 以原轴线为 $x$ 轴, 向上量挠度 $y(x)$. 直杆 $y=0$ 始终平衡. 压力多大时才会出现弯曲的平衡形状?
+	长为 $l$ 的细直杆两端简支, 即端点不能横移, 可以自由转动, 支座不传递弯矩. 两端各受沿原轴线的压力 $P\ge0$, 杆上没有横向载荷. 直杆始终平衡. 压力多大时才有弯曲的平衡形状?
 
 \begin{figure}[htbp]
 	\centering
@@ -74,41 +72,23 @@
 		\node[below] at (0,-0.15) {$0$};
 		\node[below] at (6,-0.15) {$l$};
 	\end{tikzpicture}
-	\caption{简支压杆的第一阶屈曲模态.}
+	\caption{等刚度简支压杆的第一阶屈曲模态.}
 \end{figure}
 
-\subsection{从弯矩到临界载荷}
-	取 $y''<0$ 时有向曲率为正. 在小斜率近似下, Euler--Bernoulli 梁的弯矩与曲率满足
-	\begin{equation}
-		M=EI\kappa_{\mathrm b},\qquad
+	记横向挠度为 $y(x)$, 抗弯刚度 $B=EI$ 在 $[0,l]$ 上连续且为正 ($E$ 为杨氏模量, $I$ 为截面惯性矩). 在 $x$ 处截开, 对左段绕截面形心取矩, 压力的有向力臂为 $y(x)$, 故弯矩 $M=Py$. 取 $y''<0$ 时曲率为正, 按 Euler--Bernoulli 模型, 小斜率下有
+	\[
+		M=B\kappa_{\mathrm b},\qquad
 		\kappa_{\mathrm b}=-\frac{y''}{(1+(y')^2)^{3/2}}\approx-y''.
-	\end{equation}
-	这里 $E$ 为杨氏模量, $I=\int_A\eta^2\,dA$ 为截面惯性矩, $\eta$ 是截面内一点到中性轴的有向距离. 在 $x$ 处截开, 对左段绕截面形心取矩. 取使上侧受拉的内弯矩为正, 由平衡得 $M=Py$. 代入线性近似便有
+	\]
+	于是线性化的挠曲方程为
 	\begin{equation}
-		-EI\,y''=Py,\qquad y(0)=y(l)=0 .
+		-y''=P\,\frac1B\,y,\qquad y(0)=y(l)=0.
 	\end{equation}
-	简支端的弯矩也随端值一同消失. 若 $EI$ 为正常数, 令 $k=\sqrt{P/(EI)}$. 由两端零值条件 (习题~\ref{ex:beam-buckling}), 非零挠度对应于
-	\begin{equation}
-		\lambda_n=k_n^2=\left(\frac{n\pi}{l}\right)^2,\qquad
-		P_n=EI\lambda_n,\qquad n=1,2,\ldots .
-	\end{equation}
-	\begin{remark}{屈曲与临界载荷}{}
-		当 $0\le P<P_1$ 时只有直杆平衡解. 在 $P_1=\pi^2EI/l^2$ 处首次出现非零挠度 $A\sin(\pi x/l)$. 线性模型确定了临界载荷和屈曲形状, 没有确定幅值 $A$.
-	\end{remark}
-	若 $EI$ 随位置改变且始终为正, 力矩平衡仍给出 $M=Py$. 把压杆和弦的方程并列:
-	\begin{equation}
-		-y''=P(EI)^{-1}y,\qquad -(py')'+qy=\omega^2 r y .
-	\end{equation}
-	压杆以载荷 $P$ 为谱参数, 刚度的倒数作权. 弦以角频率的平方为谱参数, 线密度作权, 张力则在导数项内.
+	两端的弯矩也随端值消失. 这里载荷 $P$ 是谱参数, 刚度的倒数 $1/B$ 是权. 弦的方程 $-(py')'+qy=\omega^2 r y$ 则以线密度 $r$ 为权, 张力 $p$ 在导数项内.
 
-\subsection{自检: 屈曲载荷与小斜率假设}\label{sec:column-exercises}
-	\noindent 习题~\ref{ex:beam-buckling}--\ref{ex:exact-curvature} 的解答见附录~\ref{app:answers-ch1}.
-\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
-	\slquestion{beam-buckling} \textbf{[基础]} 一根简支杆的中点挠度为零, 能否断定杆仍是直的? 设 $EI$ 为正常数, $k=\sqrt{P/(EI)}$. 从两端的零值条件求出所有容许非零解的 $k$ 和相应的挠曲线. 其中满足 $y(l/2)=0$ 的非零解对应的最小载荷是多少?
-	\slquestion{bending-units} \textbf{[基础]} 从截面惯性矩 $I$ 的积分式出发, 验证 $EIy''$ 与弯矩同量纲. 设均匀简支杆的矩形截面沿中性轴宽 $b$, 沿 $\eta$ 方向厚 $h$, 中性轴通过形心. 只考虑在给定平面内的弯曲, 保持 $E$ 不变, 并假定改变尺寸后仍为细杆.
-	把杆长加倍而不改变截面, 求新旧临界载荷之比. 若要在杆长加倍后维持原临界载荷, 固定宽度时应把厚度增至原来的多少倍? 保持宽厚比不变时呢?
-	\slquestion{exact-curvature} \textbf{[基础]} 设 $y_n(x)=A_n\sin(n\pi x/l)$, $A_n\in\mathbb R$. 写出精确的有向曲率, 并求曲率公式的分母在 $[0,l]$ 上一致趋于 $1$ 的充要条件. 仅有 $|A_n|/l\to0$ 够吗? 取 $A_n=\sqrt{2}\,l/(n\pi)$, 比较 $x_n=l/(4n)$ 处的 $-y_n''$ 与精确曲率.
-\end{enumerate}
+\begin{remark}{屈曲与临界载荷}{}
+	若 $B$ 为常数, 则 $\lambda=P/B$ 是两端零值问题的谱参数. 由习题~\ref{ex:beam-buckling}, 非零挠度对应的载荷为 $P_n=B(n\pi/l)^2$ ($n=1,2,\ldots$). 因此 $P<P_1$ 时杆只能是直的, 到 $P_1$ 时才有图中的挠曲线 $A\sin(\pi x/l)$. 线性模型不能确定幅值 $A$.
+\end{remark}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 \section{正则 Sturm--Liouville 问题}
@@ -154,7 +134,7 @@
 	在端点 $e=a,b$ 分别取 $\gamma=\alpha,\beta$. 对实解, 这就是要求向量 $((py')(e),y(e))$ 落在 $(\cos\gamma,\sin\gamma)$ 张成的直线上. 当 $\gamma=0$ 时 $y(e)=0$; 否则 $(py')(e)=y(e)\cot\gamma$. \hyperref[sec:liouville-angles]{换元时要变换这条直线 (\S\ref*{sec:liouville-angles})}, 再读出新的角.
 \end{remark}
 
-\begin{remark}{物理动机: 边界条件的含义}{}
+\begin{remark}{物理动机: 边界条件的含义}{robin-springs}
 	固定弦端要求 $y=0$ (Dirichlet), 自由端要求 $py'=0$ (Neumann). 若两个无质量的端点各接一根弹簧, 则弦对左端的横向力为 $(py')(a)$, 对右端为 $-(py')(b)$. 与弹簧的恢复力平衡得到\hyperref[eq:robin-convention]{Robin 条件~(\ref*{eq:robin-convention})}
 	\[
 		(py')(a)=h_a y(a),\qquad (py')(b)=-h_b y(b).
@@ -215,13 +195,27 @@
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<26\baselineskip\newpage\fi
 \section{习题}
-	\noindent 习题~\ref{ex:string-separation}--\ref{ex:dirichlet-neumann} 的解答见附录~\ref{app:answers-ch1}.
+	\noindent 习题~\ref{ex:beam-buckling}--\ref{ex:dirichlet-neumann} 的解答见附录~\ref{app:answers-ch1}.
 
-\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*,start=4]
+\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
+	\slquestion{beam-buckling} \textbf{[基础]} 设 $l>0$, $k\ge0$. 对 $-y''=k^2y$, $y(0)=y(l)=0$, 求容许非零解的全部 $k$ 及相应模态. 若又测得 $y(l/2)=0$, 能否断定 $y\equiv0$? 找出所有中点为零的模态. 若载荷为 $P=Bk^2$ ($B$ 为正常数), 其中最小的载荷是多少?
+	\slquestion{bending-comparison} \textbf{[基础]} 两根压杆的长度均为 $l>0$, 刚度 $B_1,B_2$ 在 $[0,l]$ 上连续且 $0<B_1\le B_2$. 已知各有一个挠曲模态 $y_j\in C^2[0,l]$ 满足
+	\[
+		-y_j''=P_j\,\frac{y_j}{B_j},\qquad y_j(0)=y_j(l)=0,\qquad
+		y_j(x)>0\quad(0<x<l),\quad j=1,2.
+	\]
+	证明对应的载荷满足 $P_1\le P_2$, 并求等号成立的充要条件.
+	\slquestion{exact-curvature} \textbf{[基础]} 设 $y_n(x)=A_n\sin(n\pi x/l)$, $A_n\in\mathbb R$, $l>0$ 固定. 取有向曲率
+	\[
+		\kappa_{\mathrm b,n}=-\frac{y_n''}{(1+(y_n')^2)^{3/2}}.
+	\]
+	若 $y_n$ 在 $[0,l]$ 上一致趋于零, $y_n'$ 也必一致趋于零吗? 求曲率公式的分母一致趋于 $1$ 的充要条件. 取 $A_n=\sqrt{2}\,l/(n\pi)$, 比较 $x_n=l/(4n)$ 处的 $-y_n''$ 与 $\kappa_{\mathrm b,n}$.
 	\slquestion{string-separation} \textbf{[主线]} 一维弹性体的自由振动满足
 	$r(x)u_{tt}=(p(x)u_x)_x-q(x)u$.
-	令 $u(x,t)=T(t)y(x)$ 为非零解, 分离变量并推出 SL 特征值问题
-	$-(py')'+qy=\lambda ry$.
+	令 $u(x,t)=T(t)y(x)$ 为非零解, 分离变量, 导出时间方程和 SL 方程 $-(py')'+qy=\lambda ry$.
+	若 $u$ 满足与时间无关的齐次实分离边界条件, $y$ 应满足什么条件?
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 	\slquestion{dirichlet-rescale} \textbf{[主线]} 设 $L>0$, $y$ 在 $[0,L]$ 上满足 $-y''=\lambda y$. 作尺度变换
 	$x=Lt$, $Y(t)=y(Lt)$, 证明 $-Y''=\lambda L^2Y$,
 	并说明 Dirichlet 特征值如何随区间长度缩放.
@@ -236,6 +230,10 @@
 
 
 \begin{slhints}
+	\ref{ex:beam-buckling} 单独考虑 $k=0$, 再看正弦在中点的值.
+	\ref{ex:bending-comparison} 将两个方程分别乘以 $y_2,y_1$ 后积分, 比较左端.
+	\ref{ex:exact-curvature} 比较 $y_n$ 与 $y_n'$ 的最大绝对值.
+
 	\ref{ex:string-separation} 先取 $T(t_0)\ne0$, 再取 $y(x_0)\ne0$, 避免在零点相除.
 	\ref{ex:dirichlet-rescale} 计算 $Y''(t)=L^2y''(Lt)$, 再看两端的零值条件.
 	\ref{ex:neumann-frequency} 先检查常数解, 再求正频率, 用积化和差公式验证正交性.
@@ -247,4 +245,4 @@
 
 \chaptersummary{线密度给出内积的权, 固定端与自由端的区别在于是否允许平移零模态 ($q=0$). 实分离条件使分部积分的边界项为实数, 从而保证特征值为实数. 减去端点连线不会增大斜率误差, 却可能破坏位移的平方平均收敛. 若重新分配弦的质量, 低频和高频的逼近效果会同向变化吗? 见习题~\ref{ex:width-string}.}
 
-\chapterref{A. Zettl, \emph{Sturm--Liouville Theory} (2005), Ch.~1 \S1.2--\S1.5 与 Ch.~2 \S2.2--\S2.5 讨论初值问题和参数依赖; Ch.~3 \S3.1 与 Ch.~4 \S4.1 讨论正则问题及边界条件. 本书第 5--6 章再由边界形式说明自伴性.}
+\chapterref{\hyperref[src:zettl]{Zettl [\ref*{src:zettl}]}, Ch.~1 \S1.2--\S1.5 与 Ch.~2 \S2.2--\S2.5 讨论初值问题和参数依赖; Ch.~3 \S3.1 与 Ch.~4 \S4.1 讨论正则问题及边界条件. 本书第 5--6 章再由边界形式说明自伴性.}

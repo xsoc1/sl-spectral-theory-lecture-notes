@@ -375,7 +375,7 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	奇部的二阶导数在原点为零. 由\hyperref[eq:ch15-modes]{谱的奇偶分解~(\ref*{eq:ch15-modes})}, 取偶部不会增大范数, 也不会离开 $E_M$. 求上界时只须考虑偶多项式.
 
 	\slproofstep[subsubsection]{critical-form}{(i) 借 Legendre 能量控制二阶导数.}
-	为什么换算子? $q''$ 是次数至多 $M-1$ 的多项式, 它的 Legendre 展开到此为止, 而 Krein 展开通常有无穷多项. 取 $B_c=T_{\mathrm{Leg}}+cI$. 将\hyperref[thm:legendre-weighted-scale]{Legendre 型 (定理~\ref*{thm:legendre-weighted-scale})}的移位从 $1$ 换到 $c$, 即在型值上加 $(c-1)\Ltwonorm{v}^2$. 对每个偶函数 $v\in\Sob{1}(-1,1)$, 因 $\Delta v=0$, 由\hyperref[eq:krein-form]{Krein 型~(\ref*{eq:krein-form})}得
+	为什么换算子? $q''$ 是次数至多 $M-1$ 的多项式, 它的 Legendre 展开到此为止, 而 Krein 展开通常有无穷多项. 取 $B_c=T_{\mathrm{Leg}}+cI$. 将\hyperref[cor:legendre-low-layers]{Legendre 型 (推论~\ref*{cor:legendre-low-layers})}的移位从 $1$ 换到 $c$, 即在型值上加 $(c-1)\Ltwonorm{v}^2$. 对每个偶函数 $v\in\Sob{1}(-1,1)$, 因 $\Delta v=0$, 由\hyperref[eq:krein-form]{Krein 型~(\ref*{eq:krein-form})}得
 	\[
 		\Ltwonorm{B_c^{1/2}v}^2
 		=c\Ltwonorm{v}^2+\int_{-1}^1(1-x^2)|v'|^2
@@ -399,11 +399,11 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	\]
 
 	\slproofstep[subsubsection]{critical-polynomials}{(ii) 在有限 Legendre 和上估计原点值.}
-	将 $q''$ 按 $L_0,\ldots,L_{M-1}$ 展开, 用带权的 Cauchy--Schwarz 不等式, 得
+	由\hyperref[rem:degree-and-spectrum]{注~\ref*{rem:degree-and-spectrum}}, $q''$ 的展开只含 $L_2,\ldots,L_{M-1}$. 用带权的 Cauchy--Schwarz 不等式, 得
 	\[
 		|q''(0)|^2\le
 		\Ltwonorm{B_c^{1/4}q''}^2
-		\sum_{n=0}^{M-1}\frac{|L_n(0)|^2}{\sqrt{c+n(n+1)}} .
+		\sum_{n=2}^{M-1}\frac{|L_n(0)|^2}{\sqrt{c+n(n+1)}} .
 	\]
 	奇数项为零. 由\hyperref[lem:legendre-origin]{原点值公式 (引理~\ref*{lem:legendre-origin})}和 Stirling 公式,
 	$|L_{2k}(0)|^2=\tfrac{4k+1}{2}(4^{-k}\binom{2k}{k})^2\to2/\pi$.
@@ -411,13 +411,13 @@ $V$ 固定时, 有限个约束方向上的分量相对于残量的长度趋于�
 	$\limsup_{M\to\infty}\|\gamma_{2,M}\|^2/\log M\le1/\pi$.
 
 	\slproofstep[subsubsection]{critical-modes}{(iii) 用余弦模态达到同一个首项.}
-	反方向先在 Krein 谱初段上找使 $|f''(0)|$ 最大的单位向量. 取\hyperref[proof:rate-balance]{低频截断比例 (\S\ref*{proof:rate-balance})} $\tau>0$, 令 $N=\lfloor\tau M\rfloor$, $l=\lfloor(N-1)/2\rfloor$. 由\hyperref[eq:krein-spectrum-table]{频率次序~(\ref*{eq:krein-spectrum-table})}, 第 $k$ 个正频率余弦排在全谱的第 $2k+1$ 位, 故前 $N$ 个模态中有 $l$ 个这样的余弦. 它们在 $\Ksp{5/2}$ 中的单位向量及二阶导数的平方和为
+	反方向先在 Krein 谱初段上找使 $|f''(0)|$ 最大的单位向量. 取\hyperref[proof:rate-balance]{低频截断比例 (\S\ref*{proof:rate-balance})} $\tau>0$. 取 $M$ 充分大, 使 $N=\lfloor\tau M\rfloor\ge3$, 令 $l=\lfloor(N-1)/2\rfloor$. 由\hyperref[eq:krein-spectrum-table]{频率次序~(\ref*{eq:krein-spectrum-table})}, 第 $k$ 个正频率余弦排在全谱的第 $2k+1$ 位, 故前 $N$ 个模态中有 $l$ 个这样的余弦. 它们在 $\Ksp{5/2}$ 中的单位向量及二阶导数的平方和为
 	\[
 		v_k(x)=(c+k^2\pi^2)^{-5/4}\cos(k\pi x),\qquad
 		S_l=\sum_{k=1}^l|v_k''(0)|^2
 		=\sum_{k=1}^l\frac{(k\pi)^4}{(c+k^2\pi^2)^{5/2}} .
 	\]
-	每项仍与 $1/(\pi k)$ 渐近等价, 且 $l\sim\tau M/2$, 故 $S_l\sim(\log M)/\pi$. 当 $M$ 足够大时 $l\ge1$. 令
+	每项仍与 $1/(\pi k)$ 渐近等价, 且 $l\sim\tau M/2$, 故 $S_l\sim(\log M)/\pi$. 令
 	\[
 		f_M=S_l^{-1/2}\sum_{k=1}^l v_k''(0)v_k .
 	\]

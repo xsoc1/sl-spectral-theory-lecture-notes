@@ -1,13 +1,11 @@
 \begin{slreading}{2}{专题二}{一般左定理论与插值空间}
 \section{一个没有本征向量的正算子}\label{sec:modern-entry}
-	若一个正自伴算子连一个本征向量也没有, 能否照样构造左定空间? 第 11 章用本征函数坐标把算子化为逐项相乘. 将指标换成连续变量, 加权平方和就变成了加权积分. 我们先用一个没有本征向量的例子检验这个想法, 再问介于两个整数阶之间的空间怎样识别.
+	第 11 章用离散谱把左定范数写成加权平方和. 没有本征向量时, 什么代替谱系数? 正乘法模型把求和换成积分, 仍能给出各阶空间和插值公式. 回到弦上, 换一种自伴实现会改变幂域; 若右端的权可以变号, 又该在哪个空间里展开振型?
 
 \begin{example}{连续变量上的乘法}{continuous-multiplier}
 	在 $H=L^2([1,\infty),dx)$ 中令 $(M_x f)(x)=xf(x)$,
 	$D(M_x)=\{f:xf\in L^2\}$. 它满足 $(M_x f,f)\ge\|f\|^2$.
-	但若 $M_x f=\lambda f$, 就有 $(x-\lambda)f(x)=0$ 几乎处处成立. 至多一个点满足 $x=\lambda$,
-	所以 $f=0$ 于 $L^2$. 因而这里找不到非零本征向量.
-	我们仍能用乘子 $x^{s/2}$ 定义各阶范数.
+	若 $M_x f=\lambda f$, 则 $f$ 在零测集 $\{x=\lambda\}$ 外几乎处处为零, 故 $f=0$ 于 $H$. 乘子 $x^{s/2}$ 却仍能定义第 $s$ 层范数.
 \end{example}
 \begin{definition}[unbreakable]{正乘法模型及其尺度}{}
 	设 $(X,\mu)$ 是测度空间, $m:X\to[c,\infty)$ 是几乎处处有限的可测函数,
@@ -37,47 +35,69 @@
 	$(h,v)=(h/m,w)=(h,w/m)$. 因此 $v=w/m$, 即 $mv=w\in L^2$.
 	这证明伴随域就是原域. 正性直接由积分得到.
 
-	令 $U_sf=m^{s/2}f$. 由 \eqref{eq:modern-multiplication} 得
-	$\Ltwonorm[L^2]{U_sf}=\LDnorm{f}{s}$. 对 $h\in L^2$, 取 $f=m^{-s/2}h$, 则 $f\in\LDsp{s}$ 且 $U_sf=h$. 因此 $U_s$ 是从 $\LDsp{s}$ 到 $L^2$ 的满等距同构, $\LDsp{s}$ 完备.
-
-	若在 $\LDsp{s}$ 中定义 $M_{m,s}f=mf$, 则
+	由式~\eqref{eq:modern-multiplication}, $U_s\colon\LDsp{s}\to L^2$, $U_sf=m^{s/2}f$ 是等距映射, 逆为乘以 $m^{-s/2}$, 故 $\LDsp{s}$ 完备. 对 $f\in\LDsp{s}$,
 	\[
-		mf\in\LDsp{s}
-		\quad\Longleftrightarrow\quad
-		\int_X m^{s+2}|f|^2\,d\mu<\infty
-		\quad\Longleftrightarrow\quad U_sf\in D(M_m).
+		mf\in\LDsp{s}\quad\Longleftrightarrow\quad
+		f\in\LDsp{s+2}\quad\Longleftrightarrow\quad U_sf\in D(M_m).
 	\]
-	所以 $D(M_{m,s})=\LDsp{s+2}=U_s^{-1}D(M_m)$, 且 $U_sM_{m,s}f=M_m U_sf$. 这就证明了酉等价和 $M_{m,s}$ 的自伴性.
+	因此 $M_{m,s}=U_s^{-1}M_m U_s$ 正是在 $\LDsp{s+2}$ 上作用为 $f\mapsto mf$ 的左定算子.
 \end{proof}
 	\hyperref[eq:leftdef-scale]{第 11 章的离散模型}就是取 $X=\{1,2,\ldots\}$, $\mu$ 为计数测度, $m(n)=\lambda_n$.
-	上面的连续例子则表明, 离散求和并非定义左定尺度的必要条件.
 
 \subsection{没有本征值, 谱投影投向哪里}\label{sec:continuous-band}
-	在例~\ref{exa:continuous-multiplier} 中, $M_x$ 没有本征值, 谱却占满 $[1,\infty)$. 若 $z$ 不在这条射线上, 则 $1/(x-z)$ 和 $x/(x-z)$ 都有界. 因此乘以 $1/(x-z)$ 就给出 $M_x-zI$ 的有界逆, 而且其像包含在 $D(M_x)$ 中.
-
-	现在固定 $\lambda\ge1$. 若 $h\in H$, 去掉 $|x-\lambda|<1/N$ 内的部分便得到
+	在例~\ref{exa:continuous-multiplier} 中, 若 $z\notin[1,\infty)$, 则 $1/(x-z)$ 与 $x/(x-z)$ 都有界, 故乘以 $1/(x-z)$ 给出 $M_x-zI$ 的有界逆. 对 $\lambda\ge1$, $M_x-\lambda I$ 单射. 其值域稠密, 因为对每个 $h\in H$,
 	\[
 		h_N=\mathbf1_{\{|x-\lambda|\ge1/N\}}h\longrightarrow h
-		\quad\text{于 }H .
+		\quad\text{于 }H,\qquad h_N/(x-\lambda)\in D(M_x).
 	\]
-	如上可知 $h_N/(x-\lambda)\in D(M_x)$, 所以 $M_x-\lambda I$ 的值域稠密. 但取 $h=\mathbf1_{[\lambda,\lambda+1]}$, 则 $h/(x-\lambda)\notin L^2$, 故值域不等于 $H$. 这种单射、值域稠密而非满射的情形称为\textbf{连续谱}.
+	但 $\mathbf1_{[\lambda,\lambda+1]}/(x-\lambda)\notin H$, 故不满射. 使 $M_x-\lambda I$ 单射且值域稠密却不满射的 $\lambda$ 组成\textbf{连续谱}. 这里它占满了整个谱 $[1,\infty)$.
 
-	\phantomsection\label{sec:projection-measure}离散展开中, 选出谱值属于 $B$ 的模态就得到一个投影. 这里对每个 Borel 集 $B\subset\mathbb R$ 定义
+	\phantomsection\label{sec:projection-measure}对 Borel 集 $B\subset\mathbb R$, 令
 	\[
 		E(B)f=\mathbf1_B f,\qquad
-		\mu_f(B)=(E(B)f,f)=\int_{B\cap[1,\infty)} |f(x)|^2\,dx .
+		\mu_f(B)=(E(B)f,f)=\int_{B\cap[1,\infty)} |f(x)|^2\,dx.
 	\]
-	每个 $E(B)$ 都是正交投影, $E(\mathbb R)=I$, $E(B)E(C)=E(B\cap C)$. 若 $B_j$ 两两不交, 则
-	$\sum_{j\le N} E(B_j)f\to E(\bigcup_j B_j)f$ 于 $H$, 因为余项的范数平方是 $\sum_{j>N}\mu_f(B_j)$, 而 $\mu_f(\mathbb R)=\|f\|^2$. 这就是这个模型的\textbf{谱测度}: 每个单点的投影为零, 一段正长度的谱区间却能保留非零向量.
-
-	给定 Borel 简单函数 $\sum_j b_j\mathbf1_{B_j}$ (有限和), $\sum_j b_jE(B_j)$ 就是乘以这个函数的算子. 对幂函数, 一般的加权积分在这里也有具体的含义. 直接由式~\eqref{eq:modern-multiplication}, 对 $s\ge0$ 有
+	这就给出了 $M_x$ 的\textbf{谱测度}: $E(B)$ 是正交投影, $E(\mathbb R)=I$, $E(B)E(C)=E(B\cap C)$. 若 $B_j$ 两两不交, 则 $E(\bigcup_j B_j)f-\sum_{j\le N}E(B_j)f$ 的范数平方为 $\sum_{j>N}\mu_f(B_j)\to0$, 因为 $\mu_f(\mathbb R)=\|f\|^2$. 对 Borel 简单函数, 有限和 $\sum_j b_j E(B_j)$ 就是乘以 $\sum_j b_j\mathbf1_{B_j}$. 对幂函数, 由式~\eqref{eq:modern-multiplication},
 	\[
 		f\in D(M_x^{s/2})\quad\Longleftrightarrow\quad
-		\int_{[1,\infty)}t^s\,d\mu_f(t)<\infty .
+		\int_{[1,\infty)}x^s\,d\mu_f(x)<\infty\qquad(s\ge0).
 	\]
-	这个积分就是第 $s$ 层范数的平方. 在离散模型中, $\mu_f$ 将质量 $|(f,e_n)|^2$ 放在 $\lambda_n$ 上, 计入所有重数, 积分便还原为式~\eqref{eq:leftdef-scale} 的级数.
+	积分有限时即为第 $s$ 层范数的平方. 在离散情形, $\mu_f$ 在各 $\lambda_n$ 处累加质量 $|(f,e_n)|^2$, 就得到式~\eqref{eq:leftdef-scale}.
+
+	怎样从预解算子读出 $f$ 在谱带 $(a,b)$ 中的质量? 固定 $f\in H$, 令
+	\[
+		F_f(z)=((M_x-zI)^{-1}f,f)
+		=\int_1^\infty\frac{|f(x)|^2}{x-z}\,dx
+		=\int_{\mathbb R}\frac{d\mu_f(x)}{x-z},\qquad \operatorname{Im}z>0.
+	\]
+	给定实数 $a<b$ 和 $\varepsilon>0$, 在 $z=t+i\varepsilon$ 处取虚部. 核 $\varepsilon/((x-t)^2+\varepsilon^2)$ 介于 $0$ 与 $1/\varepsilon$ 之间, 故在有限测度 $dt\,d\mu_f(x)$ ($a<t<b$) 下可积. 由 Fubini 定理,
+	\[
+		\begin{aligned}
+			\frac1\pi\int_a^b\operatorname{Im}F_f(t+i\varepsilon)\,dt
+			&=\int_{\mathbb R}\left(\frac1\pi\int_a^b
+			\frac{\varepsilon\,dt}{(x-t)^2+\varepsilon^2}\right)d\mu_f(x)\\
+			&=\int_{\mathbb R}\frac1\pi\left(
+			\arctan\frac{b-x}{\varepsilon}-\arctan\frac{a-x}{\varepsilon}
+			\right)d\mu_f(x).
+		\end{aligned}
+	\]
+	反正切之差除以 $\pi$ 后介于 $0$ 与 $1$ 之间. 当 $\varepsilon\downarrow0$ 时, 它在 $(a,b)$ 上趋于 $1$, 在 $[a,b]$ 外趋于 $0$, 在两个端点趋于 $1/2$. 由控制收敛,
+	\[
+		\lim_{\varepsilon\downarrow0}\frac1\pi\int_a^b
+		\operatorname{Im}F_f(t+i\varepsilon)\,dt
+		=\mu_f((a,b))+\tfrac12\mu_f(\{a,b\})
+		=\mu_f((a,b)).
+	\]
+	最后一步用到 $\mu_f$ 对 Lebesgue 测度绝对连续, 因而没有原子. 所得 $\mu_f((a,b))$ 正是 $\|E((a,b))f\|^2$. 若换成离散谱, 积分极限还计入两个端点各一半的质量. 因而从极限求开区间质量时, 应减去 $\tfrac12\mu_f(\{a,b\})$.
+
+	对照\hyperref[sec:weyl-data]{专题一的 Green 核}, 全区间的对角核值由左右两个 Weyl 系数共同决定. 在\hyperref[sec:weyl-halfline]{右半线的 Dirichlet 问题}中, 由 $m_b$ 反演得到的是谱变换所用的测度 $\rho$. 记 $f\in L^2(0,\infty)$ 的酉谱变换为 $\widehat f$. 因 $A_b$ 在变换后乘以 $\lambda$, 对 $\operatorname{Im}z>0$ 有
+	\[
+		((A_b-zI)^{-1}f,f)=\int_{\mathbb R}\frac{|\widehat f(\lambda)|^2}{\lambda-z}\,d\rho(\lambda),
+		\qquad d\mu_f=|\widehat f|^2\,d\rho.
+	\]
+	所以从标量预解式恢复的是向量 $f$ 的谱测度 $\mu_f$, 而非单独由 $m_b$ 确定的 $\rho$.
 \begin{remark}{一般谱定理是额外的一步}{}
-	一般自伴谱定理把可分 Hilbert 空间上的自伴算子化成实值函数的乘法算子, 必要时用多个 $L^2$ 空间的直和来表示谱的重数. 当原算子有正下界 $c$ 时, 乘子才满足本节所用的 $m\ge c>0$ (几乎处处). 参阅\hyperref[src:fg-hl]{Fischbacher 等}, arXiv:2408.01514v1, 定理 2.6, 式 (2.34)--(2.36).
+	一般自伴谱定理把可分 Hilbert 空间上的自伴算子化成实值函数的乘法算子, 必要时用多个 $L^2$ 空间的直和来表示谱的重数. 当原算子有正下界 $c$ 时, 乘子才满足本节所用的 $m\ge c>0$ (几乎处处). 参阅\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}, arXiv:2408.01514v1, 定理 2.6, 式 (2.34)--(2.36).
 \end{remark}
 
 \section{中间阶的范数估计}
@@ -89,23 +109,17 @@
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	$\theta=0,1$ 时为等式. 若 $0<\theta<1$, 则
-	\[
-		m^r|f|^2=(m^a|f|^2)^{1-\theta}(m^b|f|^2)^\theta.
-	\]
-	对右边使用指数 $1/(1-\theta)$ 与 $1/\theta$ 的 H\"older 不等式,
-	得到 $\LDnorm{f}{r}^2\le\LDnorm{f}{a}^{2(1-\theta)}\LDnorm{f}{b}^{2\theta}$.
-	取平方根即得结论. 离散模型用同样的求和版 H\"older 不等式.
+	端点情形为等式. 若 $0<\theta<1$, 对
+	$m^r|f|^2=(m^a|f|^2)^{1-\theta}(m^b|f|^2)^\theta$
+	用指数 $1/(1-\theta)$ 与 $1/\theta$ 的 H\"older 不等式, 再取平方根即可.
 \end{proof}
 \begin{example}{从较弱收敛得到中间阶收敛}{}
-	若 $f_N\to f$ 于 $\LDsp{a}$, 且
-	$f_N,f\in\LDsp{b}$, $\sup_N\LDnorm{f_N}{b}<\infty$,
-	那么对每个 $a<r<b$,
+	设 $f_N\to f$ 于 $\LDsp{a}$, 且 $(f_N)$ 在 $\LDsp{b}$ 中有界. 取在 $\LDsp{b}$ 中弱收敛的子列. 因 $m\ge c>0$, 嵌入 $\LDsp{b}\hookrightarrow\LDsp{a}$ 连续, 故子列的弱极限就是 $f$, 特别地 $f\in\LDsp{b}$. 于是对 $0<\theta<1$,
 	\[
 		\LDnorm{f_N-f}{r}\le
 		\LDnorm{f_N-f}{a}^{1-\theta}\LDnorm{f_N-f}{b}^\theta\longrightarrow0.
 	\]
-	这里第一因子趋于零, 第二因子有界. 其实不必另验 $f\in\LDsp{b}$: 在 Hilbert 空间 $\LDsp{b}$ 中, 有界列有弱收敛子列. 经连续嵌入, 子列在 $\LDsp{a}$ 中仍弱收敛到同一个向量, 由弱极限的唯一性, 它就是 $f$. 在\hyperref[ch:energy-powers]{第 10 章的高频例子} $u_N=e_N/N$ 中, $\LDnorm{u_N}{0}=1/N$, $\LDnorm{u_N}{1}=1$, 而 $\LDnorm{u_N}{2}=N$. 缺少高阶控制时, 仅凭零阶收敛就推不出一阶收敛.
+	若无高阶控制, 零阶收敛未必推出一阶收敛: \hyperref[ch:energy-powers]{第 10 章的高频例子} $u_N=e_N/N$ 满足 $\LDnorm{u_N}{0}=1/N$, $\LDnorm{u_N}{1}=1$, $\LDnorm{u_N}{2}=N$.
 \end{example}
 \begin{remark}{从范数估计到插值空间}{quadratic-interpolation}
 	式 \eqref{eq:modern-holder} 估计的是同一个函数在三个空间中的范数. 若只给两端的空间, 能否由它们构造出中间空间? 对 $0<\theta<1$, 实插值法考察分解 $f=u+v$ 的代价
@@ -125,7 +139,7 @@
 		\int_X m^{a+\theta(b-a)}|f|^2\,d\mu.
 	\]
 	换序只须在 $\{f\ne0\}$ 上进行, 这是有限测度集 $\{|f|\ge1/n\}$ 的可数并, 因为 $f\in L^2$. 括号内的常数在 $0<\theta<1$ 时有限且为正, 所以所得空间正是 $\LDsp{r}$, 范数等价. 取计数测度就得到离散情形. 比较两个算子生成的中间阶范数时, 同一个积分常数可以消去. \hyperref[sec:critical-deletion]{第 20 章的临界删项}正是一个例子.
-	归一化常数可对照\hyperref[src:chm]{Chandler-Wilde 等}第 2.1 节与定理 3.1, 幂域的表述见\hyperref[src:fg-hl]{Fischbacher 等}附录 A 的定理 A.3.
+	归一化常数可对照\hyperref[src:chm]{Chandler-Wilde 等 [\ref*{src:chm}]}第 2.1 节与定理 3.1, 幂域的表述见\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}附录 A 的定理 A.3.
 \end{remark}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<18\baselineskip\newpage\fi
@@ -143,12 +157,7 @@
 	$f\in \Sob{k}(J)$ 且 $f^{(k)}\in \Sob{\sigma}(J)$ 的空间.
 	这是普通函数空间的定义, 尚未加入某个算子的边界条件.
 \end{definition}
-	差商衡量两点函数值相差的速度. 若 $f$ 是 Lipschitz 函数,
-	$|f(x)-f(y)|\le C|x-y|$, 则被积式不超过
-	$C^2|x-y|^{1-2\sigma}$; 因 $\sigma<1$, 它在对角线附近可积.
-	特别地, 若 $f$ 可光滑延拓到闭区间 $\overline J$ 的某个邻域,
-	则各阶导数都满足 Lipschitz 条件, 因为下一阶导数有界.
-	因此 $f$ 属于全部有限阶普通 Sobolev 空间.
+	若 $f$ 是 Lipschitz 函数, 被积式不超过 $C^2|x-y|^{1-2\sigma}$, 在对角线附近可积. 若 $f$ 可光滑延拓到 $\overline J$ 的某个邻域, 各阶导数都满足 Lipschitz 条件, 故 $f$ 属于全部有限阶普通 Sobolev 空间. 这能保证它也属于各阶左定空间吗?
 
 \begin{example}{常数函数与二分之一阶门槛}{}
 	取第 10 章 $(0,\pi)$ 上的 Dirichlet 算子 $A_D=-d^2/dx^2$. 常数 $f=1$ 的正弦系数是
@@ -169,30 +178,25 @@
 		H_{00}^{1/2}(0,\pi)=\left\{f\in \Sob{1/2}(0,\pi):
 		\int_0^\pi |f(x)|^2\left(\frac1x+\frac1{\pi-x}\right)dx<\infty\right\}.
 	\]
-	常数不属于它, 因为边界权不可积.
-	Dirichlet 的四分之一次幂域等于这个空间, 是一个需要额外分数阶分析的定理:
-	可从\hyperref[src:fg-hl]{Fischbacher 等}附录 B 的式 (B.13), (B.24) 经区间缩放得到.
-	前面的正弦级数计算判定了一个函数的成员性, 这一等式则刻画了整个幂域.
+	边界权不可积, 故常数 $1$ 不属于它. 整个幂域的刻画 $D(A_D^{1/4})=H_{00}^{1/2}(0,\pi)$ 则需另证, 可从\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}附录 B 的式 (B.13), (B.24) 经区间缩放得到.
 	对照\hyperref[exa:x2-p4-thresholds]{第 15 章的 $p_4$}, 同样是光滑函数, 不同的边界要求使系数在不同阶数上失去可和性.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<27\baselineskip\newpage\fi
 \section{先选自伴实现, 再取算子幂}\label{sec:extension-scales}
-	同一个对称算子可以有不同的自伴扩张 (定义~\ref{defn:adjoint-operator}). 下面比较 Dirichlet 和 Neumann 两种边界条件. 命题~\ref{prop:krein-inverse-order} 的两个极值端则是 Friedrichs 与 Krein--von Neumann 扩张.
-\begin{example}[unbreakable]{同一个常数函数, 两种边界条件}{two-extension-scales}
-	在 $L^2(0,\pi)$ 中令 $S=-d^2/dx^2+1$, $D(S)=C_c^\infty(0,\pi)$.
-	Dirichlet 扩张的第一左定空间是 $\Sobzero{1}$ (第 10 章, 正移位给出等价范数), Neumann 扩张的则是 $\Sob{1}$.
-	事实上, 由\hyperref[lem:fourier-derivative-switch]{正余弦系数的微分关系 (引理~\ref*{lem:fourier-derivative-switch})}, 若 $f\in\Sob{1}$ 的归一化余弦系数为 $f_n$, 则 $f'$ 的正弦系数为 $-nf_n$. 反之, 若 $\sum n^2|f_n|^2<\infty$, 余弦部分和及其导数分别在 $L^2$ 中收敛, 故 $f\in\Sob{1}$.
-	常数 $1$ 是 Neumann 扩张的本征向量, 对应特征值 $1$, 故属于每一阶. 对 Dirichlet 扩张, 正移位前后的谱权重 $(n^2)^s$ 与 $(n^2+1)^s$ 等价, 因而 \eqref{eq:modern-critical-constant} 中的临界阶仍为 $1/2$.
-\end{example}
-	这里也能直接认出 Friedrichs 扩张: $C_c^\infty(0,\pi)$ 在能量范数下的闭包是 $\Sobzero{1}$ (命题~\ref{prop:zero-trace-closure}). 对 $u\in\Sobzero{1}$, 若能量配对由 $L^2$ 中的 $h$ 表示, 先取紧支撑测试函数便得 $u''=u-h\in L^2$, 故 $u\in\Sob{2}\cap\Sobzero{1}$. 反向分部积分即可. 对应的正是 Dirichlet 实现.
-	Birman--Krein--Vishik 扩张理论可参阅\hyperref[src:frymark-liaw]{Frymark--Liaw} 第 4 节式 (9)--(10) 与命题 1; 第 5--6 节讨论负指标空间和奇异扰动.
+	常数的临界阶来自微分表达式还是端点条件? 保持 $-f''+f$ 不变, 在同一个区间上换自伴扩张 (定义~\ref{defn:adjoint-operator}).
 
-\begin{remark}{移位的次序}{}
-	第 12 章先取 Krein 扩张 $A_0$, 再移位为 $A_c=A_0+cI$, 因而保留 \eqref{eq:krein-domain} 的边界条件. 若先移位最小算子再取 Krein 扩张, 则须重新确定定义域.
-\end{remark}
+\begin{example}[unbreakable]{同一个常数函数, 两种边界条件}{two-extension-scales}
+	在 $L^2(0,\pi)$ 中, $S=-d^2/dx^2+1$ 取域 $C_c^\infty(0,\pi)$. 记 $-d^2/dx^2$ 的 Dirichlet 和 Neumann 实现为 $A_D,A_N$. 由第 10 章的\hyperref[lem:fourier-derivative-switch]{求导关系}和\hyperref[defn:fourier-weighted-pair]{正余弦范数}, $S$ 的这两种扩张有不同的第一层:
+	\[
+		D((A_D+I)^{1/2})=\Sobzero{1}(0,\pi),\qquad
+		D((A_N+I)^{1/2})=\Sob{1}(0,\pi).
+	\]
+	常数 $1$ 是 Neumann 扩张 $A_N+I$ 的本征向量, 对应本征值 $1$, 故属于每一层. Dirichlet 算子 $A_D\ge I$, 由\hyperref[prop:scale-positive-shift]{命题~\ref*{prop:scale-positive-shift}} 和式~\eqref{eq:modern-critical-constant}, $1\in D((A_D+I)^{s/2})$ 当且仅当 $0\le s<1/2$.
+\end{example}
+	这里能量范数就是 $\Sob{1}$ 范数, 由\hyperref[prop:zero-trace-closure]{零迹逼近}知型闭包的域为 $\Sobzero{1}$, 故 $A_D+I$ 是 $S$ 的\hyperref[proof:krein-friedrichs]{Friedrichs 扩张}. 对照\hyperref[tab:krein-realizations]{表~\ref*{tab:krein-realizations}}, \hyperref[prop:krein-inverse-order]{命题~\ref*{prop:krein-inverse-order}} 中使移位逆最大的是满足\hyperref[eq:krein-domain]{耦合条件}的 Krein--von Neumann 扩张, 并非 Neumann 实现. Birman--Krein--Vishik 理论见\hyperref[src:frymark-liaw]{Frymark--Liaw [\ref*{src:frymark-liaw}]} 第 4 节式 (9)--(10) 与命题 1; 第 5--6 节讨论负指标空间和奇异扰动.
 
 \subsection{当右端的权变号时}\label{sec:sign-weight}
-	在\hyperref[sec:left-definite-terminology]{\S\ref*{sec:left-definite-terminology}} 中, 左定空间从正自伴算子出发. 传统的左定边值问题则可以只有左端的能量正定. 例如在 $(-1,1)$ 上取
+	现在固定 Dirichlet 条件, 去掉右端权的正性. 这就回到了\hyperref[sec:left-definite-terminology]{\S\ref*{sec:left-definite-terminology} 所说的传统左定问题}: 正定的是左端的能量. 例如在 $(-1,1)$ 上取
 	\[
 		-u''=\lambda r u,\qquad r(x)=\operatorname{sgn}x,\qquad u(-1)=u(1)=0 .
 	\]
@@ -204,6 +208,7 @@
 	\]
 	若 $Cu=0$, 则 $ru\perp J V$. 由 $J V$ 稠密和 $|r|=1$ 几乎处处成立, 得 $u=0$. 方程的弱形式恰为 $u=\lambda Cu$: 用紧支撑函数测试得 $u''=-\lambda ru\in L^2$, 反向用分部积分. 因而原问题的特征值恰为 $C$ 的非零特征值的倒数, 特别地 $\lambda=0$ 被排除. 因 $\ker C=\{0\}$, 对应振型在 $V$ 中完备 (定理~\ref{thm:compact-spectral}). 把 $u(x)$ 换成 $u(-x)$ 就把 $\lambda$ 换成 $-\lambda$.
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<14\baselineskip\newpage\fi
 	以 $\lambda=k^2>0$ 为例. $u(0)$ 不能为零: 否则左半段的双曲正弦解只能恒为零, 由 $u,u'$ 在原点连续和初值唯一性, 右半段也为零. 右端取零的解正比于 $\sin(k(1-x))$, 故 $\sin k\ne0$. 令 $u(0)=1$, 则
 	\[
 		u(x)=
@@ -223,5 +228,5 @@
 \end{enumerate}
 
 \par\medskip\noindent\phantomsection\bookmark[level=section,dest=\hyperget{currentanchor}{}]{从算例到一般理论}
-{\small\textbf{从算例到一般理论.} 对照\hyperref[src:fg-hl]{Fischbacher 等}定理 1.1, 1.3 和 2.4, 2.6 阅读离散与乘法模型; 分数域见附录 A--B, Hermite 算例见第 4 节. \hyperref[src:frymark-liaw]{Frymark--Liaw}第 3 节猜想 3 询问重数是否保持. \hyperref[thm:leftdef-spectrum]{酉等价 (定理~\ref*{thm:leftdef-spectrum})}把对应本征空间等距同构地映到一起, 故重数不变, 亦见 Fischbacher 等注 2.5(iii).}
+{\small\textbf{从算例到一般理论.} 对照\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}定理 1.1, 1.3 和 2.4, 2.6 阅读离散与乘法模型; 分数域见附录 A--B, Hermite 算例见第 4 节. \hyperref[src:frymark-liaw]{Frymark--Liaw [\ref*{src:frymark-liaw}]}第 3 节猜想 3 询问重数是否保持. \hyperref[thm:leftdef-spectrum]{酉等价 (定理~\ref*{thm:leftdef-spectrum})}把对应本征空间等距同构地映到一起, 故重数不变, 亦见\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}注 2.5(iii).}
 \end{slreading}

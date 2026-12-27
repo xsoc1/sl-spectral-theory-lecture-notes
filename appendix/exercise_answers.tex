@@ -16,112 +16,104 @@
 \section{第1章 从物理问题到正则 SL 问题}
 \label{app:answers-ch1}
 
-	\slmanualsolution{beam-buckling}{1.1}\textbf{[基础]} 当 $k=0$ 时, $y$ 是仿射函数, 两端为零便恒为零.
-	当 $k>0$ 时, 通解为
+\begin{enumerate}[label=\slsolutionnumber{1.\arabic*},ref=1.\arabic*]
+	\slsolution{beam-buckling} \textbf{[基础]} 当 $k=0$ 时, 仿射解在两端为零, 只能恒为零. 当 $k>0$ 时, 左端条件给出 $y(x)=A\sin(kx)$, 右端要求 $A\sin(kl)=0$. 故非零解恰为
 	\[
-		y(x)=A\sin(kx)+B\cos(kx).
+		k_n=\frac{n\pi}{l},\qquad y_n(x)=A\sin\frac{n\pi x}{l},\qquad A\ne0,\quad n=1,2,\ldots.
 	\]
-	由 $y(0)=0$ 得 $B=0$, 由 $y(l)=0$ 得 $A\sin(kl)=0$.
-	故有非零解当且仅当 $k=n\pi/l$, $n=1,2,\ldots$.
-	对应的挠曲线为 $y_n(x)=A\sin(n\pi x/l)$, $A\ne0$.
+	中点读数 $A\sin(n\pi/2)$ 对所有偶数阶模态都为零, 对奇数阶模态都非零. 因而不能断定 $y\equiv0$. 在偶数阶中, 最小载荷为 $Bk_2^2=4\pi^2B/l^2$.
 
-	中点的挠度 $A\sin(n\pi/2)$ 恰在 $n$ 为偶数时为零. 因此中点读数为零并不意味着杆是直的. 满足这一条件的模态中, 第二阶模态的载荷最低, 为 $P_2=4\pi^2EI/l^2=4P_1$.
-
-	\slmanualsolution{bending-units}{1.2}\textbf{[基础]} $I=\int_A\eta^2\,dA$ 中的 $\eta^2$ 与 $dA$ 都有面积量纲,
-	故 $I$ 的量纲是 $[\text{长度}]^4$. $E$ 的量纲是 $[\text{力}]/[\text{长度}]^2$,
-	$y''$ 的量纲是 $[\text{长度}]^{-1}$. 相乘得到 $[\text{力}]\cdot[\text{长度}]$, 与弯矩相同.
-
-	平行于中性轴的薄条面积为 $b\,d\eta$, 故
+	\slsolution{bending-comparison} \textbf{[基础]} 将第 $j$ 个方程乘以 $y_j$ 后分部积分, 得
+	$P_j\int_0^l y_j^2/B_j\,dx=\int_0^l (y_j')^2\,dx>0$, 因为 $y_j$ 不是常数. 故 $P_j>0$. 再将两个方程分别乘以 $y_2,y_1$, 由两端零值条件得
 	\[
-		I=b\int_{-h/2}^{h/2}\eta^2\,d\eta=\frac{bh^3}{12},\qquad
-		P_1=\frac{\pi^2 Ebh^3}{12l^2}.
+		P_1\int_0^l\frac{y_1y_2}{B_1}\,dx
+		=\int_0^l y_1'y_2'\,dx
+		=P_2\int_0^l\frac{y_1y_2}{B_2}\,dx.
 	\]
-	只把杆长加倍, 临界载荷降为原来的 $1/4$. 若同时把厚度增至原来的 $t$ 倍, 宽度不变时载荷比为 $t^3/4$; 保持宽厚比时宽度也增至原来的 $t$ 倍, 载荷比为 $t^4/4$. 令载荷比为 $1$, 两种情形分别得 $t=\sqrt[3]{4}$ 和 $t=\sqrt{2}$.
+	在 $(0,l)$ 上, $y_1y_2>0$ 且 $1/B_1\ge1/B_2>0$. 因而左端的积分不小于右端的积分, 故 $P_1\le P_2$. 若有一点 $B_1<B_2$, 由连续性知在某个开子区间上也有 $B_1<B_2$, 积分的比较就是严格的, 从而 $P_1<P_2$. 所以 $P_1=P_2$ 当且仅当 $B_1\equiv B_2$.
 
-	\slmanualsolution{exact-curvature}{1.3}\textbf{[基础]} 按\hyperref[sec:column-model]{\S\ref*{sec:column-model}}的符号约定, 有向曲率为
+	\slsolution{exact-curvature} \textbf{[基础]} 记 $k_n=n\pi/l$. 由 $y_n'=k_n A_n\cos(k_nx)$ 知 $\|y_n\|_\infty=|A_n|$, $\|y_n'\|_\infty=k_n|A_n|$, 且
 	\[
-		\kappa_{\mathrm b,n}
-		=-\frac{y_n''}{(1+(y_n')^2)^{3/2}}
-		=\frac{(n\pi/l)^2 A_n\sin(n\pi x/l)}
-		{\bigl(1+(n\pi A_n/l)^2\cos^2(n\pi x/l)\bigr)^{3/2}}.
+		\kappa_{\mathrm b,n}(x)=\frac{k_n^2 A_n\sin(k_nx)}
+		{(1+k_n^2 A_n^2\cos^2(k_nx))^{3/2}}.
 	\]
-	分母不小于 $1$, 在 $x=0$ 达到最大值 $\bigl(1+(n\pi A_n/l)^2\bigr)^{3/2}$.
-	故分母一致趋于 $1$ 当且仅当 $\|y_n'\|_\infty=n\pi|A_n|/l\to0$.
+	分母不小于 $1$, 在 $x=0$ 达到最大值 $(1+k_n^2 A_n^2)^{3/2}$. 故分母一致趋于 $1$ 当且仅当 $k_n|A_n|\to0$, 即 $y_n'$ 一致趋于零.
 
-	取 $A_n=\sqrt{2}\,l/(n\pi)$, 则 $|A_n|/l\to0$. 但在 $x_n=l/(4n)$ 处, $n\pi x_n/l=\pi/4$, 故 $y_n'(x_n)=1$, $-y_n''(x_n)=n\pi/l$. 在这里 $-y_n''(x_n)=2\sqrt{2}\,\kappa_{\mathrm b,n}(x_n)$. 可见相对于杆长的挠度虽小, 斜率却未必小.
+	取 $A_n=\sqrt{2}/k_n$, 则 $y_n$ 一致趋于零, 但 $\|y_n'\|_\infty=\sqrt{2}$. 因 $k_n x_n=\pi/4$, 有 $y_n'(x_n)=1$ 和 $-y_n''(x_n)=k_n=2\sqrt{2}\,\kappa_{\mathrm b,n}(x_n)$.
 
-\slmanualsolution{string-separation}{1.4}\textbf{[主线]} 代入 $u(x,t)=T(t)y(x)$ 得
-\[
-	r y T''=\bigl[(p y')'-q y\bigr]T.
-\]
-在 $y(x)T(t)\ne0$ 处有
-\[
-	\frac{T''(t)}{T(t)}=\frac{(p y')'(x)-q(x)y(x)}{r(x)y(x)}.
-\]
-左端只依赖 $t$, 右端只依赖 $x$. 取 $T(t_0)\ne0$, 令 $-\lambda=T''(t_0)/T(t_0)$.
-把 $t=t_0$ 代入未作除法的等式, 得到在所有 $x$ 上成立的空间方程.
-再取 $y(x_0)\ne0$, 代入原等式得到时间方程. 合起来即
-\[
-	-(p y')'+q y=\lambda r y,\qquad T''+\lambda T=0.
-\]
-若对 $u,u_x$ 施加与时间无关的齐次线性边界条件, 取 $t=t_0$ 即得到 $y$ 的同一组边界条件.
+	\slsolution{string-separation} \textbf{[主线]} 代入 $u(x,t)=T(t)y(x)$ 得
+	\[
+		r y T''=\bigl[(p y')'-q y\bigr]T.
+	\]
+	在 $y(x)T(t)\ne0$ 处有
+	\[
+		\frac{T''(t)}{T(t)}=\frac{(p y')'(x)-q(x)y(x)}{r(x)y(x)}.
+	\]
+	左端只依赖 $t$, 右端只依赖 $x$. 取 $T(t_0)\ne0$, 令 $-\lambda=T''(t_0)/T(t_0)$.
+	把 $t=t_0$ 代入未作除法的等式, 得到在所有 $x$ 上成立的空间方程.
+	再取 $y(x_0)\ne0$, 代入原等式得到时间方程. 合起来即
+	\[
+		-(p y')'+q y=\lambda r y,\qquad T''+\lambda T=0.
+	\]
+	若对 $u,u_x$ 施加与时间无关的齐次线性边界条件, 取 $t=t_0$ 即得到 $y$ 的同一组边界条件.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
-\slmanualsolution{dirichlet-rescale}{1.5}\textbf{[主线]} 由链式法则 $Y'(t)=L y'(Lt)$, 故
-\[
-	-Y''(t)=-L^2y''(Lt)=\lambda L^2y(Lt)=\lambda L^2Y(t).
-\]
-当 $L>0$ 时换元可逆, 且 $Y(0)=y(0)$, $Y(1)=y(L)$.
-故 $\lambda$ 是 $[0,L]$ 上的 Dirichlet 特征值, 当且仅当 $\lambda L^2$ 是 $[0,1]$ 上的 Dirichlet 特征值. 按递增顺序有
-\[
-	\lambda_n([0,L])=L^{-2}\lambda_n([0,1])=\frac{n^2\pi^2}{L^2}.
-\]
+	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
+	\slsolution{dirichlet-rescale} \textbf{[主线]} 由链式法则 $Y'(t)=L y'(Lt)$, 故
+	\[
+		-Y''(t)=-L^2y''(Lt)=\lambda L^2y(Lt)=\lambda L^2Y(t).
+	\]
+	当 $L>0$ 时换元可逆, 且 $Y(0)=y(0)$, $Y(1)=y(L)$.
+	故 $\lambda$ 是 $[0,L]$ 上的 Dirichlet 特征值, 当且仅当 $\lambda L^2$ 是 $[0,1]$ 上的 Dirichlet 特征值. 按递增顺序有
+	\[
+		\lambda_n([0,L])=L^{-2}\lambda_n([0,1])=\frac{n^2\pi^2}{L^2}.
+	\]
 
-	保持其余物理参数不变, 均匀压杆的临界压力 $P_n=EI\lambda_n$ 按 $L^{-2}$ 缩放. 对 $q=0$ 且 $p,r$ 为正常数的两端固定弦, 角频率 $\omega_n=\sqrt{p/r}\,n\pi/L$ 则按 $L^{-1}$ 缩放.
+	刚度 $B$ 固定时, 习题~\ref{ex:beam-buckling} 中的载荷 $P_n=B\lambda_n$ 按 $L^{-2}$ 缩放. 对 $q=0$ 且 $p,r$ 为正常数的两端固定弦, 角频率 $\omega_n=\sqrt{p/r}\,n\pi/L$ 则按 $L^{-1}$ 缩放.
 
-\slmanualsolution{neumann-frequency}{1.6}\textbf{[主线]} 由 Neumann 条件和分部积分,
-$\lambda\int_0^\pi |y|^2\,dx=\int_0^\pi|y'|^2\,dx\ge0$, 故 $\lambda\ge0$.
-当 $\lambda=0$ 时, $y=Ax+B$, 边界条件给出 $A=0$, 留下非零常数.
-当 $\lambda=\mu^2$, $\mu>0$ 时, 写 $y=A\cos(\mu x)+B\sin(\mu x)$.
-由 $y'(0)=\mu B=0$ 得 $B=0$, 再由 $y'(\pi)=-\mu A\sin(\mu\pi)=0$ 得 $\mu$ 为正整数.
-连同零频率, 可取
-\[
-	\lambda_{k+1}=k^2,\qquad y_{k+1}(x)=\cos(kx),\qquad k=0,1,2,\dots.
-\]
-对不同的非负整数 $m,n$, 有
-\[
-	\int_0^\pi\cos(mx)\cos(nx)\,dx
-	=\frac12\int_0^\pi\bigl[\cos((m-n)x)+\cos((m+n)x)\bigr]\,dx=0,
-\]
-因为 $m-n$ 和 $m+n$ 都是非零整数.
+	\slsolution{neumann-frequency} \textbf{[主线]} 由 Neumann 条件和分部积分,
+	$\lambda\int_0^\pi |y|^2\,dx=\int_0^\pi|y'|^2\,dx\ge0$, 故 $\lambda\ge0$.
+	当 $\lambda=0$ 时, $y=Ax+B$, 边界条件给出 $A=0$, 留下非零常数.
+	当 $\lambda=\mu^2$, $\mu>0$ 时, 写 $y=A\cos(\mu x)+B\sin(\mu x)$.
+	由 $y'(0)=\mu B=0$ 得 $B=0$, 再由 $y'(\pi)=-\mu A\sin(\mu\pi)=0$ 得 $\mu$ 为正整数.
+	连同零频率, 可取
+	\[
+		\lambda_{k+1}=k^2,\qquad y_{k+1}(x)=\cos(kx),\qquad k=0,1,2,\dots.
+	\]
+	对不同的非负整数 $m,n$, 有
+	\[
+		\int_0^\pi\cos(mx)\cos(nx)\,dx
+		=\frac12\int_0^\pi\bigl[\cos((m-n)x)+\cos((m+n)x)\bigr]\,dx=0,
+	\]
+	因为 $m-n$ 和 $m+n$ 都是非零整数.
 
-\slmanualsolution{separated-wronskian}{1.7}\textbf{[主线]} 由\hyperref[defn:regular-separated]{分离条件 (定义~\ref*{defn:regular-separated})}及其\hyperref[rem:flux-angles]{角度表示 (注~\ref*{rem:flux-angles})}, 在 $x=a$ 处,
-向量 $(u(a),(pu')(a))$ 与 $(v(a),(pv')(a))$ 都满足 $K\xi_1-L\xi_2=0$.
-这条直线由 $(\sin\alpha,\cos\alpha)$ 张成, 故两向量线性相关, 即
-\[
-	[u,v](a)=u(a)(pv')(a)-(pu')(a)v(a)=0.
-\]
-在 $x=b$ 处, $M\xi_1+N\xi_2=0$ 给出由 $(\sin\beta,\cos\beta)$ 张成的直线, 同理得
-\[
-	[u,v](b)=u(b)(pv')(b)-(pu')(b)v(b)=0.
-\]
-两式相减即得 $[u,v](b)-[u,v](a)=0$.
+	\slsolution{separated-wronskian} \textbf{[主线]} 由\hyperref[defn:regular-separated]{分离条件 (定义~\ref*{defn:regular-separated})}及其\hyperref[rem:flux-angles]{角度表示 (注~\ref*{rem:flux-angles})}, 在 $x=a$ 处,
+	向量 $(u(a),(pu')(a))$ 与 $(v(a),(pv')(a))$ 都满足 $K\xi_1-L\xi_2=0$.
+	这条直线由 $(\sin\alpha,\cos\alpha)$ 张成, 故两向量线性相关, 即
+	\[
+		[u,v](a)=u(a)(pv')(a)-(pu')(a)v(a)=0.
+	\]
+	在 $x=b$ 处, $M\xi_1+N\xi_2=0$ 给出由 $(\sin\beta,\cos\beta)$ 张成的直线, 同理得
+	\[
+		[u,v](b)=u(b)(pv')(b)-(pu')(b)v(b)=0.
+	\]
+	两式相减即得 $[u,v](b)-[u,v](a)=0$.
 
-实系数的边界条件对 $\bar v$ 也成立. 将 $v$ 换成 $\bar v$,
-就得到\hyperref[eq:lagrange-boundary]{第 5 章的边界形式}在每一端都为零.
-\hyperref[cor:sl-self-adjoint]{第 6 章}再用实满射点判据证明自伴性.
+	实系数的边界条件对 $\bar v$ 也成立. 将 $v$ 换成 $\bar v$,
+	就得到\hyperref[eq:lagrange-boundary]{第 5 章的边界形式}在每一端都为零.
+	\hyperref[cor:sl-self-adjoint]{第 6 章}再用实满射点判据证明自伴性.
 
-\slmanualsolution{dirichlet-neumann}{1.8}\textbf{[基础]} 因 $y(0)=0$ 且 $y'(\pi)=0$, 分部积分的边界项为零, 故
-$\lambda\int_0^\pi|y|^2\,dx=\int_0^\pi|y'|^2\,dx$. 若右边为零, 则 $y$ 为常数,
-由 $y(0)=0$ 得 $y\equiv0$. 故非零解要求 $\lambda>0$.
+	\slsolution{dirichlet-neumann} \textbf{[基础]} 因 $y(0)=0$ 且 $y'(\pi)=0$, 分部积分的边界项为零, 故
+	$\lambda\int_0^\pi|y|^2\,dx=\int_0^\pi|y'|^2\,dx$. 若右边为零, 则 $y$ 为常数,
+	由 $y(0)=0$ 得 $y\equiv0$. 故非零解要求 $\lambda>0$.
 
-设 $\lambda=\mu^2$, $\mu>0$. 由 $y(0)=0$ 得 $y=A\sin(\mu x)$.
-于是 $y'(\pi)=0$ 等价于 $\cos(\mu\pi)=0$ ($A\ne0$). 因此可取
-\[
-	\lambda_{k+1}=\left(k+\frac12\right)^2,\qquad
-	y_{k+1}(x)=\sin\bigl((k+\tfrac12)x\bigr),\qquad k=0,1,2,\ldots.
-\]
-按谱序号写即 $\lambda_n=(n-\tfrac12)^2$, $n\ge1$.
+	设 $\lambda=\mu^2$, $\mu>0$. 由 $y(0)=0$ 得 $y=A\sin(\mu x)$.
+	于是 $y'(\pi)=0$ 等价于 $\cos(\mu\pi)=0$ ($A\ne0$). 因此可取
+	\[
+		\lambda_{k+1}=\left(k+\frac12\right)^2,\qquad
+		y_{k+1}(x)=\sin\bigl((k+\tfrac12)x\bigr),\qquad k=0,1,2,\ldots.
+	\]
+	按谱序号写即 $\lambda_n=(n-\tfrac12)^2$, $n\ge1$.
+\end{enumerate}
 
 \section{第2章 Liouville 标准形与 Prüfer 变换}
 \label{app:answers-ch2}
@@ -402,10 +394,9 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	又 $Se_{2k-1}=e_{2k-1}/k$. 由于谱是闭集, 两个算子的谱都包含 $F=\{0\}\cup\{1/k:k=1,2,\ldots\}$.
 	若 $z\in\mathbb C\setminus F$, 则 $T-zI$ 和 $S-zI$ 的对角元的模都不小于 $\operatorname{dist}(z,F)>0$, 逐坐标求逆得到有界逆. 故 $\sigma(T)=\sigma(S)=F$, 但 $0$ 对两者都不是特征值.
 
-	特征值 $1$ 对 $T$ 是单重的, 对 $S$ 的特征空间却由 $e_1$ 和全部 $e_{2k}$ ($k\ge1$) 的闭线性包给出. 特别地, $Se_{2k}=e_{2k}$. 这些像两两相距 $\sqrt{2}$, 没有收敛子列, 故 $S$ 不紧.
+	对 $S$, 当 $k\ge2$ 时, 特征值 $1/k$ 的特征空间为 $\operatorname{span}\{e_{2k-1}\}$. 但 $1$ 对 $T$ 是单重的, 对 $S$ 的特征空间却是 $e_1$ 和全部 $e_{2k}$ ($k\ge1$) 的闭线性包. 因 $Se_{2k}=e_{2k}$ 两两相距 $\sqrt{2}$, $S$ 不紧.
 
-	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 先固定秩的上界 $M$. 由\hyperref[thm:compact-spectral]{紧自伴谱定理~\ref*{thm:compact-spectral}}, 可取 $(\ker T)^\perp$ 的正交规范基 $(e_j)$, 使 $Te_j=\mu_je_j$, $s_j=|\mu_j|$ 不增. 若只有有限项, 则在 $(s_j)$ 末尾补零.
-	令 $P_M$ 为到前 $M$ 个基向量的线性包的正交投影 (不足 $M$ 个时全取, $P_0=0$). 则 $TP_M$ 的秩至多为 $M$, 余项中各乘子的模都不超过 $s_{M+1}$, 由 Parseval 恒等式得 $\|T-TP_M\|\le s_{M+1}$. 若 $s_{M+1}=0$, 则 $TP_M=T$. 否则对任一秩至多为 $M$ 的 $R$, 它在 $\operatorname{span}\{e_1,\ldots,e_{M+1}\}$ 上的限制必有非零核. 在核中取单位向量 $u$, 则
+	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 由\hyperref[thm:compact-spectral]{紧自伴谱定理~\ref*{thm:compact-spectral}}, 将非零特征值 $\mu_j$ 按重数列出, 使 $s_j=|\mu_j|$ 不增, 有限时在 $(s_j)$ 末尾补零. 取相应的正交规范特征向量 $e_j$, 令 $P_M$ 为到前 $M$ 个向量的线性包的正交投影 (不足时全取, $P_0=0$). 则 $TP_M$ 的秩至多为 $M$, 误差恰为 $s_{M+1}$. 若 $s_{M+1}=0$, 已有 $TP_M=T$. 否则对任一秩至多为 $M$ 的 $R$, 它在 $\operatorname{span}\{e_1,\ldots,e_{M+1}\}$ 上的限制必有非零核. 在核中取单位向量 $u$, 则
 	\[
 		\|(T-R)u\|^2=\|Tu\|^2
 		=\sum_{j=1}^{M+1}s_j^2|(u,e_j)|^2\ge s_{M+1}^2.
@@ -414,7 +405,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 
 	因 $s_j\downarrow0$, 使 $s_{M+1}<\varepsilon$ 的最小 $M$ 是满足 $s_j\ge\varepsilon$ 的指标个数; 要求 $s_{M+1}\le\varepsilon$ 则只计 $s_j>\varepsilon$ 的项.
 
-	对 $\ell^2$ 上的 $(Tx)_n=x_n/n$, 对角元为实数, 截断到前 $M$ 项的误差为 $\sup_{j>M}1/j=1/(M+1)\to0$, 故 $T$ 紧且自伴. 此时 $s_j=1/j$, 两个最小秩分别为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$. 特别地, 当 $\varepsilon=1/k$ ($k$ 为正整数) 时, 两者分别为 $k$ 和 $k-1$.
+	习题~\ref{ex:diagonal-compact} 中的 $T$ 有 $s_j=1/j$, 故两个最小秩分别为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$. 特别地, 当 $\varepsilon=1/k$ ($k$ 为正整数) 时, 两者分别为 $k$ 和 $k-1$.
 
 	\slsolution{parseval-sixth} \textbf{[主线]} 由题给公式, 奇数项 $b_n=8/(\pi n^3)$, 偶数项为零. 对\hyperref[exa:sine-cosine-bases]{例~\ref*{exa:sine-cosine-bases}}中的正交规范基 $e_n(x)=\sqrt{2/\pi}\sin(nx)$, 有 $c_n=(f,e_n)=\sqrt{\pi/2}\,b_n$. 由 $\int_0^\pi x^2(\pi-x)^2\,dx=\pi^5/30$ 和 Parseval 恒等式得
 	\[
@@ -661,14 +652,24 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\end{aligned}
 	\]
 	又 $\|u_N-\sin x\|_\infty\le(2/H_N)\sum_{j\ge1}j^{-2}\to0$, 所以 $u_N(\pi/2)>0$ 对充分大的 $N$ 成立. 但 $u_N(0)=0$ 且 $u_N'(0)<0$, 故在原点右侧足够近处 $u_N<0$. 由介值定理, $u_N$ 在 $(0,\pi/2)$ 内至少有一个零点.
-	\slsolution{legendre-power-endpoint} \textbf{[主线]} 写 $t=1-x$, 则 $p=t(2-t)$. 只需看 $t\downarrow0$. 由\hyperref[thm:legendre-weighted-scale]{定理~\ref*{thm:legendre-weighted-scale}}, $p|f_\alpha'|^2=\alpha^2(2-t)t^{2\alpha-1}$ 可积, 所以每个 $\alpha>0$ 都给出第一层的向量. 又 $p f_\alpha''=\alpha(\alpha-1)(2-t)t^{\alpha-1}$. 其平方可积恰好要求 $\alpha>1/2$ (此范围已包括 $\alpha=1$).
-
-	在 $\alpha>1/2$ 时,
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
+	\slsolution{legendre-power-endpoint} \textbf{[主线]} 写 $t=1-x$, 则 $p=t(2-t)$. 由\hyperref[thm:legendre-weighted-scale]{定理~\ref*{thm:legendre-weighted-scale}}只需检验
 	\[
-		A_{\mathrm{Leg}}f_\alpha=-2\alpha^2t^{\alpha-1}
-			+(1+\alpha(\alpha+1))t^\alpha .
+		p^m|f_\alpha^{(m)}|^2=(2-t)^m t^{2\alpha-m}\prod_{j=0}^{m-1}(\alpha-j)^2.
 	\]
-	\hyperref[eq:leftdef-operator]{第一层中的算子域}要求上式还在第一层中. 当 $\alpha\ne1$ 时, 第一项求导后的系数非零, 故上式导数的绝对值平方乘以 $p$ 与 $t^{2\alpha-3}$ 同阶, 可积恰当 $\alpha>1$. 当 $\alpha=1$ 时, 上式为 $-2+3t$, 属于第一层. 所以最后一问的答案是 $\alpha\ge1$.
+	若 $\alpha\in\{1,\ldots,m-1\}$, 则 $f_\alpha$ 是次数低于 $m$ 的多项式, 上式恒为零. 其余情形只须检查 $t=0$: 可积当且仅当 $2\alpha-m>-1$, 临界指数 $-1$ 对应对数发散.
+	故对 $\alpha>0$,
+	\[
+		f_\alpha\in\mathcal H_{\mathrm{Leg}}^m
+		\quad\Longleftrightarrow\quad
+		\alpha\text{ 是正整数}\quad\text{或}\quad\alpha>(m-1)/2.
+	\]
+	取 $m=1,2,3$, 依次得到 $\alpha>0$, $\alpha>1/2$, $\alpha\ge1$. 其中第二层是 $D(A_{\mathrm{Leg}})$, 第三层是\hyperref[eq:leftdef-operator]{第一层中算子的域}.
+	再用\hyperref[cor:legendre-low-layers]{推论~\ref*{cor:legendre-low-layers}}验算. 当 $\alpha>1/2$ 时,
+	\[
+		A_{\mathrm{Leg}}f_\alpha=-2\alpha^2t^{\alpha-1}+(1+\alpha(\alpha+1))t^\alpha.
+	\]
+	取 $\alpha=1$, 得 $A_{\mathrm{Leg}}f_1=-2+3t=1-3x$, 仍在第一层. 若只检查幂次而忽略导数的系数, 就会在这个临界点误判.
 \end{enumerate}
 
 \section{第12章 Krein 边界条件与移位模型}
@@ -707,7 +708,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \begin{enumerate}[label=\slsolutionnumber{13.\arabic*},ref=13.\arabic*]
 	\slsolution{monic-legendre} \textbf{[基础]} 由奇偶性, 只须从 $x^2$ 中减去常数投影, 从 $x^3$ 中减去在 $x$ 方向的投影.
 	两个投影系数分别是 $(2/3)/2=1/3$ 与 $(2/5)/(2/3)=3/5$.
-	故 $Q_2=x^2-1/3$, $Q_3=x^3-3x/5$. 直接求导得
+	故 $Q_2=x^2-1/3$, $Q_3=x^3-3x/5$. 由式 \eqref{eq:poly-legendre}, $P_2=(3x^2-1)/2$, $P_3=(5x^3-3x)/2$. 直接求导得
 	\[
 		\begin{aligned}
 			-((1-x^2)Q_2')'&=6x^2-2=6Q_2,\\

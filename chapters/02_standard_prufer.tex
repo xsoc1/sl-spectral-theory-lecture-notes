@@ -194,9 +194,9 @@ Bessel 方程
 \end{example}
 
 \begin{remark}{有界性与零通量}{legendre-endpoint-degeneracy}
-	变密度弦的两支解在左端都有界, 仍须指定边界条件. Legendre 方程中 $p=1-x^2$ 在两端为零, $1/p$ 在任一端都不可积, 因而不能直接用\hyperref[thm:sl-spectral]{正则谱定理~\ref*{thm:sl-spectral}}. 若要求两端通量 $(1-x^2)y'$ 都趋于零, 所选的解见\hyperref[thm:legendre-zero-flux]{定理~\ref*{thm:legendre-zero-flux}}及\hyperref[sec:legendre-classical]{\S\ref*{sec:legendre-classical}的经典解讨论}.
-
-	\hyperref[sec:legendre-scale]{\S\ref*{sec:legendre-scale}} 从正交多项式建立对角模型. 为什么正交化能给出本征方向, 见\hyperref[prop:invariant-flag]{命题~\ref*{prop:invariant-flag}}; 改用 $P_n(1)=1$ 的规范化, 得到\hyperref[eq:poly-legendre]{式~(\ref*{eq:poly-legendre})}.
+	变密度弦的两支解在左端都有界, 仍须指定边界条件. Legendre 方程在两端有 $p=1-x^2\to0$, $1/p$ 不可积, 也不属于\hyperref[thm:sl-spectral]{正则谱定理~\ref*{thm:sl-spectral}}的范围.
+	先看多项式解: \hyperref[sec:legendre-common]{\S\ref*{sec:legendre-common}} 用正交投影求出每个次数的本征参数 $n(n+1)$.
+	若允许一般解, 两端零通量为什么仍恰好选出这些多项式? 见\hyperref[thm:legendre-zero-flux]{专题一的定理~\ref*{thm:legendre-zero-flux}}. 由同一组多项式出发也能直接定义算子, 见\hyperref[sec:legendre-scale]{\S\ref*{sec:legendre-scale}}.
 \end{remark}
 
 \begin{remark}{物理动机: 圆膜, 悬挂链与 Bessel 零点}{membrane-model}
@@ -500,4 +500,4 @@ Bessel 方程
 固定左端角后, 右端相位随谱参数严格递增且向上无界, 因而每个充分高的相位水平恰好给出一个特征值.
 沿空间变量计数时, 解的零点对应相位穿过整数倍 $\pi$.}
 
-\chapterref{参阅 \hyperref[src:zettl]{Zettl} 第 4.5 节定理 4.5.1--4.5.3 (Prüfer 变换与相位方程), 第 4.6 节 (分离条件下的特征值与结点计数) 及第 3.2 节 (特征值的超越方程).}
+\chapterref{参阅 \hyperref[src:zettl]{Zettl [\ref*{src:zettl}]} 第 4.5 节定理 4.5.1--4.5.3 (Prüfer 变换与相位方程), 第 4.6 节 (分离条件下的特征值与结点计数) 及第 3.2 节 (特征值的超越方程).}

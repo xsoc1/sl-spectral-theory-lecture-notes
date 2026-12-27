@@ -49,7 +49,7 @@
 	\]
 	这两个数同时为零, 等价于 $g$ 的零阶矩和一阶矩都为零, 即 $g\in \AffPerp$. 这正是\hyperref[eq:projection-affine-example]{仿射正交投影~(\ref*{eq:projection-affine-example})}为零的条件.
 	若 $f\in D(A_c)$, 则 $f-a(f)-b(f)x$ 与 $J_2(f'')$ 有相同的二阶导数和左端初值, 故两者相等.
-	由右端的两个零值知 $f''\in \AffPerp$. 反之, 给定 $g\in \AffPerp$ 和任意 $a,b$, 式 \eqref{eq:affine-reconstruction} 的右边满足 Krein 条件, 并且经 $\Phi$ 恰好回到 $(a,b,g)$. 这就证明了双射性.
+	因此 $f''\in \AffPerp$, 与\hyperref[rem:degree-and-spectrum]{注~\ref*{rem:degree-and-spectrum}} 从自伴性得到的结论一致. 反之, 给定 $g\in \AffPerp$ 和任意 $a,b$, 式 \eqref{eq:affine-reconstruction} 的右边满足 Krein 条件, 并且经 $\Phi$ 恰好回到 $(a,b,g)$. 这就证明了双射性.
 
 	为估计逆映射, 用 Cauchy--Schwarz 得
 	\[
@@ -74,7 +74,7 @@
 
 \section{把正交的二阶导数积分回来}
 	在 $\AffPerp$ 中选正交规范基, 只需从 $L^2$ 的 Legendre 系中去掉次数为 $0,1$ 的两项.
-	为使积分前后各项的大小可以直接比较, 将\hyperref[eq:poly-legendre]{第 13 章的 Legendre 多项式}分别除以各自的 $L^2$ 范数.
+	积分前取\hyperref[eq:poly-legendre]{式~(\ref*{eq:poly-legendre})} 中的单位向量 $L_n$. 为了估计积分后的大小, 还需要 $P_n(1)=1$ 这一规范下的精确范数.
 
 \begin{lemma}{Rodrigues 公式与正交规范化}{legendre-normalization}
 	记 $P_n$ 为满足 $P_n(1)=1$ 的 $n$ 次 Legendre 多项式, $L_n$ 为与它同向的 $L^2$ 单位向量. 对 $n\ge0$ 有

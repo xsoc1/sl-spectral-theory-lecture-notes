@@ -4,8 +4,7 @@
 
 \slsectionstar{与 Zettl 的章节对照}
 
-Anton Zettl, \emph{Sturm--Liouville Theory}, Mathematical Surveys and Monographs,
-Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部分的主要参考书.
+经典 SL 理论主要参照\hyperref[src:zettl]{Zettl [\ref*{src:zettl}]}. 下表给出相近的主题和原书节号.
 
 \begin{center}
 \small
@@ -29,10 +28,10 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	\hyperref[ch:hilbert-geometry]{第 4 章} & 正交补、对偶性与完备性 & Ch.~3 \S3.2--\S3.3; Ch.~4 \S4.11--\S4.12; Ch.~16 & Green 核算子, 正交展开与完备性 \\
 	\hyperref[ch:sobolev-domains]{第 5 章} & 一维 Sobolev 空间, 算子域与边界形式 & Ch.~4 \S4.2, \S4.10, \S4.12; Ch.~10 \S10.2--\S10.4 & 边界条件标准形, 重数与奇异自伴扩张 \\
 	\hyperref[ch:green-resolvent]{第 6 章} & Green 函数, 紧预解式与自伴性 & Ch.~3 \S3.8; Ch.~4 \S4.11--\S4.12; Ch.~10 \S10.9--\S10.10 & Green 函数, 预解式与自伴实现 \\
-	\hyperref[ch:sl-completeness]{第 7 章} & 紧自伴谱定理与特征函数完备性 & Ch.~4 \S4.11--\S4.12; Ch.~16 & 紧自伴谱定理与特征展开; 振荡定理另参阅\hyperref[src:teschl-ode]{Teschl} 第 5.5 节 \\
+	\hyperref[ch:sl-completeness]{第 7 章} & 紧自伴谱定理与特征函数完备性 & Ch.~4 \S4.11--\S4.12; Ch.~16 & 紧自伴谱定理与特征展开; 振荡定理另参阅\hyperref[src:teschl-ode]{Teschl [\ref*{src:teschl-ode}]} 第 5.5 节 \\
 	\hyperref[ch:variational]{第 8 章} & 变分原理, 系数单调性与方向导数 & Ch.~4 \S4.9; Ch.~5 \S5.5--\S5.6; Ch.~3 \S3.6 & 单调性定理, 特征值不等式与可微性 \\
 	\hyperref[ch:weyl]{第 9 章} & 特征值渐近与 Weyl 公式 & Ch.~4 \S4.3, \S4.5, \S4.8; Ch.~3 \S3.7 & Prüfer 相位比较, Weyl 计数与特征值渐近, 比值下确界 \\
-	\hyperref[sec:bessel-legendre-endpoints]{专题一} & 奇异端点的选解 & 由第 2, 5, 9 章的例子继续 & 局部解、端点通量与自伴实现 \\
+	\hyperref[sec:bessel-legendre-endpoints]{专题一} & 奇异端点的选解 & Ch.~7, Ch.~10; 另见\hyperref[src:egnt-weyl]{文献 [\ref*{src:egnt-weyl}]} & Weyl 圆、分离自伴条件与谱测度 \\
 	第 10--17 章及专题二 & 左定空间与指定族的完备性 & 另见\hyperref[guide:sources]{现代文献与未刊文稿} & 区分变号权问题与正自伴算子的幂域 \\
 	第 18--20 章 & 稳定基, 宽度与高阶删项 & 书内推导, 非逐节对照 & 用第 12--17 章的谱表, 消元与投影构造近似 \\
 	\hline
@@ -50,7 +49,7 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	\hline
 	物理系统 & 方程或条件 & 对应的谱问题 & 相关章节 \\ \hline
 	\endhead
-	简支压杆 & $EIy''''+Py''=0$ & $-EIy''=Py$ & 第 1 章: 临界载荷 \\
+	简支压杆 & $M=Py$, $M\simeq-By''$ & $-y''=(P/B)y$ & \hyperref[sec:column-model]{第 1 章}: 临界载荷 \\
 	弦的端点 & 固定, 自由, 弹性支撑 & 分离型边界条件 & 第 1, 5 章: 边界能量 \\
 	变密度弦 & $\rho u_{tt}=(Tu_x)_x$ & $-(Ty')'=\omega^2\rho y$ & 第 1, 2, 8 章: Rayleigh 商 \\
 	圆膜 & $u_{tt}=v^2\Delta u$ & Bessel 方程 & 第 2 章, \hyperref[eq:radial-bessel-model]{专题一}: 径向模态 \\
@@ -74,7 +73,7 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	术语 & 在本讲义模型中的含义 \\ \hline
 	\endhead
 	互易性 & 互换施力点和测量点, 响应相同. 对实系数自伴问题的实预解参数, 这表现为 $G(x,\xi)=G(\xi,x)$. \\
-	屈曲与临界载荷 & 压杆出现非零挠曲平衡形态. 在第 1 章的简支模型中, 临界载荷为 $P_1=EI\lambda_1$, 其中 $\lambda=P/(EI)$. \\
+	屈曲与临界载荷 & 线性化模型出现非零平衡挠度的最低载荷. 两端简支、$B=EI$ 为常数时, $P_1=B(\pi/l)^2$. \\
 	弹性支撑 & 恢复力与位移成正比. 用弦的通量写 Robin 条件时, 左右端的符号由外法向决定. \\
 	节线与波腹 & 一个振动模态中, 位移始终为零的曲线称为节线, 振幅达到局部极大值的位置称为波腹. \\
 	谱隙 & 相邻特征值之差. 在热传导中, 最低模态按 $e^{-\lambda_1 t}$ 演化, 第二模态相对于它多出因子 $e^{-(\lambda_2-\lambda_1)t}$. \\
@@ -89,7 +88,7 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 \clearpage
 \slsectionstar{主要参考文献}
 
-\begin{enumerate}
+\begin{enumerate}[label={[\arabic*]},ref=\arabic*,leftmargin=2.8em]
 	\item \phantomsection\label{src:zettl}A. Zettl, \emph{Sturm--Liouville Theory},
 	Mathematical Surveys and Monographs, Vol.~121,
 	American Mathematical Society, Providence, RI, 2005.
@@ -137,7 +136,7 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 
 \clearpage
 \slsectionstar{左定理论与插值文献}
-\begin{enumerate}[start=12]
+\begin{enumerate}[label={[\arabic*]},ref=\arabic*,start=12,leftmargin=2.8em]
 	\item \phantomsection\label{src:littlejohn-wellman}L. L. Littlejohn and R. Wellman,
 	\emph{A General Left-Definite Theory for Certain Self-Adjoint Operators with Applications to Differential Equations},
 	Journal of Differential Equations 181 (2002), 280--339.
@@ -164,54 +163,18 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	\url{https://arxiv.org/pdf/1404.3599v3}.
 \end{enumerate}
 
-\slsectionstar{从算例读到一般定理}
-
-	\phantomsection\label{src:egnt-weyl}\textbf{可积系数与奇异端点.}
-	J. Eckhardt, F. Gesztesy, R. Nichols and G. Teschl,
-	\emph{Weyl--Titchmarsh Theory for Sturm--Liouville Operators with Distributional Potentials},
-	\href{https://arxiv.org/pdf/1208.4677v3}{arXiv:1208.4677v3}.
-	取该文的系数 $s=0$, 拟导数就是 $pu'$. 初值与端点分类见定理 2.2、引理 4.1--4.2 和推论 4.3.
-	式 (10.1)--(10.3) 取初始角为零时, 右、左 Weyl 系数的符号与\hyperref[sec:weyl-data]{\S\ref*{sec:weyl-data}} 相同.
-
-	\medskip
-	\phantomsection\label{src:dhs-legendre}\textbf{Legendre 的整数层.}
-	V. Dom\'inguez, N. Heuer and F.-J. Sayas,
-	\emph{Hilbert Scales and Sobolev Spaces Defined by Associated Legendre Functions},
-	\href{https://arxiv.org/pdf/0909.4266v1}{arXiv:0909.4266v1}, 第 2 节及第 5 节定理 5.1.
-	该文用 $m$ 表示连带 Legendre 函数的阶, $k$ 表示空间的阶. 取其 $m=0$, $k$ 为本书的正整数层数, 则 $X_0^k$ 的最高阶条件正是 $(1-x^2)^{k/2}u^{(k)}\in L^2$. 由于
-	\[
-		1+n(n+1)\le(2n+1)^2\le4(1+n(n+1)),
-	\]
-	固定层数时两组谱权给出同一集合, 范数等价. 本书式~\eqref{eq:legendre-integer-coefficients} 的系数对应移位 $+I$. 关于整数层内积与 Legendre--Stirling 数, 另见 W. N. Everitt, L. L. Littlejohn and R. Wellman, \emph{Legendre Polynomials, Legendre--Stirling Numbers, and the Left-Definite Spectral Analysis of the Legendre Differential Expression}, \emph{J. Comput. Appl. Math.} 148 (2002), 213--238,
-	\href{https://doi.org/10.1016/S0377-0427(02)00582-4}{doi:10.1016/S0377-0427(02)00582-4}.
-
-	\medskip
-	\phantomsection\label{src:ash-krein}\textbf{非负扩张的次序.}
-	M. S. Ashbaugh, F. Gesztesy, M. Mitrea, R. Shterenberg and G. Teschl,
-	\emph{The Krein--von Neumann Extension and Its Connection to an Abstract Buckling Problem},
-	\href{https://arxiv.org/pdf/0907.1439v2}{arXiv:0907.1439v2}, 定理 2.1.
-	该文式 (2.6) 比较扩张本身, 式 (2.13) 比较正移位后的逆, 两者的方向相反. 本书命题~\ref{prop:krein-inverse-order} 对区间上的最小算子直接证明后一种次序.
-
 \slsectionstar{来源说明}\phantomsection\label{guide:sources}
-	\hyperref[src:littlejohn-wellman]{Littlejohn--Wellman [12]}研究有正下界的自伴算子生成的左定空间. \hyperref[src:fg-hl]{Fischbacher 等 [13]}第 1 节注 1.2 区分这一定义与允许变号权的左定边值问题, 两种用法见\hyperref[sec:left-definite-terminology]{\S\ref*{sec:left-definite-terminology}} 和\hyperref[sec:sign-weight]{\S\ref*{sec:sign-weight}}. Legendre 零通量域见 [13] 式 (1.12)--(1.13). 本书在定理~\ref{thm:legendre-weighted-scale} 中直接计算前两层, 命题~\ref{prop:legendre-integer-energy} 则给出所有整数层的域和内积.
+	\hyperref[src:littlejohn-wellman]{Littlejohn--Wellman [\ref*{src:littlejohn-wellman}]}从有正下界的自伴算子构造左定空间. \hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}第 1 节注 1.2 区分这种定义与允许变号权的左定问题, 其式 (1.12)--(1.13) 给出 Legendre 零通量域. 本书用\hyperref[thm:legendre-weighted-scale]{定理~\ref*{thm:legendre-weighted-scale}}统一处理整数层, 再由\hyperref[cor:legendre-low-layers]{推论~\ref*{cor:legendre-low-layers}}恢复通量条件. 半线弦的谱变换引自\hyperref[src:egnt-weyl]{文献 [\ref*{src:egnt-weyl}]}, 乘法算子上谱带质量的计算见\hyperref[sec:continuous-band]{\S\ref*{sec:continuous-band}}.
 
-	Hilbert 空间的正交投影, 基与稳定性属于经典理论. 第 17 章的基概念与刻画可对照
-	\phantomsection\label{src:heil}C. Heil, \emph{A Basis Theory Primer}, 1998 年电子稿,
-	Definition 4.2(a), Definition 4.5, Theorem 4.11 与 Theorem 11.9(a), (d),
-	\url{https://heil.math.gatech.edu/papers/bases.pdf}.
-	这里的编号按该电子稿, 与 2011 年扩充版有别.
+	\hyperref[src:jones-ii]{Jones 等 [\ref*{src:jones-ii}]}第 6 节提出第二左定空间中的多项式稠密性问题. 第 14--16 章关于稠密性、门槛与删项分类的证明取自下列未刊手稿 \hyperref[src:bve-h2]{[\ref*{src:bve-h2}]}--\hyperref[src:bve-mom]{[\ref*{src:bve-mom}]}. \hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}}则用边界残差和多项式逆联系两套形式矩. 一般的多重约束判据见引理~\ref{lem:constraint-combinations}, 第二层的原点迹见引理~\ref{lem:finite-dual}, 有限矩阵判据见引理~\ref{lem:finite-moment-gram}.
 
-	\hyperref[src:jones-ii]{Jones 等人}在第 6 节提出第二左定空间的多项式稠密性问题. 第 14--16 章的稠密性、门槛和删项分类等证明来自下列手稿 [17]--[22]. \hyperref[prop:formal-transport]{两种形式矩的关系 (命题~\ref*{prop:formal-transport})}由书中的边界残差和多项式逆直接导出. 谱表示、插值与扩张理论的引文见\hyperref[sec:modern-entry]{专题二 \S\ref*{sec:modern-entry}}.
-
-	由对偶与正交分解可得单泛函闭包判据 (定理~\ref{thm:kernel-dichotomy}), 多重约束判据 (引理~\ref{lem:constraint-combinations})、第二层原点迹的分类 (引理~\ref{lem:finite-dual}) 和有限矩阵判据 (引理~\ref{lem:finite-moment-gram}). 第 8--10 章的核展开、移动零点与 Fourier 误差, 专题一的端点算例及第 18--20 章的逼近结果均在书内证明. 例如, 定理~\ref{thm:nodal-sampling} 由点值表示与振荡定理确定测点, 引理~\ref{lem:disk-zeros} 则以圆盘估计处理左半区间采样. 在第 20 章, 引理~\ref{lem:muntz-transfer} 的积分映射传递稠密性, 引理~\ref{lem:strip-estimates} 的微分变换配合 M\"untz 型距离公式估计整球误差.
-
-	积分截断的相对损失与固定缺项的距离见推论~\ref{cor:integrated-sharp-projections}, \ref{cor:fixed-deletion-limit}. \hyperref[sec:sharp-width-ratio]{\S\ref*{sec:sharp-width-ratio}} 比较相容空间与同维最优空间, 推论~\ref{cor:critical-p-four} 用插值求临界删项速度. 书末\hyperref[guide:quantitative]{三个定量问题的后续结论}引自 [24]--[27]. 其中 [27] 固定隔项空间再增添同数目的方向, 第 19 章则从头选择整个试探空间.
+	本书第 18--20 章给出积分截断与正交投影的比较、固定删项距离和同维宽度比等推导. \hyperref[thm:nodal-sampling]{定理~\ref*{thm:nodal-sampling}}从振型的零点确定最优测点, \hyperref[cor:critical-p-four]{推论~\ref*{cor:critical-p-four}}则用插值求临界删项速度. 书末\hyperref[guide:quantitative]{三个定量问题的后续结论}引自\hyperref[src:a13-limit]{[\ref*{src:a13-limit}]}--\hyperref[src:a13-draft]{[\ref*{src:a13-draft}]}. 文献\hyperref[src:a13-draft]{[\ref*{src:a13-draft}]}固定隔项空间后再增添方向, 与第 19 章从头选择试探空间的问题不同.
 
 \clearpage
 \slsectionstar{未刊研究手稿}\phantomsection\label{guide:manuscripts}
-	下列文稿均来自 BVE research 项目, 未署个人作者. 点击题名可查看所引版本. [17]--[23] 为 \LaTeX{} 源稿. 手稿标题中的 $\Sob{2},\Sob{3}$ 沿用原记号, 分别指本书的 $\Ksp{2},\Ksp{3}$.
+	下列文稿均来自 BVE research 项目, 未署个人作者. 点击题名可查看所引版本. \hyperref[src:bve-h2]{[\ref*{src:bve-h2}]}--\hyperref[src:ms-ratio]{[\ref*{src:ms-ratio}]} 为 \LaTeX{} 源稿. 手稿标题中的 $\Sob{2},\Sob{3}$ 沿用原记号, 分别指本书的 $\Ksp{2},\Ksp{3}$.
 
-\begin{enumerate}[label={[\arabic*]},start=17,leftmargin=2.8em]
+\begin{enumerate}[label={[\arabic*]},ref=\arabic*,start=17,leftmargin=2.8em]
 	\item \phantomsection\label{src:bve-h2}BVE research. \slPaperSecond{\emph{第二左定空间 $\Sob{2}[-1,1]$ 中多项式基的解析完备性: 证明文档}}.
 	2026-08-04. 未刊研究手稿. 第 14 章的等距传输与矩递推见第 2--4 节.
 
@@ -240,4 +203,35 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 \item \phantomsection\label{src:a15-threshold}BVE research. \slPaperDensity{\emph{A15. 左半区间等距零点的精确密度分界}}. 2026-12-23, 未刊研究手稿. 定理 2 及第 4--5 节: 临界及次临界密度下的收敛性.
 
 \item \phantomsection\label{src:a13-draft}BVE research. \slPaperEnrichment{\emph{Optimal finite-dimensional enrichment of sparse polynomial spaces for the shifted Krein Laplacian}}. 2026-12-26, 未刊研究稿第 2 稿. 定理 1.1: 固定维数的增补与首项最优性. \slEnrichmentRelease{英文稿、中文译稿与对照版}.
+\end{enumerate}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
+\slsectionstar{从算例读到一般定理}
+\begin{enumerate}[label={[\arabic*]},ref=\arabic*,start=28,leftmargin=2.8em]
+	\item \phantomsection\label{src:egnt-weyl}J. Eckhardt, F. Gesztesy, R. Nichols and G. Teschl,
+	\emph{Weyl--Titchmarsh Theory for Sturm--Liouville Operators with Distributional Potentials},
+	\href{https://arxiv.org/pdf/1208.4677v3}{arXiv:1208.4677v3}.
+	取该文的 $s=0$, 拟导数即 $pu'$. 初值问题与端点判别见定理 2.2, 2.6、引理 4.1, 4.2, 4.4 及推论 4.3, 分离条件与 Green 核见第 5--6 节和定理 7.3.
+	式 (10.1)--(10.3) 取初始角为零时与\hyperref[sec:weyl-data]{\S\ref*{sec:weyl-data}} 的左右符号相同. 单侧系数、反演公式与谱变换见推论 8.5、引理 9.1--9.2 及定理 9.3.
+
+	\item \phantomsection\label{src:dhs-legendre}V. Dom\'inguez, N. Heuer and F.-J. Sayas,
+	\emph{Hilbert Scales and Sobolev Spaces Defined by Associated Legendre Functions},
+	\href{https://arxiv.org/pdf/0909.4266v1}{arXiv:0909.4266v1}, 第 2 节及定理 5.1.
+	该文的 $m$ 为连带 Legendre 函数的阶, $k$ 为空间的阶. 取 $m=0$, 则 $X_0^k$ 的最高阶条件为 $(1-x^2)^{k/2}u^{(k)}\in L^2$.
+	因 $1+n(n+1)\le(2n+1)^2\le4(1+n(n+1))$, 固定层数时两种谱权给出同一集合, 范数等价.
+
+	\item \phantomsection\label{src:ash-krein}M. S. Ashbaugh, F. Gesztesy, M. Mitrea, R. Shterenberg and G. Teschl,
+	\emph{The Krein--von Neumann Extension and Its Connection to an Abstract Buckling Problem},
+	\href{https://arxiv.org/pdf/0907.1439v2}{arXiv:0907.1439v2}, 定理 2.1.
+	式 (2.6) 比较扩张本身, 式 (2.13) 比较正移位后的逆, 方向相反. 区间上的后一种次序见\hyperref[prop:krein-inverse-order]{命题~\ref*{prop:krein-inverse-order}}.
+
+	\item \phantomsection\label{src:everitt-legendre}W. N. Everitt, L. L. Littlejohn and R. Wellman,
+	\emph{Legendre Polynomials, Legendre--Stirling Numbers, and the Left-Definite Spectral Analysis of the Legendre Differential Expression},
+	\emph{J. Comput. Appl. Math.} 148 (2002), 213--238,
+	\href{https://doi.org/10.1016/S0377-0427(02)00582-4}{doi:10.1016/S0377-0427(02)00582-4}.
+	本书\hyperref[eq:legendre-integer-coefficients]{式~(\ref*{eq:legendre-integer-coefficients})}的系数对应移位 $+I$.
+
+	\item \phantomsection\label{src:heil}C. Heil, \emph{A Basis Theory Primer}, 1998 年电子稿,
+	\url{https://heil.math.gatech.edu/papers/bases.pdf}.
+	第 17 章参照该稿定义 4.2(a), 4.5 和定理 4.11, 11.9(a), (d); 2011 年扩充版编号不同.
 \end{enumerate}

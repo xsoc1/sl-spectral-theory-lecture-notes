@@ -468,12 +468,10 @@
 	\]
 	同一个点值泛函, 在 $V_E$ 中由 $k$ 表示, 在 $\Ksp{1}$ 中由 $g_0$ 表示, 在 $\Ksp{2}$ 中则由 $A_c^{-1}g_0$ 表示. 第一次换内积保留了拓扑, 第二次却连空间也换了.
 
-	\textbf{初读可在这里转入第 17 章.} 先用习题~\ref{ex:cofinite-deletion}, \ref{ex:mixed-trace-selection} 和 \ref{ex:complex-constraint-projection} 比较三种约束操作. \hyperref[ch:approximation-stability]{第 17 章}会用到\hyperref[thm:cofinite-two-traces]{删项分类}和\hyperref[thm:finite-recombination]{有限约束修正}, 还会继续计算 $1+2x$ 的逼近误差. 以下五节为选读内容, 讨论在含有全部单项式的空间中如何判断同一族的完备性.
+	\textbf{初读可在这里转入第 17 章.} 先用习题~\ref{ex:cofinite-deletion}, \ref{ex:mixed-trace-selection} 和 \ref{ex:complex-constraint-projection} 比较三种约束操作. \hyperref[ch:approximation-stability]{第 17 章}会用到\hyperref[thm:cofinite-two-traces]{删项分类}和\hyperref[thm:finite-recombination]{有限约束修正}, 还会继续计算 $1+2x$ 的逼近误差. 以下三节为选读, 讨论矩的可表示性与补项数.
 
 \section{* 从形式递推到矩的表示}\label{sec:moment-entry}
-	在 $\Ksp{2}$ 中, $p_4=x^4-2x^2$ 属于算子域, 两个单项式却都不属于它. 所以\hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}} 先下降两阶, 改用 $A_cp_n$ 作测试. 现在换一个能把 $p_n$ 逐项拆开的空间, 直接用 $p_n$ 作测试. \hyperref[rem:formal-moments]{注~\ref*{rem:formal-moments}} 中的问题仍在: 递推的解能否由同一个向量表示?
-
-	以下设 $H$ 是复 Hilbert 空间, $\mathbb C[x]$ 线性且单射地嵌入 $H$, 像在 $H$ 中稠密. 把多项式与它的像等同, 仍记式~\eqref{eq:ch14-family} 中原族的线性包为 $\mathcal P_K$. 对 $w\in H$, 记
+	\hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}} 测试的是 $A_cp_n$. 现在直接测试 $p_n$, 仍要回答\hyperref[rem:formal-moments]{注~\ref*{rem:formal-moments}} 中的问题: 哪些形式解能由同一个向量表示? 设 $H$ 是复 Hilbert 空间, $\mathbb C[x]$ 线性且单射地嵌入 $H$, 像稠密. 把多项式与它的像等同, 仍记式~\eqref{eq:ch14-family} 中原族的线性包为 $\mathcal P_K$. 对 $w\in H$, 记
 	\[
 		\mu_k=\mu_k(w)=(w,x^k)_H,\qquad k\ge0.
 	\]
@@ -487,16 +485,14 @@
 	原族在 $H$ 中不完备, 当且仅当有一对不全为零的初值 $(\mu_2,\mu_3)$ 使这列数能由同一个 $w\in H$ 表示.
 \end{proposition}
 \begin{proof}
-	$p_0,p_1$ 给出两个零矩. 对 $\varepsilon=0,1$ 和 $m\ge2$, 因系数为实数,
+	$p_0,p_1$ 给出两个零矩. 由式~\eqref{eq:ch14-family} 的实系数, 对 $\varepsilon=0,1$ 和 $m\ge2$,
 	\[
 		(w,p_{2m+\varepsilon})_H=0
 		\quad\Longleftrightarrow\quad
 		\frac{\mu_{2m+\varepsilon}}m=\frac{\mu_{2m-2+\varepsilon}}{m-1}.
 	\]
-	两支各自的比值恒定, 即得式~\eqref{eq:ch16-formal-moments}. 若两个初值都为零, 则 $w$ 正交于稠密的多项式空间, 只能为零. 再用\hyperref[thm:orthogonal-completeness]{定理~\ref*{thm:orthogonal-completeness}} 即得完备性判据.
+	两支各自的比值恒定, 即得式~\eqref{eq:ch16-formal-moments}. 若两初值都为零, 则全部矩为零, 由多项式稠密性得 $w=0$. 再用\hyperref[thm:orthogonal-completeness]{定理~\ref*{thm:orthogonal-completeness}} 即得结论.
 \end{proof}
-
-	要从数列找回向量, 先看它在多项式上确定了什么泛函. 内积对第一变量线性, 因而 $F(q)=(q,w)_H$ 在 $x^k$ 上的值应为 $\overline{\mu_k}$.
 
 \begin{theorem}[unbreakable]{矩可表示的充要条件}{moment-functional}
 	给定复数列 $(\mu_k)_{k\ge0}$. 存在唯一 $w\in H$ 使 $(w,x^k)_H=\mu_k$ 对每个 $k$ 成立, 当且仅当存在 $C<\infty$, 使每个多项式都满足
@@ -507,43 +503,35 @@
 	最小的 $C$ 等于 $\|w\|_H$.
 \end{theorem}
 \begin{proof}
-	若 $w$ 存在, 对 $q=\sum a_kx^k$ 用 $|(q,w)_H|\le\|q\|_H\|w\|_H$ 即可. 反之, 单项式线性无关, 所以 $F(q)=\sum a_k\overline{\mu_k}$ 良定义. 式~\eqref{eq:ch16-moment-boundedness} 使 $F$ 唯一连续延拓到 $H$, 延拓的范数就是最小的 $C$. 由\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}}, 延拓唯一写成 $(\cdot,w)_H$ 且范数为 $\|w\|_H$. 在 $x^k$ 上取值再取共轭便得所求.
+	单项式线性无关, 故可定义线性泛函 $F(\sum a_kx^k)=\sum a_k\overline{\mu_k}$. 所求正是 $F(q)=(q,w)_H$. 由多项式稠密性及\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}}, 这等价于 $F$ 有界, 此时连续延拓及表示向量都唯一, 且 $\|w\|_H=\|F\|$.
 \end{proof}
 
 \subsection{非正交单项式的有限矩阵判据}\label{sec:nonorthogonal-moment-test}
-	给定前 $N+1$ 个矩, 在 $\mathcal P_{\le N}=\operatorname{span}\{1,x,\ldots,x^N\}$ 中求最小表示范数.
+	式~\eqref{eq:ch16-moment-boundedness} 在 $\mathcal P_{\le N}=\operatorname{span}\{1,x,\ldots,x^N\}$ 上的最佳常数总是有限的. 这些最佳常数是否一致有界?
 
 \begin{lemma}[unbreakable]{由有限矩恢复表示向量}{finite-moment-gram}
-	给定复数列 $(\mu_k)_{k\ge0}$, 令 $G_N=((x^j,x^i)_H)_{0\le i,j\le N}$, $\mu^{[N]}=(\mu_0,\ldots,\mu_N)^{\mathsf T}$, 星号表示共轭转置. 前 $N+1$ 个矩的最小表示范数 $d_N$ 满足
+	令 $G_N=((x^j,x^i)_H)_{0\le i,j\le N}$, $\mu^{[N]}=(\mu_0,\ldots,\mu_N)^{\mathsf T}$, 星号表示共轭转置. 前 $N+1$ 个矩在 $H$ 中的最小表示范数 $d_N$ 满足
 	\[
-		d_N^2=(\mu^{[N]})^*G_N^{-1}\mu^{[N]}.
+		d_N^2=\bigl\|F|_{\mathcal P_{\le N}}\bigr\|^2=(\mu^{[N]})^*G_N^{-1}\mu^{[N]}.
 	\]
 	全部矩可由同一向量 $w$ 表示当且仅当 $\sup_N d_N<\infty$, 此时 $d_N\uparrow\|w\|_H$.
 \end{lemma}
 \begin{proof}
-	对列向量 $b$, 有 $b^*G_N b=\|\sum_{j=0}^N b_jx^j\|_H^2$, 故 $G_N$ 正定. 取 $b=G_N^{-1}\mu^{[N]}$, 令 $w_N=\sum_{j=0}^N b_jx^j$. 则
-	\[
-		(w_N,x^i)_H=(G_Nb)_i=\mu_i\quad(0\le i\le N),\qquad
-		\|w_N\|_H^2=(\mu^{[N]})^*G_N^{-1}\mu^{[N]}.
-	\]
-	任一实现这些矩的向量与 $w_N$ 之差都垂直于 $\mathcal P_{\le N}$. 故 $w_N$ 是唯一最小范数解, 若 $w$ 实现全部矩, 则 $d_N\le\|w\|_H$.
+	因 $b^*G_Nb=\|\sum_{j=0}^N b_jx^j\|_H^2$, $G_N$ 正定. 取 $b=G_N^{-1}\mu^{[N]}$, 则 $w_N=\sum_{j=0}^N b_jx^j$ 满足 $(w_N,x^i)_H=(G_Nb)_i=\mu_i$ ($i\le N$). 它既是 $F|_{\mathcal P_{\le N}}$ 的 Riesz 表示向量, 又是任一实现这组矩的向量在 $\mathcal P_{\le N}$ 上的正交投影, 故 $d_N^2=\|w_N\|_H^2=b^*G_N b$, 即得所列等式.
 
-	对 $M>N$, 取 $w_M$ 作上述向量, 得
-	\[
-		\|w_M-w_N\|_H^2=d_M^2-d_N^2.
-	\]
-	所以 $d_N$ 不减. 若它有界, 则 $d_N^2$ 收敛, $(w_N)$ 是 Cauchy 列, 在 $H$ 中有极限 $w$. 固定 $i$, 在 $N\ge i$ 时的等式 $(w_N,x^i)_H=\mu_i$ 中取极限, 得 $(w,x^i)_H=\mu_i$, 且 $d_N\to\|w\|_H$.
+	对 $M>N$, 同一投影给出 $\|w_M-w_N\|_H^2=d_M^2-d_N^2$, 故 $d_N$ 不减. 因 $\bigcup_N\mathcal P_{\le N}=\mathbb C[x]$, $\sup_N d_N$ 正是式~\eqref{eq:ch16-moment-boundedness} 的最佳常数. 若上确界有限, 由\hyperref[thm:moment-functional]{定理~\ref*{thm:moment-functional}} 得表示向量 $w$, 且 $w_N=P_{\mathcal P_{\le N}}w\to w$; 反之有表示向量时 $d_N\le\|w\|_H$.
 \end{proof}
 
-	逐项估计 $|\mu_k|\le C\|x^k\|_H$ 为什么不够? 在 $L^2(-1,1)$ 中取 $\mu_0=1$, 其余矩全为零, 逐项可取 $C=1$. 但对\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}} 证明中的 $v_n=1-q_n=(1-x^2)^n$, 有
+	逐项估计 $|\mu_k|\le C\|x^k\|_H$ 却不够. 在 $L^2(-1,1)$ 中取 $\mu_0=1$, 其余矩全为零, 逐项可取 $C=1$. 此时 $F(q)=q(0)$. 对\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}} 证明中的 $v_n=1-q_n=(1-x^2)^n$,
 	\[
-		1=|(v_n,w_{2n})_{L^2}|\le\Ltwonorm{v_n}\,d_{2n}.
+		1=|F(v_n)|\le d_{2n}\Ltwonorm{v_n},\qquad \Ltwonorm{v_n}\to0.
 	\]
-	因 $\Ltwonorm{v_n}\to0$, 最小表示范数趋于无穷. 有限个矩总能实现, 却没有一个 $L^2$ 函数能实现全部矩.
-	若把单项式换成 $p_0,p_1,p_4,\ldots$, 指定四次成员上的配对为 $1$, 其余全为零, 就是在求提取 $p_4$ 系数的表示向量. 在\hyperref[sec:coordinate-moments]{\S\ref*{sec:coordinate-moments}} 中, 最小表示范数将直接给出删去 $p_4$ 后的逼近误差.
+	故 $d_{2n}\to\infty$, 没有一个 $L^2$ 函数能表示全部矩.
+
+	\hyperref[sec:coordinate-moments]{\S\ref*{sec:coordinate-moments}} 将把单项式换成 $p_0,p_1,p_4,\ldots$, 令泛函只在 $p_4$ 上取 $1$, 在其余成员上取 $0$. 每个含 $p_4$ 的有限初段中, 最小表示范数的倒数就是删去 $p_4$ 后逼近它的最小误差.
 
 \subsection{端点残差怎样经过形式逆}\label{sec:moment-sources}
-	取偶支的形式初值 $\mu_0=0,\mu_2=1$. 直接用 $p_4$ 测试给出 $\mu_4=2$, 换成 $A_cp_4$ 则给出 $2+12/c$. 差别在于, 式~\eqref{eq:ch14-coeff-difference} 中按下标成比例的是施行形式微分式后的矩 $d_j$, 而式~\eqref{eq:ch16-formal-moments} 中是单项式的矩本身. 怎样从一套矩得到另一套?
+	取形式初值 $\mu_0=0,\mu_2=1$. 测试 $p_4$ 得 $\mu_4=2$, 测试 $A_cp_4$ 却得 $\mu_4=2+12/c$. 前一递推使 $\mu_{2j+\varepsilon}/j$ 恒定, 后一递推使 $d_j/j$ 恒定 (式~\eqref{eq:ch14-coeff-difference}). 两者怎样联系?
 
 \begin{proposition}[unbreakable]{从端点残差到两套矩递推}{formal-transport}
 	固定 $c>0$, 在 $\mathbb C[x]$ 上令 $L_{\mathrm{poly}}q=cq-q''$, $b_0,b_1$ 为\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 中的两个端点修正系数. 在多项式的代数对偶中, 消去全部 $p_n$ 的泛函以 $b_0,b_1$ 为基, 消去全部 $A_cp_n$ 的泛函以
@@ -563,25 +551,25 @@
 	\]
 \end{proposition}
 \begin{proof}
-	由端点修正, 消去 $\mathcal P_K$ 的泛函满足 $F(q)=F(x^2)b_0(q)+F(x^3)b_1(q)$. 两个系数泛函都在 $\mathcal P_K$ 上为零, 代入单项式即得所列 $b_\varepsilon$ 的值, 特别地它们在 $x^2,x^3$ 上的取值组成单位矩阵.
+	由端点修正, 消去 $\mathcal P_K$ 的泛函满足 $F=F(x^2)b_0+F(x^3)b_1$. 反之 $b_0,b_1$ 在 $\mathcal P_K$ 上为零. 代入单项式得所列取值, 在 $x^2,x^3$ 上的取值矩阵为单位阵.
 
-	由\hyperref[exa:inverse-polynomial]{例~\ref*{exa:inverse-polynomial}}, $L_{\mathrm{poly}}$ 是多项式空间的同构, 在 $\mathcal P_K$ 上与 $A_c$ 一致. 因此 $G$ 消去像族当且仅当 $G\circ L_{\mathrm{poly}}$ 消去原族. 复合形式逆便得到第二组基, 因子 $c$ 用来保持初值. 事实上, 该例的有限和给出
+	由\hyperref[exa:inverse-polynomial]{例~\ref*{exa:inverse-polynomial}}, $L_{\mathrm{poly}}$ 是多项式空间的同构, 在 $\mathcal P_K$ 上与 $A_c$ 一致. 故 $G$ 消去像族当且仅当 $G\circ L_{\mathrm{poly}}$ 消去原族. 复合形式逆即得第二组基. 由该例,
 	\[
 		cL_{\mathrm{poly}}^{-1}x^{2j+\eta}
 		=\sum_{k=0}^j\frac{(2j+\eta)!}{(2k+\eta)!\,c^{j-k}}x^{2k+\eta}.
 	\]
-	施以 $b_\varepsilon$ 后仿射项消失, 得到命题中的和式. 它在本支的前两项为 $0,1$. 式~\eqref{eq:ch14-images} 中系数均为实数, 故消去像族的线性泛函在单项式上的值也满足式~\eqref{eq:ch14-moment-recurrence}. 初值唯一确定各项, 故这就是相应的归一化解.
+	施以 $b_\varepsilon$, 仿射项消失. 本支所得和式记为 $s_j$, 因子 $c$ 使 $s_0=0,s_1=1$. 对 $j\ge2$ 分出 $k=j$ 项, 得 $s_j=j+\gamma_js_{j-1}/c$, 其中 $\gamma_j=(2j+\varepsilon)(2j+\varepsilon-1)$ 正是式~\eqref{eq:ch14-images} 中的系数. 故 $s_j=u_j^{(\varepsilon)}$.
 \end{proof}
 
 	对 $h\in\mathbb C[x]$, 两个 $\ell_\varepsilon(h)$ 同时为零恰好表示 $L_{\mathrm{poly}}^{-1}h$ 满足边界条件. 由\hyperref[thm:krein-resolvent]{定理~\ref*{thm:krein-resolvent}}, 这等价于 $L_{\mathrm{poly}}^{-1}h=A_c^{-1}h$. 例如 $\ell_0(x^2)=1$, 所以式~\eqref{eq:ch15-true-inverse} 中还要加上齐次解.
 
 \subsection{两个无界泛函的和何时有界}\label{sec:mixed-residual}
-	按\hyperref[thm:moment-functional]{定理~\ref*{thm:moment-functional}} 和\hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}}, 直接测试原族和测试像族时, 要分别检验
+	由\hyperref[thm:moment-functional]{定理~\ref*{thm:moment-functional}} 和\hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}}, 测试原族和像族时分别要检验
 	\[
 		\overline{\mu_2}\,b_0+\overline{\mu_3}\,b_1,\qquad
 		\overline{\mu_2}\,\ell_0+\overline{\mu_3}\,\ell_1
 	\]
-	在各自范数下是否有界. \hyperref[sec:moment-second]{\S\ref*{sec:moment-second}} 已用\hyperref[lem:moment-growth]{引理~\ref*{lem:moment-growth}} 的阶乘下界在 $L^2$ 和 $\Ksp{1}$ 中排除后一式的所有非零初值. 对前一式, 各支单独无界却可能有非零的连续组合.
+	在相应范数下是否有界. 对后者, \hyperref[sec:moment-second]{\S\ref*{sec:moment-second}} 已用\hyperref[lem:moment-growth]{阶乘下界}在 $L^2$ 和 $\Ksp{1}$ 中排除所有非零初值. 对前者, 两个无界泛函却可能有非零的有界组合.
 
 	\slproofstep[subsubsection]{mixed-obstacle}{只计入右端残差的例子.}
 	令 $H_+$ 为 $\mathbb C[x]$ 关于下列范数的完备化:
@@ -589,9 +577,9 @@
 		\mathcal B_+q=q'(1)-\Delta q/2=2\bigl(b_0(q)+b_1(q)\bigr),\qquad
 		\|q\|_+^2=\Ltwonorm[L^2(-1,1)]{q}^2+|\mathcal B_+q|^2.
 	\]
-	用等距嵌入 $q\mapsto(q,\mathcal B_+q)$ 把 $H_+$ 认作像在 $L^2(-1,1)\oplus\mathbb C$ 中的闭包. 因 $x^{2m}/(2m)$ 的像趋于 $(0,1)$, 闭包也含每个 $(q,0)=(q,\mathcal B_+q)-(\mathcal B_+q)(0,1)$. 多项式在 $L^2$ 中稠密, 故闭包就是整个直和. 第二坐标是独立的数据, 无需对一般 $L^2$ 函数取端点导数.
+	等距嵌入 $q\mapsto(q,\mathcal B_+q)$ 的像在 $L^2(-1,1)\oplus\mathbb C$ 中稠密: $x^{2m}/(2m)$ 的像趋于 $(0,1)$, 减去这个极限的倍数, 闭包便含所有 $(q,0)$. 由多项式在 $L^2$ 中稠密, $H_+$ 即整个直和. 第二坐标独立于第一坐标, 无需对 $L^2$ 函数取端点导数.
 
-	在稠密子空间 $\mathbb C[x]$ 上令 $Tq=(b_0(q),b_1(q))\in\mathbb C^2$. 取 $r_m=(x^{2m}-x^{2m+1})/m$, $m\ge1$. 两项的右端残差相消, 又在 $L^2$ 中彼此正交, 故
+	令 $T:\mathbb C[x]\to\mathbb C^2$, $Tq=(b_0(q),b_1(q))$. 取 $r_m=(x^{2m}-x^{2m+1})/m$, $m\ge1$. 两项的右端残差相消, 在 $L^2$ 中又彼此正交, 故
 	\[
 		Tr_m=(1,-1),\qquad
 		\|r_m\|_+^2=\frac1{m^2}\left(\frac2{4m+1}+\frac2{4m+3}\right)\longrightarrow0.
@@ -601,15 +589,15 @@
 		(Tq,a)_{\mathbb C^2}=\overline t\,\mathcal B_+q/2
 		=\bigl((q,\mathcal B_+q),(0,t/2)\bigr)_{L^2\oplus\mathbb C}.
 	\]
-	所以两个泛函各自无界, 能表示的初值对恰为 $(\mu_2,\mu_3)=(t,t)$, 表示向量为 $(0,t/2)$. 这与\hyperref[ex:paired-point-constraints]{习题~\ref*{ex:paired-point-constraints}} 中无界部分相消的情形相似. 由于 $\ker T=\mathcal P_K$, \hyperref[lem:constraint-combinations]{引理~\ref*{lem:constraint-combinations}} 给出
+	故 $b_0,b_1$ 各自无界, 而可表示的初值恰为 $(t,t)$, 对应 $T^*(t,t)=(0,t/2)$ (比较习题~\ref{ex:paired-point-constraints}). 因 $\ker T=\mathcal P_K$, \hyperref[lem:constraint-combinations]{引理~\ref*{lem:constraint-combinations}} 给出
 	\[
 		\mathcal P_K^\perp=T^*D(T^*)=\mathbb C(0,1),\qquad
 		\overline{\mathcal P_K}^{\,H_+}=L^2(-1,1)\oplus\{0\}.
 	\]
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
-\section{* 单项式正交时的求和判据}\label{sec:diagonal-weight-test}
-	在\hyperref[sec:mixed-residual]{\S\ref*{sec:mixed-residual}} 中, 偶次和奇次单项式的右端残差可以抵消. 如果单项式彼此正交, 两支对表示向量的范数平方就只能分别作出非负的贡献.
+\section{* 哪些形式方向留下}\label{sec:diagonal-weight-test}
+	\hyperref[sec:mixed-residual]{\S\ref*{sec:mixed-residual}} 只留下初值直线 $\mu_2=\mu_3$. 单项式若彼此正交, 奇偶两支对范数平方的贡献不能抵消, 可以分开检验.
 
 \begin{definition}[unbreakable]{加权系数空间}{diagonal-space}
 	给定正数列 $(\omega_k)_{k\ge0}$, 定义
@@ -617,7 +605,7 @@
 		H_\omega=\left\{a=(a_k)_{k\ge0}:\sum_{k\ge0}\omega_k|a_k|^2<\infty\right\},\qquad
 		(a,b)_\omega=\sum_{k\ge0}\omega_k a_k\overline{b_k}.
 	\]
-	把第 $k$ 个坐标向量记为 $x^k$. 和式 $\sum a_kx^k$ 只表示系数序列, 不要求幂级数在某点收敛. 映射 $a\mapsto(\sqrt{\omega_k}a_k)$ 把 $H_\omega$ 等距映满 $\ell^2$, 因而 $H_\omega$ 完备. 有限截断在范数下收敛, 所以多项式稠密, 且
+	把第 $k$ 个坐标向量记为 $x^k$, $\sum a_kx^k$ 只表示系数序列. 映射 $a\mapsto(\sqrt{\omega_k}a_k)$ 等距映满 $\ell^2$, 故 $H_\omega$ 完备且多项式稠密. 此时
 	\[
 		\|x^k\|_\omega^2=\omega_k,\qquad (w,x^k)_\omega=\omega_k w_k.
 	\]
@@ -631,12 +619,12 @@
 	此时表示向量为 $w=(\mu_k/\omega_k)_{k\ge0}$, 上式的和为 $\|w\|_\omega^2$.
 \end{theorem}
 \begin{proof}
-	\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 中 $G_N=\operatorname{diag}(\omega_0,\ldots,\omega_N)$, 故最小范数解及其范数平方为
+	在\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 中取 $G_N=\operatorname{diag}(\omega_0,\ldots,\omega_N)$, 得最小范数解
 	\[
 		q_N=\sum_{k=0}^N\frac{\mu_k}{\omega_k}x^k,\qquad
 		d_N^2=\sum_{k=0}^N\frac{|\mu_k|^2}{\omega_k}.
 	\]
-	非负部分和有界等价于级数收敛, 此时 $q_N\to w$. 若级数发散, 则式~\eqref{eq:ch16-moment-boundedness} 的左端对 $q_N$ 为 $d_N^2$, 右端为 $Cd_N$, 不可能有统一的 $C$.
+	部分和有界时 $q_N\to w$; 否则 $F(q_N)=d_N^2$ 而 $\|q_N\|_\omega=d_N\to\infty$, 故 $F$ 无界.
 \end{proof}
 
 \begin{corollary}{两个形式方向究竟留下几个}{diagonal-obstruction-count}
@@ -648,7 +636,7 @@
 	映射 $w\mapsto(\mu_2(w),\mu_3(w))$ 给出 $Z_\omega$ 到下列初值空间的线性同构: $S_{\mathrm e}$ 收敛时 $\mu_2$ 任取, 否则 $\mu_2=0$; $S_{\mathrm o}$ 对 $\mu_3$ 作同样的限制. 故 $\dim Z_\omega$ 等于两个级数中收敛者的个数.
 \end{corollary}
 \begin{proof}
-	由\hyperref[prop:formal-parameters]{命题~\ref*{prop:formal-parameters}}, 初值唯一确定正交向量的全部矩. 把式~\eqref{eq:ch16-formal-moments} 代入式~\eqref{eq:ch16-diagonal-sum}. 若 $\mu_2=0$, 偶支各项都为零; 否则偶支的和为 $|\mu_2|^2S_{\mathrm e}$. 奇支同理. 因此恰好对所列初值, \hyperref[thm:diagonal-moments]{定理~\ref*{thm:diagonal-moments}} 给出唯一的表示向量.
+	把式~\eqref{eq:ch16-formal-moments} 代入式~\eqref{eq:ch16-diagonal-sum}. 非零初值 $\mu_2$ 对应的偶支贡献为 $|\mu_2|^2S_{\mathrm e}$, 初值为零时整支为零. 奇支同理. 由\hyperref[prop:formal-parameters]{命题~\ref*{prop:formal-parameters}} 和\hyperref[thm:diagonal-moments]{定理~\ref*{thm:diagonal-moments}} 即得同构.
 \end{proof}
 
 \begin{example}[unbreakable]{相同的形式递推, 不同的实际闭包}{power-weight-moments}
@@ -669,12 +657,12 @@
 	两个级数在 $H_2^{\mathrm{diag}}$ 中收敛, 且 $Z_\omega=\operatorname{span}\{h_{\mathrm e},h_{\mathrm o}\}$. 若想只留下一个方向, 可以给两支取不同的权, 见\hyperref[ex:one-representable-parity]{习题~\ref*{ex:one-representable-parity}}.
 \end{example}
 
-\section{* 哪些约束消除自由矩}\label{sec:moment-constraints}
-	回到\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 的一般空间 $H$. 对 $v=\alpha x^2+\beta x^3$, 约束 $(w,v)_H=0$ 的左端为
+\subsection{两个矩分别为零还是只满足一个关系}\label{sec:moment-constraints}
+	回到\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 的一般空间 $H$. 取 $v=\alpha x^2+\beta x^3$, 则
 	\begin{equation}\label{eq:ch16-conjugate-constraint}
 		L(w)=(w,v)_H=\overline\alpha\mu_2(w)+\overline\beta\mu_3(w).
 	\end{equation}
-	这只是一条方程. 若允许取任意表示向量, 怎样才能使两个矩在整个约束空间中都为零?
+	即使 $\alpha,\beta$ 都非零, $L(w)=0$ 也只给出一个关系. 怎样让两个矩分别为零?
 
 \begin{proposition}{在整个约束空间中分别消除两个矩}{moment-constraint-span}
 	设 $v_1,\ldots,v_r\in H$, $L_j(w)=(w,v_j)_H$, $V=\bigcap_j\ker L_j$. 下列条件等价:
@@ -685,22 +673,21 @@
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	令 $Tw=(L_j(w))_{j=1}^r$. 各 $L_j$ 连续, 故 $D(T^*)=\mathbb C^r$, $T^*a=\sum_j a_jv_j$. 由\hyperref[lem:constraint-combinations]{引理~\ref*{lem:constraint-combinations}}, $V^\perp=\operatorname{span}\{v_1,\ldots,v_r\}$. 第一项即 $x^2,x^3\in V^\perp$, 等价于第二项. 再由\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}} 的唯一性,
+	第一项即 $x^2,x^3\in V^\perp=\operatorname{span}\{v_1,\ldots,v_r\}$, 正是第二项. 再由\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}} 的唯一性,
 	\[
 		x^k=\sum_j a_jv_j\quad\Longleftrightarrow\quad
-		\mu_k=\sum_j\overline{a_j}L_j,\qquad k=2,3.
+		\mu_k=\sum_j\overline{a_j}L_j,\qquad k=2,3.\qedhere
 	\]
-	这就给出第二项与第三项的等价性.
 \end{proof}
 
 \begin{example}{两个配对都非零, 一个约束仍然不够}{one-moment-constraint}
 	取 $\omega_k=1$, $v=x^2+x^3$. 虽然 $(x^2,v)_\omega=(x^3,v)_\omega=1$, 但 $w=x^2-x^3$ 满足 $(w,v)_\omega=0$, 两个矩却为 $1,-1$. 若改用 $x^2+x^3$ 和 $x^2-x^3$ 两个表示元, 两个约束相加和相减就分别给出两个零矩.
 \end{example}
 
-	这个例子中, 式~\eqref{eq:ch16-diagonal-threshold} 在 $\beta=0$ 时已经给出 $\mathcal P_K^\perp=\{0\}$. 如果只想补足原稀疏族, 连一个方向也不用加. 可见要求两个矩在整个 $V$ 上消失, 可能比完备性所需的条件强得多.
+	但在这个例子中, 式~\eqref{eq:ch16-diagonal-threshold} 取 $\beta=0$ 已给出 $\mathcal P_K^\perp=\{0\}$. 原族已经完备, 无须让这两个矩在整个 $V$ 上消失.
 
-\section{* 还要补充几个方向}\label{sec:finite-obstacle-tests}
-	把给定族的正交补称为它的\textbf{障碍空间}. 添入的向量只须能在这个空间中区分零向量与非零向量. 对从某个次数起逐次齐全的多项式族, 这只需要有限维的检验.
+\section{* 用障碍空间的维数确定补项数}\label{sec:finite-obstacle-tests}
+	称给定族的正交补为它的\textbf{障碍空间}. 添入的向量只须在这个空间上区分零向量与非零向量.
 
 \begin{proposition}[unbreakable]{三角尾部的有限检验}{finite-tests}
 	设 $H$ 如\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}}. 固定整数 $N\ge0$, 对每个 $n\ge N$ 给定
@@ -712,48 +699,43 @@
 		F_Z:Z_N\longrightarrow\mathbb C^r,\qquad
 		F_Z z=((z,a_1)_H,\ldots,(z,a_r)_H)
 	\end{equation}
-	单射. 若 $q_n,a_j$ 都在闭子空间 $V$ 中, 则它们在 $V$ 中完备当且仅当 $F_Z$ 在 $V\cap Z_N$ 上单射.
+	单射. 对闭子空间 $V\subseteq H$, 将尾部及各 $a_j$ 都正交投影到 $V$ 后, 所得族在 $V$ 中完备当且仅当 $F_Z$ 在 $V\cap Z_N$ 上单射. 若各项本就在 $V$ 中, 投影可略去.
 \end{proposition}
 \begin{proof}
 	对 $z\in Z_N$, 记 $\mu_k=(z,x^k)_H$. 由
 	\[
 		0=(z,q_n)_H=\overline{c_{n,n}}\mu_n+\sum_{k<n}\overline{c_{n,k}}\mu_k
 	\]
-	可从前 $N$ 个矩依次解出全部矩. 若前 $N$ 个矩为零, 则全部矩为零, 多项式稠密性给出 $z=0$. 故 $z\mapsto(\mu_0,\ldots,\mu_{N-1})$ 在 $Z_N$ 上单射, 得 $\dim Z_N\le N$. 当 $N=0$ 时从常数项起即得所有矩为零.
+	可从前 $N$ 个矩依次解出全部矩. 由多项式稠密性, 前 $N$ 个矩唯一确定 $z$, 故 $\dim Z_N\le N$ ($N=0$ 时所有矩为零).
 
-	添入 $a_j$ 后, 新族在 $H$ 中的正交补为 $\ker F_Z$, 在所述 $V$ 中则为 $V\cap\ker F_Z$. 由\hyperref[thm:orthogonal-completeness]{定理~\ref*{thm:orthogonal-completeness}} 即得两条判据.
+	添入 $a_j$ 后, 正交补恰为 $\ker F_Z$. 由\hyperref[thm:projected-density]{定理~\ref*{thm:projected-density}}, 投影后的完备性等价于 $V\cap\ker F_Z=\{0\}$. 取 $V=H$ 即得不投影的情形.
 \end{proof}
 
-	最后一步只用到了原族的正交补. 对任意有限维障碍空间 $Z$, 取基 $z_1,\ldots,z_d$. 在此基下, 式~\eqref{eq:ch16-obstacle-tests} 中的检验就是看矩阵
+	同一检验适用于任意族: 在式~\eqref{eq:ch16-obstacle-tests} 中把 $Z_N$ 换成该族在 $H$ 中的障碍空间 $Z$. 若 $Z\cap V$ 有基 $z_1,\ldots,z_d$, 则对 $z=\sum_l b_l z_l$,
 	\[
-		M_Z=\bigl((z_l,a_j)_H\bigr)_{1\le j\le r,\,1\le l\le d}
+		F_Zz=\bigl((z,P_Va_j)_H\bigr)_{j=1}^r=M_Zb,\qquad
+		M_Z=\bigl((z_l,a_j)_H\bigr)_{1\le j\le r,\,1\le l\le d}.
 	\]
-	是否满列秩, 因为 $z=\sum_l b_lz_l$ 时 $F_Zz=M_Zb$. 至少要补 $d$ 个向量, 取 $a_j=z_j$ 就足够: 同时属于 $Z$ 又垂直于 $Z$ 的向量只有零向量.
+	由秩与零度公式, 补入后还缺 $d-\operatorname{rank}M_Z$ 个方向. 要使 $M_Z$ 满列秩, 至少要补 $d$ 项; 取 $a_j=z_j$ 即得正定 Gram 矩阵.
 
-	例如在 $H_2^{\mathrm{diag}}$ 中, 用式~\eqref{eq:ch16-diagonal-obstacles} 的两个向量作基. 加入 $a_1=x^2+x^3$ 后, 测试矩阵为 $(1\ \ 1)$, 还剩方向 $h_{\mathrm e}-h_{\mathrm o}$. 再加入 $a_2=x^2-x^3$, 矩阵变为
-	\[
-		\begin{pmatrix}1&1\\1&-1\end{pmatrix},
-	\]
-	故增广族完备. 若换成 $H_1^{\mathrm{diag}}$, 同一个原族的正交补已为零, 无须补充向量.
+	取 $V=H=H_2^{\mathrm{diag}}$, 用式~\eqref{eq:ch16-diagonal-obstacles} 的 $h_{\mathrm e},h_{\mathrm o}$ 作基. 加入 $x^2+x^3$ 给出一行 $(1\ \ 1)$, 还剩 $h_{\mathrm e}-h_{\mathrm o}$ 方向. 再加 $x^2-x^3$ 给出第二行 $(1\ \ {-1})$, 矩阵满秩, 增广族完备. 在 $H_1^{\mathrm{diag}}$ 中则一项也不用补.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<23\baselineskip\newpage\fi
-\section{* 投影后还要补哪些方向}\label{sec:projected-moments}
-	由\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 的多项式投影 $I-R_1\mathcal B$, 有代数直和
+\subsection{投影后怎样选取补项}\label{sec:projected-moments}
+	对原稀疏族, \hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 的端点修正给出代数直和
 	\begin{equation}\label{eq:ch16-algebra-completion}
 		\mathbb C[x]=\mathcal P_K\dotplus\operatorname{span}\{x^2,x^3\}.
 	\end{equation}
-	这两个分量未必正交, 例如 $\omega_k=1$ 时 $(p_4,x^2)_\omega=-2$. 取\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 中的 $H$ 和闭子空间 $V\subseteq H$. 先用多项式逼近 $v\in V$, 再把式~\eqref{eq:ch16-algebra-completion} 中的两个分量投影到 $V$. 因 $\|P_V\|\le1$, 得
+	这未必是正交和, 例如 $\omega_k=1$ 时 $(p_4,x^2)_\omega=-2$. 在\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 的假设下, 令 $V\subseteq H$ 为闭子空间, $Z=\mathcal P_K^\perp$. 对 $z\in Z\cap V$,
+	\[
+		(z,P_Vx^k)_H=\mu_k(z),\qquad k=2,3.
+	\]
+	若这两个矩都为零, 则由式~\eqref{eq:ch16-algebra-completion} 及多项式稠密性得 $z=0$. 故 $d=\dim(Z\cap V)\le2$, 由\hyperref[sec:finite-obstacle-tests]{满列秩判据}得
 	\[
 		\overline{\operatorname{span}\bigl(\{P_Vp_n:n\in\mathcal D\}\cup\{P_Vx^2,P_Vx^3\}\bigr)}=V.
 	\]
+	只须选取 $d$ 个线性无关的行, 补入相应的投影. 例如在 $H_2^{\mathrm{diag}}$ 中取 $V=\mathbb C h_{\mathrm e}$, 则 $P_Vp_n=P_Vx^3=0$, 但 $(h_{\mathrm e},P_Vx^2)_\omega=1$, 故只能选 $P_Vx^2$.
 
-	能否少补一些? 由\hyperref[thm:projected-density]{定理~\ref*{thm:projected-density}} 的证明, 只投影原族时, 它在 $V$ 中的正交补为 $Z=V\cap\mathcal P_K^\perp$. 对 $z\in Z$,
-	\[
-		(z,P_Vx^k)_H=(z,x^k)_H=\mu_k(z),\qquad k=2,3.
-	\]
-	由\hyperref[prop:formal-parameters]{命题~\ref*{prop:formal-parameters}}, 这两行测试合起来在 $Z$ 上单射. 因此 $d=\dim Z\le2$, 按\hyperref[sec:finite-obstacle-tests]{\S\ref*{sec:finite-obstacle-tests}} 的秩判据, 恰好可以从两行中选出 $d$ 个线性无关的测试, 补入相应的投影即可. 例如在 $H_2^{\mathrm{diag}}$ 中取 $V=\mathbb C h_{\mathrm e}$, 则 $P_Vp_n=0$ 对所有 $n$ 成立, $P_Vx^3=0$, 而 $(h_{\mathrm e},P_Vx^2)_\omega=1$. 两个投影中只有 $P_Vx^2$ 能补回这个方向.
-
-	回到 $\Ksp{2}$, $x^2,x^3$ 都不在空间中, 无从投影它们. 这时由\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}} 和式~\eqref{eq:ch16-projection}, 原族的投影已经在每个闭子空间中完备. \hyperref[sec:moment-second]{\S\ref*{sec:moment-second}} 的矩证明也是先下降两阶才使用单项式.
+	在 $\Ksp{2}$ 中, $x^2,x^3$ 不属于环境空间, 无从投影. 由\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}} 和式~\eqref{eq:ch16-projection}, 原族的投影已在每个闭子空间中完备.
 
 \section{习题}
 	\noindent 本节习题解答见附录~\ref{app:answers-ch16}.
@@ -781,6 +763,6 @@
 \chaptersummary{
 	在第二左定空间中, 删去有限项后的闭包由 $f(0),f'(0)$ 决定. 对约束 $f'(0)=2f(0)$, 逐项筛选留下\hyperref[sec:trace-distance]{无法消去的误差}, 先组合则可补回 $1+2x$.
 
-	由\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}}, 有限 Gram 方程的最小表示范数一致有界, 当且仅当全部矩可由同一向量表示. 能表示的初值给出正交补, 再由式~\eqref{eq:ch16-obstacle-tests} 检验补入的向量是否足够. 若删去无穷多项, \hyperref[thm:sparse-muntz]{定理~\ref*{thm:sparse-muntz}} 将分奇偶两支考察保留的次数.
+	\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 用有限矩的最小表示范数筛出可表示的初值. 若原族的正交补为 $Z$, 则投影到 $V$ 后恰须补 $\dim(Z\cap V)$ 项, 选法见\hyperref[sec:projected-moments]{\S\ref*{sec:projected-moments}}. 删去无穷多项时, \hyperref[thm:sparse-muntz]{定理~\ref*{thm:sparse-muntz}} 将分奇偶两支考察保留的次数.
 }
-\chapterref{\hyperref[src:jones-ii]{Jones 等人}, 第 6 节式 (25) 后的问题: 给定边界条件, 怎样判断指定多项式族的稠密性?}
+\chapterref{\hyperref[src:jones-ii]{Jones 等人 [\ref*{src:jones-ii}]}, 第 6 节式 (25) 后的问题: 给定边界条件, 怎样判断指定多项式族的稠密性?}
