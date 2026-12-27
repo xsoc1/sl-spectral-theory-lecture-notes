@@ -56,50 +56,50 @@
 
 \section{用四个固定方向修正四个迹}
 
-	定义 $T:\Sob{4}(I)\to\mathbb C^4$,
-	$Tf=(\mathcal Bf,\mathcal B(f''))$, 按顺序收集两组边界残差. 一维迹估计
+	把第一层残差记为 $T_1 f=\mathcal Bf$. 再检查 $f^{\prime\prime}$ 的残差, 得到 $T_2:\Sob{4}(I)\to\mathbb C^4$,
+	$T_2 f=(\mathcal Bf,\mathcal B(f''))$, 按顺序收集两组边界残差. 一维迹估计
 	\[
 		|u(t)|\le2^{-1/2}\Ltwonorm{u}+\sqrt2\Ltwonorm{u'},\qquad u\in \Sob{1},\quad -1\le t\le1,
 	\]
-	分别用于 $f,f',f'',f'''$, 可知 $T$ 连续. 这里第一项估计 $u$ 的平均值, 第二项估计 $u(t)$ 与平均值之差: 对任意 $y\in I$, $|u(t)-u(y)|\le\sqrt2\Ltwonorm{u'}$.
+	分别用于 $f,f',f'',f'''$, 可知 $T_2$ 连续. 这里第一项估计 $u$ 的平均值, 第二项估计 $u(t)$ 与平均值之差: 对任意 $y\in I$, $|u(t)-u(y)|\le\sqrt2\Ltwonorm{u'}$.
 
 \begin{lemma}{四迹修正的多项式右逆}{trace-right-inverse}
-	存在连续线性映射 $R_2:\mathbb C^4\to \Sob{4}$, 其值域包含于 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$, 且 $TR_2=I$.
+	存在连续线性映射 $R_2:\mathbb C^4\to \Sob{4}$, 其值域包含于 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$, 且 $T_2 R_2=I$.
 \end{lemma}
 \begin{proof}
 	仿射函数的残差为零, 所以从 $x^2$ 开始试算. 按次数排列四个像向量, 得
 	\begin{equation}\label{eq:ch15-trace-matrix}
-		\begin{pmatrix}Tx^2&Tx^3&Tx^4&Tx^5\end{pmatrix}
-		=B=\begin{pmatrix}
+		\begin{pmatrix}T_2 x^2&T_2 x^3&T_2 x^4&T_2 x^5\end{pmatrix}
+		=M_{\mathrm{tr}}=\begin{pmatrix}
 			2&2&4&4\\
 			-2&2&-4&4\\
 			0&0&24&40\\
 			0&0&-24&40
-		\end{pmatrix},\qquad \det B=15360\ne0.
+		\end{pmatrix},\qquad \det M_{\mathrm{tr}}=15360\ne0.
 	\end{equation}
-	令 $R_2z=(x^2,x^3,x^4,x^5)B^{-1}z$, 即有 $TR_2z=z$. 由 Cauchy--Schwarz 不等式,
+	令 $R_2z=(x^2,x^3,x^4,x^5)M_{\mathrm{tr}}^{-1}z$, 即有 $T_2 R_2z=z$. 由 Cauchy--Schwarz 不等式,
 	\[
 		\Sobnorm{R_2z}{4}
 		\le\left(\sum_{j=2}^5\Sobnorm{x^j}{4}^2\right)^{1/2}
-		\|B^{-1}\|\,\|z\|_{\mathbb C^4}.
+		\|M_{\mathrm{tr}}^{-1}\|\,\|z\|_{\mathbb C^4}.
 	\]
 	这个界与待修正的多项式次数无关. 若第二组残差为零, 由矩阵的后两行知四、五次项的系数均为零. 因此前两行正好给出 $R_2\binom{w}{0}=R_1w$ $(w\in\mathbb C^2)$.
 \end{proof}
 
 \begin{example}[unbreakable]{用四迹修正重新算出 $q_6$}{trace-projection}
-	令 $\Pi_{\mathrm{tr}}=I-R_2 T$. 由 $TR_2=I$, 对每个 $f\in \Sob{4}$ 都有 $T\Pi_{\mathrm{tr}} f=0$, 而 $Tf=0$ 时 $\Pi_{\mathrm{tr}} f=f$. 因此 $\Pi_{\mathrm{tr}}^2=\Pi_{\mathrm{tr}}$, 这是从 $\Sob{4}$ 到 $D(A_c^2)$ 的连续投影, 且把多项式映为多项式. 这里不要求投影正交.
+	令 $\Pi_{\mathrm{tr}}=I-R_2 T_2$. 由 $T_2 R_2=I$, 对每个 $f\in \Sob{4}$ 都有 $T_2\Pi_{\mathrm{tr}} f=0$, 而 $T_2 f=0$ 时 $\Pi_{\mathrm{tr}} f=f$. 因此 $\Pi_{\mathrm{tr}}^2=\Pi_{\mathrm{tr}}$, 这是从 $\Sob{4}$ 到 $D(A_c^2)$ 的连续投影, 且把多项式映为多项式. 要保持多项式结构, 关键在于所选右逆的值域由四个固定的多项式张成. 正交投影给出距离最小的修正, 却未必有这个性质.
 
 	对前面的两个原族成员,
 	\[
-		Tp_4=(0,0,24,-24)^{\mathsf T},\qquad
-		Tp_6=(0,0,84,-84)^{\mathsf T}.
+		T_2 p_4=(0,0,24,-24)^{\mathsf T},\qquad
+		T_2 p_6=(0,0,84,-84)^{\mathsf T}.
 	\]
-	由于 $p_4$ 在修正空间 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$ 中, 且 $T$ 在该空间上单射,
+	由于 $p_4$ 在修正空间 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$ 中, 且 $T_2$ 在该空间上单射,
 	\[
-		R_2 Tp_4=p_4,\qquad R_2 Tp_6=\frac72p_4,
+		R_2 T_2 p_4=p_4,\qquad R_2 T_2 p_6=\frac72p_4,
 		\qquad \Pi_{\mathrm{tr}} p_4=0,\quad \Pi_{\mathrm{tr}} p_6=p_6-\frac72p_4=q_6.
 	\]
-	更一般地, 若 $r_j\to f$ 于 $\Sob{4}$ 且 $Tf=0$, 则 $R_2 Tr_j=R_2 T(r_j-f)\to0$. 因而修正后的多项式仍趋于 $f$.
+	更一般地, 若 $r_j\to f$ 于 $\Sob{4}$ 且 $T_2 f=0$, 则 $R_2 T_2 r_j=R_2 T_2(r_j-f)\to0$. 因而修正后的多项式仍趋于 $f$.
 \end{example}
 
 \section{相容多项式怎样逼近平方域中的函数}
@@ -142,12 +142,12 @@
 	给定 $f\in D(A_c^2)$, 先取多项式 $r_j\to f$ 于 $\Sob{4}(I)$.
 	用引理~\ref{lem:trace-right-inverse} 的同一个右逆 $R_2$ 定义
 	\[
-		q_j=r_j-R_2 Tr_j.
+		q_j=r_j-R_2 T_2 r_j.
 	\]
-	因为 $Tf=0$ 且 $TR_2=I$, 有 $Tq_j=0$, 所以 $q_j\in\mathcal C_4$. 又
+	因为 $T_2 f=0$ 且 $T_2 R_2=I$, 有 $T_2 q_j=0$, 所以 $q_j\in\mathcal C_4$. 又
 	\[
 		\Sobnorm{q_j-f}{4}
-		\le(1+\|R_2\|\|T\|)\Sobnorm{r_j-f}{4}\longrightarrow0.
+		\le(1+\|R_2\|\|T_2\|)\Sobnorm{r_j-f}{4}\longrightarrow0.
 	\]
 	\slproofstep{graph-core-bound-operator-error}{(ii) 在平方域内估计算子误差.}
 	此时 $q_j-f\in D(A_c^2)$, 所以可以使用四阶微分表达式:
@@ -259,7 +259,7 @@
 	相反奇偶性的系数为零.
 \end{theorem}
 \begin{proof}
-	\hyperref[eq:ch14-family]{第 14 章}已逐项验证 $\mathcal Bp_n=0$. 前一引理给出所有高频系数的 $O(k^{-4})$ 上界, 因而 \eqref{eq:ch15-domain-series} 的高频部分由常数倍的
+	\hyperref[thm:poly-degree-basis]{第 13 章}已逐项验证 $\mathcal Bp_n=0$. 前一引理给出所有高频系数的 $O(k^{-4})$ 上界, 因而 \eqref{eq:ch15-domain-series} 的高频部分由常数倍的
 	\[
 		\sum_{k\ge1}k^{2s-8}
 	\]
@@ -368,7 +368,7 @@
 	反之, 若右侧对 $r+1$ 成立, 则 $f\in D(A_c)$, 且 $A_cf\in \Sob{2r}$ 满足 $r$ 层相容条件, 由归纳假设 $A_cf\in D(A_c^r)$. 故 $f\in D(A_c^{r+1})$. 微分表达式按乘积展开即可, 此时每次作用的域都已确认.
 \end{proof}
 
-	每多作用一次 $A_c$, 就要多检查一层边界条件. 例如在 $D(A_c^3)$ 中, 除了 $Tf=0$ 以外, 还要检验 $\mathcal B(f^{(4)})=0$.
+	每多作用一次 $A_c$, 就要多检查一层边界条件. 例如在 $D(A_c^3)$ 中, 除了 $T_2 f=0$ 以外, 还要检验 $\mathcal B(f^{(4)})=0$.
 
 \subsection{在阶数轴上比较三个多项式}
 	记前面的相容组合为 $q_6=x^6-5x^4+7x^2$. 已证 $q_6\in\Ksp{4}$. 因
@@ -383,9 +383,9 @@
 	\noindent 本节习题解答见附录~\ref{app:answers-ch15}.
 	\begin{enumerate}[label=\slquestionnumber{15.\arabic*},ref=15.\arabic*]
 		\slquestion{p5-fractional-coefficient} \textbf{[主线]} 对 $p_5=x^5-2x^3$, 求 $(p_5,e_k^{\mathrm o})_{L^2}$ 的精确表达式, 并独立判断 $s=7/2$ 时的成员性.
-		\slquestion{trace-right-inverse-column} \textbf{[基础]} 求 \eqref{eq:ch15-trace-matrix} 中 $B^{-1}(1,0,0,0)^{\mathsf T}$, 写出其对应的修正多项式. 若 $r_j$ 是多项式, 说明 $r_j-R_2 Tr_j$ 为什么仍是多项式.
+		\slquestion{trace-right-inverse-column} \textbf{[基础]} 求 \eqref{eq:ch15-trace-matrix} 中 $M_{\mathrm{tr}}^{-1}(1,0,0,0)^{\mathsf T}$, 写出其对应的修正多项式. 若 $r_j$ 是多项式, 说明 $r_j-R_2 T_2 r_j$ 为什么仍是多项式.
 		\slquestion{even-polynomial-traces} \textbf{[主线]} 设 $h=ax^6+bx^4+dx^2+e$ 为偶多项式. 求 $h\in\Ksp{4}$ 的全部系数条件, 再求其中属于 $\Ksp{6}$ 的多项式. 用结果解释图~\ref{fig:fractional-membership} 中 $q_6$ 的两项整数阶信息.
-		\slquestion{corrected-x6} \textbf{[主线]} 对四迹修正 $\Pi_{\mathrm{tr}}=I-R_2 T$, 计算 $Tx^6$, $R_2 Tx^6$ 与 $\Pi_{\mathrm{tr}} x^6$. 再求所有次数不超过 $5$ 的平方域相容多项式.
+		\slquestion{corrected-x6} \textbf{[主线]} 对四迹修正 $\Pi_{\mathrm{tr}}=I-R_2 T_2$, 计算 $T_2 x^6$, $R_2 T_2 x^6$ 与 $\Pi_{\mathrm{tr}} x^6$. 再求所有次数不超过 $5$ 的平方域相容多项式.
 		\slquestion{inverse-x2-threshold} \textbf{[拓展]} 令 $y=A_c^{-1}x^2$ 为 \eqref{eq:ch15-true-inverse} 中的函数. 证明当 $s\ge0$ 时, $y\in\Ksp{s}$ 当且仅当 $s<7/2$. 特别判断它是否在 $D(A_c^2)$ 中.
 	\end{enumerate}
 \begin{slhints}

@@ -3,9 +3,9 @@
 	若一个正自伴算子连一个本征向量也没有, 能否照样构造左定空间? 第 11 章用本征函数坐标把算子化为逐项相乘. 将指标换成连续变量, 加权平方和就变成了加权积分. 我们先用一个没有本征向量的例子检验这个想法, 再问介于两个整数阶之间的空间怎样识别.
 
 \begin{example}{连续变量上的乘法}{}
-	在 $H=L^2([1,\infty),dx)$ 中令 $(Tf)(x)=xf(x)$,
-	$D(T)=\{f:xf\in L^2\}$. 它满足 $(Tf,f)\ge\|f\|^2$.
-	但若 $Tf=\lambda f$, 就有 $(x-\lambda)f(x)=0$ 几乎处处成立. 至多一个点满足 $x=\lambda$,
+	在 $H=L^2([1,\infty),dx)$ 中令 $(M_x f)(x)=xf(x)$,
+	$D(M_x)=\{f:xf\in L^2\}$. 它满足 $(M_x f,f)\ge\|f\|^2$.
+	但若 $M_x f=\lambda f$, 就有 $(x-\lambda)f(x)=0$ 几乎处处成立. 至多一个点满足 $x=\lambda$,
 	所以 $f=0$ 于 $L^2$. 因而这里找不到非零本征向量.
 	我们仍能用乘子 $x^{s/2}$ 定义各阶范数.
 \end{example}
@@ -13,9 +13,9 @@
 	设 $(X,\mu)$ 是测度空间, $m:X\to[c,\infty)$ 是几乎处处有限的可测函数,
 	其中 $c>0$. 在 $L^2(X,\mu)$ 中定义最大乘法算子
 	\[
-		Tf=mf,\qquad D(T)=\{f\in L^2:mf\in L^2\}.
+		M_m f=mf,\qquad D(M_m)=\{f\in L^2:mf\in L^2\}.
 	\]
-	对 $\alpha\ge0$ 定义 $T^\alpha f=m^\alpha f$,
+	对 $\alpha\ge0$ 定义 $M_m^\alpha f=m^\alpha f$,
 	定义域要求乘积在 $L^2$. 第 $s$ 层为
 	\begin{equation}\label{eq:modern-multiplication}
 		\LDsp{s}=L^2(X,m^s\,d\mu),\qquad
@@ -24,30 +24,30 @@
 	因为 $m\ge c$, 这个加权空间连续包含于原来的 $L^2$.
 \end{definition}
 \begin{theorem}{乘法模型中的左定构造}{}
-	$T$ 稠密定义, 自伴且 $T\ge cI$.
+	$M_m$ 稠密定义, 自伴且 $M_m\ge cI$.
 	各 $\LDsp{s}$ 完备, $f\mapsto m^{s/2}f$ 是到 $L^2$ 的满等距映射.
 	在 $\LDsp{s}$ 中的左定算子仍然乘以 $m$, 其域为 $\LDsp{s+2}$,
-	并与 $T$ 酉等价.
+	并与 $M_m$ 酉等价.
 \end{theorem}
 \begin{proof}
-	对 $f\in L^2$, 截断 $f_N=\mathbf1_{\{m\le N\}}f$ 属于 $D(T)$,
+	对 $f\in L^2$, 截断 $f_N=\mathbf1_{\{m\le N\}}f$ 属于 $D(M_m)$,
 	由控制收敛 $f_N\to f$, 故域稠密.
-	$m$ 实值保证对称性. 若 $v\in D(T^*)$, $T^*v=w$, 对任意 $h\in L^2$
-	可取 $f=h/m\in D(T)$, 则
+	$m$ 实值保证对称性. 若 $v\in D(M_m^*)$, $M_m^*v=w$, 对任意 $h\in L^2$
+	可取 $f=h/m\in D(M_m)$, 则
 	$(h,v)=(h/m,w)=(h,w/m)$. 因此 $v=w/m$, 即 $mv=w\in L^2$.
 	这证明伴随域就是原域. 正性直接由积分得到.
 
 	令 $U_sf=m^{s/2}f$. 由 \eqref{eq:modern-multiplication} 得
 	$\Ltwonorm[L^2]{U_sf}=\LDnorm{f}{s}$. 对 $h\in L^2$, 取 $f=m^{-s/2}h$, 则 $f\in\LDsp{s}$ 且 $U_sf=h$. 因此 $U_s$ 是从 $\LDsp{s}$ 到 $L^2$ 的满等距同构, $\LDsp{s}$ 完备.
 
-	若在 $\LDsp{s}$ 中定义 $T_sf=mf$, 则
+	若在 $\LDsp{s}$ 中定义 $M_{m,s}f=mf$, 则
 	\[
 		mf\in\LDsp{s}
 		\quad\Longleftrightarrow\quad
 		\int_X m^{s+2}|f|^2\,d\mu<\infty
-		\quad\Longleftrightarrow\quad U_sf\in D(T).
+		\quad\Longleftrightarrow\quad U_sf\in D(M_m).
 	\]
-	所以 $D(T_s)=\LDsp{s+2}=U_s^{-1}D(T)$, 且 $U_sT_sf=TU_sf$. 这就证明了酉等价和 $T_s$ 的自伴性.
+	所以 $D(M_{m,s})=\LDsp{s+2}=U_s^{-1}D(M_m)$, 且 $U_sM_{m,s}f=M_m U_sf$. 这就证明了酉等价和 $M_{m,s}$ 的自伴性.
 \end{proof}
 	\hyperref[eq:leftdef-scale]{第 11 章的离散模型}就是取 $X=\{1,2,\ldots\}$, $\mu$ 为计数测度, $m(n)=\lambda_n$.
 	上面的连续例子则表明, 离散求和并非定义左定尺度的必要条件.
@@ -157,7 +157,6 @@
 	若 $S$ 是 $H$ 中稠密定义的对称算子, 自伴算子 $A$ 满足
 	$D(S)\subset D(A)$ 且 $Af=Sf$ 对 $f\in D(S)$ 成立,
 	则称 $A$ 为 $S$ 的自伴扩张.
-	这里所有算子都先放在同一个 $H$ 中比较.
 \end{definition}
 \begin{example}[unbreakable]{同一个常数函数, 两种边界条件}{two-extension-scales}
 	在 $L^2(0,\pi)$ 中令 $S=-d^2/dx^2+1$, $D(S)=C_c^\infty(0,\pi)$.
@@ -175,13 +174,12 @@
 \section{习题}\label{sec:scale-exercises}
 \noindent 本节习题解答见附录~\ref{app:answers-s2}.
 \begin{enumerate}[label=\slquestionnumber{S2.\arabic*},ref=S2.\arabic*,leftmargin=3.3em]
-	\slquestion{power-multiplier} \textbf{[拓展]} 设 $s\ge0$. 对 $L^2([1,\infty),dx)$ 上的\hyperref[eq:modern-multiplication]{乘法算子} $Tf=xf$, 求使 $x^{-p}\in\LDsp{s}$ 的实数 $p$.
+	\slquestion{power-multiplier} \textbf{[拓展]} 设 $s\ge0$. 对 $L^2([1,\infty),dx)$ 上的\hyperref[eq:modern-multiplication]{乘法算子} $M_x f=xf$, 求使 $x^{-p}\in\LDsp{s}$ 的实数 $p$.
 	\slquestion{weighted-interpolation} \textbf{[拓展]} 在\hyperref[eq:leftdef-scale]{离散尺度}中取 $s\ge0$, $0\ne f\in\LDsp{s+2}$. 写出\hyperref[eq:modern-holder]{插值不等式} $\LDnorm{f}{s+1}^2\le\LDnorm{f}{s}\LDnorm{f}{s+2}$ 的全部取等条件. 若特征值有重数, 等号是否要求只有一个非零谱系数?
 	\slquestion{constant-critical-domain} \textbf{[拓展]} 设 $f(x)=a+bx$, $0<x<\pi$. 按 $n$ 的奇偶性, 用 $f(0),f(\pi)$ 表示正弦系数 $f_n$. 对\hyperref[eq:modern-critical-constant]{Dirichlet 算子} $A_D$, 哪些 $f$ 属于 $D(A_D^{1/8})$? 哪些属于 $D(A_D^{1/4})$? 常数 $1$ 呢?
-	\slquestion{noncompact-multiplier} \textbf{[拓展]} 对习题~\ref{ex:power-multiplier} 中的 $T$, 利用 $[1,2]$ 内一列两两不交的正长度区间, 证明 $T^{-1}$ 不紧. 与习题~\ref{ex:compact-scale-embedding} 比较, 此时嵌入 $\LDsp{2}\hookrightarrow L^2([1,\infty))$ 是否紧?
+	\slquestion{noncompact-multiplier} \textbf{[拓展]} 对习题~\ref{ex:power-multiplier} 中的 $M_x$, 利用 $[1,2]$ 内一列两两不交的正长度区间, 证明 $M_x^{-1}$ 不紧. 与习题~\ref{ex:compact-scale-embedding} 比较, 此时嵌入 $\LDsp{2}\hookrightarrow L^2([1,\infty))$ 是否紧?
 \end{enumerate}
 
-\slsectionstar{从算例到一般理论}
-	读\hyperref[src:fg-hl]{Fischbacher 等}时, 可将定理 1.1, 1.3 与\hyperref[defn:leftdef-operator]{第 11 章的系数模型}对照, 将定理 2.4, 2.6 与本专题的乘法模型对照. 再读第 3 节的算例、附录 A--B 的分数域与插值、第 4 节的 Hermite 多项式与谐振子.
-	\hyperref[src:frymark-liaw]{Frymark--Liaw} 第 3 节的猜想 3 问左定算子是否保留本征值的重数. 酉等价使两个算子在同一本征值处的本征空间等距同构, 因而重数相同. 可将\hyperref[thm:leftdef-spectrum]{第 11 章的证明}与\hyperref[src:fg-hl]{Fischbacher 等}注 2.5(iii) 对照.
+\par\medskip\noindent\phantomsection\bookmark[level=section,dest=\hyperget{currentanchor}{}]{从算例到一般理论}
+{\small\textbf{从算例到一般理论.} 对照\hyperref[src:fg-hl]{Fischbacher 等}定理 1.1, 1.3 和 2.4, 2.6 阅读离散与乘法模型; 分数域见附录 A--B, Hermite 算例见第 4 节. \hyperref[src:frymark-liaw]{Frymark--Liaw}第 3 节猜想 3 询问重数是否保持. \hyperref[thm:leftdef-spectrum]{酉等价}把对应本征空间等距同构地映到一起, 故重数不变, 亦见 Fischbacher 等注 2.5(iii).}
 \end{slreading}

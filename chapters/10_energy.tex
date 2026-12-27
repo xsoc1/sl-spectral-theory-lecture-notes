@@ -26,29 +26,29 @@
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 \section{平方根与能量域}
 \begin{definition}{正弦模型的谱幂与图范数}{energy-model-power}
-	对 $\alpha\ge0$, 定义算子 $B^\alpha\colon D(B^\alpha)\to L^2(0,\pi)$ 如下:
+	对 $\alpha\ge0$, 先在正弦坐标中定义乘子 $\Lambda_D^\alpha\colon D(\Lambda_D^\alpha)\to L^2(0,\pi)$ 如下:
 	\[
 		\begin{aligned}
-			D(B^\alpha)&=\left\{u\in L^2(0,\pi):\sum_{n\ge1}n^{4\alpha}|u_n|^2<\infty\right\},\\
-			B^\alpha u&=\sum_{n\ge1}n^{2\alpha}u_ne_n.
+			D(\Lambda_D^\alpha)&=\left\{u\in L^2(0,\pi):\sum_{n\ge1}n^{4\alpha}|u_n|^2<\infty\right\},\\
+			\Lambda_D^\alpha u&=\sum_{n\ge1}n^{2\alpha}u_ne_n.
 		\end{aligned}
 	\]
-	第一行正是第二行的级数在 $L^2$ 中收敛的条件. 记 $B=B^1$. 称 $\LDsp{1}=D(B^{1/2})$ 为能量域, 赋予它范数 $\LDnorm{u}{1}=\Ltwonorm[L^2]{B^{1/2}u}$.
+	第一行正是第二行的级数在 $L^2$ 中收敛的条件. 记 $\Lambda_D=\Lambda_D^1$. 称 $\LDsp{1}=D(\Lambda_D^{1/2})$ 为能量域, 赋予它范数 $\LDnorm{u}{1}=\Ltwonorm[L^2]{\Lambda_D^{1/2}u}$.
 
 	对 $L^2$ 中的算子 $T$, 在 $D(T)$ 上取图范数
 	\[
 		\|u\|_{D(T),\mathrm{gr}}=\bigl(\Ltwonorm[L^2]{u}^2+\Ltwonorm[L^2]{Tu}^2\bigr)^{1/2}.
 	\]
 \end{definition}
-	连续作用两次 $B^{1/2}$, 须先有 $\sum n^2|u_n|^2<\infty$, 再有 $\sum n^2|nu_n|^2<\infty$. 后者蕴含前者, 恰好给出 $D(B)$. 所以 $(B^{1/2})^2=B$ 既断言作用相同, 也断言定义域相同. 单次作用把 $e_n$ 送到 $ne_n$, 与求导得到的 $n\sqrt{2/\pi}\cos nx$ 不同.
+	连续作用两次 $\Lambda_D^{1/2}$, 须先有 $\sum n^2|u_n|^2<\infty$, 再有 $\sum n^2|nu_n|^2<\infty$. 后者蕴含前者, 恰好给出 $D(\Lambda_D)$. 所以 $(\Lambda_D^{1/2})^2=\Lambda_D$ 既断言作用相同, 也断言定义域相同. 单次作用把 $e_n$ 送到 $ne_n$, 与求导得到的 $n\sqrt{2/\pi}\cos nx$ 不同.
 
 \begin{theorem}[unbreakable]{能量域与算子域的精确辨认}{energy-domain}
 	记 $\Sob{k}=\Sob{k}(0,\pi)$ 为弱导数至 $k$ 阶均在 $L^2$ 中的 Sobolev 空间, $\Sobzero{1}=\{u\in \Sob{1}:u(0)=u(\pi)=0\}$. 则
 	\begin{equation}\label{eq:energy-domain-id}
-		D(B^{1/2})=\Sobzero{1},\qquad
-		D(B)=\Sob{2}\cap \Sobzero{1},\qquad Bu=-u''.
+		D(\Lambda_D^{1/2})=\Sobzero{1},\qquad
+		D(\Lambda_D)=\Sob{2}\cap \Sobzero{1},\qquad \Lambda_D u=-u''.
 	\end{equation}
-	在这两个域上分别有 $\Ltwonorm[L^2]{B^{1/2}u}=\Ltwonorm[L^2]{u'}$ 和 $\Ltwonorm[L^2]{Bu}=\Ltwonorm[L^2]{u''}$. 因而 $B$ 就是两端取 Dirichlet 条件的算子 $A_D$.
+	在这两个域上分别有 $\Ltwonorm[L^2]{\Lambda_D^{1/2}u}=\Ltwonorm[L^2]{u'}$ 和 $\Ltwonorm[L^2]{\Lambda_D u}=\Ltwonorm[L^2]{u''}$. 因而 $\Lambda_D$ 就是两端取 Dirichlet 条件的算子 $A_D$.
 \end{theorem}
 \begin{proof}
 	先看一阶导数. 设 $u\in \Sobzero{1}$. 对 $n\ge1$ 用\hyperref[eq:sobolev-ibp]{分部积分公式}, 两端的 $u$ 值都为零, 故
@@ -56,7 +56,7 @@
 		\left(u',\sqrt{2/\pi}\cos nx\right)_{L^2}=nu_n,
 		\qquad \int_0^\pi u'(x)\,dx=0.
 	\]
-	由\hyperref[exa:sine-cosine-bases]{Neumann 问题的完备性}, 常数 $1/\sqrt\pi$ 与 $\sqrt{2/\pi}\cos nx$ ($n\ge1$) 构成 $L^2$ 的正交规范基. 在 $u'$ 的展开中, 常数方向的系数为零. 对 $u'$ 用 Parseval 恒等式得 $\Ltwonorm[L^2]{u'}^2=\sum n^2|u_n|^2$, 所以 $u\in D(B^{1/2})$.
+	由\hyperref[exa:sine-cosine-bases]{Neumann 问题的完备性}, 常数 $1/\sqrt\pi$ 与 $\sqrt{2/\pi}\cos nx$ ($n\ge1$) 构成 $L^2$ 的正交规范基. 在 $u'$ 的展开中, 常数方向的系数为零. 对 $u'$ 用 Parseval 恒等式得 $\Ltwonorm[L^2]{u'}^2=\sum n^2|u_n|^2$, 所以 $u\in D(\Lambda_D^{1/2})$.
 
 	反过来, 若 $\sum n^2|u_n|^2<\infty$, 则对部分和 $S_Nu=\sum_{n=1}^Nu_ne_n$ 用 \eqref{eq:energy-finite}, 得
 	\[
@@ -68,7 +68,7 @@
 	\[
 		(-u'',e_n)_{L^2}=(u',e_n')_{L^2}=(u,-e_n'')_{L^2}=n^2u_n.
 	\]
-	由 Parseval 恒等式, $\sum n^4|u_n|^2=\Ltwonorm[L^2]{u''}^2<\infty$. 反之若此和有限, 上面部分和之差的估计中再加上 $\sum_{n=N+1}^M n^4|u_n|^2$, 就得到 $\Sob{2}$ 范数平方. 故 $S_Nu\to u$ 于 $\Sob{2}$, 仍有 $u(0)=u(\pi)=0$. 对 $-(S_Nu)''$ 取 $L^2$ 极限得 $-u''=\sum n^2u_ne_n=Bu$.
+	由 Parseval 恒等式, $\sum n^4|u_n|^2=\Ltwonorm[L^2]{u''}^2<\infty$. 反之若此和有限, 上面部分和之差的估计中再加上 $\sum_{n=N+1}^M n^4|u_n|^2$, 就得到 $\Sob{2}$ 范数平方. 故 $S_Nu\to u$ 于 $\Sob{2}$, 仍有 $u(0)=u(\pi)=0$. 对 $-(S_Nu)''$ 取 $L^2$ 极限得 $-u''=\sum n^2u_ne_n=\Lambda_D u$.
 \end{proof}
 	式 \eqref{eq:energy-domain-id} 把\hyperref[eq:form-parseval]{型域的谱展开}与\hyperref[eq:spectral-domain]{算子域的谱展开}放在一起: 前者用本征值 $n^2$, 后者用它的平方 $n^4$. 由 $1\le n^2\le n^4$, 在 $\Sobzero{1}$ 上有 Poincar\'e 不等式 $\Ltwonorm[L^2]{u}\le\Ltwonorm[L^2]{u'}$, 在 $D(A_D)$ 上还有 $\Ltwonorm[L^2]{u'}\le\Ltwonorm[L^2]{u''}$. 因而 $\Ltwonorm[L^2]{u'}$ 与 $\Ltwonorm[L^2]{u''}$ 在各自的域上分别等价于 $\Sob{1}$ 与 $\Sob{2}$ 范数. 上述部分和证明还说明: 从同一个有限正弦和空间出发, 按能量范数完备化得到 $\Sobzero{1}$, 按 $A_D$ 的图范数完备化则得到 $D(A_D)$.
 
@@ -80,7 +80,7 @@
 	右边是零均值子空间的正交规范基, 所以 $J$ 从有限和唯一延拓为酉映射. 由\hyperref[thm:energy-domain]{上一定理}证明中的系数公式,
 	\[
 		u'=JB^{1/2}u,\qquad
-		(u',v')_{L^2}=(B^{1/2}u,B^{1/2}v)_{L^2}\quad(u,v\in \Sobzero{1}).
+		(u',v')_{L^2}=(\Lambda_D^{1/2}u,\Lambda_D^{1/2}v)_{L^2}\quad(u,v\in \Sobzero{1}).
 	\]
 	常数方向缺失正是因为 $\int_0^\pi u'=0$.
 
@@ -117,7 +117,7 @@
 		D(A_D^k)=\left\{u\in \Sob{2k}(0,\pi):
 		u^{(2j)}(0)=u^{(2j)}(\pi)=0,\ 0\le j<k\right\},
 	\end{equation}
-	且 $A_D^ku=(-1)^ku^{(2k)}$. 这个复合算子与按谱权 $n^{4k}$ 定义的 $B^k$ 相同.
+	且 $A_D^ku=(-1)^ku^{(2k)}$. 这个复合算子与按谱权 $n^{4k}$ 定义的 $\Lambda_D^k$ 相同.
 \end{theorem}
 \begin{proof}
 	由 \eqref{eq:energy-domain-id} 知 $k=1$ 时结论成立. 假设对 $k$ 成立, 则 $A_D^ku$ 的第 $n$ 个系数为 $n^{2k}u_n$. 要使它再属于 $D(A_D)$, 须有

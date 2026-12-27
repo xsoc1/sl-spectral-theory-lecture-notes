@@ -36,6 +36,7 @@
 \end{proof}
 
 \section{Legendre 的特殊之处}
+	\hyperref[sec:legendre-scale]{第 11 章}从单位 Legendre 多项式 $L_n$ 读出了端点加权范数. 下面反过来看: 从正交化得到的多项式为何会解同一个微分方程?
 \begin{proposition}{正交化在 Legendre 情形产生微分方程}{}
 	在 $L^2(-1,1)$ 中, 取右端点归一化 $P_n(1)=1$ 的 $n$ 次正交多项式 $P_n$. 对 $n\ge0$, 有
 	\begin{equation}\label{eq:poly-legendre}
@@ -64,7 +65,7 @@
 \begin{remark}{这里出现了奇异端点}{}
 	式 \eqref{eq:poly-legendre} 中 $p(x)=1-x^2$ 在两端为零, 不满足正则问题的 $p>0$ 假设.
 	对多项式, $pP_n'$ 在两端自然为零; 对一般的解却未必如此.
-	\hyperref[thm:legendre-zero-flux]{专题一}用零通量条件确定自伴算子域. 这里从正交性出发得到方程, 无需预先讨论奇异端点.
+	\hyperref[thm:legendre-zero-flux]{专题一}用零通量条件确定自伴算子域. 这里起作用的是两点: 微分算子保持每个按次数截取的多项式空间, 又在其上对称. 因而每次增加的那个正交方向必为本征方向. 换成 Krein 条件, 连低次多项式都未必在算子域中, 这一步便失去了依据.
 \end{remark}
 
 \section{第一左定空间中的 Krein--Sobolev 多项式}

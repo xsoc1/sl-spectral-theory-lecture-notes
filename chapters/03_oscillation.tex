@@ -179,6 +179,8 @@ $-(p_0y')'+q_0y=\mu_j r y$ 除以 $-p_0$, 得 $p=p_0'/p_0$, $q_j=(\mu_jr-q_0)/p_
 	若原解的两个相邻零点相距大于 $d$, 则可在两者之间放入这样的闭区间, 矛盾.
 \end{proof}
 
+	若 $q\ge m>0$ 只在某个 $[A,\infty)$ 上成立, 就从 $A$ 开始比较. 这仍能保证振动, 却不涉及 $A$ 左侧的零点. 例如在\hyperref[sec:membrane-first]{圆膜的最低频率问题}中, 这一步保证每一阶都有正零点. 要比较各阶的第一个正零点, 还须从原点展开求出带权 Wronskian 的极限.
+
 \begin{example}{间距上界与一致正性}{}
 	对 $y''+\lambda y=0$, $\lambda>0$, 非零解可写成 $A\sin(\sqrt\lambda x+\gamma)$,
 	故相邻零点相距 $\pi/\sqrt\lambda$, 正好取到 $m=\lambda$ 时的上界.

@@ -1,40 +1,37 @@
 # Sturm–Liouville 谱理论与左定空间
 
-**自伴实现、函数系完备性与多项式逼近**
+**从自伴边值问题到受约束的多项式逼近**
 
 BVE research / Sturm–Liouville theory
 
-[最新版 PDF](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/latest/download/SL_Spectral_Theory_Lecture_Notes.pdf) · [历史版本](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases) · [在线阅读](https://xsoc1.github.io/math-notes/#course/SL谱理论/1)
+[最新版 PDF](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/latest/download/SL_Spectral_Theory_Lecture_Notes.pdf) · [第二版 PDF 与可编译源码](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v2.0.0) · [在线阅读](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/SL谱理论讲义总览) · [第一版增订本 v1.1.0](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v1.1.0)
 
-讲义面向已学习泛函分析的读者，包含 20 章、2 篇选读专题。[第一版增订本 v1.1.0](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases/tag/2026-12-27-v1.1.0)（2026-12-27）共 277 页，含 127 道习题及解答。点击题号即可在题目与解答之间往返。
+**第二版 v2.0.0（2026-12-27）**。20 章、2 篇选读专题，287 页，129 道习题附解答。PDF 中点击题号可在题目和解答之间往返。适合已系统学过泛函分析的读者。一维 Sobolev 空间、无界算子与离散谱演算随问题引入。
 
-## 内容
+## 从一根弦出发
 
-- 第 1–9 章：Sturm–Liouville 方程、振荡理论、Fourier 展开、自伴算子、Green 核、完备性、变分法与谱渐近。
-- 第 10–20 章：左定空间、Krein 扩张、谱幂、多项式逼近、函数系完备性及稳定子空间。
-- 选读专题：奇异端点与一般分数谱空间。
-- 附录：习题参考解答；另附阅读指南与参考文献。
+用多项式逼近一根两端固定的弦，减去连接端值的直线就能恢复边界条件。为什么这样做能保住一致收敛，却可能破坏平方平均收敛？[第 1 章](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/正则Sturm-Liouville问题?at=%5Estring-correction)的例子引出两条路线。
 
-## 两条阅读路线
+- **经典正则谱理论**：读第 1–9 章。从振型与零点出发，比较边界形式、能量型和 Green 核，用变分原理与 Weyl 公式研究谱。熟悉紧自伴谱定理可跳过 §7.1–7.2。另见[专题一的圆膜基频](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S1%20奇异端点的选解?at=%5Emembrane-first)。
+- **左定空间与多项式逼近**：速览第 4–7 章，读第 10–20 章。比较[Legendre 的加权能量](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/右定算子与左定空间?at=%5Elegendre-scale)与 Krein 的耦合边界条件。第 14 章先看[两迹修正](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/第二第三左定空间中的完备性?at=%5Edirect-density)；研究指定子族的正交障碍时，再连读 §14.5–14.6 与 §16.8–16.12。一般乘法模型和插值见[专题二](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S2%20一般左定理论与插值空间?at=%5Emodern-entry)。
 
-- **经典谱理论**：读第 1–9 章和[专题一](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S1%20奇异端点的选解?at=S1.6%20习题)。§S1.6 的两道题分别讨论 Bessel 方程的有限能量分支和 Legendre 零通量问题，解答见附录 A.S1。
-- **左定空间与多项式逼近**：速览第 4–7 章后读第 10–20 章。[习题 13.5](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/正交多项式与Krein-Sobolev系?at=习题%2013.5)从 Krein 边界条件出发，不要求先读专题一。第 17 章以部分和检验（习题 17.5）收尾，之后可直接读第 18 章。选读专题二时，可在 [§S2.5](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/S2%20一般左定理论与插值空间?at=S2.5%20习题) 练习乘法模型、插值取等、临界幂域和紧性，解答见附录 A.S2。
+两条路线在 [§19.2.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eregular-width) 会合。保持总质量不变，重新分配弦的密度，为什么只准用一个方向时的最优误差可能增大，允许用许多方向时却可能减小？[习题 19.6](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=习题%2019.6) 分别用特征值变分和等效弦长解释这两个现象。
 
-## 两种逼近算法，两个试探空间
+## 换坐标、换算法、换空间
+
+[§18.4.1](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/边界相容多项式与稳定基?at=%5Egram-comparison) 比较同一多项式空间的两组坐标。取 $c=1$、$M=40$，两族逐项归一化后，原稀疏族的 Gram 谱条件数约为 $9.92\times 10^{24}$，积分 Legendre 基的约为 $1.33$。用 Python 3.10 或更高版本运行 `python tools/gram_bounds.py` 即可复算。[程序](tools/gram_bounds.py)只用标准库，以有理数正定性检验夹住极端特征值。表格用于比较有限初段，所有维数的一致界另有证明。
 
 [积分基的直接截断与正交投影](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/边界相容多项式与稳定基?at=%5Eintegrated-sharp-projections)使用同一个空间。在第二左定空间中，截断误差除以最佳误差的上确界是 $1+c^2/(8M^4)+o(M^{-4})$。若允许改选整个空间，则是另一个问题：[§20.3.1](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Esharp-width-ratio) 证明，在高出 $\delta>0$ 阶的单位球上，按目标阶选取的相容多项式空间 $W_M(s)$ 的最坏误差与同维最优宽度之比趋于 $(\pi/2)^\delta$。固定有限个连续线性约束时，按约束后的实际维数比较，极限不变。
 
 第 18 章还给出[完整初段中删去一个固定成员的距离常数](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/边界相容多项式与稳定基?at=%5Efixed-deletion-limit)，并证明：在第二左定空间中，若每个向量所用的原成员数有统一上界，且序列满足统一 Gram 上界，那么用平方可和系数合成的函数在[开单位圆盘内解析](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/边界相容多项式与稳定基?at=%5Ethm-no-bounded-support)，保证半径 1 最佳。
 
-## 从一道题读到三个定量结果
-
-第 9 章在 §9.8.1–9.8.2 用单端交错与[右端相位](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/特征值渐近与Weyl公式?at=%5Eseparated-oscillation)把振荡定理推到一般实分离条件。§9.8.3 的移动端点问题可选读。第 14 章把矩递推与[两个端点残差的直接修正](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/第二第三左定空间中的完备性?at=%5Edirect-density)并列，说明同一条稠密性结论如何分别由正交障碍与显式构造得到。
+## 三个可以单独研读的问题
 
 初读第 20 章可先读到 §20.6.4。§20.6.5 与 §20.7 分别讨论下表后两个问题，可按兴趣选读。
 
 | 问题 | 结论和阅读入口 |
 | --- | --- |
-| 把约一半自由度用于左半区间的零点约束会怎样？ | [定理 19.3](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eleft-grid)：在左半区间等距布点，第二层最坏误差不趋于零。圆盘估计可选读。 |
+| 把约一半自由度用于左半区间的零点约束会怎样？ | [定理 19.4](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/谱逼近与最优子空间?at=%5Eleft-grid)：在左半区间等距布点，第二层最坏误差不趋于零。圆盘估计可选读。 |
 | 隔项保留后，整个球与单个缺项的误差阶相同吗？ | [命题 20.2](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Ealternate-ball)：光滑度增量 $\delta=5/2$ 是临界值，误差为 $N^{-5/4}\sqrt{\log N}$ 阶。 |
 | 保持每个初段的稳定换基能省多少项？ | [定理 20.7](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Ethm-section-support)给出平方根阶余项，[定理 20.8](https://xsoc1.github.io/math-notes/#note/SL谱理论/讲义/高阶左定空间中的构造与删项?at=%5Esupport-sharpness)在一组固定基的无穷子列上达到这一量级。 |
 
@@ -57,20 +54,6 @@ python tools/pdf_text.py SL_Spectral_Theory_Lecture_Notes.pdf
 
 ## 版本发布
 
-本仓库中的 LaTeX 文件和 PDF 随修订维护。每次正式发布：
+发布前，将本版编译所需的文件及编译说明打成独立源码包，在空目录解压重编，逐页核对 PDF、书签和链接。将审核后的源码和同名 PDF 提交到主分支，核对阅读版的章节与题号，在该提交上创建独立标签和 GitHub Release，同时上传 PDF 和源码包。保留旧标签及附件。
 
-1. 在本目录编辑源文件、编译和核对 PDF。
-2. 提交源文件及对应 PDF，推送 main。
-3. 在该提交上创建日期标签和 GitHub Release，并附上同名 PDF。
-
-```bash
-git add -- README.md SL_Spectral_Theory_Lecture_Notes.tex SL_Spectral_Theory_Lecture_Notes.pdf frontmatter chapters topics appendix backmatter styles figures tools
-git commit -m "Revise lecture notes"
-git push
-gh release create YYYY-MM-DD SL_Spectral_Theory_Lecture_Notes.pdf --target main --title "YYYY-MM-DD edition" --notes "Summary of revisions"
-```
-
-个人主页使用上述最新版 PDF 链接，因此正式发布新版本后不需要修改主页或复制文件。
-旧版本保留在 Releases 中。
-
-本仓库保留讲义原署名及文献引用，不包含本地研究归档和编译中间产物。
+[全部版本](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/releases) 以日期和版号区分。第二版沿用主文件名。旧版的源码、PDF 和题号请以对应标签和发布附件为准。个人主页使用上方的最新版 PDF 链接。

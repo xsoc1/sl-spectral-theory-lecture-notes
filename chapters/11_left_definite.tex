@@ -1,11 +1,11 @@
 \chapter{左定空间与左定算子}\label{ch:left-definite}
-\chapterintro{在离散谱上定义算子的函数, 用酉映射比较各层的算子域和谱, 再由一个加权级数判定线性泛函的连续性.}{逐项相乘得到的公式何时是算子等式? 同一列本征函数在每层都完备, 为什么一个点值泛函只在某些层上连续?}
+\chapterintro{在离散谱上定义算子的函数, 用酉映射比较各层的域与谱. 算出 Legendre 算子的两层加权能量, 再检验点值泛函的连续性.}{逐项相乘得到的公式何时是算子等式? 同一列本征函数在每层都完备, 为什么一个点值泛函只在某些层上连续?}
 
 \section{从正弦权重推广}
 	\phantomsection\label{sec:left-definite-terminology}
 	\textbf{这里的左定指什么?} 在经典 Sturm--Liouville 问题中, 右端的权 $r>0$ 使 $(f,g)_r=\int_a^b f\overline g\,r\,dx$ 成为正定内积, 这称为右定. 传统的左定问题强调方程左端的能量为正, 右端的权甚至可以变号. 这时上述积分不再给出正定内积.
 
-	本书采用算子论中的约定: 先给定 Hilbert 空间 $H$ 及其中的自伴算子 $A\ge cI$, $c>0$, 再用 $A$ 的幂定义新的内积. 例如在 $L^2(0,\pi)$ 中, 两端 Dirichlet 的 $-u''$ 右端权为 $1$, 同时又能用 $\int_0^\pi |u'|^2\,dx$ 度量能量. 两种看法可以用在同一问题上. 关于术语, 参阅\hyperref[src:fg-hl]{Fischbacher 等}第 1 节注 1.2.
+	本书采用\hyperref[src:littlejohn-wellman]{Littlejohn 与 Wellman}的算子论约定: 先给定 Hilbert 空间 $H$ 及其中的自伴算子 $A\ge cI$, $c>0$, 再用 $A$ 的幂定义新的内积. 例如在 $L^2(0,\pi)$ 中, 两端 Dirichlet 的 $-u''$ 右端权为 $1$, 同时又能用 $\int_0^\pi |u'|^2\,dx$ 度量能量. 两种看法可以用在同一问题上. 关于术语, 参阅\hyperref[src:fg-hl]{Fischbacher 等}第 1 节注 1.2.
 
 \begin{example}{同一组模态在各层的长度}{}
 	在\hyperref[eq:energy-domain-id]{第 10 章的正弦模型}中, 写 $e_n(x)=\sqrt{2/\pi}\sin nx$, $u_n=(u,e_n)_{L^2}$. 让 $s$ 依次取 $0,1,2$, 要求 $\sum n^{2s}|u_n|^2<\infty$, 就依次选出 $L^2(0,\pi)$, $\Sobzero{1}(0,\pi)$ 和 $D(A_D)$. 和式分别是 $\Ltwonorm[L^2]{u}^2$, $\Ltwonorm[L^2]{u'}^2$ 和 $\Ltwonorm[L^2]{A_Du}^2$. 每一层中 $e_n$ 仍两两正交, 长度却变为 $n^s$, 故单位向量是 $n^{-s}e_n$.
@@ -269,7 +269,90 @@
 	这里始终先固定算子的实现. 若改换边界条件, 本征系也可能改变, 便不能只比较同一组系数的权重.
 	若没有完备的离散本征系, \hyperref[eq:modern-multiplication]{专题二的乘法模型}将用加权积分代替级数. 从一般自伴算子过渡到这种模型还需要一般谱定理.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\subsection{Legendre 算子: 端点退化怎样改变能量空间}\label{sec:legendre-scale}
+在正弦模型里, 第一层要求导数平方可积. 把弦的刚度换成 $p(x)=1-x^2$ 后, 函数在端点附近可以陡到什么程度? 先试 $f(x)=\sqrt{1-x}$. 虽然 $|f'|^2=1/(4(1-x))$ 不可积, 但 $p|f'|^2=(1+x)/4$ 可积. 要判定它属于哪一层, 须先选定自伴实现.
+
+在 $J=(-1,1)$ 上取 $L^2(J;dx)$ 内积, 令 $L_n$ 为 $n$ 次实正交多项式, 首项系数取正, 范数为 $1$ ($n\ge0$). 用 Gram--Schmidt 得到这一列, 用 Weierstrass 逼近定理和连续函数在 $L^2$ 中的稠密性即知它完备. 在多项式上, $\mathcal L u=-(pu')'$ 由分部积分知是对称的, 且不提高次数. 所以 $\mathcal L L_n$ 与次数低于 $n$ 的多项式都正交. 比较首项, 得
+\[
+	\mathcal L L_n=n(n+1)L_n .
+\]
+把 $T_{\mathrm{Leg}}$ 定义为这组基上乘以 $n(n+1)$ 的自伴算子, 定义域由 $\sum_{n\ge0}n^2(n+1)^2|(u,L_n)_{L^2}|^2<\infty$ 确定. 取\hyperref[thm:scale-properties]{谱尺度}时用 $A_{\mathrm{Leg}}=T_{\mathrm{Leg}}+I$. 这正是\hyperref[thm:legendre-zero-flux]{专题一的零通量实现}及其正移位. 以下只用对角表示, 不需要预读专题一. 记 $u_n=(u,L_n)_{L^2}$, 则
+\[
+	\mathcal H_{\mathrm{Leg}}^s=D(A_{\mathrm{Leg}}^{s/2}),\qquad
+	\|u\|_{s,\mathrm{Leg}}^2=\sum_{n\ge0}(1+n(n+1))^s|u_n|^2.
+\]
+次数 $n$ 从零开始, 对应的谱序号是 $n+1$.
+
+\begin{theorem}[unbreakable]{Legendre 的前两层加权空间}{legendre-weighted-scale}
+	记 $AC_{\mathrm{loc}}$ 为在开区间的每个紧子区间上绝对连续. 在 $J=(-1,1)$ 上有
+	\[
+		\begin{aligned}
+			\mathcal H_{\mathrm{Leg}}^1
+			&=\{u\in L^2:u\in AC_{\mathrm{loc}},\ \sqrt p\,u'\in L^2\},\\
+			\mathcal H_{\mathrm{Leg}}^2
+			&=\{u\in L^2:u,u'\in AC_{\mathrm{loc}},\ pu''\in L^2\}.
+		\end{aligned}
+	\]
+	在相应的空间中, 内积分别为
+	\[
+		\begin{aligned}
+			(u,v)_{1,\mathrm{Leg}}&=\int_J u\bar v+\int_J p\,u'\overline{v'},\\
+			(u,v)_{2,\mathrm{Leg}}&=\int_J u\bar v+4\int_J p\,u'\overline{v'}+\int_J p^2 u''\overline{v''}.
+		\end{aligned}
+	\]
+	第二层中 $pu'$ 的两个端点迹自动为零, 且 $A_{\mathrm{Leg}}u=u-(pu')'$.
+\end{theorem}
+
+\begin{proof}
+	\slproofstep[subsubsection]{legendre-energy}{(i) 为什么第二层的一阶项系数是四?}
+	先取多项式. 第一层的内积由 $(u,v)_{1,\mathrm{Leg}}=(A_{\mathrm{Leg}}u,v)_{L^2}$ 分部积分得到. 第二式要展开 $(A_{\mathrm{Leg}}u,A_{\mathrm{Leg}}v)_{L^2}$. 两个交叉项各给出一份 $\int_J p\,u'\overline{v'}$. 其余的导数项为
+	\[
+		\begin{aligned}
+			\int_J(pu')'\overline{(pv')'}
+			&=\int_J p^2 u''\overline{v''}
+			  +\int_J pp'(u'\overline{v'})'+\int_J(p')^2 u'\overline{v'}\\
+			&=\int_J p^2 u''\overline{v''}-\int_J pp''u'\overline{v'}.
+		\end{aligned}
+	\]
+	因 $p(\pm1)=0$ 且 $p''=-2$, 这里又得到两份.
+
+	对第 $j$ 层 ($j=1,2$) 中的 $u$ 取有限 Legendre 和. 它们在该层收敛到 $u$, 因而由刚证的公式, 函数和相应的加权导数各自在 $L^2$ 中收敛. 在任意紧子区间上 $p$ 有正下界, 故在那里还按普通 $\Sob{j}$ 范数收敛. 由\hyperref[thm:sobolev-traces]{Sobolev 完备性}及\hyperref[lem:weak-primitive]{弱导数的积分表示}, 极限的导数正是 $u$ 的局部导数. 这给出两条集合等式从左到右的包含, 对两个自变量取极限也就得到内积公式.
+
+	\slproofstep[subsubsection]{legendre-energy-one}{(ii) 从有限能量回到谱系数.}
+	设 $u$ 满足第一行右端条件. 在 $0$ 与 $x$ 之间积分, 得
+	\[
+		|u(x)-u(0)|\le\Ltwonorm{\sqrt p\,u'}
+		\left|\int_0^x\frac{dt}{1-t^2}\right|^{1/2}
+		=\Ltwonorm{\sqrt p\,u'}\left(\frac12\log\frac{1+|x|}{1-|x|}\right)^{1/2}.
+	\]
+	因此对每个多项式 $v$, $pu\overline{v'}$ 在两端都趋于零. 先在内部积分再趋向端点, 得
+	\[
+		\int_J u\bar v+\int_J p\,u'\overline{v'}
+		=(u,A_{\mathrm{Leg}}v)_{L^2}.
+	\]
+	两个积分均绝对收敛. 取 $v=\sum_{n=0}^N u_nL_n$, 右端恰为 $\|v\|_{1,\mathrm{Leg}}^2$. 左端按两个积分一起用 Cauchy--Schwarz, 即得
+	\[
+		\sum_{n=0}^N (1+n(n+1))|u_n|^2\le \Ltwonorm{u}^2+\Ltwonorm{\sqrt p\,u'}^2.
+	\]
+	令 $N\to\infty$ 即得 $u\in\mathcal H_{\mathrm{Leg}}^1$.
+
+	\slproofstep[subsubsection]{legendre-energy-two}{(iii) 只控制加权二阶导数, 通量为何自动为零?}
+	设 $u$ 满足第二行右端条件. 先证 $u'\in L^2$. 在右半区间记 $g(t)=u'(1-t)$, $0<t\le1$. 由于 $p(1-t)=t(2-t)\ge t$, 有 $tg'\in L^2(0,1)$. 记 $X_\varepsilon=\Ltwonorm[L^2(\varepsilon,1)]{g}$. 对 $(t|g|^2)'$ 积分得
+	\[
+		X_\varepsilon^2
+		=|g(1)|^2-\varepsilon|g(\varepsilon)|^2
+		-2\operatorname{Re}\int_\varepsilon^1 tg'\bar g
+		\le |g(1)|^2+2\Ltwonorm[L^2(0,1)]{tg'}X_\varepsilon.
+	\]
+	这个二次不等式给出与 $\varepsilon$ 无关的上界. 左半区间改取 $g(t)=u'(t-1)$ 即可. 现在 $pu'\in \Sob{1}(J)$, 因为 $(pu')'=p'u'+pu''\in L^2$. 若某端通量非零, 连续性会使该端附近 $|u'|\ge C/p$ ($C>0$), 与 $u'\in L^2$ 矛盾.
+
+	令 $h=u-(pu')'\in L^2$. 由零通量及 (ii) 中的分部积分, $(h,L_n)_{L^2}=(1+n(n+1))u_n$. Parseval 等式给出 $u\in D(A_{\mathrm{Leg}})=\mathcal H_{\mathrm{Leg}}^2$ 且 $A_{\mathrm{Leg}}u=h$.
+\end{proof}
+
+回到 $f(x)=\sqrt{1-x}$. 现在可以确认 $\|f\|_{1,\mathrm{Leg}}^2=2+1/2=5/2$, 但 $f\notin\Sob{1}(J)$. 由 $0\le p\le1$ 和这个例子, $\Sob{1}(J)\subsetneq\mathcal H_{\mathrm{Leg}}^1$. 进一步把 $A_{\mathrm{Leg}}$ 实现在第一层中, 按\hyperref[eq:leftdef-operator]{左定算子的定义}, 其定义域却是 $\mathcal H_{\mathrm{Leg}}^3$, 即要求 $u\in D(A_{\mathrm{Leg}})$ 且 $u-(pu')'\in\mathcal H_{\mathrm{Leg}}^1$. \hyperref[ex:legendre-power-endpoint]{习题~\ref*{ex:legendre-power-endpoint}}将用同一个幂函数检验这三个条件.
+
+在这个模型中, 退化的刚度既容许较大的端点斜率, 又使全部多项式满足零通量条件. \hyperref[ch:krein-model]{下一章}把刚度换成常数, 改由耦合的边界条件挑选多项式. 到那时, 连 $x^2$ 都要重新检验.
+
 \subsection{从有限谱和检验连续性}
 	\hyperref[prop:energy-point-kernel]{第 4 章的点值表示向量}是从能量内积算出来的. 若只知道泛函在每个 $e_n$ 上的值, 能否用这些数判断它在哪一层连续, 并求出相应的表示向量?
 
@@ -335,10 +418,11 @@
 		u_N(x)=\sin x-\frac2{H_N}\sum_{j=1}^N\frac{\sin(jx)}{j^2}.
 	\]
 	计算 $\LDnorm{u_N-\sin x}{3/2}$ 和 $u_N'(0)$. 证明 $u_N$ 还一致收敛到 $\sin x$, 却在 $N$ 充分大时有内部零点.
+	\slquestion{legendre-power-endpoint} \textbf{[主线]} 取 $f_\alpha(x)=(1-x)^\alpha$, $\alpha>0$. 它何时属于 $\mathcal H_{\mathrm{Leg}}^1$, 何时属于 $D(A_{\mathrm{Leg}})$, 又何时属于第一左定空间中算子的定义域? 最后一问请单独检验 $\alpha=1$.
 \end{enumerate}
-\chaptersummary{在离散谱演算中, 两个乘子相乘还要检查中间向量是否存在. 第 $s$ 层的范数平方用权重 $\lambda_n^s$, 连续线性泛函的范数平方用倒数权重 $\lambda_n^{-s}$. 酉映射 $U_s$ 同时把 $\LDsp{s}$ 和 $D(A_s)=\LDsp{s+2}$ 送到 $H$ 和 $D(A)$, 因而保持全部谱点及重数. 恒等嵌入保留同一个向量, 一般不保持它的长度.}
+\chaptersummary{在离散谱演算中, 两个乘子相乘还要检查中间向量是否存在. 第 $s$ 层的范数平方用权重 $\lambda_n^s$, 连续线性泛函的范数平方用倒数权重 $\lambda_n^{-s}$. 酉映射 $U_s$ 同时把 $\LDsp{s}$ 和 $D(A_s)=\LDsp{s+2}$ 送到 $H$ 和 $D(A)$, 因而保持全部谱点及重数. 恒等嵌入保留同一个向量, 一般不保持它的长度. 退化系数的影响在\hyperref[sec:legendre-scale]{Legendre 模型}中最清楚: 第一层只控制加权的一阶导数, 第二层的条件却自动保证端点零通量.}
 \chapterref{一般理论见\hyperref[src:fg-hl]{Fischbacher--Gesztesy--Hagelstein--Littlejohn},
 	arXiv:2408.01514v1, 定理 1.1, 1.3 与第 2 节定理 2.4.
 	\hyperref[src:frymark-liaw]{Frymark--Liaw}, \emph{Perspectives on General Left-Definite Theory},
 	arXiv:2012.01014v1, 第 3 节定义 1, 推论 1 和定理 1 分别讨论左定空间, 算子域和本征系的完备性.
-	本章在离散谱情形下用系数直接证明这些性质.}
+	本章在离散谱情形下用系数直接证明这些性质. 移位 Legendre 实现及其域可对照前一篇文献第 1 节式 (1.11)--(1.14).}

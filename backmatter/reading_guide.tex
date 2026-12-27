@@ -1,9 +1,13 @@
+\begingroup\ctexset{chapter={beforeskip=10pt,afterskip=19pt}}
 \chapter*{从具体模型到一般问题}
 \markboth{从具体模型到一般问题}{从具体模型到一般问题}
 \addcontentsline{toc}{chapter}{从具体模型到一般问题}
+\endgroup
 
 \slsectionstar{从一个函数族出发}
-	给定一列多项式, 它们都很光滑. 为什么换一个范数, 完备性问题就可能有不同的答案? 回看 $p_4=x^4-2x^2$, 可以把全书后半部的三层问题连起来.
+	在\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}中, 重新分配弦的质量, 一维宽度增大而高频首项减小. 这两个判断分别来自\hyperref[sec:width-variation]{单个模态的变分}和\hyperref[thm:regular-width-constant]{等效弦长}.
+
+	如果试探函数已经指定, 怎样判断这些谱估计是否仍可达到? 回看 $p_4=x^4-2x^2$, 可以把全书后半部的三层问题连起来.
 \begin{center}
 \begin{tikzpicture}[every node/.style={align=center,font=\small}]
 	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (a) at (0,0) {具体模型\\边界与算子幂域\\谱系数与成员门槛};
@@ -27,7 +31,7 @@
 
 	在\hyperref[ex:four-orders-deletion]{习题 20.6}中, 同一个 $p_4$ 把这几步连了起来: 二阶能用其余成员逼近, 但具体构造未必达到最佳阶; 到三阶留下一个连续约束; 到 $7/2$ 阶, 则要区分单项筛选与相容组合.
 
-	对只加一个条件的情形也可这样问: 逐项筛选后还差几个方向? \hyperref[cor:finite-codim-selection]{有限余维筛选分类}表明, 在第二左定空间中, 约束 $f(0)=0$ 恰好允许筛选, $f'(0)=2f(0)$ 还差一个方向, 而零均值条件下则差无穷多个方向.
+	由\hyperref[cor:finite-codim-selection]{筛选分类}, 第二层中的三个超平面 $f(0)=0$, $f^\prime(0)=2f(0)$ 和 $\int f=0$, 筛选后分别还差零个、一个和无穷多个方向.
 
 \clearpage
 \slsectionstar{三个定量结论及其边界}\phantomsection\label{guide:quantitative}

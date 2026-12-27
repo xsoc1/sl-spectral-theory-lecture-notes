@@ -1,0 +1,19 @@
+\vspace{2.2em}
+\phantomsection\label{guide:choice}
+\bookmark[level=chapter,dest=\hyperget{currentanchor}{}]{从一条弦到三个逼近问题}
+\begin{center}
+	\large\bfseries 从一条弦到三个逼近问题
+\end{center}
+	若只给你 $M$ 个系数来近似一根弦的位形, 这 $M$ 个数该记录什么? 先把允许的位形限制在一个能量球中, 否则把位移放大就能把误差任意放大. 对一个固定的试探空间, 正交投影给出最佳近似. 但坐标怎样求, 空间怎样选, 是两个不同的问题.
+
+	\medskip
+	\noindent\textbf{换坐标, 空间不变.}
+	在第二左定空间中, 我们已经能用 $1,x,p_4,\ldots$ 的有限组合逼近任意向量. \hyperref[sec:gram-comparison]{第 18 章}改用积分 Legendre 基. 同一个投影, 为什么一组坐标对数据的微小变化很敏感, 另一组却稳定?
+
+	\medskip
+	\noindent\textbf{换空间, 维数不变.}
+	\hyperref[sec:width-game]{第 19 章}先让我们自由选择 $M$ 维空间. 第 8 章研究的\hyperref[eq:fh-full]{特征值变分}决定有限维误差如何响应系数变化. 第 9 章的\hyperref[eq:weyl-count]{谱渐近}则决定维数增大时误差的首项. 在 Legendre 模型中, 最优空间本身就可以由多项式张成.
+
+	\medskip
+	\noindent\textbf{预先指定可用的次数.}
+	\hyperref[thm:all-order-rate]{第 20 章}回到 Krein 模型. 同样多的多项式, 取完整初段和隔项保留, 最高次数更高的一组反而可能收敛得更慢. 请先猜一猜, 此时最难逼近的会是某一个固定的缺项, 还是随维数移动的一组振型?

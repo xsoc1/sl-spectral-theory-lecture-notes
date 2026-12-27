@@ -194,9 +194,42 @@
 	每个 $p_j''$ 最多只有两个, 因而表示 $u_n$ 至少要用 $(\lfloor n/2\rfloor+1)/2$ 个原成员.
 
 \section{两种稳定的有限逼近}
-	给定 $f\in\Ksp{2}$, 可以把它正交投影到 $E_M$, 也可以直接截取\hyperref[eq:integrated-series]{积分基展开}的前 $M$ 项. 这两种算法用的是同一个空间. 怎样从系数上看出它们的区别?
+	给定 $f\in\Ksp{2}$, 可以把它正交投影到 $E_M$, 也可以直接截取\hyperref[eq:integrated-series]{积分基展开}的前 $M$ 项. 这两种算法用的是同一个空间. 要看清它们的区别, 还须分清换一组基和换一个投影各自改变了什么.
 
-	\textbf{在第二左定空间中投影.} 按\hyperref[thm:gram-best]{第 17 章的投影定理}解 $\widehat G_M z=y$, 其中 $y_i=(f,u_i)_{2,c}$.
+先固定空间, 比较坐标. 若两组基的对应向量同向, 只差长度, 逐项归一化就能使它们重合. 对\hyperref[eq:ch14-family]{原稀疏族}和\hyperref[eq:integrated-polynomials]{积分基}也会如此吗? 在 $E_M$ 中分别取两族的前 $M$ 项, 记它们的 Gram 矩阵为 $G_M,\widehat G_M$. 对正定矩阵 $G$, 其谱条件数定义为
+\[
+	\operatorname{cond}_2(G)=\frac{\lambda_{\max}(G)}{\lambda_{\min}(G)}.
+\]
+按第二左定范数逐项归一化后, 矩阵的第 $(i,j)$ 元变为 $G_{ij}/\sqrt{G_{ii}G_{jj}}$. 归一化消除了长度的差别, 保留了向量之间的夹角.
+
+\subsection{同一初段的两组坐标}\label{sec:gram-comparison}
+取 $c=1$. 下表比较两组基在归一化前后的 Gram 谱条件数, 各取五位有效数字.
+
+\begin{center}
+	\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+		\hline
+		$M$ & 原族 & 原族归一化 & 积分基 & 积分基归一化 \\
+		\hline
+		$10$ & $3.9331\times10^3$ & $3.4822\times10^3$ & $3.0942$ & $1.3274$ \\
+		$20$ & $2.6400\times10^{10}$ & $2.7217\times10^{10}$ & $3.0942$ & $1.3274$ \\
+		$40$ & $8.9163\times10^{24}$ & $9.9204\times10^{24}$ & $3.0942$ & $1.3274$ \\
+		\hline
+	\end{tabular*}
+\end{center}
+
+$M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小特征值很小时, 有些系数向量的长度虽为 $1$, 合成的函数范数却很小. 换用积分基改变了夹角, 却不改变\hyperref[eq:integrated-sections]{所能达到的最佳逼近误差}. 后两列各自舍入到同一个数. 对所有 $M$ 的一致上界来自\hyperref[prop:integrated-band]{谱界} (归一化后再用 $\alpha\le\widehat G_{jj}\le\beta$).
+
+\textbf{怎样核对很小的特征值?}
+在 $c=1$ 时, 先用有理系数多项式 $v$ 计算 $A_cv=-v''+v$ 的 $L^2$ Gram 阵 $H$: 原族直接代入, 积分基中先用 $P_n$ 代替 $L_n$. 把长度因子装进正对角阵 $D$, 待求矩阵就是 $DHD$, 而 $D^2$ 的对角元都是有理数. 例如未归一化时, 积分基从 $n=2$ 起这些数是 $(2n+1)/2$; 逐项归一化时则为 $1/H_{jj}$.
+对有理数 $t$, $DHD-tI$ 与 $H-tD^{-2}$ 合同. 因此对后者及其相反数作有理数正定性检验, 就能用二分法分别夹住最小和最大特征值. 例如 $M=40$ 时,
+\[
+	8.916274781\times10^{24}\le\operatorname{cond}_2(G_{40})
+	\le8.916274783\times10^{24}.
+\]
+取极值须合看奇偶两块: 分子和分母可以来自不同的块. 复算见源码包中的 \texttt{tools/gram\_bounds.py}.
+
+\subsection{最佳投影与导数截断}
+\textbf{在第二左定空间中投影.} 按\hyperref[thm:gram-best]{第 17 章的投影定理}解 $\widehat G_M z=y$, 其中 $y_i=(f,u_i)_{2,c}$.
 	由 \eqref{eq:integrated-sections}, 得到的仍是原来那个正交投影 $Q_Mf$.
 	若右端改为 $y+\Delta y$, 系数和近似向量的变化分别满足
 	\[
@@ -283,7 +316,7 @@
 	\]
 \end{corollary}
 \begin{proof}
-	\slproofstep{integrated-cross}{(i) 估计跨过截断位置的内积.}
+	\slproofstep[subsubsection]{integrated-cross}{(i) 估计跨过截断位置的内积.}
 	取 $f\in\Ksp{2}$ 和 $h\in E_M$, 记 $\xi_j=(f'',L_j)_{L^2}$, $\eta_i=(h'',L_i)_{L^2}$ ($i,j\ge2$).
 	由\hyperref[eq:krein-energy]{未移位能量非负}, 对每个 $v\in\Ksp{2}$ 有
 	\[
@@ -324,7 +357,7 @@
 	\]
 	这就得到第一式, 而 $i\rho_i\to1/2$ 给出极限.
 
-	\slproofstep{integrated-ratio}{(ii) 比较同一个函数的两种误差.}
+	\slproofstep[subsubsection]{integrated-ratio}{(ii) 比较同一个函数的两种误差.}
 	对任意 $M\ge2$, 令 $g=f-Q_Mf$. 两个投影在 $E_M$ 上都是恒等映射, 故
 	\[
 		f-\Pi_Mf=g+(Q_M-\Pi_M)g,\qquad g\perp_{2,c} E_M.
@@ -438,8 +471,9 @@
 	\[
 		0<\lambda_{\min}(G_M)\le d_{M,4}^2\le C_c/M.
 	\]
-	求删项距离时, $p_4$ 的系数固定为 $1$; 求最小特征值时, 只要求整个系数向量的欧氏范数为 $1$. 因此上式只给出上界. 改用另一个固定次数 $n$ 的坐标, 能把上界中的 $M^{-1}$ 换成哪一次幂?
+	求删项距离时, $p_4$ 的系数固定为 $1$; 求最小特征值时, 只要求整个系数向量的欧氏范数为 $1$. 因此上式只给出上界. 从这里可直接进入\hyperref[sec:width-game]{下一章}, 比较不同的试探空间. 若想定量解释\hyperref[sec:gram-comparison]{原族的条件数}为什么增长得这么快, 可再问: 改用另一个固定次数 $n$ 的坐标, 能把上界中的 $M^{-1}$ 换成哪一次幂?
 
+\subsection{* 固定缺项的首项常数}\label{sec:fixed-deletion}
 	对整数 $n\ge4$, 取 $M\ge n-1$, 使 $p_n$ 已列入前 $M$ 项. 记 $\mathcal D_M=\{0,1\}\cup\{4,\ldots,M+1\}$, 令
 	\[
 		F_{M,n}=\operatorname{span}\{p_j:j\in\mathcal D_M,\ j\ne n\},\qquad
@@ -461,7 +495,7 @@
 	\]
 \end{corollary}
 \begin{proof}
-	\slproofstep{deletion-eliminate}{(i) 从低次项逐次消元.}
+	\slproofstep[subsubsection]{deletion-eliminate}{(i) 从低次项逐次消元.}
 	记 $a_j=[x^j]q$ 为普通单项式的系数, 约定 $z_{2+\epsilon}=0$. 令
 	$\mathcal J_n=\{j\in\mathbb Z:2\le j\le n-2,\ j\equiv n\pmod2\}$.
 	由\hyperref[eq:poly-sparse-family]{原族的两项公式}, 对 $j\in\mathcal J_n$ 有
@@ -475,7 +509,7 @@
 	\]
 	例如 $\ell_{M,6}(q)=-g(0)/6-g''(0)/36$. 下面要看出, 决定主项的是最高阶导数.
 
-	\slproofstep{deletion-row}{(ii) 计算各阶取值泛函的范数.}
+	\slproofstep[subsubsection]{deletion-row}{(ii) 计算各阶取值泛函的范数.}
 	在 $Y_M=\operatorname{span}\{L_2,\ldots,L_{M-1}\}$ 上用 $L^2$ 内积. 对固定整数 $s\ge0$, 按正交规范基展开, 得到取值泛函的 Riesz 表示:
 	\[
 		H_{M,s}=\sum_{k=2}^{M-1}L_k^{(s)}(0)L_k,\qquad
@@ -514,7 +548,7 @@
 		\frac{M^{n-7/2}}{\sqrt{\pi(2n-7)}}.
 	\]
 
-	\slproofstep{deletion-compact}{(iii) 回到第二左定范数.}
+	\slproofstep[subsubsection]{deletion-compact}{(iii) 回到第二左定范数.}
 	由 $\Ltwonorm{q''}\le\Knorm{q}{2}$, 已有 $\|\ell_{M,n}\|\le\Ltwonorm{R_{M,n}}$.
 	为逼近这个上界, 利用 $J_2L_k=u_k$ ($k\ge2$), 取
 	\[
@@ -540,7 +574,7 @@
 	取 $n=5$ 即得 $O_c(M^{-3})$ 的上界. \hyperref[ex:fifth-coordinate-growth]{习题 18.4}从 $L_{2k+1}'(0)$ 出发直接推导这个上界.
 	求首项常数用到了完整初段. 若保留 $1,x$, 再从 $p_n$ 以外的高次成员中任选有限个, 可用\hyperref[thm:retained-distance]{第 20 章的乘积估计}作双边比较.
 
-\section{每个新基向量能否只用少数原成员}\label{sec:bounded-support}
+\section{* 每个新基向量能否只用少数原成员}\label{sec:bounded-support}
 	积分基\hyperref[eq:integrated-sections]{逐步保留了原来的逼近空间} $E_M$. 若放弃这一要求, 能否在整个 $\Ksp{2}$ 中构造一组 Riesz 基, 使各个基向量所用的原成员数有统一上界?
 
 	这里要分清三种稀疏性. 由\hyperref[prop:integrated-band]{三项公式和带宽估计}, $u_n$ ($n\ge2$) 只含三个 Legendre 分量, 它在 Gram 矩阵中对应的一行至多有五个非零元.
