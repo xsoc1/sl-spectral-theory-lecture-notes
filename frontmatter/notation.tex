@@ -1,10 +1,11 @@
+\begingroup
+\ctexset{chapter={beforeskip=0pt,afterskip=9pt}}
 \chapter*{符号表}
 \markboth{符号表}{符号表}
 \addcontentsline{toc}{chapter}{符号表}
 
-\noindent 内积对第一变量线性. $\Ltwonorm{f}$ 指 $L^2$ 范数. $\oplus$ 为正交直和, $\dotplus$ 为一般直和. 全谱从 $1$ 起计重数.
+\noindent 内积对第一变量线性. $D(A)$ 为算子域. $\oplus$ 表正交直和, $\dotplus$ 表直和. 谱序号从 $1$ 起计重数.
 
-\smallskip
 \noindent
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{8.25cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
 	\hline
@@ -14,25 +15,26 @@
 	$L,A,(f,g)_r$ & $Lf=-(pf')'+qf$, $A=r^{-1}L$, 权内积 & \hyperref[eq:operator-domain]{\S5.3}, \hyperref[sec:weighted-projection]{\S4.2} \\
 	$\alpha,\beta,h_a,h_b$ & 非零角: $h_a=\cot\alpha$, $h_b=-\cot\beta$ & \hyperref[rem:flux-angles]{\S1.3.1}, \hyperref[sec:boundary-dictionary]{\S5.3} \\
 	$s,F,Q,\LiouLen$ & 以 $s$ 为自变量, 势 $Q(s)=-(q/r)(x(s))-F_{ss}/F$ & \hyperref[thm:liouville-explicit]{\S2.1.2}, \hyperref[eq:liouville]{\S9.1.2} \\
-	$\alpha',\beta'$ & Liouville 变换后的端点角 & \hyperref[sec:liouville-angles]{\S2.1.2} \\
-	$\theta,\rho$ & Prüfer 相位与振幅; 原方程取向量 $(pu',u)$ & \hyperref[prop:prufer-phase]{\S2.2.1}, \hyperref[lem:dirichlet-phase-crossing]{\S7.4} \\
+	$\theta,\rho,\alpha^\prime,\beta^\prime$ & Pr\"ufer 相位与振幅, 标准形的端点角 & \hyperref[prop:prufer-phase]{\S2.2.1}, \hyperref[sec:liouville-angles]{\S2.1.2}, \hyperref[lem:dirichlet-phase-crossing]{\S7.4} \\
 	$\lambda_n,e_n,N(\lambda)$ & 谱序号 $n$, 单位本征函数, 计数函数 (含等号) & \hyperref[thm:sl-spectral]{\S7.3}, \hyperref[eq:counting]{\S9.3} \\
-	$\Sob{k},\Sobzero{1}$ & 普通 Sobolev 空间, 两端零迹的一阶空间 & \hyperref[thm:sobolev-traces]{\S5.1} \\
+	$V_E$ & 以 $|u(-1)|^2+\Ltwonorm{u^\prime}^2$ 为长度平方的能量空间 & \hyperref[sec:anchored-energy]{\S4.1.2} \\
+	$\Sob{k},\Sobzero{1}$ & 弱导数至 $k$ 阶平方可积, 两端零迹的一阶空间 & \hyperref[defn:local-weak-derivatives]{\S5.1}, \hyperref[defn:zero-trace-spaces]{\S5.2} \\
 	$\bdytrace,\omega$ & 两端的值与通量, 边界形式 & \hyperref[sec:endpoint-data]{\S5.5} \\
 	$S_{\min},S_{\max}$ & 最小与最大算子, $S_{\min}^*=S_{\max}$ & \hyperref[prop:min-max-adjoints]{\S5.5}, \hyperref[cor:krein-direct-sum]{\S12.1} \\
-	$D(A),V$ & 算子域与型域; Robin 导数条件只施于算子域 & \hyperref[eq:mixed-domain-example]{\S5.3}, \hyperref[thm:form-parseval]{\S8.1} \\
-	$\mathfrak a,\mathfrak q$ & 能量型及其二次型 $\qform{u}=\mathfrak a(u,u)$ & \hyperref[eq:sl-form]{\S5.3} \\
-	$R_\zeta,G$ & 预解算子 $(A-\zeta I)^{-1}$ 与按 $r(t)\,dt$ 积分的核 & \hyperref[prop:form-resolvent]{\S6.1}, \hyperref[eq:green-resolvent]{\S6.2} \\
-	$\Lambda_D,A_D$ & 正弦谱乘子与两端 Dirichlet 实现 & \hyperref[eq:energy-domain-id]{\S10.2} \\
+	$V,\mathfrak a,\mathfrak q$ & 型域, 能量型与二次型 $\qform{u}=\mathfrak a(u,u)$ & \hyperref[eq:sl-form]{\S5.3}, \hyperref[thm:form-parseval]{\S8.1} \\
+	$R_\zeta,G_\zeta,W_p$ & 预解算子, 对应的 Green 核, 加权 Wronskian & \hyperref[prop:form-resolvent]{\S6.1}, \hyperref[eq:green-formula]{\S6.2} \\
+	$A_D,A_0$ & Dirichlet 与未移位的 Krein 实现 & \hyperref[eq:energy-domain-id]{\S10.2}, \hyperref[sec:laplace-realizations]{\S12.2}, \hyperref[prop:krein-inverse-order]{\S12.5.2} \\
 	$\LDsp{s},A_s$ & $D(A^{s/2})$, $A\ge cI>0$, $s$ 为阶数; $D(A_s)=\LDsp{s+2}$ & \hyperref[eq:leftdef-scale]{\S11.1.2}, \hyperref[defn:leftdef-operator]{\S11.3} \\
-	$T_{\mathrm{Leg}},A_{\mathrm{Leg}},L_n$ & Legendre 算子, 其正移位 ($+I$), 单位多项式 & \hyperref[thm:legendre-zero-flux]{\S S1.5}, \hyperref[sec:legendre-scale]{\S11.4.2}, \hyperref[lem:legendre-normalization]{\S18.2} \\
+	$L_n,P_n$ & Legendre 多项式: $\Ltwonorm{L_n}=1$, $P_n(1)=1$ & \hyperref[lem:legendre-polynomial-basis]{\S4.3.1}, \hyperref[lem:legendre-normalization]{\S18.2} \\
+	$T_{\mathrm{Leg}},A_{\mathrm{Leg}}$ & Legendre 零通量实现及其正移位 $T_{\mathrm{Leg}}+I$ & \hyperref[thm:legendre-zero-flux]{\S S1.5}, \hyperref[sec:legendre-scale]{\S11.4.2}, \hyperref[sec:legendre-integer-energy]{\S11.4.5} \\
 	$A_c,\Ksp{s}$ & 移位 Krein 算子, $\Knorm{f}{s}=\Ltwonorm{A_c^{s/2}f}$ & \hyperref[eq:krein-domain]{\S12.1}, \hyperref[lem:shift-down]{\S14.2} \\
-	$\AffSpace,\AffPerp$ & 仿射函数空间及其在 $L^2$ 中的正交补 & \hyperref[cor:krein-direct-sum]{\S12.1}, \hyperref[sec:affine-projections]{\S12.6}, \hyperref[lem:affine-second-data]{\S18.1} \\
+	$\AffSpace,\AffPerp$ & 仿射函数空间及其在 $L^2$ 中的正交补 & \hyperref[cor:krein-direct-sum]{\S12.1}, \hyperref[sec:affine-projections]{\S12.6} \\
+	$P_\partial,\Pi$ & 仿射插值与到 $\AffSpace$ 的 $L^2$ 正交投影 & \hyperref[cor:krein-direct-sum]{\S12.1}, \hyperref[exa:two-affine-maps]{\S12.6} \\
 	$\mathcal D,p_n,\mathcal P_K$ & 允许的次数、原稀疏族与相容多项式空间 & \hyperref[eq:poly-sparse-family]{\S13.4}, \hyperref[eq:ch14-algebra]{\S14.1} \\
-	$\mathcal B,T_m,R_m$ & $m$ 层边界残差及右逆; $T_1=\mathcal B$, $T_2$ 取四迹 & \hyperref[sec:direct-density]{\S14.3}, \hyperref[lem:trace-right-inverse]{\S15.3}, \hyperref[sec:traces-at-m]{\S20.2.2} \\
+	$\mathcal B,T_m,R_m$ & 边界残差, $m$ 层残差及右逆; $T_1=\mathcal B$ & \hyperref[defn:krein-residual]{\S12.5.1}, \hyperref[sec:direct-density]{\S14.3}, \hyperref[sec:traces-at-m]{\S20.2.2} \\
+	$L_{\mathrm{poly}}$ & 多项式上的 $q\mapsto cq-q''$, 不加边界条件 & \hyperref[sec:moment-growth]{\S14.6.1}, \hyperref[exa:inverse-polynomial]{\S15.5}, \hyperref[prop:formal-transport]{\S16.8.2} \\
 	$\origtrace,V_*$ & 原点两迹 $\origtrace f=(f(0),f^\prime(0))$, $V_*=\ker\origtrace$ & \hyperref[eq:ch16-gamma]{\S16.2} \\
 	$\origtrace_L,\mathcal T_{m_0}$ & 前 $L=2m_0-2$ 个原点迹及在 $\mathcal P_K$ 中的核 & \hyperref[sec:origin-jet]{\S16.5.1}, \hyperref[proof:tail-finite-jet]{\S20.4.2} \\
-	$Z_N,F_Z$ & 尾部的正交补与在其上作的有限检验 & \hyperref[eq:ch16-obstacle-tests]{\S16.11} \\
 	$E_M,Q_M,G_M$ & 原族的 $M$ 维初段、正交投影、原坐标 Gram 矩阵 & \hyperref[eq:ch17-gram]{\S17.1}, \hyperref[sec:gram-comparison]{\S18.4.1} \\
 	$d_{M,k},d_{M,4}^{(s)},\ell_{M,k}$ & 删项距离、换范数后的距离与坐标泛函 & \hyperref[sec:coordinate-distance]{\S17.2.2}, \hyperref[sec:critical-deletion]{\S20.4.3} \\
 	$u_n,\Pi_M$ & 积分 Legendre 基与部分和投影 & \hyperref[eq:integrated-polynomials]{\S18.2}, \hyperref[cor:integrated-sharp-projections]{\S18.4.2} \\
@@ -42,7 +44,8 @@
 	$\beta(E,V),b_M$ & 约束方向投影的最短长度、零约束下的误差 & \hyperref[lem:constraint-angle]{\S19.4.1}, \hyperref[exa:grid-zeros]{\S19.4.2} \\
 	$\mathcal C_{2m},W_M(s)$ & 满足 $m$ 层条件的多项式与 $M$ 维试探空间 & \hyperref[eq:all-poly-members]{\S20.1}, \hyperref[thm:all-order-rate]{\S20.3} \\
 	$T_\epsilon^{\mathrm{red}},F_S,U_N$ & 降次变换、按次数选出的空间、隔项空间 & \hyperref[eq:strip-monomial]{\S20.6.1}, \hyperref[sec:retained-distance]{\S20.6} \\
-	$\kappa_M$ & 新基的第 $M$ 项在原族中的非零系数个数 & \hyperref[thm:section-support]{\S20.7.2} \\
+	$\kappa_M$ & 新基第 $M$ 项所用的原族非零系数个数 & \hyperref[thm:section-support]{\S20.7.2} \\
 	\hline
 \end{tabular}
 \par
+\endgroup

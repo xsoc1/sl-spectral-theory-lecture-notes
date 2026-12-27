@@ -10,7 +10,7 @@
 	本书面向系统学过泛函分析的读者. 假定熟悉实变函数、常微分方程, 以及 Banach 与 Hilbert 空间中的对偶、弱收敛、正交投影、基本定理、有界算子的初等谱论和紧自伴谱定理. 一维 Sobolev 空间与迹、无界算子的域和伴随、离散谱演算随问题引入. 不要求预修 PDE、一般谱测度理论或插值理论.
 
 \slsectionstar{两条阅读路线}
-	本书从正则 Sturm--Liouville (SL) 问题出发, 研究正自伴算子生成的左定空间及其中的逼近问题. 奇异端点以 Bessel 和 Legendre 方程为例. 星号表示整节或该段可另读, 需要的前文在相应入口说明.
+	本书从正则 Sturm--Liouville (SL) 问题出发, 研究正自伴算子生成的左定空间及其中的逼近问题. 两条路线共用\hyperref[sec:legendre-common]{\S\ref*{sec:legendre-common}} 的 Legendre 正交基. 专题一从 Bessel 和 Legendre 算例引出奇异端点, 专题二比较连续谱与离散谱、正权与变号权. 星号表示整节或该段可另读, 需要的前文在相应入口说明.
 \begin{center}
 \renewcommand{\arraystretch}{1.36}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.40cm}>{\raggedright\arraybackslash}p{5.75cm}>{\raggedright\arraybackslash}p{5.70cm}@{}}
@@ -43,13 +43,13 @@
 
 	\medskip
 	\noindent\textbf{同是多项式, 为什么有时按次数截断就最好?}
-	Legendre 算子的刚度在两端消失. 每个多项式都满足零通量条件, 而且按次数正交化就得到本征函数. 换成 Krein 的耦合边界条件, 连 $x^2$ 都不在算子域中. 两种模型的差别反映在同维空间的误差上 (\hyperref[sec:legendre-width]{\S\ref*{sec:legendre-width}}).
+	Legendre 算子的刚度在两端消失. 每个多项式都满足零通量条件, 而且按次数正交化就得到本征函数. 换成 Krein 的耦合边界条件, 连 $x^2$ 都不在算子域中. 这两种模型在同维逼近时还会给出不同的答案 (\hyperref[sec:legendre-width]{\S\ref*{sec:legendre-width}}).
 
 	\medskip
 	\noindent\textbf{换一组坐标能改进什么?}
 	对同一个有限维空间, 换基可以使求系数更稳定, 却不改变最佳逼近误差. \hyperref[sec:gram-comparison]{\S\ref*{sec:gram-comparison}} 固定空间比较坐标, \hyperref[sec:width-svd]{\S\ref*{sec:width-svd}} 固定维数比较空间. 同一项 $p_4$ 在不同范数下有多难找回, 则见\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}.
 
 \slsectionstar{习题与选读}
-	“基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.
+	带星号的压杆模型与紧谱证明各有随节自检题. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.
 
 	主线在\hyperref[cor:finite-codim-selection]{第 20.5 节}收束. 其后的两个选读问题是: 隔项保留会让整个单位球的逼近慢多少? 若要保持每个初段不变, 稳定换基至少要用多少个原成员?

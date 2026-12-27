@@ -107,6 +107,22 @@
 	\caption{每增加一个低模态正交约束, Rayleigh 商的最小值都不减. 分离问题中, 这个最小值严格升高.}
 \end{figure}
 
+	\begin{corollary}{两端固定的弦与 Poincar\'e 不等式}{dirichlet-poincare}
+		若 $\ell>0$ 且 $u\in\Sobzero{1}(0,\ell)$, 则
+		\[
+			\int_0^\ell |u'|^2\,dx\ge\frac{\pi^2}{\ell^2}\int_0^\ell |u|^2\,dx.
+		\]
+		等号恰在 $u$ 是 $\sin(\pi x/\ell)$ 的常数倍时成立.
+	\end{corollary}
+	\begin{proof}
+		将 $u$ 按两端 Dirichlet 问题的单位正弦振型展开, 记系数为 $c_n$. 对 $p=r=1$, $q=0$ 用式~\eqref{eq:form-parseval}, 得
+		\[
+			\int_0^\ell |u'|^2\,dx
+			=\sum_{n\ge1}\left(\frac{n\pi}{\ell}\right)^2 |c_n|^2
+			\ge \frac{\pi^2}{\ell^2}\sum_{n\ge1}|c_n|^2 .
+		\]
+		最后的平方和是 $\Ltwonorm{u}^2$. 取等号恰好要求 $n\ge2$ 时 $c_n=0$.
+	\end{proof}
 \begin{theorem}{驻点与弱特征方程等价}{}
 	$u\ne0$ 是型域上的 Rayleigh 驻点当且仅当 $u\in D(A)$ 且 $Au=\lambda u$, 其中 $\lambda=\mathcal R[u]$.
 \end{theorem}
@@ -488,7 +504,7 @@
 \section{习题}
 \noindent 本节习题解答见附录~\ref{app:answers-ch8}.
 \begin{enumerate}[label=\slquestionnumber{8.\arabic*},ref=8.\arabic*]
-	\slquestion{dirichlet-minmax-bound} \textbf{[主线]} 对 $[0,1]$ 上的 Dirichlet 问题 $-u''=\lambda r u$, 用极小极大原理证明 $\lambda_1\ge\pi^2/\max r$. 说明如何从已证的谱展开得到所用的 Poincar\'e 不等式.
+	\slquestion{dirichlet-minmax-bound} \textbf{[主线]} 在 $[0,1]$ 上取连续密度 $r>0$. 对两端 Dirichlet 问题 $-u''=\lambda r u$, 用极小极大原理和推论~\ref{cor:dirichlet-poincare} 证明 $\lambda_1\ge\pi^2/\max r$. 哪些密度能取到等号?
 	\slquestion{potential-monotonicity} \textbf{[主线]} 固定 $p,r,h_a,h_b$. 用极小极大原理证明 $q_1\le q_2$ 时各特征值不减, 再用 Feynman--Hellmann 公式证明: 若还满足 $q_1\not\equiv q_2$, 则各特征值严格增加.
 	\slquestion{density-derivative-sign} \textbf{[基础]} 在 $[0,\pi]$ 上取 $p=1,q=-2,r=\rho>0$ 为常数, 两端取 Dirichlet 条件. 求各特征值对 $\rho$ 的导数, 并说明导数的符号为何随 $n$ 改变.
 	\slquestion{robin-derivative} \textbf{[主线]} 在 $[0,1]$ 上取 $p=r=1,q=0$, 左端取 Dirichlet 条件, 右端取 $u'(1)+hu(1)=0$. 对归一化实特征函数 $u_n$, 证明 $d\lambda_n/dh=u_n(1)^2>0$.

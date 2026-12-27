@@ -239,28 +239,31 @@
 	删去 $p_4$ 后, 闭包仍是 $\Ksp{2}$. 删去 $p_0$ 后, 闭包是 $\{f:f(0)=0\}$; 删去 $p_1$ 后, 闭包是 $\{f:f'(0)=0\}$. 区别在于, $p_4$ 的两个迹本来就是零, 而 $p_0,p_1$ 各自提供了一个其余成员都没有的迹方向.
 \end{example}
 
-\subsection{有限个条件中哪些在取闭包后保留下来}
-	在完整尾部中, 每个多项式在原点的前 $L$ 个 Taylor 系数都等于零. 为什么只留下两个条件? 还要排除一种可能: 两个单独看都不连续的泛函, 相减以后却连续了, 如习题~\ref{ex:paired-point-constraints} 所示. 把引理~\ref{lem:constraint-combinations} 中的表示向量写成伴随算子的值, 就能从已知余维反推哪些条件连续.
+\subsection{哪些原点迹的组合能连续延拓}
+	完整尾部中的多项式在原点有一串导数为零, 取闭包后却只留下值和一阶导数两个条件. 会不会有几个高阶导数, 单独看都不连续, 合起来反而连续?
 
-\begin{lemma}[unbreakable]{有限个线性条件的连续部分}{finite-dual}
-	设 $D$ 是 Hilbert 空间 $H$ 的稠密线性子空间, $T:D\to\mathbb C^m$ 是线性映射, 不要求有界. 则
+	\phantomsection\label{sec:origin-jet}取 $m_0\ge2$, $L=2m_0-2$. 由定理~\ref{thm:sparse-density-two}, $\mathcal P_K$ 在 $\Ksp{2}$ 中稠密. 在这个稠密子空间上定义
 	\[
-		(\ker T)^\perp=T^*D(T^*),\qquad
-		\operatorname{codim}_H\overline{\ker T}=\dim D(T^*)-\dim\ker T^* .
+		\origtrace_L q=(q(0),q^\prime(0),\ldots,q^{(L-1)}(0))\in\mathbb C^L.
 	\]
-	这里 $D(T^*)$ 由使 $f\mapsto(Tf,a)_{\mathbb C^m}$ 关于 $H$ 范数有界的所有 $a\in\mathbb C^m$ 组成.
-\end{lemma}
-\begin{proof}
-	按伴随的定义, 引理~\ref{lem:constraint-combinations} 中的 $B$ 就是 $D(T^*)$, $g_a=T^*a$. 又 $T^*a=0$ 等价于 $(Tf,a)_{\mathbb C^m}=0$ 对一切 $f\in D$ 成立, 所以 $\ker T^*=(\operatorname{ran}T)^\perp$. 代入该引理即得两式.
-\end{proof}
+	特别地, $\origtrace_2$ 就是式~\eqref{eq:ch16-gamma} 的限制.
 
-	\phantomsection\label{sec:origin-jet}由\hyperref[thm:sparse-density-two]{第二阶完备性定理}知 $D=\mathcal P_K$ 在 $H=\Ksp{2}$ 中稠密. 取 $m_0\ge2$, 令 $L=2m_0-2$, 记
-	\[
-		\origtrace_L:D\longrightarrow\mathbb C^L,\qquad \origtrace_L p=\bigl(p(0),p'(0),\ldots,p^{(L-1)}(0)\bigr).
-	\]
-	当 $L=2$ 时, $\origtrace_2=\origtrace\vert_D$, 即把\hyperref[eq:ch16-gamma]{两迹映射}限制在多项式子空间 $D$ 上. 对任意这样的 $L$, $\origtrace_L$ 都是满射: 先用次数小于 $L$ 的 Taylor 多项式实现指定数据, 再加上 $\alpha x^L+\beta x^{L+1}$. 由\hyperref[eq:ch16-boundary-matrix]{边界矩阵的可逆性}, 恰有一组 $\alpha,\beta$ 消去端点残差, 且不改动这些数据.
+	\begin{lemma}{第二左定范数下的高阶原点迹}{finite-dual}
+		$\origtrace_L$ 满射, 且
+		\[
+			D(\origtrace_L^*)=\{(a_0,\ldots,a_{L-1})\in\mathbb C^L:a_j=0\ \ (2\le j<L)\}.
+		\]
+		即能连续延拓的组合只有值迹与一阶导数迹的线性组合.
+	\end{lemma}
+	\begin{proof}
+		先用次数小于 $L$ 的 Taylor 多项式配出给定的原点数据. 再加上 $\alpha x^L+\beta x^{L+1}$. 这不改变原点数据, 而边界矩阵~\eqref{eq:ch16-boundary-matrix} 可逆, 故可消去两项端点残差, 得到 $\mathcal P_K$ 中的原像.
 
-	由\hyperref[lem:tail-algebra]{尾部的代数刻画}, $\ker \origtrace_L=\mathcal T_{m_0}$. 其\hyperref[thm:tail-closure]{闭包}余维为 $2$. 因为 $\origtrace_L$ 满射, $\ker \origtrace_L^*=\{0\}$, 故 $\dim D(\origtrace_L^*)=2$. 原点的函数值和一阶导数值都连续, 对应的两个坐标向量已经张成 $D(\origtrace_L^*)$. 所以一个线性组合能连续延拓, 当且仅当其中二阶及以上导数的系数全为零.
+		由引理~\ref{lem:tail-algebra}, $\ker\origtrace_L=\mathcal T_{m_0}$. 定理~\ref{thm:tail-closure} 给出这个核的闭包的余维为 $2$. 将引理~\ref{lem:constraint-combinations} 用于满射 $\origtrace_L$, 由\hyperref[sec:adjoint-combinations]{\S\ref*{sec:adjoint-combinations}} 的伴随记法, 有
+		\[
+			\dim D(\origtrace_L^*)=\operatorname{codim}_{\Ksp{2}}\overline{\ker\origtrace_L}=2 .
+		\]
+		原点的值与一阶导数都连续 (引理~\ref{lem:two-local-traces}), 所以前两个坐标向量已经张成这个空间.
+	\end{proof}
 
 	这里用截断逼近得出的余维识别了连续泛函. \hyperref[lem:tail-functional]{第 20 章}将反过来, 先由谱系数判断哪些组合连续, 再推出不同阶数下的闭包.
 
@@ -537,12 +540,13 @@
 		1=|(v_n,w_{2n})_{L^2}|\le\Ltwonorm{v_n}\,d_{2n}.
 	\]
 	因 $\Ltwonorm{v_n}\to0$, 最小表示范数趋于无穷. 有限个矩总能实现, 却没有一个 $L^2$ 函数能实现全部矩.
+	若把单项式换成 $p_0,p_1,p_4,\ldots$, 指定四次成员上的配对为 $1$, 其余全为零, 就是在求提取 $p_4$ 系数的表示向量. 在\hyperref[sec:coordinate-moments]{\S\ref*{sec:coordinate-moments}} 中, 最小表示范数将直接给出删去 $p_4$ 后的逼近误差.
 
 \subsection{端点残差怎样经过形式逆}\label{sec:moment-sources}
 	取偶支的形式初值 $\mu_0=0,\mu_2=1$. 直接用 $p_4$ 测试给出 $\mu_4=2$, 换成 $A_cp_4$ 则给出 $2+12/c$. 差别在于, 式~\eqref{eq:ch14-coeff-difference} 中按下标成比例的是施行形式微分式后的矩 $d_j$, 而式~\eqref{eq:ch16-formal-moments} 中是单项式的矩本身. 怎样从一套矩得到另一套?
 
 \begin{proposition}[unbreakable]{从端点残差到两套矩递推}{formal-transport}
-	固定 $c>0$, 令 $L_{\mathrm{poly}}=c-D^2$ 作用在 $\mathbb C[x]$ 上, $b_0,b_1$ 为\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 中的两个端点修正系数. 在多项式的代数对偶中, 消去全部 $p_n$ 的泛函以 $b_0,b_1$ 为基, 消去全部 $A_cp_n$ 的泛函以
+	固定 $c>0$, 在 $\mathbb C[x]$ 上令 $L_{\mathrm{poly}}q=cq-q''$, $b_0,b_1$ 为\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 中的两个端点修正系数. 在多项式的代数对偶中, 消去全部 $p_n$ 的泛函以 $b_0,b_1$ 为基, 消去全部 $A_cp_n$ 的泛函以
 	\[
 		\ell_\varepsilon=c\,b_\varepsilon\circ L_{\mathrm{poly}}^{-1},\qquad \varepsilon=0,1
 	\]
@@ -597,7 +601,7 @@
 		(Tq,a)_{\mathbb C^2}=\overline t\,\mathcal B_+q/2
 		=\bigl((q,\mathcal B_+q),(0,t/2)\bigr)_{L^2\oplus\mathbb C}.
 	\]
-	所以两个泛函各自无界, 能表示的初值对恰为 $(\mu_2,\mu_3)=(t,t)$, 表示向量为 $(0,t/2)$. 这与\hyperref[ex:paired-point-constraints]{习题~\ref*{ex:paired-point-constraints}} 中无界部分相消的情形相似. 由于 $\ker T=\mathcal P_K$, \hyperref[lem:finite-dual]{引理~\ref*{lem:finite-dual}} 给出
+	所以两个泛函各自无界, 能表示的初值对恰为 $(\mu_2,\mu_3)=(t,t)$, 表示向量为 $(0,t/2)$. 这与\hyperref[ex:paired-point-constraints]{习题~\ref*{ex:paired-point-constraints}} 中无界部分相消的情形相似. 由于 $\ker T=\mathcal P_K$, \hyperref[lem:constraint-combinations]{引理~\ref*{lem:constraint-combinations}} 给出
 	\[
 		\mathcal P_K^\perp=T^*D(T^*)=\mathbb C(0,1),\qquad
 		\overline{\mathcal P_K}^{\,H_+}=L^2(-1,1)\oplus\{0\}.
@@ -681,7 +685,7 @@
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	令 $Tw=(L_j(w))_{j=1}^r$. 各 $L_j$ 连续, 故 $D(T^*)=\mathbb C^r$, $T^*a=\sum_j a_jv_j$. 由\hyperref[lem:finite-dual]{引理~\ref*{lem:finite-dual}}, $V^\perp=\operatorname{span}\{v_1,\ldots,v_r\}$. 第一项即 $x^2,x^3\in V^\perp$, 等价于第二项. 再由\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}} 的唯一性,
+	令 $Tw=(L_j(w))_{j=1}^r$. 各 $L_j$ 连续, 故 $D(T^*)=\mathbb C^r$, $T^*a=\sum_j a_jv_j$. 由\hyperref[lem:constraint-combinations]{引理~\ref*{lem:constraint-combinations}}, $V^\perp=\operatorname{span}\{v_1,\ldots,v_r\}$. 第一项即 $x^2,x^3\in V^\perp$, 等价于第二项. 再由\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}} 的唯一性,
 	\[
 		x^k=\sum_j a_jv_j\quad\Longleftrightarrow\quad
 		\mu_k=\sum_j\overline{a_j}L_j,\qquad k=2,3.

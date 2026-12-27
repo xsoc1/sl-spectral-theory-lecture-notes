@@ -164,8 +164,36 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	\url{https://arxiv.org/pdf/1404.3599v3}.
 \end{enumerate}
 
+\slsectionstar{从算例读到一般定理}
+
+	\phantomsection\label{src:egnt-weyl}\textbf{可积系数与奇异端点.}
+	J. Eckhardt, F. Gesztesy, R. Nichols and G. Teschl,
+	\emph{Weyl--Titchmarsh Theory for Sturm--Liouville Operators with Distributional Potentials},
+	\href{https://arxiv.org/pdf/1208.4677v3}{arXiv:1208.4677v3}.
+	取该文的系数 $s=0$, 拟导数就是 $pu'$. 初值与端点分类见定理 2.2、引理 4.1--4.2 和推论 4.3.
+	式 (10.1)--(10.3) 取初始角为零时, 右、左 Weyl 系数的符号与\hyperref[sec:weyl-data]{\S\ref*{sec:weyl-data}} 相同.
+
+	\medskip
+	\phantomsection\label{src:dhs-legendre}\textbf{Legendre 的整数层.}
+	V. Dom\'inguez, N. Heuer and F.-J. Sayas,
+	\emph{Hilbert Scales and Sobolev Spaces Defined by Associated Legendre Functions},
+	\href{https://arxiv.org/pdf/0909.4266v1}{arXiv:0909.4266v1}, 第 2 节及第 5 节定理 5.1.
+	该文用 $m$ 表示连带 Legendre 函数的阶, $k$ 表示空间的阶. 取其 $m=0$, $k$ 为本书的正整数层数, 则 $X_0^k$ 的最高阶条件正是 $(1-x^2)^{k/2}u^{(k)}\in L^2$. 由于
+	\[
+		1+n(n+1)\le(2n+1)^2\le4(1+n(n+1)),
+	\]
+	固定层数时两组谱权给出同一集合, 范数等价. 本书式~\eqref{eq:legendre-integer-coefficients} 的系数对应移位 $+I$. 关于整数层内积与 Legendre--Stirling 数, 另见 W. N. Everitt, L. L. Littlejohn and R. Wellman, \emph{Legendre Polynomials, Legendre--Stirling Numbers, and the Left-Definite Spectral Analysis of the Legendre Differential Expression}, \emph{J. Comput. Appl. Math.} 148 (2002), 213--238,
+	\href{https://doi.org/10.1016/S0377-0427(02)00582-4}{doi:10.1016/S0377-0427(02)00582-4}.
+
+	\medskip
+	\phantomsection\label{src:ash-krein}\textbf{非负扩张的次序.}
+	M. S. Ashbaugh, F. Gesztesy, M. Mitrea, R. Shterenberg and G. Teschl,
+	\emph{The Krein--von Neumann Extension and Its Connection to an Abstract Buckling Problem},
+	\href{https://arxiv.org/pdf/0907.1439v2}{arXiv:0907.1439v2}, 定理 2.1.
+	该文式 (2.6) 比较扩张本身, 式 (2.13) 比较正移位后的逆, 两者的方向相反. 本书命题~\ref{prop:krein-inverse-order} 对区间上的最小算子直接证明后一种次序.
+
 \slsectionstar{来源说明}\phantomsection\label{guide:sources}
-	\hyperref[src:littlejohn-wellman]{Littlejohn--Wellman}研究正下界自伴算子生成的左定空间. \hyperref[src:fg-hl]{Fischbacher 等}第 1 节注 1.2 区分这一定义与允许变号权的左定边值问题. 本书的\hyperref[sec:legendre-scale]{Legendre 算例 (\S\ref*{sec:legendre-scale})}从谱系数推出前两层的积分内积和域, 零通量算子域可与该文式 (1.12)--(1.13) 对读. \hyperref[prop:legendre-integer-energy]{命题~\ref*{prop:legendre-integer-energy}} 从多项式本征方程递推整数层的内积系数, 适用于已属于相应谱域的向量.
+	\hyperref[src:littlejohn-wellman]{Littlejohn--Wellman [12]}研究有正下界的自伴算子生成的左定空间. \hyperref[src:fg-hl]{Fischbacher 等 [13]}第 1 节注 1.2 区分这一定义与允许变号权的左定边值问题, 两种用法见\hyperref[sec:left-definite-terminology]{\S\ref*{sec:left-definite-terminology}} 和\hyperref[sec:sign-weight]{\S\ref*{sec:sign-weight}}. Legendre 零通量域见 [13] 式 (1.12)--(1.13). 本书在定理~\ref{thm:legendre-weighted-scale} 中直接计算前两层, 命题~\ref{prop:legendre-integer-energy} 则给出所有整数层的域和内积.
 
 	Hilbert 空间的正交投影, 基与稳定性属于经典理论. 第 17 章的基概念与刻画可对照
 	\phantomsection\label{src:heil}C. Heil, \emph{A Basis Theory Primer}, 1998 年电子稿,
@@ -175,7 +203,7 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 
 	\hyperref[src:jones-ii]{Jones 等人}在第 6 节提出第二左定空间的多项式稠密性问题. 第 14--16 章的稠密性、门槛和删项分类等证明来自下列手稿 [17]--[22]. \hyperref[prop:formal-transport]{两种形式矩的关系 (命题~\ref*{prop:formal-transport})}由书中的边界残差和多项式逆直接导出. 谱表示、插值与扩张理论的引文见\hyperref[sec:modern-entry]{专题二 \S\ref*{sec:modern-entry}}.
 
-	由对偶与正交分解可得单泛函闭包判据 (定理~\ref{thm:kernel-dichotomy}), 多重约束判据 (引理~\ref{lem:constraint-combinations}, \ref{lem:finite-dual}) 和有限矩阵判据 (引理~\ref{lem:finite-moment-gram}). 第 8--10 章的核展开、移动零点与 Fourier 误差, 专题一的端点算例及第 18--20 章的逼近结果均在书内证明. 例如, 定理~\ref{thm:nodal-sampling} 由点值表示与振荡定理确定测点, 引理~\ref{lem:disk-zeros} 则以圆盘估计处理左半区间采样. 在第 20 章, 引理~\ref{lem:muntz-transfer} 的积分映射传递稠密性, 引理~\ref{lem:strip-estimates} 的微分变换配合 M\"untz 型距离公式估计整球误差.
+	由对偶与正交分解可得单泛函闭包判据 (定理~\ref{thm:kernel-dichotomy}), 多重约束判据 (引理~\ref{lem:constraint-combinations})、第二层原点迹的分类 (引理~\ref{lem:finite-dual}) 和有限矩阵判据 (引理~\ref{lem:finite-moment-gram}). 第 8--10 章的核展开、移动零点与 Fourier 误差, 专题一的端点算例及第 18--20 章的逼近结果均在书内证明. 例如, 定理~\ref{thm:nodal-sampling} 由点值表示与振荡定理确定测点, 引理~\ref{lem:disk-zeros} 则以圆盘估计处理左半区间采样. 在第 20 章, 引理~\ref{lem:muntz-transfer} 的积分映射传递稠密性, 引理~\ref{lem:strip-estimates} 的微分变换配合 M\"untz 型距离公式估计整球误差.
 
 	积分截断的相对损失与固定缺项的距离见推论~\ref{cor:integrated-sharp-projections}, \ref{cor:fixed-deletion-limit}. \hyperref[sec:sharp-width-ratio]{\S\ref*{sec:sharp-width-ratio}} 比较相容空间与同维最优空间, 推论~\ref{cor:critical-p-four} 用插值求临界删项速度. 书末\hyperref[guide:quantitative]{三个定量问题的后续结论}引自 [24]--[27]. 其中 [27] 固定隔项空间再增添同数目的方向, 第 19 章则从头选择整个试探空间.
 

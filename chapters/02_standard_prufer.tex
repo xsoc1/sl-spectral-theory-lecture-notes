@@ -308,16 +308,61 @@ Bessel 方程
 \end{equation}
 	因此只需改变 $\lambda$, 看右端相位何时到达这些水平. 这里 $k$ 只标记相位水平. 在找出最低的可达水平以前, 还不能把 $k$ 当作从 $1$ 起算的谱序号.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<21\baselineskip\newpage\fi
 \subsection{相位的参数单调性与特征值的存在性}
 
+\phantomsection\label{sec:ode-variation}
+	右端相位怎样随谱参数变化? 我们要比较的是同一点处两条相位曲线的高度, 而不是一条曲线沿弦的斜率. 先求解对参数的导数. 把参数改变 $h$ 后, 用线性变分方程写出一阶近似, 再代回原方程估计余项.
+
+\begin{lemma}[unbreakable]{初值问题的参数变分}{ode-parameter-dependence}
+	设 $I=[a,b]$, $a<b$, $U\subset\mathbb R^m$ 为开集, $g\in C^1(U;\mathbb R^d)$. 设 $G:I\times\mathbb R^d\times U\to\mathbb R^d$ 及其偏导数 $G_Y,G_\xi$ 连续, 且对每个紧集 $K\subset U$ 有常数 $L=L_K\ge0$ 使
+	\[
+		|G(x,Y,\xi)-G(x,\widetilde Y,\xi)|\le L|Y-\widetilde Y|
+		\quad(x\in I,\ Y,\widetilde Y\in\mathbb R^d,\ \xi\in K).
+	\]
+	则对每个 $\xi\in U$, 初值问题
+	\[
+		Y'=G(x,Y,\xi),\qquad Y(a)=g(\xi)
+	\]
+	在整个 $I$ 上有唯一解 $Y^\xi$. 映射 $\xi\mapsto Y^\xi$ 从 $U$ 到 $C(I;\mathbb R^d)$ 连续可微. 它在 $\xi$ 处的导数为 $h\mapsto Z^\xi h$, 其中 $d\times m$ 矩阵函数 $Z^\xi$ 满足
+	\[
+		(Z^\xi)'=A^\xi Z^\xi+B^\xi,\qquad Z^\xi(a)=Dg(\xi),
+	\]
+	这里 $A^\xi(x)=G_Y(x,Y^\xi(x),\xi)$, $B^\xi(x)=G_\xi(x,Y^\xi(x),\xi)$. 解及其参数导数在每个参数紧集上一致有界.
+\end{lemma}
+\begin{proof}
+	\slproofstep[subsubsection]{ode-increment}{(i) 延拓与误差估计.}
+	固定 $\xi$, 取以它为中心且含于 $U$ 的小闭球 $K$. 把 $I$ 分成有限个小段 $J=[s,t]$, 使 $L(t-s)<1$. 对任意 $\eta\in K$ 和初值 $v\in\mathbb R^d$, 在 $C(J;\mathbb R^d)$ 上令
+	\[
+		(\mathcal T W)(x)=v+\int_s^x G(u,W(u),\eta)\,du.
+	\]
+	在一致范数下, $\mathcal T$ 的压缩常数至多为 $L(t-s)$. 从 $g(\eta)$ 出发, 逐段取唯一不动点, 用前一段的终值作下一段的初值. 接点两侧的导数由方程给出同一值, 因而得到全区间的唯一解.
+
+	记 $\ell=b-a$. 若 $I$ 上的 $C^1$ 向量或矩阵函数 $E$ 满足 $\|E'\|\le L\|E\|+\delta$, 其中 $\delta\ge0$ 为常数, 则积分后用 Gronwall 不等式得
+	\[
+		\|E\|_\infty\le e^{L\ell}\bigl(\|E(a)\|+\ell\delta\bigr).
+	\]
+
+	\slproofstep[subsubsection]{ode-derivative}{(ii) 由一阶近似确定导数.}
+	因 $\|A^\xi\|\le L$, 线性变分方程也有唯一解 $Z^\xi$. 对 $\xi+h\in K$ 令 $W_h=Y^\xi+Z^\xi h$. 沿增量 $(Z^\xi(x)h,h)$ 作一阶展开, 得
+	\[
+		G(x,W_h(x),\xi+h)
+		=G(x,Y^\xi(x),\xi)+(A^\xi Z^\xi+B^\xi)(x)h+R_h(x)
+		=W_h'(x)+R_h(x).
+	\]
+	这些线段都在同一紧集内, $G_Y,G_\xi$ 在其上一致连续, 而增量一致为 $O(|h|)$, 故 $\|R_h\|_\infty=o(|h|)$. 对 $E=Y^{\xi+h}-W_h$, 初值的可微性给出 $E(a)=o(|h|)$, 全局 Lipschitz 条件给出 $|E'|\le L|E|+\|R_h\|_\infty$. 由 (i) 得 $\|E\|_\infty=o(|h|)$, 这就证明了所述导数公式.
+
+	现在 $Y^{\xi+h}\to Y^\xi$ 一致, 故 $A^{\xi+h},B^{\xi+h}$ 也分别一致趋于 $A^\xi,B^\xi$. 两个变分方程相减, 差 $Z^{\xi+h}-Z^\xi$ 的初值趋于零, 系数 $A^{\xi+h}$ 的范数不超过 $L$, 非齐次项 $(A^{\xi+h}-A^\xi)Z^\xi+B^{\xi+h}-B^\xi$ 一致趋于零. 再用 (i) 即得导数的连续性, 从而也得到参数紧集上的一致界.
+\end{proof}
+
+	线性系统 $Y'=M(x,\xi)Y$ 中, 若 $M,M_\xi$ 连续, 可取 $L=\sup_{I\times K}\|M\|$. 以 $Y=(y,p_ty^\prime)^{\mathsf T}$ 为例. 若 $h_a\in C^1$, 左 Robin 条件 $(p_ty')(a)=h_a(t)y(a)$ 允许取 $Y(a)=(1,h_a(t))^{\mathsf T}$. 对 $(\lambda,t)$ 求导, 两列初值分别是零向量和 $(0,h_a'(t))^{\mathsf T}$, 见引理~\ref{lem:branch-continuity}.
 \begin{theorem}{相位单调性}{prufer-parameter}
 	设 $Q$ 连续有界, $\theta(s,\lambda)$ 由与参数无关的初值 $\theta(0,\lambda)=\alpha'$ 确定.
 	则对每个固定的 $s\in(0,\LiouLen]$, $\theta(s,\lambda)$ 关于 $\lambda$ 严格递增.
 \end{theorem}
 
 \begin{proof}
-	在\hyperref[prop:prufer-phase]{命题~\ref*{prop:prufer-phase}}的相位方程中, 右端对 $\theta,\lambda$ 的偏导数连续, 且在每个紧的 $\lambda$ 区间上对所有 $s,\theta$ 一致有界. 因而右端对 $\theta$ 全局 Lipschitz. 由本节末的\hyperref[lem:ode-parameter-dependence]{引理~\ref*{lem:ode-parameter-dependence}}, 相位对 $\lambda$ 连续可微. 记 $D=\partial_\lambda\theta$, 则
+	在\hyperref[prop:prufer-phase]{命题~\ref*{prop:prufer-phase}}的相位方程中, 右端对 $\theta,\lambda$ 的偏导数连续, 且在每个紧的 $\lambda$ 区间上对所有 $s,\theta$ 一致有界. 因而右端对 $\theta$ 全局 Lipschitz. 由\hyperref[lem:ode-parameter-dependence]{引理~\ref*{lem:ode-parameter-dependence}}, 相位对 $\lambda$ 连续可微. 记 $D=\partial_\lambda\theta$, 则
 	\begin{equation}
 		D'=bD+\sin^2\theta,\qquad
 		b(s,\lambda)=[\lambda+Q(s)-1]\sin(2\theta(s,\lambda)).
@@ -409,52 +454,6 @@ Bessel 方程
 
 	\hyperref[thm:dirichlet-oscillation]{Dirichlet 振荡定理~\ref*{thm:dirichlet-oscillation}}将直接用原变量中 $(pu',u)$ 的辐角完成这一步, 只需 $p\in C^1$, $q,r$ 连续且 $p,r>0$. 对标准形的一般分离条件, 左端初角固定为 $\alpha'$ 后, 整数 $k$ 与 $n$ 的关系见\hyperref[lem:moving-end-phase-index]{引理~\ref*{lem:moving-end-phase-index}}.
 
-	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<21\baselineskip\newpage\fi
-	\phantomsection\label{sec:ode-variation}
-	\hyperref[thm:prufer-parameter]{定理~\ref*{thm:prufer-parameter}}的证明中, 为什么能对相位方程求导? 把参数改变 $h$ 后, 可先用变分方程写出解的一阶近似, 再把它代回原方程估计误差.
-
-\begin{lemma}[unbreakable]{初值问题的参数变分}{ode-parameter-dependence}
-	设 $I=[a,b]$, $a<b$, $U\subset\mathbb R^m$ 为开集, $g\in C^1(U;\mathbb R^d)$. 设 $G:I\times\mathbb R^d\times U\to\mathbb R^d$ 及其偏导数 $G_Y,G_\xi$ 连续, 且对每个紧集 $K\subset U$ 有常数 $L=L_K\ge0$ 使
-	\[
-		|G(x,Y,\xi)-G(x,\widetilde Y,\xi)|\le L|Y-\widetilde Y|
-		\quad(x\in I,\ Y,\widetilde Y\in\mathbb R^d,\ \xi\in K).
-	\]
-	则对每个 $\xi\in U$, 初值问题
-	\[
-		Y'=G(x,Y,\xi),\qquad Y(a)=g(\xi)
-	\]
-	在整个 $I$ 上有唯一解 $Y^\xi$. 映射 $\xi\mapsto Y^\xi$ 从 $U$ 到 $C(I;\mathbb R^d)$ 连续可微. 它在 $\xi$ 处的导数为 $h\mapsto Z^\xi h$, 其中 $d\times m$ 矩阵函数 $Z^\xi$ 满足
-	\[
-		(Z^\xi)'=A^\xi Z^\xi+B^\xi,\qquad Z^\xi(a)=Dg(\xi),
-	\]
-	这里 $A^\xi(x)=G_Y(x,Y^\xi(x),\xi)$, $B^\xi(x)=G_\xi(x,Y^\xi(x),\xi)$. 解及其参数导数在每个参数紧集上一致有界.
-\end{lemma}
-\begin{proof}
-	\slproofstep[subsubsection]{ode-increment}{(i) 延拓与误差估计.}
-	固定 $\xi$, 取以它为中心且含于 $U$ 的小闭球 $K$. 把 $I$ 分成有限个小段 $J=[s,t]$, 使 $L(t-s)<1$. 对任意 $\eta\in K$ 和初值 $v\in\mathbb R^d$, 在 $C(J;\mathbb R^d)$ 上令
-	\[
-		(\mathcal T W)(x)=v+\int_s^x G(u,W(u),\eta)\,du.
-	\]
-	在一致范数下, $\mathcal T$ 的压缩常数至多为 $L(t-s)$. 从 $g(\eta)$ 出发, 逐段取唯一不动点, 用前一段的终值作下一段的初值. 接点两侧的导数由方程给出同一值, 因而得到全区间的唯一解.
-
-	记 $\ell=b-a$. 若 $I$ 上的 $C^1$ 向量或矩阵函数 $E$ 满足 $\|E'\|\le L\|E\|+\delta$, 其中 $\delta\ge0$ 为常数, 则积分后用 Gronwall 不等式得
-	\[
-		\|E\|_\infty\le e^{L\ell}\bigl(\|E(a)\|+\ell\delta\bigr).
-	\]
-
-	\slproofstep[subsubsection]{ode-derivative}{(ii) 由一阶近似确定导数.}
-	因 $\|A^\xi\|\le L$, 线性变分方程也有唯一解 $Z^\xi$. 对 $\xi+h\in K$ 令 $W_h=Y^\xi+Z^\xi h$. 沿增量 $(Z^\xi(x)h,h)$ 作一阶展开, 得
-	\[
-		G(x,W_h(x),\xi+h)
-		=G(x,Y^\xi(x),\xi)+(A^\xi Z^\xi+B^\xi)(x)h+R_h(x)
-		=W_h'(x)+R_h(x).
-	\]
-	这些线段都在同一紧集内, $G_Y,G_\xi$ 在其上一致连续, 而增量一致为 $O(|h|)$, 故 $\|R_h\|_\infty=o(|h|)$. 对 $E=Y^{\xi+h}-W_h$, 初值的可微性给出 $E(a)=o(|h|)$, 全局 Lipschitz 条件给出 $|E'|\le L|E|+\|R_h\|_\infty$. 由 (i) 得 $\|E\|_\infty=o(|h|)$, 这就证明了所述导数公式.
-
-	现在 $Y^{\xi+h}\to Y^\xi$ 一致, 故 $A^{\xi+h},B^{\xi+h}$ 也分别一致趋于 $A^\xi,B^\xi$. 两个变分方程相减, 差 $Z^{\xi+h}-Z^\xi$ 的初值趋于零, 系数 $A^{\xi+h}$ 的范数不超过 $L$, 非齐次项 $(A^{\xi+h}-A^\xi)Z^\xi+B^{\xi+h}-B^\xi$ 一致趋于零. 再用 (i) 即得导数的连续性, 从而也得到参数紧集上的一致界.
-\end{proof}
-
-	线性系统 $Y'=M(x,\xi)Y$ 中, 若 $M,M_\xi$ 连续, 可取 $L=\sup_{I\times K}\|M\|$. 例如在\hyperref[lem:branch-continuity]{引理~\ref*{lem:branch-continuity}}的左 Robin 条件下, $Y=(y,p_ty')^{\mathsf T}$ 的初值可取 $(1,h_a(t))^{\mathsf T}$. 对 $(\lambda,t)$ 求导, 两列初值分别是零向量和 $(0,h_a'(t))^{\mathsf T}$. 对分段常密度的弦, 连续相位在每一段的终值是 $\lambda$ 的 $C^1$ 函数, 可用作下一段的初值, 见\hyperref[ans:piecewise-density-weyl]{习题~\ref*{ex:piecewise-density-weyl} 的解答}.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<33\baselineskip\newpage\fi
 \section{习题}
@@ -485,7 +484,6 @@ Bessel 方程
 	将标准形的非零实解逐段接续, 使 $\varphi,\varphi'$ 在接口处连续.
 	连续相位 $\theta$ 是否一定属于 $C^1[0,\LiouLen]$? 给出充要条件和一个不满足该条件的例子.
 \end{enumerate}
-
 
 \begin{slhints}
 	\ref{ex:liouville-factor-second} 对 $F(s(x))=f(x)$ 求导, 注意自变量的变化.

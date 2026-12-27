@@ -101,6 +101,15 @@
 	\end{equation}
 	压杆以载荷 $P$ 为谱参数, 刚度的倒数作权. 弦以角频率的平方为谱参数, 线密度作权, 张力则在导数项内.
 
+\subsection{自检: 屈曲载荷与小斜率假设}\label{sec:column-exercises}
+	\noindent 习题~\ref{ex:beam-buckling}--\ref{ex:exact-curvature} 的解答见附录~\ref{app:answers-ch1}.
+\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
+	\slquestion{beam-buckling} \textbf{[基础]} 一根简支杆的中点挠度为零, 能否断定杆仍是直的? 设 $EI$ 为正常数, $k=\sqrt{P/(EI)}$. 从两端的零值条件求出所有容许非零解的 $k$ 和相应的挠曲线. 其中满足 $y(l/2)=0$ 的非零解对应的最小载荷是多少?
+	\slquestion{bending-units} \textbf{[基础]} 从截面惯性矩 $I$ 的积分式出发, 验证 $EIy''$ 与弯矩同量纲. 设均匀简支杆的矩形截面沿中性轴宽 $b$, 沿 $\eta$ 方向厚 $h$, 中性轴通过形心. 只考虑在给定平面内的弯曲, 保持 $E$ 不变, 并假定改变尺寸后仍为细杆.
+	把杆长加倍而不改变截面, 求新旧临界载荷之比. 若要在杆长加倍后维持原临界载荷, 固定宽度时应把厚度增至原来的多少倍? 保持宽厚比不变时呢?
+	\slquestion{exact-curvature} \textbf{[基础]} 设 $y_n(x)=A_n\sin(n\pi x/l)$, $A_n\in\mathbb R$. 写出精确的有向曲率, 并求曲率公式的分母在 $[0,l]$ 上一致趋于 $1$ 的充要条件. 仅有 $|A_n|/l\to0$ 够吗? 取 $A_n=\sqrt{2}\,l/(n\pi)$, 比较 $x_n=l/(4n)$ 处的 $-y_n''$ 与精确曲率.
+\end{enumerate}
+
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 \section{正则 Sturm--Liouville 问题}
 
@@ -206,13 +215,9 @@
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<26\baselineskip\newpage\fi
 \section{习题}
-\noindent 先做弦与端点条件的习题~\ref{ex:string-separation}--\ref{ex:dirichlet-neumann}. 选读压杆模型时, 可用习题~\ref{ex:beam-buckling}--\ref{ex:exact-curvature} 自检. 解答见附录~\ref{app:answers-ch1}.
+	\noindent 习题~\ref{ex:string-separation}--\ref{ex:dirichlet-neumann} 的解答见附录~\ref{app:answers-ch1}.
 
-\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
-	\slquestion{beam-buckling} \textbf{[基础]} 设 $k\ge0$. 证明简支压杆问题有非零解当且仅当
-	$k=n\pi/l$ ($n=1,2,\ldots$), 并写出对应的挠曲线形状.
-	\slquestion{bending-units} \textbf{[基础]} 用截面惯性矩的量纲说明 $EIy''$ 与弯矩同量纲.
-	\slquestion{exact-curvature} \textbf{[基础]} 写出精确曲率公式, 并说明小挠度近似何时失效.
+\begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*,start=4]
 	\slquestion{string-separation} \textbf{[主线]} 一维弹性体的自由振动满足
 	$r(x)u_{tt}=(p(x)u_x)_x-q(x)u$.
 	令 $u(x,t)=T(t)y(x)$ 为非零解, 分离变量并推出 SL 特征值问题
@@ -240,14 +245,6 @@
 	由左端条件得 $y=A\sin(\mu x)$, 右端要求 $\cos(\mu\pi)=0$.
 \end{slhints}
 
-\chaptersummary{弦的线密度给出内积的权. 当 $q=0$ 时, 端点条件决定是否容许常数零模态. 简支杆的首次屈曲则由最低特征值确定. 对一般正则 SL 方程, 实分离条件使分部积分的边界项为实数, 从而保证特征值为实数. 减去连接端值的直线能降低或保持斜率误差, 却可能破坏平方平均收敛. 若保持弦的总质量而改变线密度, 最初几个振型与高频振型的逼近效果会同向变化吗? 见习题~\ref{ex:width-string}.}
+\chaptersummary{线密度给出内积的权, 固定端与自由端的区别在于是否允许平移零模态 ($q=0$). 实分离条件使分部积分的边界项为实数, 从而保证特征值为实数. 减去端点连线不会增大斜率误差, 却可能破坏位移的平方平均收敛. 若重新分配弦的质量, 低频和高频的逼近效果会同向变化吗? 见习题~\ref{ex:width-string}.}
 
-\chapterref{%
-\begin{itemize}
-	\item A. Zettl, \emph{Sturm--Liouville Theory}, AMS, 2005, Ch.~1 \S1.2--\S1.5, Ch.~2 \S2.2--\S2.5:
-	一阶系统与标量方程解的存在唯一性, 端点延拓, 对数据的连续与可微依赖.
-	\item A. Zettl, Ch.~3 \S3.1, Ch.~4 \S4.1: 正则 SL 问题与边界条件的标准框架.
-	本书\hyperref[eq:lagrange-boundary]{第 5 章}讨论边界形式, \hyperref[cor:sl-self-adjoint]{第 6 章}证明自伴性.
-	\item 各章与 Zettl 专著的对应关系见书末对照表.
-\end{itemize}%
-}
+\chapterref{A. Zettl, \emph{Sturm--Liouville Theory} (2005), Ch.~1 \S1.2--\S1.5 与 Ch.~2 \S2.2--\S2.5 讨论初值问题和参数依赖; Ch.~3 \S3.1 与 Ch.~4 \S4.1 讨论正则问题及边界条件. 本书第 5--6 章再由边界形式说明自伴性.}

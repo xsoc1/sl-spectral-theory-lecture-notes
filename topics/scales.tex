@@ -2,7 +2,7 @@
 \section{一个没有本征向量的正算子}\label{sec:modern-entry}
 	若一个正自伴算子连一个本征向量也没有, 能否照样构造左定空间? 第 11 章用本征函数坐标把算子化为逐项相乘. 将指标换成连续变量, 加权平方和就变成了加权积分. 我们先用一个没有本征向量的例子检验这个想法, 再问介于两个整数阶之间的空间怎样识别.
 
-\begin{example}{连续变量上的乘法}{}
+\begin{example}{连续变量上的乘法}{continuous-multiplier}
 	在 $H=L^2([1,\infty),dx)$ 中令 $(M_x f)(x)=xf(x)$,
 	$D(M_x)=\{f:xf\in L^2\}$. 它满足 $(M_x f,f)\ge\|f\|^2$.
 	但若 $M_x f=\lambda f$, 就有 $(x-\lambda)f(x)=0$ 几乎处处成立. 至多一个点满足 $x=\lambda$,
@@ -52,6 +52,30 @@
 	\hyperref[eq:leftdef-scale]{第 11 章的离散模型}就是取 $X=\{1,2,\ldots\}$, $\mu$ 为计数测度, $m(n)=\lambda_n$.
 	上面的连续例子则表明, 离散求和并非定义左定尺度的必要条件.
 
+\subsection{没有本征值, 谱投影投向哪里}\label{sec:continuous-band}
+	在例~\ref{exa:continuous-multiplier} 中, $M_x$ 没有本征值, 谱却占满 $[1,\infty)$. 若 $z$ 不在这条射线上, 则 $1/(x-z)$ 和 $x/(x-z)$ 都有界. 因此乘以 $1/(x-z)$ 就给出 $M_x-zI$ 的有界逆, 而且其像包含在 $D(M_x)$ 中.
+
+	现在固定 $\lambda\ge1$. 若 $h\in H$, 去掉 $|x-\lambda|<1/N$ 内的部分便得到
+	\[
+		h_N=\mathbf1_{\{|x-\lambda|\ge1/N\}}h\longrightarrow h
+		\quad\text{于 }H .
+	\]
+	如上可知 $h_N/(x-\lambda)\in D(M_x)$, 所以 $M_x-\lambda I$ 的值域稠密. 但取 $h=\mathbf1_{[\lambda,\lambda+1]}$, 则 $h/(x-\lambda)\notin L^2$, 故值域不等于 $H$. 这种单射、值域稠密而非满射的情形称为\textbf{连续谱}.
+
+	\phantomsection\label{sec:projection-measure}离散展开中, 选出谱值属于 $B$ 的模态就得到一个投影. 这里对每个 Borel 集 $B\subset\mathbb R$ 定义
+	\[
+		E(B)f=\mathbf1_B f,\qquad
+		\mu_f(B)=(E(B)f,f)=\int_{B\cap[1,\infty)} |f(x)|^2\,dx .
+	\]
+	每个 $E(B)$ 都是正交投影, $E(\mathbb R)=I$, $E(B)E(C)=E(B\cap C)$. 若 $B_j$ 两两不交, 则
+	$\sum_{j\le N} E(B_j)f\to E(\bigcup_j B_j)f$ 于 $H$, 因为余项的范数平方是 $\sum_{j>N}\mu_f(B_j)$, 而 $\mu_f(\mathbb R)=\|f\|^2$. 这就是这个模型的\textbf{谱测度}: 每个单点的投影为零, 一段正长度的谱区间却能保留非零向量.
+
+	给定 Borel 简单函数 $\sum_j b_j\mathbf1_{B_j}$ (有限和), $\sum_j b_jE(B_j)$ 就是乘以这个函数的算子. 对幂函数, 一般的加权积分在这里也有具体的含义. 直接由式~\eqref{eq:modern-multiplication}, 对 $s\ge0$ 有
+	\[
+		f\in D(M_x^{s/2})\quad\Longleftrightarrow\quad
+		\int_{[1,\infty)}t^s\,d\mu_f(t)<\infty .
+	\]
+	这个积分就是第 $s$ 层范数的平方. 在离散模型中, $\mu_f$ 将质量 $|(f,e_n)|^2$ 放在 $\lambda_n$ 上, 计入所有重数, 积分便还原为式~\eqref{eq:leftdef-scale} 的级数.
 \begin{remark}{一般谱定理是额外的一步}{}
 	一般自伴谱定理把可分 Hilbert 空间上的自伴算子化成实值函数的乘法算子, 必要时用多个 $L^2$ 空间的直和来表示谱的重数. 当原算子有正下界 $c$ 时, 乘子才满足本节所用的 $m\ge c>0$ (几乎处处). 参阅\hyperref[src:fg-hl]{Fischbacher 等}, arXiv:2408.01514v1, 定理 2.6, 式 (2.34)--(2.36).
 \end{remark}
@@ -152,25 +176,43 @@
 	对照\hyperref[exa:x2-p4-thresholds]{第 15 章的 $p_4$}, 同样是光滑函数, 不同的边界要求使系数在不同阶数上失去可和性.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<27\baselineskip\newpage\fi
-\section{先选自伴实现, 再取算子幂}
-\begin{definition}{对称算子的自伴扩张}{}
-	若 $S$ 是 $H$ 中稠密定义的对称算子, 自伴算子 $A$ 满足
-	$D(S)\subset D(A)$ 且 $Af=Sf$ 对 $f\in D(S)$ 成立,
-	则称 $A$ 为 $S$ 的自伴扩张.
-\end{definition}
+\section{先选自伴实现, 再取算子幂}\label{sec:extension-scales}
+	同一个对称算子可以有不同的自伴扩张 (定义~\ref{defn:adjoint-operator}). 下面比较 Dirichlet 和 Neumann 两种边界条件. 命题~\ref{prop:krein-inverse-order} 的两个极值端则是 Friedrichs 与 Krein--von Neumann 扩张.
 \begin{example}[unbreakable]{同一个常数函数, 两种边界条件}{two-extension-scales}
 	在 $L^2(0,\pi)$ 中令 $S=-d^2/dx^2+1$, $D(S)=C_c^\infty(0,\pi)$.
 	Dirichlet 扩张的第一左定空间是 $\Sobzero{1}$ (第 10 章, 正移位给出等价范数), Neumann 扩张的则是 $\Sob{1}$.
 	事实上, 由\hyperref[lem:fourier-derivative-switch]{正余弦系数的微分关系 (引理~\ref*{lem:fourier-derivative-switch})}, 若 $f\in\Sob{1}$ 的归一化余弦系数为 $f_n$, 则 $f'$ 的正弦系数为 $-nf_n$. 反之, 若 $\sum n^2|f_n|^2<\infty$, 余弦部分和及其导数分别在 $L^2$ 中收敛, 故 $f\in\Sob{1}$.
 	常数 $1$ 是 Neumann 扩张的本征向量, 对应特征值 $1$, 故属于每一阶. 对 Dirichlet 扩张, 正移位前后的谱权重 $(n^2)^s$ 与 $(n^2+1)^s$ 等价, 因而 \eqref{eq:modern-critical-constant} 中的临界阶仍为 $1/2$.
 \end{example}
-	由闭半有界型的表示定理, 初始能量型的闭包给出 Friedrichs 扩张. 本例中 $C_c^\infty(0,\pi)$ 在范数 $(\int_0^\pi(|f'|^2+|f|^2)\,dx)^{1/2}$ 下的闭包为 $\Sobzero{1}$, 对应 Dirichlet 实现.
+	这里也能直接认出 Friedrichs 扩张: $C_c^\infty(0,\pi)$ 在能量范数下的闭包是 $\Sobzero{1}$ (命题~\ref{prop:zero-trace-closure}). 对 $u\in\Sobzero{1}$, 若能量配对由 $L^2$ 中的 $h$ 表示, 先取紧支撑测试函数便得 $u''=u-h\in L^2$, 故 $u\in\Sob{2}\cap\Sobzero{1}$. 反向分部积分即可. 对应的正是 Dirichlet 实现.
 	Birman--Krein--Vishik 扩张理论可参阅\hyperref[src:frymark-liaw]{Frymark--Liaw} 第 4 节式 (9)--(10) 与命题 1; 第 5--6 节讨论负指标空间和奇异扰动.
 
 \begin{remark}{移位的次序}{}
 	第 12 章先取 Krein 扩张 $A_0$, 再移位为 $A_c=A_0+cI$, 因而保留 \eqref{eq:krein-domain} 的边界条件. 若先移位最小算子再取 Krein 扩张, 则须重新确定定义域.
 \end{remark}
 
+\subsection{当右端的权变号时}\label{sec:sign-weight}
+	在\hyperref[sec:left-definite-terminology]{\S\ref*{sec:left-definite-terminology}} 中, 左定空间从正自伴算子出发. 传统的左定边值问题则可以只有左端的能量正定. 例如在 $(-1,1)$ 上取
+	\[
+		-u''=\lambda r u,\qquad r(x)=\operatorname{sgn}x,\qquad u(-1)=u(1)=0 .
+	\]
+	这里 $\int r|u|^2$ 在左右半区间支撑的非零函数上异号. 改用位移的能量, 令 $V=\Sobzero{1}(-1,1)$, $(u,v)_V=\int u'\overline{v'}$. 平移区间后用推论~\ref{cor:dirichlet-poincare} 知这个范数与 $\Sob{1}$ 范数等价.
+
+	记 $J:V\to L^2(-1,1)$ 为紧嵌入 (定理~\ref{thm:sobolev-compact}), 令 $M_r f=rf$. 乘子实且有界, 所以 $C=J^*M_rJ$ 是 $V$ 中的紧自伴算子, 且
+	\[
+		(Cu,v)_V=\int_{-1}^1r u\bar v .
+	\]
+	若 $Cu=0$, 则 $ru\perp J V$. 由 $J V$ 稠密和 $|r|=1$ 几乎处处成立, 得 $u=0$. 方程的弱形式恰为 $u=\lambda Cu$: 用紧支撑函数测试得 $u''=-\lambda ru\in L^2$, 反向用分部积分. 因而原问题的特征值恰为 $C$ 的非零特征值的倒数, 特别地 $\lambda=0$ 被排除. 因 $\ker C=\{0\}$, 对应振型在 $V$ 中完备 (定理~\ref{thm:compact-spectral}). 把 $u(x)$ 换成 $u(-x)$ 就把 $\lambda$ 换成 $-\lambda$.
+
+	以 $\lambda=k^2>0$ 为例. $u(0)$ 不能为零: 否则左半段的双曲正弦解只能恒为零, 由 $u,u'$ 在原点连续和初值唯一性, 右半段也为零. 右端取零的解正比于 $\sin(k(1-x))$, 故 $\sin k\ne0$. 令 $u(0)=1$, 则
+	\[
+		u(x)=
+		\begin{cases}
+			\sinh(k(x+1))/\sinh k,&-1\le x\le0,\\
+			\sin(k(1-x))/\sin k,&0\le x\le1 .
+		\end{cases}
+	\]
+	两侧导数相等给出 $\cot k=-\coth k$, 即 $\tan k=-\tanh k$. 对每个 $n\ge1$, $\tan k+\tanh k$ 在 $((n-\tfrac12)\pi,n\pi)$ 上严格递增, 从负无穷变到正值, 在正半轴上其余有定义处为正. 每个这样的根都给出上述分段光滑且一阶导数连续的解, 因而属于 $\Sob{2}$. 记这些正根为 $k_n$. 原问题的特征值为 $\pm k_n^2$, 没有最小特征值; 紧算子 $C$ 的非零特征值则为 $\pm k_n^{-2}$, 在零点两侧聚集.
 \section{习题}\label{sec:scale-exercises}
 \noindent 本节习题解答见附录~\ref{app:answers-s2}.
 \begin{enumerate}[label=\slquestionnumber{S2.\arabic*},ref=S2.\arabic*,leftmargin=3.3em]

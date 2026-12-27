@@ -23,7 +23,7 @@
 \end{proof}
 	在多项式上, 点值 $\delta_0(p)=p(0)$ 定义明确. 但 $\delta_0(1-q_n)=1$ 而 $\Ltwonorm{1-q_n}\to0$, 所以这个泛函没有到 $L^2(I)$ 的连续延拓.
 
-\subsection{在能量范数下逼近}
+\subsection{在能量范数下逼近}\label{sec:anchored-energy}
 	改用一个同时计入左端值和导数的空间. 令
 	\[
 		V_E=\left\{u(x)=a+\int_{-1}^x h(t)\,dt:
@@ -135,6 +135,7 @@
 
 \begin{theorem}[unbreakable]{正交投影定理 (回顾)}{orthogonal-projection}
 	闭子空间 $M$ 给出 $H=M\oplus M^\perp$. 对 $f\in H$, 其 $M$ 分量 $P_Mf$ 是唯一最佳近似.
+	对任意线性子空间 $N$, 取 $M=\overline N$. 内积的连续性给出 $N^\perp=M^\perp$, 因此 $(N^\perp)^\perp=M=\overline N$.
 \end{theorem}
 \begin{theorem}[unbreakable]{Riesz 表示定理 (回顾)}{riesz-representation}
 	每个 $\ell\in H^*$ 唯一写成 $\ell=(\cdot,g)$, 其中 $g\in H$, $\|\ell\|=\|g\|$.
@@ -185,21 +186,21 @@
 	\begin{lemma}{有限个约束中能连续延拓的组合}{constraint-combinations}
 		设 $H$ 为 Hilbert 空间, $D$ 为其稠密线性子空间, $T:D\to\mathbb C^m$ 线性. 记
 		\[
-			B=\{a\in\mathbb C^m:f\mapsto(Tf,a)_{\mathbb C^m}\text{ 关于 }H\text{ 的范数有界}\}.
+			\mathcal C_T=\{a\in\mathbb C^m:f\mapsto(Tf,a)_{\mathbb C^m}\text{ 关于 }H\text{ 的范数有界}\}.
 		\]
-		对 $a\in B$, 用 $g_a\in H$ 表示上述泛函的连续延拓, 即 $(f,g_a)_H=(Tf,a)_{\mathbb C^m}$ 对 $f\in D$ 成立. 则
+		对 $a\in \mathcal C_T$, 用 $g_a\in H$ 表示上述泛函的连续延拓, 即 $(f,g_a)_H=(Tf,a)_{\mathbb C^m}$ 对 $f\in D$ 成立. 则
 		\[
-			(\ker T)^\perp=\{g_a:a\in B\},\qquad
+			(\ker T)^\perp=\{g_a:a\in \mathcal C_T\},\qquad
 			\operatorname{codim}_H\overline{\ker T}
-			=\dim B-\dim(\operatorname{ran}T)^\perp .
+			=\dim \mathcal C_T-\dim(\operatorname{ran}T)^\perp .
 		\]
 	\end{lemma}
 	\begin{proof}
-		由定义, 每个 $g_a$ 都垂直于 $\ker T$. 反过来, 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)_H$ 在 $\operatorname{ran}T$ 上良定义, 因为同像向量的差属于 $\ker T$. 在这个有限维空间中用 Riesz 表示, 得到 $a\in\operatorname{ran}T$ 使 $(Tf,a)_{\mathbb C^m}=(f,g)_H$. 因此 $a\in B$ 且 $g_a=g$.
+		由定义, 每个 $g_a$ 都垂直于 $\ker T$. 反过来, 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)_H$ 在 $\operatorname{ran}T$ 上良定义, 因为同像向量的差属于 $\ker T$. 在这个有限维空间中用 Riesz 表示, 得到 $a\in\operatorname{ran}T$ 使 $(Tf,a)_{\mathbb C^m}=(f,g)_H$. 因此 $a\in \mathcal C_T$ 且 $g_a=g$.
 
-		由于 $D$ 稠密, 表示向量唯一. 等式两边都对第二变量共轭线性, 所以 $a\mapsto g_a$ 线性. 它的核恰为 $(\operatorname{ran}T)^\perp\subset B$. 由秩与零度公式即得余维.
+		由于 $D$ 稠密, 表示向量唯一. 等式两边都对第二变量共轭线性, 所以 $a\mapsto g_a$ 线性. 它的核恰为 $(\operatorname{ran}T)^\perp\subset \mathcal C_T$. 由秩与零度公式即得余维.
 	\end{proof}
-	于是 $\overline{\ker T}$ 是所有这些延拓的公共核. \hyperref[lem:finite-dual]{引理~\ref*{lem:finite-dual}} 将用伴随算子重述这个结论, 识别删去多项式后留下的限制.
+	所以 $\overline{\ker T}$ 是这些连续延拓的公共核. 例如, 删去多项式的前若干项会留下几条独立的限制? 先求代数上的条件, 再筛出连续的组合, 两次计数可以不同 (习题~\ref{ex:finite-annihilator}).
 
 \begin{remark}{系数趋零不等于完备}{}
 	Bessel 不等式已给出 $c_n\to0$. 要检验完备性, 须问所有系数都为零时能否推出 $f=0$.
@@ -209,6 +210,34 @@
 	从 $\ell^2$ 的标准基删去 $e_1$, 剩余向量的闭线性包是 $\{x:x_1=0\}$. 这次丢掉的坐标连续, $e_1$ 到该空间的距离是 $1$.
 \end{example}
 
+\subsection{正交化怎样给出 Legendre 方程}\label{sec:legendre-common}
+	式~\eqref{eq:projection-affine-example} 给出 $x^2$ 的仿射投影 $1/3$. 余项 $x^2-1/3$ 恰好满足例~\ref{exa:legendre-liouville} 中的方程, 特征参数为 $6$. 继续正交化, 为什么每一项都能满足同一个微分方程, 只须改变参数?
+
+\begin{lemma}{Legendre 多项式的正交规范化与本征方程}{legendre-polynomial-basis}
+	令 $J=(-1,1)$, $p(x)=1-x^2$, 在多项式上记 $\mathcal Lu=-(pu^\prime)^\prime$. 在 $L^2(J;dx)$ 中依次正交化 $1,x,x^2,\ldots$, 取首项系数为正的实单位向量 $L_n$ ($\deg L_n=n$).
+	则 $(L_n)_{n\ge0}$ 是正交规范基, 且
+	\[
+		\mathcal L L_n=\mu_n L_n,\qquad \mu_n=n(n+1),\qquad L_n(1)>0.
+	\]
+\end{lemma}
+\begin{proof}
+	前 $n+1$ 项张成 $\mathbb C[x]_{\le n}$. 因多项式在 $L^2(J)$ 中稠密
+	(见命题~\ref{prop:l2-point-loss} 的证明), 这组向量完备.
+	由 $\mathcal L u=-pu''+2xu'$ 知 $\mathcal L$ 不提高次数.
+	又因 $p(\pm1)=0$, 对任意多项式 $u,v$ 有
+	\[
+		(\mathcal L u,v)_{L^2}=\int_J p\,u'\overline{v'}=(u,\mathcal L v)_{L^2}.
+	\]
+	故 $\mathcal L L_n$ 与所有次数小于 $n$ 的多项式正交, 只能是 $L_n$ 的倍数.
+	比较首项系数, 倍数为 $n(n-1)+2n=\mu_n$, 常数项对应 $\mu_0=0$.
+	若 $n\ge1$ 且 $L_n$ 在某个 $a\ge1$ 处为零, 写 $L_n=(x-a)r$, 则
+	$(L_n,r)_{L^2}=\int_J(x-a)|r|^2<0$, 与正交性矛盾.
+	由首项系数为正即得 $L_n(1)>0$.
+\end{proof}
+
+	端点归一化的 Legendre 多项式记为 $P_n=L_n/L_n(1)$, 故 $L_n=P_n/\Ltwonorm{P_n}$.
+
+	这里用的是端点因子 $p(\pm1)=0$. 对一般的正则问题, $p$ 在端点为正, 要靠边界条件使分部积分的端项相消.
 \section{分离边界条件与带权正交性}
 	设 $p\in C^1[a,b]$, $p>0$, $q,r\in C[a,b]$ 为实函数且 $r>0$, 配以两端各一个实分离边界条件. 对经典解记 $Lu=-(pu')'+qu$.
 \begin{theorem}{特征值实性, 单重性与正交性}{sl-simple-separated}
@@ -238,9 +267,9 @@
 \section{习题}
 \noindent 习题~\ref{ex:paired-point-constraints} 和~\ref{ex:finite-annihilator} 连做, 比较约束的条数与闭包的余维. 解答见附录~\ref{app:answers-ch4}.
 \begin{enumerate}[label=\slquestionnumber{4.\arabic*},ref=4.\arabic*]
-	\slquestion{double-orthogonal} \textbf{[基础]} 设 $M$ 是 Hilbert 空间 $H$ 的线性子空间. 证明 $M^\perp$ 是闭子空间, 并证明 $(M^\perp)^\perp=\overline M$.
+	\slquestion{double-orthogonal} \textbf{[基础]} 设 $(e_j)_{j\ge1}$ 为 $\ell^2$ 的标准基, $M_N=\operatorname{span}\{e_j-e_{j+1}:1\le j\le N\}$. 求 $e_1$ 到 $M_N$ 的距离. 各 $M_N$ 中的向量坐标和都为零, 为什么它们的并却稠密?
 	\slquestion{constant-projection} \textbf{[基础]} 在 $L^2_r(a,b)$ 中求 $f$ 到常数子空间的投影, 并写出最佳逼近误差.
-	\slquestion{orthonormal-weak-zero} \textbf{[基础]} 证明任意正交规范列 $e_n$ 满足 $(f,e_n)\to0$, 但 $e_n$ 自身没有范数收敛子列.
+	\slquestion{orthonormal-weak-zero} \textbf{[基础]} 设 $(e_n)_{n\ge1}$ 是 $H$ 的正交规范基, $P_N$ 是前 $N$ 项的正交投影. 证明 $\|f-P_Nf\|\to0$ 在每个紧集上一致成立. 取 $f=e_{N+1}$ 说明为何不能换成闭单位球.
 	\slquestion{integral-riesz} \textbf{[主线]} 对 $\ell(f)=\int_a^bf(x)\,dx$, 在 $L^2_r$ 中求 Riesz 表示向量和泛函范数.
 	\slquestion{quadratic-sine} \textbf{[主线]} 求 $f(x)=x(\pi-x)$ 的正弦系数 $b_n=\frac2\pi\int_0^\pi f(x)\sin(nx)\,dx$. 仅用本章的结论和这些系数, 能说明哪些收敛性质?
 	\slquestion{evaluation-energy} \textbf{[基础]} 在\hyperref[prop:energy-point-kernel]{能量空间 $V_E$} 中, 对 $-1<t<1$, 求 $u\mapsto u(t)$ 的表示向量及泛函范数. 检验所求函数在 $t$ 处的导数跳跃.

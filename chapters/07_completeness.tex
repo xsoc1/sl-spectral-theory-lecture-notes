@@ -60,6 +60,17 @@
 
 	把截断用在预解算子上, 哪个被舍去的模态决定误差? \hyperref[prop:spectral-pole]{命题~\ref*{prop:spectral-pole}}还将处理非实的预解点.
 
+\subsection{自检: 紧性与特征值的重数}\label{sec:compact-exercises}
+	\noindent 习题~\ref{ex:diagonal-compact} 的解答见附录~\ref{app:answers-ch7}.
+\begin{enumerate}[label=\slquestionnumber{7.\arabic*},ref=7.\arabic*]
+	\slquestion{diagonal-compact} \textbf{[基础]} 在 $\ell^2$ 上定义两个对角算子 $T,S$:
+	\[
+		(Tx)_n=\frac{x_n}{n},\qquad
+		(Sx)_{2n-1}=\frac{x_{2n-1}}{n},\qquad (Sx)_{2n}=x_{2n}\quad(n\ge1).
+	\]
+	证明 $T$ 紧, 求 $\ker T$ 与 $\sigma(T)$, 并写出全部特征值及相应的特征空间. 把 $T$ 换成 $S$, 核与谱是否改变? 比较特征值 $1$ 的重数, 判断 $S$ 是否紧.
+\end{enumerate}
+
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<17\baselineskip\newpage\fi
 \section{SL 完备性, 谱与算子域}
 \begin{theorem}{正则 SL 谱定理}{sl-spectral}
@@ -360,11 +371,15 @@
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
 \section{习题}
-	\noindent 习题~\ref{ex:diagonal-compact} 供自检. 主线从习题~\ref{ex:compact-large-eigenspaces} 的最优秩问题出发, 与引理~\ref{lem:approx-width} 对读. 解答见附录~\ref{app:answers-ch7}.
-\begin{enumerate}[label=\slquestionnumber{7.\arabic*},ref=7.\arabic*]
-	\slquestion{diagonal-compact} \textbf{[基础]} 对 $T:\ell^2\to\ell^2$, $(Tx)_n=x_n/n$, 证明紧性并求 $\ker T$ 与全部非零特征值.
-	\slquestion{compact-large-eigenspaces} \textbf{[主线]} 设 $T$ 是 Hilbert 空间 $H$ 上的紧自伴算子, $\varepsilon>0$. 用有界线性算子 $R:H\to H$ 逼近 $T$. 证明: 要使 $\|T-R\|<\varepsilon$, $R$ 的最小秩等于 $T$ 在 $|\lambda|\ge\varepsilon$ 范围内的特征值个数 (按重数计). 若改为 $\|T-R\|\le\varepsilon$ 呢? 对\hyperref[ex:diagonal-compact]{习题~\ref*{ex:diagonal-compact}}的算子算出这两个数. 反过来, 给定非负整数 $M$, 对任一紧自伴算子 $T$ 求 $\operatorname{rank}R\le M$ 时的最小误差.
-	\slquestion{parseval-sixth} \textbf{[主线]} 对 $f(x)=x(\pi-x)$ 的 Dirichlet 正弦展开, 用\hyperref[ans:quadratic-sine]{习题 \ref*{ex:quadratic-sine} 解答中的系数}和 Parseval 恒等式求 $\sum_{n\ge1}n^{-6}$.
+	\noindent 习题~\ref{ex:compact-large-eigenspaces} 的最优秩问题可与引理~\ref{lem:approx-width} 对读. 解答见附录~\ref{app:answers-ch7}.
+\begin{enumerate}[label=\slquestionnumber{7.\arabic*},ref=7.\arabic*,start=2]
+	\slquestion{compact-large-eigenspaces} \textbf{[主线]} 设 $T$ 是 Hilbert 空间 $H$ 上的紧自伴算子, $\varepsilon>0$. 用有界线性算子 $R:H\to H$ 逼近 $T$. 证明: 要使 $\|T-R\|<\varepsilon$, $R$ 的最小秩等于 $T$ 在 $|\lambda|\ge\varepsilon$ 范围内的特征值个数 (按重数计). 若改为 $\|T-R\|\le\varepsilon$ 呢? 取 $H=\ell^2$, $(Tx)_n=x_n/n$ ($n\ge1$), 算出这两个最小秩. 反过来, 给定非负整数 $M$, 对任一紧自伴算子 $T$ 求 $\operatorname{rank}R\le M$ 时的最小误差.
+	\slquestion{parseval-sixth} \textbf{[主线]} 已知\hyperref[ex:quadratic-sine]{习题~\ref*{ex:quadratic-sine}}中 $f(x)=x(\pi-x)$ 的正弦系数为
+	\[
+		b_n=\frac2\pi\int_0^\pi f(x)\sin(nx)\,dx
+		=\frac{4(1-(-1)^n)}{\pi n^3},\qquad n\ge1.
+	\]
+	用 Parseval 恒等式求 $\sum_{n\ge1}n^{-6}$.
 	\slquestion{spectral-graph-convergence} \textbf{[主线]} 在 $(0,\pi)$ 上取 Dirichlet 算子 $A=-d^2/dx^2$, $e_n=\sqrt{2/\pi}\sin nx$. 令 $f_N=\sum_{n=1}^N n^{-5/2}e_n$. 证明 $f_N$ 在 $C^1[0,\pi]$ 中收敛. 估计 $\Ltwonorm{Af_N}$ 的增长阶, 判断极限是否属于 $D(A)$. 将指数 $5/2$ 换成 $p>2$ 时, 哪些 $p$ 能给出图范数收敛?
 	\slquestion{uniform-sine} \textbf{[拓展]} 若 $f\in C^2[0,\pi]$, $f(0)=f(\pi)=0$, 证明正弦系数满足 $|b_n|\le C/n^2$, 并据此证明正弦级数绝对且一致收敛到 $f$.
 	\slquestion{dirichlet-shift-count} \textbf{[主线]} 在 $(0,\pi)$ 上研究 $-u''-\alpha u=\lambda u$, $u(0)=u(\pi)=0$, $\alpha\in\mathbb R$. 求全部特征值, 从最低特征值开始编号, 并确定负特征值与零特征值的个数. 结合\hyperref[sec:dirichlet-oscillation]{第 \ref*{sec:dirichlet-oscillation} 节}, 解释为什么改变 $\alpha$ 不影响第 $n$ 个本征函数的内部零点数.

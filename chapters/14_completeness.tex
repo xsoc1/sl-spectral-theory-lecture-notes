@@ -84,11 +84,7 @@
 \end{example}
 
 \section{只修正两个端点残差}\label{sec:direct-density}
-	先在普通 $\Sob{j}(I)$ 中工作, $j=2,3$. 对 $q\in\Sob{j}(I)$, 记
-	\[
-		\mathcal Bq=\binom{q'(1)-\Delta q/2}{q'(-1)-\Delta q/2}.
-	\]
-	仿射函数的残差为零. 再向上试两个次数, 得
+	先在普通 $\Sob{j}(I)$ 中工作, $j=2,3$. 沿用\hyperref[defn:krein-residual]{定义~\ref*{defn:krein-residual}} 中的边界残差 $\mathcal B$, 右端在前, 左端在后. 仿射函数的残差为零. 再向上试两个次数, 得
 	\[
 		\mathcal Bx^2=\binom{2}{-2},\qquad
 		\mathcal Bx^3=\binom{2}{2},\qquad
@@ -192,7 +188,7 @@
 		X_j=x^{2j+\varepsilon},\qquad m_j=(w,X_j)_{r,c},\qquad
 		\gamma_j=(2j+\varepsilon)(2j+\varepsilon-1).
 	\]
-	在 $\mathbb C[x]$ 上用形式微分式 $L_{\mathrm{poly}}=c-D^2$, $D=d/dx$. 它在 $\mathcal P_K$ 上与 $A_c$ 一致, 故由式~\eqref{eq:ch14-family},
+	在 $\mathbb C[x]$ 上令 $L_{\mathrm{poly}}q=cq-q''$. 它在 $\mathcal P_K$ 上与 $A_c$ 一致, 故由式~\eqref{eq:ch14-family},
 	\begin{equation}\label{eq:ch14-images}
 		\begin{aligned}
 			L_{\mathrm{poly}}X_j&=cX_j-\gamma_jX_{j-1} &&(j\ge1),\\

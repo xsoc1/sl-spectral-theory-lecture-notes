@@ -16,25 +16,39 @@
 \section{第1章 从物理问题到正则 SL 问题}
 \label{app:answers-ch1}
 
-\slmanualsolution{beam-buckling}{1.1}\textbf{[基础]} 当 $k=0$ 时, $y$ 是仿射函数, 两端为零便恒为零.
-当 $k>0$ 时, 通解为
-\[
-	y(x)=A\sin(kx)+B\cos(kx).
-\]
-由 $y(0)=0$ 得 $B=0$, 由 $y(l)=0$ 得 $A\sin(kl)=0$.
-故有非零解当且仅当 $k=n\pi/l$, $n=1,2,\ldots$.
-对应的挠曲线为 $y_n(x)=A\sin(n\pi x/l)$, $A\ne0$.
+	\slmanualsolution{beam-buckling}{1.1}\textbf{[基础]} 当 $k=0$ 时, $y$ 是仿射函数, 两端为零便恒为零.
+	当 $k>0$ 时, 通解为
+	\[
+		y(x)=A\sin(kx)+B\cos(kx).
+	\]
+	由 $y(0)=0$ 得 $B=0$, 由 $y(l)=0$ 得 $A\sin(kl)=0$.
+	故有非零解当且仅当 $k=n\pi/l$, $n=1,2,\ldots$.
+	对应的挠曲线为 $y_n(x)=A\sin(n\pi x/l)$, $A\ne0$.
 
-\slmanualsolution{bending-units}{1.2}\textbf{[基础]} $I=\int_A\eta^2\,dA$ 中的 $\eta^2$ 与 $dA$ 都有面积量纲,
-故 $I$ 的量纲是 $[\text{长度}]^4$. $E$ 的量纲是 $[\text{力}]/[\text{长度}]^2$,
-$y''$ 的量纲是 $[\text{长度}]^{-1}$. 相乘得到 $[\text{力}]\cdot[\text{长度}]$, 与弯矩相同.
+	中点的挠度 $A\sin(n\pi/2)$ 恰在 $n$ 为偶数时为零. 因此中点读数为零并不意味着杆是直的. 满足这一条件的模态中, 第二阶模态的载荷最低, 为 $P_2=4\pi^2EI/l^2=4P_1$.
 
-\slmanualsolution{exact-curvature}{1.3}\textbf{[基础]} 精确曲率为
-\[
-	\kappa=\frac{|y''|}{(1+(y')^2)^{3/2}}.
-\]
-近似 $\kappa\approx|y''|$ 依赖于 $|y'|\ll1$. 例如在 $|y'|=1$ 处, 分母已是 $2\sqrt2$.
-即使挠度小, 若斜率不小, 也不能一般地把分母换成 $1$.
+	\slmanualsolution{bending-units}{1.2}\textbf{[基础]} $I=\int_A\eta^2\,dA$ 中的 $\eta^2$ 与 $dA$ 都有面积量纲,
+	故 $I$ 的量纲是 $[\text{长度}]^4$. $E$ 的量纲是 $[\text{力}]/[\text{长度}]^2$,
+	$y''$ 的量纲是 $[\text{长度}]^{-1}$. 相乘得到 $[\text{力}]\cdot[\text{长度}]$, 与弯矩相同.
+
+	平行于中性轴的薄条面积为 $b\,d\eta$, 故
+	\[
+		I=b\int_{-h/2}^{h/2}\eta^2\,d\eta=\frac{bh^3}{12},\qquad
+		P_1=\frac{\pi^2 Ebh^3}{12l^2}.
+	\]
+	只把杆长加倍, 临界载荷降为原来的 $1/4$. 若同时把厚度增至原来的 $t$ 倍, 宽度不变时载荷比为 $t^3/4$; 保持宽厚比时宽度也增至原来的 $t$ 倍, 载荷比为 $t^4/4$. 令载荷比为 $1$, 两种情形分别得 $t=\sqrt[3]{4}$ 和 $t=\sqrt{2}$.
+
+	\slmanualsolution{exact-curvature}{1.3}\textbf{[基础]} 按\hyperref[sec:column-model]{\S\ref*{sec:column-model}}的符号约定, 有向曲率为
+	\[
+		\kappa_{\mathrm b,n}
+		=-\frac{y_n''}{(1+(y_n')^2)^{3/2}}
+		=\frac{(n\pi/l)^2 A_n\sin(n\pi x/l)}
+		{\bigl(1+(n\pi A_n/l)^2\cos^2(n\pi x/l)\bigr)^{3/2}}.
+	\]
+	分母不小于 $1$, 在 $x=0$ 达到最大值 $\bigl(1+(n\pi A_n/l)^2\bigr)^{3/2}$.
+	故分母一致趋于 $1$ 当且仅当 $\|y_n'\|_\infty=n\pi|A_n|/l\to0$.
+
+	取 $A_n=\sqrt{2}\,l/(n\pi)$, 则 $|A_n|/l\to0$. 但在 $x_n=l/(4n)$ 处, $n\pi x_n/l=\pi/4$, 故 $y_n'(x_n)=1$, $-y_n''(x_n)=n\pi/l$. 在这里 $-y_n''(x_n)=2\sqrt{2}\,\kappa_{\mathrm b,n}(x_n)$. 可见相对于杆长的挠度虽小, 斜率却未必小.
 
 \slmanualsolution{string-separation}{1.4}\textbf{[主线]} 代入 $u(x,t)=T(t)y(x)$ 得
 \[
@@ -254,7 +268,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第4章 正交补、对偶性与完备性}
 \label{app:answers-ch4}
 \begin{enumerate}[label=\slsolutionnumber{4.\arabic*},ref=4.\arabic*]
-	\slsolution{double-orthogonal} \textbf{[基础]} 由内积的线性, $M^\perp$ 是子空间. 若 $x_n\in M^\perp$ 且 $x_n\to x$, 则对每个 $m\in M$ 有 $(x,m)=\lim_n(x_n,m)=0$, 故它闭. 对第二变量取极限又得 $M^\perp=(\overline M)^\perp$. 由\hyperref[thm:orthogonal-projection]{投影定理~\ref*{thm:orthogonal-projection}}, 每个 $x$ 可写成 $m+z$, 其中 $m\in\overline M$, $z\in M^\perp$. 若 $x\in(M^\perp)^\perp$, 则 $0=(x,z)=\|z\|^2$, 故 $x=m\in\overline M$. 反过来, $\overline M$ 中每个向量都与 $M^\perp$ 正交.
+	\slsolution{double-orthogonal} \textbf{[基础]} 在前 $N+1$ 个坐标中, 与所有差向量正交就是各坐标相等. 因此 $e_1$ 的投影余项为 $(e_1+\cdots+e_{N+1})/(N+1)$, 距离为 $1/\sqrt{N+1}$. 若 $x\perp\bigcup_N M_N$, 全部坐标都相等, 平方可和又迫使它们全为零. 由定理~\ref{thm:orthogonal-completeness}, 这个递增的并稠密. 坐标和在有限支撑向量上有定义, 却不连续: 上述余项的坐标和始终为 $1$.
 	\slsolution{constant-projection} \textbf{[基础]} 写 $Pf=c\cdot 1$. 由 $(f-c\cdot 1,1)_r=0$ 确定常数 $c$, 再用勾股恒等式求误差, 得
 	\[
 		c=\frac{(f,1)_r}{(1,1)_r}
@@ -262,7 +276,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Lrnorm{f-Pf}=\left(\Lrnorm{f}^2-\frac{|\int_a^b rf\,dx|^2}{\int_a^br\,dx}\right)^{1/2}.
 	\]
 	最佳常数一般是复数; 公式中的绝对值平方不能换成普通平方.
-	\slsolution{orthonormal-weak-zero} \textbf{[基础]} Bessel 给出 $\sum|(f,e_n)|^2\le\|f\|^2$, 故通项趋零. 但 $n\ne m$ 时 $\|e_n-e_m\|^2=2$, 任意子列都不是 Cauchy 列, 因而无范数收敛子列.
+	\slsolution{orthonormal-weak-zero} \textbf{[基础]} 给定 $\varepsilon>0$, 用有限个半径为 $\varepsilon/2$ 的开球覆盖紧集. 由定理~\ref{thm:orthogonal-completeness}, 可取同一 $N_0$ 使 $N\ge N_0$ 时各球心 $g$ 都有 $\|(I-P_N)g\|<\varepsilon/2$. 对球内的 $f$, 再用 $\|(I-P_N)(f-g)\|\le\|f-g\|$ 即得一致估计. 但 $\|(I-P_N)e_{N+1}\|=1$, 所以单位球上的最坏误差恒为 $1$.
 	\slsolution{integral-riesz} \textbf{[主线]} 因 $r$ 连续且有正下界, $1/r\in L^2_r$. 由 $\ell(f)=\int_a^b f\,dx=(f,1/r)_r$ 和 Cauchy--Schwarz 不等式知 $\ell$ 有界. 所以表示向量为 $g=1/r$, 泛函范数为 $\|\ell\|=\Lrnorm{1/r}=(\int_a^b r^{-1}\,dx)^{1/2}$.
 	\slsolution{quadratic-sine} \textbf{[主线]} $f=x(\pi-x)$ 与 $\sin(nx)$ 在两端都为零. 两次分部积分并用 $f''=-2$, 得
 	\[
@@ -338,7 +352,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		G(x,t)=\frac{h(\min\{x,t\})[L-h(\max\{x,t\})]}{L}.
 	\]
 	它在两端为零, 在 $x=t$ 连续. 对 $x$ 求导, 右极限减去左极限为 $-h'(t)=-1/(1+t)$. 乘以 $p(t)$ 得通量跳量 $-1$. 若导数跳量改为 $-1$, 则负的通量跳量为 $1+t$, 对应强度为 $1+t$ 的点源.
-	\slsolution{robin-green} \textbf{[基础]} 由\hyperref[sec:boundary-dictionary]{右端的符号约定 (\S\ref*{sec:boundary-dictionary})}, 取 $\varphi(x)=x$, $\psi(x)=2-x$, 则 $\psi'(1)+\psi(1)=0$, $D=W=-2$. 故
+	\slsolution{robin-green} \textbf{[基础]} 由\hyperref[sec:boundary-dictionary]{右端的符号约定 (\S\ref*{sec:boundary-dictionary})}, 取 $\varphi(x)=x$, $\psi(x)=2-x$, 则 $\psi'(1)+\psi(1)=0$, $W_p=W=-2$. 故
 	\[
 		G_0(x,t)=\frac12\begin{cases}x(2-t),&x\le t,\\t(2-x),&t\le x.\end{cases}
 	\]
@@ -378,16 +392,31 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第7章 紧自伴谱定理与特征函数完备性}
 \label{app:answers-ch7}
 \begin{enumerate}[label=\slsolutionnumber{7.\arabic*},ref=7.\arabic*]
-	\slsolution{diagonal-compact} \textbf{[基础]} 令 $T_N$ 只保留前 $N$ 个输出坐标. 由 $\|(T-T_N)x\|^2=\sum_{n>N}|x_n|^2/n^2\le\|x\|^2/(N+1)^2$, 且取 $x=e_{N+1}$ 时达到等号, 得 $\|T-T_N\|=1/(N+1)$. 因此 $T$ 是有限秩算子的范数极限, 故紧. $Tx=0$ 逐坐标给出 $x=0$. 若 $Tx=\mu x$ 且 $x_k\ne0$, 则 $\mu=1/k$, 其余坐标只能为零. 反过来 $Te_k=e_k/k$, 故全部非零特征值是 $1/k$ ($k\ge1$), 相应特征空间是 $\operatorname{span}\{e_k\}$.
-	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 先固定秩的上界 $M$. 沿用\hyperref[thm:compact-spectral]{定理~\ref*{thm:compact-spectral}}的记号, $TP_M$ 的秩至多为 $M$, 误差为 $s_{M+1}$. 若 $s_{M+1}=0$, 则 $TP_M=T$. 否则对任一秩至多为 $M$ 的 $R$, 它在 $\operatorname{span}\{e_1,\ldots,e_{M+1}\}$ 上的限制必有非零核. 在核中取单位向量 $u$, 则
+	\slsolution{diagonal-compact} \textbf{[基础]} 记 $(e_n)$ 为 $\ell^2$ 的标准正交规范基. 两个算子的对角元都在 $(0,1]$ 中, 故它们有界且自伴, $\ker T=\ker S=\{0\}$. 令 $T_N$ 只保留 $T$ 的前 $N$ 个输出坐标. 由
+	\[
+		\|(T-T_N)x\|^2=\sum_{n>N}\frac{|x_n|^2}{n^2}\le\frac{\|x\|^2}{(N+1)^2},
+	\]
+	且取 $x=e_{N+1}$ 时达到等号, 得 $\|T-T_N\|=1/(N+1)$. 因此 $T$ 是有限秩算子的范数极限, 故紧.
+
+	若 $Tx=\mu x$ 且 $x_k\ne0$, 则 $\mu=1/k$, 其余坐标只能为零. 反过来 $Te_k=e_k/k$, 故全部非零特征值是 $1/k$ ($k\ge1$), 相应特征空间是 $\operatorname{span}\{e_k\}$.
+	又 $Se_{2k-1}=e_{2k-1}/k$. 由于谱是闭集, 两个算子的谱都包含 $F=\{0\}\cup\{1/k:k=1,2,\ldots\}$.
+	若 $z\in\mathbb C\setminus F$, 则 $T-zI$ 和 $S-zI$ 的对角元的模都不小于 $\operatorname{dist}(z,F)>0$, 逐坐标求逆得到有界逆. 故 $\sigma(T)=\sigma(S)=F$, 但 $0$ 对两者都不是特征值.
+
+	特征值 $1$ 对 $T$ 是单重的, 对 $S$ 的特征空间却由 $e_1$ 和全部 $e_{2k}$ ($k\ge1$) 的闭线性包给出. 特别地, $Se_{2k}=e_{2k}$. 这些像两两相距 $\sqrt{2}$, 没有收敛子列, 故 $S$ 不紧.
+
+	\slsolution{compact-large-eigenspaces} \textbf{[主线]} 先固定秩的上界 $M$. 由\hyperref[thm:compact-spectral]{紧自伴谱定理~\ref*{thm:compact-spectral}}, 可取 $(\ker T)^\perp$ 的正交规范基 $(e_j)$, 使 $Te_j=\mu_je_j$, $s_j=|\mu_j|$ 不增. 若只有有限项, 则在 $(s_j)$ 末尾补零.
+	令 $P_M$ 为到前 $M$ 个基向量的线性包的正交投影 (不足 $M$ 个时全取, $P_0=0$). 则 $TP_M$ 的秩至多为 $M$, 余项中各乘子的模都不超过 $s_{M+1}$, 由 Parseval 恒等式得 $\|T-TP_M\|\le s_{M+1}$. 若 $s_{M+1}=0$, 则 $TP_M=T$. 否则对任一秩至多为 $M$ 的 $R$, 它在 $\operatorname{span}\{e_1,\ldots,e_{M+1}\}$ 上的限制必有非零核. 在核中取单位向量 $u$, 则
 	\[
 		\|(T-R)u\|^2=\|Tu\|^2
 		=\sum_{j=1}^{M+1}s_j^2|(u,e_j)|^2\ge s_{M+1}^2.
 	\]
 	故最小误差恰为 $s_{M+1}$, 即\hyperref[defn:approx-number]{定义~\ref*{defn:approx-number}}中的 $a_{M+1}(T)$.
 
-	因 $s_j\downarrow0$, 使 $s_{M+1}<\varepsilon$ 的最小 $M$ 是满足 $s_j\ge\varepsilon$ 的指标个数; 要求 $s_{M+1}\le\varepsilon$ 则只计 $s_j>\varepsilon$ 的项. 对\hyperref[ex:diagonal-compact]{习题~\ref*{ex:diagonal-compact}}, $s_j=1/j$, 两个最小秩分别为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$.
-	\slsolution{parseval-sixth} \textbf{[主线]} 由\hyperref[ans:quadratic-sine]{习题 \ref*{ex:quadratic-sine} 的解答}, 奇数项 $b_n=8/(\pi n^3)$, 偶数项为零. 又 $c_n=\sqrt{\pi/2}\,b_n$, $\int_0^\pi x^2(\pi-x)^2\,dx=\pi^5/30$. 由 Parseval 恒等式得
+	因 $s_j\downarrow0$, 使 $s_{M+1}<\varepsilon$ 的最小 $M$ 是满足 $s_j\ge\varepsilon$ 的指标个数; 要求 $s_{M+1}\le\varepsilon$ 则只计 $s_j>\varepsilon$ 的项.
+
+	对 $\ell^2$ 上的 $(Tx)_n=x_n/n$, 对角元为实数, 截断到前 $M$ 项的误差为 $\sup_{j>M}1/j=1/(M+1)\to0$, 故 $T$ 紧且自伴. 此时 $s_j=1/j$, 两个最小秩分别为 $\lfloor1/\varepsilon\rfloor$ 和 $\lceil1/\varepsilon\rceil-1$. 特别地, 当 $\varepsilon=1/k$ ($k$ 为正整数) 时, 两者分别为 $k$ 和 $k-1$.
+
+	\slsolution{parseval-sixth} \textbf{[主线]} 由题给公式, 奇数项 $b_n=8/(\pi n^3)$, 偶数项为零. 对\hyperref[exa:sine-cosine-bases]{例~\ref*{exa:sine-cosine-bases}}中的正交规范基 $e_n(x)=\sqrt{2/\pi}\sin(nx)$, 有 $c_n=(f,e_n)=\sqrt{\pi/2}\,b_n$. 由 $\int_0^\pi x^2(\pi-x)^2\,dx=\pi^5/30$ 和 Parseval 恒等式得
 	\[
 		\frac{\pi^5}{30}=\frac\pi2\frac{64}{\pi^2}\sum_{\substack{n\ge1\\ n\text{ 为奇数}}}\frac1{n^6},\qquad
 		\sum_{\substack{n\ge1\\ n\text{ 为奇数}}}\frac1{n^6}=\frac{\pi^6}{960}.
@@ -418,11 +447,14 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第8章 变分原理, 系数单调性与方向导数}
 \label{app:answers-ch8}
 \begin{enumerate}[label=\slsolutionnumber{8.\arabic*},ref=8.\arabic*]
-	\slsolution{dirichlet-minmax-bound} \textbf{[主线]} 先取 $r=1$. 两端 Dirichlet 时特征值为 $n^2\pi^2$. 对 $u\in \Sobzero{1}(0,1)$, 由\hyperref[thm:form-parseval]{型 Parseval 恒等式 (定理~\ref*{thm:form-parseval})}得 Poincar\'e 不等式
-		\[
-			\int_0^1|u'|^2\,dx=\sum_n n^2\pi^2|c_n|^2\ge\pi^2\int_0^1|u|^2\,dx.
-		\]
-		再取原来的权 $r$. 对 $u\ne0$, 有 $\int r|u|^2\le(\max r)\int|u|^2$, 所以 $\mathcal R_r[u]\ge\pi^2/\max r$. 由\hyperref[thm:courant-fischer]{极小极大公式 (定理~\ref*{thm:courant-fischer})}取最小值即得结论. 若 $\lambda_1=\pi^2/\max r$, 以第一本征函数代入, 两处不等式都要取等号. 第一处使它正比于 $\sin(\pi x)$, 第二处使 $(\max r-r(x))\sin^2(\pi x)=0$ 几乎处处. 故连续的 $r$ 必为常数; 反之常密度确实取等号.
+	\slsolution{dirichlet-minmax-bound} \textbf{[主线]} 记 $R=\max_{[0,1]}r$. 对每个非零 $u\in\Sobzero{1}(0,1)$, 由推论~\ref{cor:dirichlet-poincare} 得
+	\[
+		\mathcal R_r[u]=\frac{\int_0^1|u'|^2}{\int_0^1r|u|^2}
+		\ge\frac{\pi^2\int_0^1|u|^2}{\int_0^1r|u|^2}
+		\ge\frac{\pi^2}{R}.
+	\]
+	按定理~\ref{thm:courant-fischer} 取最小值得所求下界. 若 $\lambda_1=\pi^2/R$, 以第一振型代入, 两步都须取等号. 第一步迫使它正比于 $\sin(\pi x)$, 第二步给出 $\int_0^1(R-r)\sin^2(\pi x)=0$. 被积函数连续非负, 而正弦在内部为正, 故 $r\equiv R$. 反之, 对常密度取第一正弦振型便达下界.
+
 	\slsolution{potential-monotonicity} \textbf{[主线]} 由 $\qform[2]{u}-\qform[1]{u}=\int(q_2-q_1)|u|^2\ge0$, 按\hyperref[thm:type-monotone]{型序比较 (定理~\ref*{thm:type-monotone})}中的同分母估计, 每个非零 $u$ 的 Rayleigh 商都不减. 由极小极大公式 得 $\lambda_n(q_2)\ge\lambda_n(q_1)$. 令 $q_t=q_1+t(q_2-q_1)$, 由 \eqref{eq:fh-full} 得 $\dot\lambda_n=\int(q_2-q_1)u_{n,t}^2$. 若差不恒为零, 它在某开区间上严格为正. 非零解不能在该区间恒为零, 故积分为正. 对 $t\in[0,1]$ 积分即得严格不等式.
 	\slsolution{density-derivative-sign} \textbf{[基础]} 由 $\lambda_n=(n^2-2)/\rho$ 得 $d\lambda_n/d\rho=-(n^2-2)/\rho^2$, 在 $n=1$ 时为正, 在 $n\ge2$ 时为负. 由归一化条件 $\rho\int u_n^2=1$, \eqref{eq:fh-full} 也给出 $d\lambda_n/d\rho=-\lambda_n/\rho$. 因此增重使正负两支都向零靠近.
 	\slsolution{robin-derivative} \textbf{[主线]} 型域 $V=\{u\in \Sob{1}:u(0)=0\}$ 固定, $\qform[h]{u}=\int|u'|^2+h|u(1)|^2$. 由 \eqref{eq:fh-full} 得 $d\lambda_n/dh=u_n(1)^2$. 若 $u_n(1)=0$, 右端条件还给出 $u_n'(1)=0$, 由初值唯一性得 $u_n\equiv0$, 与归一化矛盾.
@@ -1028,7 +1060,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\]
 	当 $t<0$ 时, 增重的两段恰好包含原均匀弦第二个振型的两个波腹. 以这个振型的平方为权, 密度的平均值从 $1$ 增至 $1-t/2$, 等效弦长却缩短了.
 
-	\slsolution{string-samples} \textbf{[主线]} 因 $1\le p\le2$, 由\hyperref[ans:dirichlet-minmax-bound]{Poincar\'e 不等式 (习题~\ref*{ans:dirichlet-minmax-bound} 解答)}可取零移位. 令 $S=\log 2$, $v(s)=u(e^s-1)$, $0\le s\le S$. 因 $ds=dx/(1+x)$, $v'(s)=(1+x)u'(x)$, 有
+	\slsolution{string-samples} \textbf{[主线]} 因 $1\le p\le2$, 由\hyperref[cor:dirichlet-poincare]{Poincar\'e 不等式 (推论~\ref*{cor:dirichlet-poincare})}可取零移位. 令 $S=\log 2$, $v(s)=u(e^s-1)$, $0\le s\le S$. 因 $ds=dx/(1+x)$, $v'(s)=(1+x)u'(x)$, 有
 	\[
 		\int_0^1(1+x)|u'|^2\,dx=\int_0^S|v'|^2\,ds,\qquad
 		\int_0^1\frac{|u|^2}{1+x}\,dx=\int_0^S|v|^2\,ds.

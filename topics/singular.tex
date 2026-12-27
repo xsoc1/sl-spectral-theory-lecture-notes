@@ -256,13 +256,81 @@
 	保留下来的 $P_1$ 在两端的普通导数都等于 $1$. 零通量在这里并不要求普通导数为零.
 \end{example}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
+\subsection{Weyl 的极限点与极限圆判别}\label{sec:weyl-endpoints}
+
+	Legendre 方程在参数 $0$ 和 $2$ 时都有两支线性无关的平方可积解. 换一个参数还要重算吗?
+	设 $(a,b)$ 上的系数为实值, $p,r>0$ 几乎处处, $1/p,q,r$ 在每个内部闭区间上可积. 考察奇异右端 $b$, 允许 $b=+\infty$.
+	固定内点 $x_0$, 以 $z\in\mathbb C$ 表示谱参数. 对 $\mathcal Ly=-(py')'+qy=zry$ 记 $w_y=py'$, $Y_y=(y,w_y)^{\mathsf T}$, 其中通量取局部绝对连续代表.
+	由\hyperref[sec:integrable-ivp]{\S\ref*{sec:integrable-ivp}}的初值结论在内部闭区间上接续, 每个初值 $Y_y(x_0)\in\mathbb C^2$ 唯一确定局部绝对连续的 $Y_y$.
+	记 $\mathcal N_b(z)$ 为满足 $\int_{x_0}^b r|y|^2\,dx<\infty$ 的解空间. 在内部闭区间上 $y$ 有界而 $r$ 可积, 故此空间与 $x_0$ 的选取无关.
+
+\begin{lemma}{平方可积解的维数}{weyl-alternative}
+	若对某个 $z_0\in\mathbb C$ 有 $\dim\mathcal N_b(z_0)=2$, 则对一切 $z\in\mathbb C$ 都有 $\dim\mathcal N_b(z)=2$, 称 $b$ 为\textbf{极限圆}端 (LC).
+	否则称 $b$ 为\textbf{极限点}端 (LP). 此时 $\dim\mathcal N_b(z)\le1$, 对每个非实 $z$ 都取等号.
+\end{lemma}
+\begin{proof}
+	\slproofstep[subsubsection]{weyl-parameter}{平方可积性如何传到另一个参数?}
+	设 $\dim\mathcal N_b(z_0)=2$. 取参数 $z_0$ 下的基本解矩阵 $\Phi=(Y_u,Y_v)$ 使 $\Phi(x_0)=I$, 则 $u,v$ 都在右端平方可积.
+	这里 $\det\Phi=W_p(u,v)=1$, 用的是不带共轭的 Wronskian, 而非边界形式 $[u,v]_p$.
+	对参数 $z$ 的任一解写 $Y_y=\Phi h$. 因 $\Phi^{-1}$ 局部绝对连续, 故 $h=\Phi^{-1}Y_y$ 也局部绝对连续. 对 $Y_y=\Phi h$ 求导, 扣去 $\Phi'h$, 得
+	\[
+		h'=(z_0-z)r\Phi^{-1}\binom{0}{y}
+		=(z_0-z)r\binom{-v}{u}\begin{pmatrix}u&v\end{pmatrix}h.
+	\]
+	按欧氏范数有 $|h'|\le g|h|$, 其中 $g=|z_0-z|r(|u|^2+|v|^2)$ 在 $(x_0,b)$ 可积.
+	在 $(|h|^2)'\le2g|h|^2$ 两边乘以 $\exp(-2\int_{x_0}^x g)$, 从 $x_0$ 积到 $x\in[x_0,b)$, 得 $|h(x)|\le |h(x_0)|\exp(\int_{x_0}^b g)$.
+	于是 $|y|^2\le(|u|^2+|v|^2)|h|^2$ 给出 $y\in\mathcal N_b(z)$.
+
+	\slproofstep[subsubsection]{weyl-existence}{从有限区间取极限.}
+	还要证明非实 $z$ 下至少有一支非零平方可积解. 固定这样的 $z$, 取 $x_0<t_j\uparrow b$. 先在 $t_j$ 给定函数值 $0$ 和通量 $1$, 再将所得非零解归一化为 $y_j$, 使
+	$Y_{y_j}(x_0)=(\alpha_j,\beta_j)^{\mathsf T}$ 满足 $|\alpha_j|^2+|\beta_j|^2=1$.
+	因 $[y_j,y_j]_p(t_j)=0$, $[y_j,y_j]_p(x_0)=-2i\operatorname{Im}(\beta_j\overline{\alpha_j})$, 由\hyperref[sec:bessel-legendre-endpoints]{\S\ref*{sec:bessel-legendre-endpoints} 的 Green 公式}得
+	\[
+		\int_{x_0}^{t_j} r|y_j|^2\,dx
+		=\frac{\operatorname{Im}(\beta_j\overline{\alpha_j})}{\operatorname{Im} z}
+		\le\frac{1}{2|\operatorname{Im} z|}.
+	\]
+	在单位球面上取初值收敛的子列, 记极限为 $(\alpha,\beta)^{\mathsf T}$, 相应的解为 $y$. 固定 $x_0<s<b$. 因 $Y_{y_j}$ 都由同一基本解矩阵乘以各自的初值给出, 故沿此子列 $y_j$ 在 $[x_0,s]$ 上一致趋于 $y$.
+	当 $t_j>s$ 时把左端积分截到 $s$ 只会减小积分. 由 $r\in L^1(x_0,s)$ 可在截短的积分中令 $j\to\infty$, 再令 $s\uparrow b$, 得
+	\[
+		0<\int_{x_0}^b r|y|^2\,dx
+		\le\frac{\operatorname{Im}(\beta\bar\alpha)}{\operatorname{Im} z}
+		\le\frac{1}{2|\operatorname{Im} z|}.
+	\]
+	若积分为零, 则由 $r>0$ 几乎处处和连续性得 $y\equiv0$, 通量也恒为零, 与初值长度为 $1$ 矛盾. 故 $\alpha\ne0$. 若非极限圆, 平方可积解至多一维, 故此时恰为一维.
+\end{proof}
+
+	\phantomsection\label{sec:weyl-data}\textbf{由解方向读出通量.} 在极限点情形, 非实 $z$ 下满足 $f_z(x_0)=1$ 且在右端附近平方可积的解只有 $f_z=y/\alpha$.
+	称 $m_b(z)=w_{f_z}(x_0)=\beta/\alpha$ 为右端的 Weyl 系数. 上式给出
+	\[
+		\operatorname{Im}m_b(z)\ge(\operatorname{Im}z)\int_{x_0}^b r|f_z|^2\,dx>0
+		\qquad(\operatorname{Im}z>0).
+	\]
+	考察左端时作反射 $t=-x$, 将系数和解都换为在 $-t$ 处的值. 平方可积性不变而通量反号, 故左端的判别相同. 若 $a$ 为极限点, 将左端平方可积解 $f_{a,z}$ 归一化到 $f_{a,z}(x_0)=1$, 取 $m_a(z)=-w_{f_{a,z}}(x_0)$ 就有同样的虚部符号.
+
+	在极限圆情形, 初值 $(1,m)^{\mathsf T}$ 对任意 $m\in\mathbb C$ 都给出在右端附近平方可积的解, 须另选边界条件才能确定 $m$.
+	以正则弦段 $[x_0,b]$ 为对照, 取 $p=r=1$, $q=0$, $\ell=b-x_0$, $k^2=z\notin\mathbb R$. 因 $\sin(k\ell)\ne0$, 右端取 Dirichlet 条件就得到
+	\[
+		f_z(x)=\frac{\sin(k(b-x))}{\sin(k\ell)},\qquad m_b(z)=-k\cot(k\ell).
+	\]
+
+	回到\hyperref[thm:bessel-energy-branches]{径向 Bessel 方程 (定理~\ref*{thm:bessel-energy-branches})}, 在参数 $0$ 处检验即可: $0\le\nu<1$ 时原点为极限圆, $\nu\ge1$ 时为极限点. 临界值 $\nu=1$ 时, 第二支满足 $x|v|^2\sim1/(4x)$, 积分对数发散.
+
+	Legendre 方程在参数 $0$ 时的解 $1,\psi$ 在两端都平方可积 (\hyperref[exa:legendre-log-pair]{例~\ref*{exa:legendre-log-pair}}), 故两端都是极限圆. 对非实 $z$, 每个解都属于 $\mathcal D_{\max}$, 因为 $\mathcal Ly=zy\in L^2(-1,1)$.
+	若只在右端加上 $b_1(y)=0$, 这一个线性条件所留下的解空间至少一维. 由\hyperref[prop:legendre-flux-traces]{命题~\ref*{prop:legendre-flux-traces}}, $[y,y]_p(1-)=0$, 故 Green 公式给出
+	\[
+		\operatorname{Im}\bigl(w_y(x_0)\overline{y(x_0)}\bigr)
+		=(\operatorname{Im}z)\int_{x_0}^1|y|^2\,dx.
+	\]
+	因此 $y(x_0)=0$ 迫使 $y\equiv0$. 点值映射是单射, 故解空间恰为一维. 取 $y(x_0)=1$ 就确定了这一边界条件下的 $m_1(z)=w_y(x_0)$, 它在上半平面的虚部仍为正.
+
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
 \section{零通量选出的 Legendre 算子}\label{sec:legendre-zero-flux}
 	在 $J=(-1,1)$ 上, 给定 $g\in L^2(J)$, 能否解 $-(py')'=g$ 并让两端通量同时为零?
 	对这样的解积分得 $\int_J g\,dx=w_y(-1)-w_y(1)=0$, 端点值取单侧极限. 零均值也是充分条件, 正好可以用来从谱系数恢复算子域.
 
-	先列出所需的多项式事实. 在 $L^2(J;dx)$ 中顺次正交化 $1,x,x^2,\ldots$, 取首项系数为正的实单位向量 $L_n$.
-	由\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}, 它们构成正交规范基, 且
+	取\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}中 $L^2(J)$ 的正交规范基 $(L_n)_{n\ge0}$. 每个 $L_n$ 是首项系数为正的 $n$ 次实多项式, 且
 	\[
 		\mathcal L L_n=\mu_n L_n,\qquad \mu_n=n(n+1),\qquad L_n(1)>0\quad(n\ge0).
 	\]
@@ -315,8 +383,10 @@
 	故 $\sum_n\mu_n^2|z_n|^2=\Ltwonorm{h}^2$, 即 $z\in D(T_{\mathrm{Leg}})$ 且 $T_{\mathrm{Leg}}z=h$. 结合对称性即得自伴性.
 \end{proof}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<29\baselineskip\newpage\fi
 	\phantomsection\label{sec:legendre-classical}
 	\textbf{经典解还须另加平方可积条件吗?}
+	由\hyperref[sec:weyl-endpoints]{\S\ref*{sec:weyl-endpoints}}知两端都是极限圆, 所以不必另加. 在零通量条件下也可以直接看出这一点.
 	设 $y$ 是 $J$ 上 $\mathcal Ly=\lambda y$ 的非零经典解, 只要求 $py'$ 在两端趋于零.
 	在端点 $\xi$ 附近令 $d=|x-\xi|$. 因 $py'$ 有界, $p=d(2-d)$, 有 $y'=O(d^{-1})$.
 	从固定内点积分到 $x$ 得 $y=O(1+|\log d|)$.
@@ -346,5 +416,5 @@
 	\slquestion{legendre-forcing} \textbf{[拓展]} 对\hyperref[thm:legendre-zero-flux]{定理~\ref*{thm:legendre-zero-flux}}中的零通量实现, 比较 $T_{\mathrm{Leg}}y=1$ 和 $T_{\mathrm{Leg}}y=x$ 的可解性. 对可解的一式写出零均值解.
 \end{enumerate}
 
-\chapterref{关于移位后的 Legendre 算子及其左定域, 可参阅\hyperref[src:fg-hl]{Fischbacher 等 [13]}第 1 节式 (1.11)--(1.14). 该文式 (1.12) 中的零通量域正是这里的 $D(T_{\mathrm{Leg}})$, 算子为 $T_{\mathrm{Leg}}+I$.}
+\chapterref{可积系数下的初值理论、端点分类与 Weyl 系数见\hyperref[src:egnt-weyl]{Eckhardt 等人}第 2, 4, 10 节. 关于移位后的 Legendre 算子及其左定域, 可参阅\hyperref[src:fg-hl]{Fischbacher 等 [13]}第 1 节式 (1.11)--(1.14). 该文式 (1.12) 中的零通量域正是这里的 $D(T_{\mathrm{Leg}})$, 算子为 $T_{\mathrm{Leg}}+I$.}
 \end{slreading}
