@@ -6,3 +6,8 @@
 \newcommand{\slPaperProjection}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_projection_moment_repairs.tex}{#1}}
 \newcommand{\slPaperMoments}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_denseness_criteria.tex}{#1}}
 \newcommand{\slPaperRatio}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/2a81b608d53e3decee04c46716a8d8f8c2d9b1b4/docs/SL_inf_ratio_proof.tex}{#1}}
+\newcommand{\slPaperAlternate}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/9428e8833ce527335deee3a5012745804dabc0f6/results/krein-approximation/A13.md}{#1}}
+\newcommand{\slPaperWindow}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/9428e8833ce527335deee3a5012745804dabc0f6/results/krein-approximation/A14.md}{#1}}
+\newcommand{\slPaperDensity}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/9428e8833ce527335deee3a5012745804dabc0f6/results/krein-approximation/A15.md}{#1}}
+\newcommand{\slPaperEnrichment}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/blob/9428e8833ce527335deee3a5012745804dabc0f6/docs/A13-JAT/v2/krein-enrichment.tex}{#1}}
+\newcommand{\slEnrichmentRelease}[1]{\href{https://github.com/Zhongshan-Big-Jun/Sturm-Liouville-theory-research/releases/tag/a13-draft-2}{#1}}

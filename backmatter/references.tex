@@ -81,7 +81,7 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	截止与共振 & 截止频率给出某个波导模态的传播门槛. 共振与系统的固有频率有关. 从特征值换算到频率需看方程中波速的系数. \\
 	多极展开 & 按球谐函数展开远处的场, 分别考察单极, 偶极, 四极等分量. \\
 	听音辨鼓 & 已知鼓的全部固有频率, 能否唯一确定鼓面的形状? 这是逆谱问题的一个例子. \\
-	无阻尼 & 在理想振动模型中略去摩擦等耗散项. 结合相应的边界条件, 可由分部积分验证能量守恒. \\
+	无阻尼 & 在理想振动模型中略去摩擦等耗散项. 配合边界条件, 可用分部积分验证能量守恒. \\
 	\hline
 \end{longtable}
 \end{center}
@@ -133,6 +133,11 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 	\item N. Dunford and J. T. Schwartz, \emph{Linear Operators, Part II:
 	Spectral Theory}, Interscience, New York, 1963.
 
+	\end{enumerate}
+
+\clearpage
+\slsectionstar{左定理论与插值文献}
+\begin{enumerate}[start=12]
 	\item \phantomsection\label{src:littlejohn-wellman}L. L. Littlejohn and R. Wellman,
 	\emph{A General Left-Definite Theory for Certain Self-Adjoint Operators with Applications to Differential Equations},
 	Journal of Differential Equations 181 (2002), 280--339.
@@ -170,8 +175,11 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 
 	第 4 章的\hyperref[thm:kernel-dichotomy]{单泛函闭包判据}与第 16 章的\hyperref[lem:finite-dual]{有限条件版本}、\hyperref[lem:finite-moment-gram]{有限矩阵判据}均由对偶性和正交分解导出. 第 8--10 章的核展开, 移动零点与 Fourier 误差, 专题一的端点算例和第 18--20 章的逼近估计均在书内证明. 第 19 章用\hyperref[lem:disk-zeros]{圆盘内的零点估计}处理左半区间采样. 第 20 章借\hyperref[lem:muntz-transfer]{积分映射}传递稠密性, 用\hyperref[lem:strip-estimates]{微分变换}和 Müntz 型距离公式估计整球误差, 再用\hyperref[lem:weighted-eliminator]{加权消元}与\hyperref[proof:sharp-inverse]{分块替换}研究换基项数.
 
+关于首项常数, \hyperref[cor:integrated-sharp-projections]{积分截断与正交投影的比较}和\hyperref[cor:fixed-deletion-limit]{固定缺项的距离}分别用到带状 Gram 阵与导数取值的表示向量. \hyperref[sec:sharp-width-ratio]{完整相容多项式空间与宽度之比}由频率分界两侧的估计得出. 这三个问题在书内给出证明. 书末\hyperref[guide:quantitative]{隔项保留、换基项数与节点密度的后续结论}引自 [24]--[27], 其中 [27] 比较的是在给定隔项空间上增添相同个数的方向, 与第 19 章从头选择整个试探空间的宽度问题不同.
+
+\clearpage
 \slsectionstar{未刊研究手稿}\phantomsection\label{guide:manuscripts}
-	以下手稿均出自 BVE research 研究组, 未署个人作者. 点击题名可在 GitHub 查看所引版本的 \LaTeX{} 源稿. 手稿标题中的 $\Sob{2},\Sob{3}$ 沿用原记号, 分别指本书的 $\Ksp{2},\Ksp{3}$.
+	下列文稿均来自 BVE research 项目, 未署个人作者. 点击题名可查看所引版本. [17]--[23] 为 \LaTeX{} 源稿. 手稿标题中的 $\Sob{2},\Sob{3}$ 沿用原记号, 分别指本书的 $\Ksp{2},\Ksp{3}$.
 
 \begin{enumerate}[label={[\arabic*]},start=17,leftmargin=2.8em]
 	\item \phantomsection\label{src:bve-h2}BVE research. \slPaperSecond{\emph{第二左定空间 $\Sob{2}[-1,1]$ 中多项式基的解析完备性: 证明文档}}.
@@ -194,4 +202,12 @@ Vol.~121, American Mathematical Society, 2005, 是本讲义经典 SL 理论部�
 
 	\item \phantomsection\label{src:ms-ratio}BVE research. \slPaperRatio{\emph{全序列相邻特征值比值的下确界: $\inf_{n,\rho}\lambda_{n+1}/\lambda_n=1$}}.
 	2026-08-05. 未刊研究手稿. 第 9 章关于谱序号与密度的联合下确界问题见第 1--2 节.
+
+\item \phantomsection\label{src:a13-limit}BVE research. \slPaperAlternate{\emph{A13. 隔项保留的精确误差阶与首项常数}}. 2026-12-23, 未刊研究手稿. 定理 2 及第 4--5 节: 第一缺项与整球误差的首项.
+
+\item \phantomsection\label{src:a14-window}BVE research. \slPaperWindow{\emph{A14. 保持每个初段的稳定换基能省多少项}}. 2026-12-23, 未刊研究手稿. 定理 2 及第 5 节: 每个长初段末尾的项数估计.
+
+\item \phantomsection\label{src:a15-threshold}BVE research. \slPaperDensity{\emph{A15. 左半区间等距零点的精确密度分界}}. 2026-12-23, 未刊研究手稿. 定理 2 及第 4--5 节: 临界及次临界密度下的收敛性.
+
+\item \phantomsection\label{src:a13-draft}BVE research. \slPaperEnrichment{\emph{Optimal finite-dimensional enrichment of sparse polynomial spaces for the shifted Krein Laplacian}}. 2026-12-26, 未刊研究稿第 2 稿. 定理 1.1: 固定维数的增补与首项最优性. \slEnrichmentRelease{英文稿、中文译稿与对照版}.
 \end{enumerate}

@@ -203,7 +203,7 @@
 \end{proof}
 	每个 $G_M$ 单独可逆, 只保证各个有限问题有唯一解. 对原稀疏族, 我们甚至不必先算出 $G_M$ 的最小特征值, 就能判断它在第二左定空间中是否构成基.
 
-\subsection{删去一项仍稠密: 原稀疏族的冗余性}
+\subsection{删去一项仍完备: 原稀疏族的冗余性}
 \begin{theorem}[unbreakable]{第二左定空间中原稀疏族不构成基}{sparse-not-basis}
 	对每个固定 $c>0$, 族 $\{p_n:n\in\mathcal D\}$ 在 $\Ksp{2}$ 中既不是 Schauder 基, 也不是 Riesz 基. 任取非零复数 $d_n$ 并将各项换成 $d_np_n$, 结论仍然成立. 这包括逐项归一化, 也与各项的排列顺序无关.
 \end{theorem}
@@ -286,7 +286,7 @@
 	\]
 	有限初段始终线性无关, 但\hyperref[eq:ch17-riesz-bounds]{统一下界}已经失效. \hyperref[thm:coordinate-growth]{第 18 章}会算出发散和衰减的速度: 在第二左定空间中, $\|\ell_{M,4}\|\asymp\sqrt M$, $d_{M,4}\asymp M^{-1/2}$.
 
-	若改变阶数, 证明中删去的项也要重新考虑. \hyperref[thm:fractional-cofinite]{第 20 章}将证明, 在 $5/2<s<7/2$ 时删去 $p_4$ 会失去稠密性, 而删去 $p_5$ 后仍然稠密. 到那时便能用同一个坐标泛函反证法处理整个 $0\le s<7/2$.
+	若改变阶数, 证明中删去的项也要重新考虑. \hyperref[thm:fractional-cofinite]{第 20 章}将证明, 在 $5/2<s<7/2$ 时, 删去 $p_4$ 后余下的族不完备, 删去 $p_5$ 后却仍完备. 到那时便能用同一个坐标泛函反证法处理整个 $0\le s<7/2$.
 
 \section{坐标不稳定, 最佳近似仍可稳定}
 \begin{example}[unbreakable]{两个几乎平行的单位向量}{near-parallel}
@@ -462,7 +462,7 @@
 \end{proof}
 
 	例如 $s=2$, $\delta=1$ 时, 在第三左定单位球上用第二左定范数衡量误差, 最坏误差与 $1/M$ 同阶.
-	尽管\hyperref[sec:coordinate-distance]{$p_4$ 的坐标越来越敏感}, 上下界衡量的是近似向量与目标的距离. \hyperref[sec:width-order]{第 19 章}将把这个误差与任选 $M$ 维空间所能达到的最小误差相比. 两者同阶, 数值却未必相等.
+	尽管\hyperref[sec:coordinate-distance]{$p_4$ 的坐标越来越敏感}, 上下界衡量的是近似向量与目标的距离. \hyperref[sec:width-order]{第 19 章}将把这个误差与任选 $M$ 维空间所能达到的最小误差相比. 两者同阶. 在这个例子中, \hyperref[sec:sharp-width-ratio]{第 20 章}将算出前者与后者之比趋于 $\pi/2$.
 
 \subsection{先组合再加有限个约束}\label{sec:constrained-rate}
 	在第二左定空间中, 逐项保留满足 $f'(0)=2f(0)$ 的成员, 连 $1+2x$ 都\hyperref[sec:trace-distance]{无法任意逼近}.

@@ -795,12 +795,12 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			Z_\omega=\mathbb C h_{\mathrm e},\qquad
 			h_{\mathrm e}=\sum_{m\ge1}\frac{m}{(2m+1)^4}x^{2m}.
 		\]
-		又 $(h_{\mathrm e},x^2)_\omega=1$, $(h_{\mathrm e},x^3)_\omega=0$. 加入 $x^2$ 消除唯一的障碍, 所得族稠密; 加入 $x^3$ 后仍有同一个一维正交补, 所得族不稠密. 两个形式初值中只有偶支初值可以非零, 因此只要补充一个不与 $h_{\mathrm e}$ 正交的向量即可.
+		又 $(h_{\mathrm e},x^2)_\omega=1$, $(h_{\mathrm e},x^3)_\omega=0$. 加入 $x^2$ 消除唯一的障碍, 所得族完备; 加入 $x^3$ 后仍有同一个一维正交补, 所得族不完备. 两个形式初值中只有偶支初值可以非零, 因此只要补充一个不与 $h_{\mathrm e}$ 正交的向量即可.
 		\slsolution{triangular-tail-tests} \textbf{[拓展]} 单项式是标准正交基, 所以尾部正交补为 $Z_3=\operatorname{span}\{1,x,x^2\}$. 以该顺序为基, 测试矩阵为
 		\[
 			B=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
 		\]
-		前两行的核为 $\mathbb C(1,-1,1)$, 因而只加入前两项时, 正交补为 $\mathbb C(1-x+x^2)$. 加上第三行后 $\det B=2\ne0$, 所有障碍都被消除, 增广族在整个系数 Hilbert 空间中稠密.
+		前两行的核为 $\mathbb C(1,-1,1)$, 因而只加入前两项时, 正交补为 $\mathbb C(1-x+x^2)$. 加上第三行后 $\det B=2\ne0$, 所有障碍都被消除, 增广族在整个系数 Hilbert 空间中完备.
 	\end{enumerate}
 
 
@@ -872,7 +872,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Knorm{q}{2}^2=z^*G_Mz.
 	\]
 	在内积 $(z,w)=w^*G_Mz$ 下用 Cauchy--Schwarz, 得 $|\ell_{M,4}(q)|^2\le(e_3^*G_M^{-1}e_3)\Knorm{q}{2}^2$.
-	取 $z=G_M^{-1}e_3$ 即达等号. 故 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2\asymp M$, 最后一步用\hyperref[thm:coordinate-growth]{坐标量级定理}.
+	取 $z=G_M^{-1}e_3$ 即达等号. 故 $(G_M^{-1})_{33}=\|\ell_{M,4}\|^2\asymp M$, 最后一步用\hyperref[thm:coordinate-growth]{坐标量级定理}. 由\hyperref[cor:fixed-deletion-limit]{固定缺项的距离极限}, $(G_M^{-1})_{33}/M=1/(M d_{M,4}^2)\to1/(16\pi)$.
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
 	\slsolution{fifth-coordinate-growth} \textbf{[拓展]} 只有 $p_5=x^5-2x^3$ 含三次项, 故 $\ell_{M,5}(q)=-q'''(0)/12$.
@@ -896,6 +896,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	故 $\|\ell_{M,5}\|\asymp M^{3/2}$.
 	将上一题中的 $e_3$ 换为 $e_4$, 得 $\lambda_{\max}(G_M^{-1})\ge(G_M^{-1})_{44}=\|\ell_{M,5}\|^2$.
 	取倒数便有 $\lambda_{\min}(G_M)\le C_c M^{-3}$.
+
+	最后固定 $a>0$, 再选整数 $n\ge4$ 使 $2n-7>a$. 从 $M=n-1$ 起, $p_n$ 的坐标是第 $n-1$ 个坐标. 同理, 由\hyperref[cor:fixed-deletion-limit]{距离极限},
+	\[
+		0<M^a\lambda_{\min}(G_M)\le M^a d_{M,n}^2
+		=O_{c,n}(M^{a+7-2n})\longrightarrow0 .
+	\]
+	这里先选定 $n$ 再令 $M$ 增大, 无须对随 $M$ 变化的次数作一致估计.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
@@ -944,14 +951,14 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 
 		若还要计入其余满足 $k\ge2$ 的有限多个 $M$, 同一个 $\psi$ 仍属于 $K\cap V_M$. 它在 $[-1,0]$ 上恒为零, 却在 $x_*$ 处非零, 因而不是多项式. 它到有限维闭子空间 $E_M\cap V_M$ 的距离为正. 将这些距离与前面的下界一起取最小值即可.
 
-		这里的 $\alpha>1/\pi$ 只是充分条件. 在 $\alpha=1/\pi$ 时, 对 $0<a<v<1$ 有 $I(a,v)<I(v,v)<\pi J(v)$. 第一个不等式来自积分区间的扩大, 第二个来自上面的比值公式. 此时圆盘估计不再给出负的极限.
+		以上论证只处理了 $\alpha>1/\pi$. 在 $\alpha=1/\pi$ 时, 对 $0<a<v<1$ 有 $I(a,v)<I(v,v)<\pi J(v)$. 第一个不等式来自积分区间的扩大, 第二个来自上面的比值公式. 此时圆盘估计不再给出负的极限. 另一方向的构造见\hyperref[guide:quantitative]{书末的节点密度问题}.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
 \section{第20章 高阶左定空间中的构造与删项}
 \label{app:answers-ch20}
 \begin{enumerate}[label=\slsolutionnumber{20.\arabic*},ref=20.\arabic*]
-	\slsolution{higher-mix} \textbf{[基础]} 加上仿射函数 $x$ 不改变任何一层残差, 故 $q_6+x$ 仍恰在 $0\le s<11/2$ 时属于 $\Ksp{s}$. 由于 $\mathcal B(p_5'')=(40,40)^{\mathsf T}$ 而 $\mathcal B(q_6'')=0$, 第二个组合的首个非零残差在 $r=1$, 故范围为 $0\le s<7/2$. 对偶多项式, 残差的两个分量互为相反数; 对奇多项式, 两个分量相等. 这两种方向的非零残差不能相互抵消.
+	\slsolution{higher-mix} \textbf{[基础]} 加上仿射函数 $x$ 不改变任何一层残差, 故 $q_6+x$ 仍恰在 $0\le s<11/2$ 时属于 $\Ksp{s}$. 由于 $\mathcal B(p_5'')=(40,40)^{\mathsf T}$ 而 $\mathcal B(q_6'')=0$, 第二个组合的首个非零残差在 $r=1$, 故范围为 $0\le s<7/2$. 对偶多项式, 残差的两个分量互为相反数; 对奇多项式, 两个分量相等. 两种非零残差无法抵消.
 	\slsolution{higher-correction} \textbf{[主线]} 写 $q=x^8+ax^6+bx^4+dx^2$. 由于 $q$ 是偶函数, 前三层边界条件分别等价于 $q',q''',q^{(5)}$ 在 $1$ 处为零. 从最高阶导数算起,
 	\[
 		\begin{aligned}
@@ -975,8 +982,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Knorm{f-\widetilde q}{s}=\Knorm{(I-RL)(f-q)}{s}
 		\le(1+\|RL\|)\Knorm{f-q}{s}.
 	\]
-	由于 $R$ 不随 $M$ 改变, 上界仍为 $O(M^{-\delta})$. 交空间的维数为 $M-d$. 将它代入\hyperref[prop:width-sandwich]{宽度下界}, 得到 $\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$.
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<27\baselineskip\newpage\fi
+	由于 $R$ 不随 $M$ 改变, 上界仍为 $O(M^{-\delta})$. 交空间的维数为 $M-d$. 将它代入\hyperref[prop:width-sandwich]{宽度下界}, 得到 $\lambda_{M+1}^{-\delta/2}\asymp M^{-\delta}$. 若再用\hyperref[proof:sharp-constraints]{正交残量的修正估计}, 就能保住首项常数 $1$.
+
+	现在只保留一个条件, 但允许它随 $M$ 改变. 取 $H=\Ksp{s}$ 的单位向量 $z_M\in U_{M+1}^{\mathrm{sp}}\cap W_M(s)^\perp$. \hyperref[thm:spectral-width]{谱初段}有 $M+1$ 维, 正交条件只有 $M$ 个, 所以这样的向量存在. 置 $\alpha_M=\lambda_{M+1}^{-\delta/2}$, 令
+	\[
+		V_M=\{f\in H:(f,z_M)_H=\alpha_M(f,\phi_1)_H\}.
+	\]
+	因 $\phi_1$ 是仿射模态, 属于 $W_M(s)$, 所以 $\phi_1\perp_H z_M$. 每个 $V_M$ 都是闭超平面, 且 $W_M(s)\cap V_M$ 中的向量都与 $\phi_1$ 正交. 而 $g_M=\phi_1+\alpha_Mz_M\in V_M$. 按谱展开, $\Knorm{z_M}{s+\delta}^2\le\lambda_{M+1}^{\delta}$, 且两项在高阶空间中仍正交. 故 $\Knorm{g_M}{s+\delta}^2\le c^\delta+1$. 取 $g_M/\sqrt{c^\delta+1}$ 为检验向量, 仅看 $\phi_1$ 坐标就知误差至少为 $1/\sqrt{c^\delta+1}$. 固定条件的个数, 并不能代替固定条件本身.
 	\slsolution{four-orders-deletion} \textbf{[主线]} \hyperref[eq:coordinate-curvature]{提取 $p_4$ 系数的公式}给出
 	\[
 		D_-=\{q\in\mathcal P_K:q''(0)=0\}.
@@ -989,6 +1001,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\]
 	修正系数趋于零, 故第二个闭包恰为 $\ker\gamma_2$.
 
+	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<18\baselineskip\newpage\fi
 	最后构造二阶逼近. $w_N$ 在两端连同一阶导数都为零, 且 $w_N''(0)=2$. 因而 $b_N\in\mathcal P_K$ 且 $b_N''(0)=-4+4=0$, 即 $b_N\in D_-$. 直接计算得
 	\[
 		w_N''=2(1-x^2)^N-10Nx^2(1-x^2)^{N-1}
@@ -1004,8 +1017,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\[
 		\Knorm{b_N-p_4}{2}=2\Ltwonorm{A_cw_N}\asymp N^{-1/4}.
 	\]
-	次数不超过 $2N+2$ 的原族成员共 $2N+1$ 个, 其中包括 $p_4$. 由\hyperref[thm:coordinate-growth]{第 18 章的删项距离估计}, 在同一次数限制下用其余成员作最佳逼近, 误差为 $N^{-1/2}$ 阶. 上述局部修正虽能恢复逼近, 却没有达到最佳阶.
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
+	次数不超过 $2N+2$ 的原族成员共 $2N+1$ 个, 其中包括 $p_4$. 由\hyperref[cor:fixed-deletion-limit]{固定缺项的距离极限}, 在同一次数限制下用其余成员作最佳逼近, 误差 $d_{2N+1,4}\sim4\sqrt{\pi/(2N+1)}$. 上述局部修正虽能恢复逼近, 却没有达到最佳阶.
 	\slsolution{moving-block} \textbf{[主线]} 记最佳误差为 $e_{\ell,N}$. 只有偶支参与逼近 $p_6$. 由 \eqref{eq:retained-log},
 	\[
 		\log e_{\ell,N}=-\frac54\sum_{k=\ell+1}^{\ell+N}\frac1k+O_c(1).

@@ -27,15 +27,15 @@
 
 \section{下一根半轴给出精确宽度}
 \begin{theorem}{谱子空间达到最优宽度}{spectral-width}
-	令 $U_M=\operatorname{span}\{\phi_1,\ldots,\phi_M\}$, $U_0=\{0\}$. 则
+	令 $U_M^{\mathrm{sp}}=\operatorname{span}\{\phi_1,\ldots,\phi_M\}$, $U_0^{\mathrm{sp}}=\{0\}$. 则
 	\begin{equation}\label{eq:exact-width}
-		d_M(K;H)=e(K,U_M)=\lambda_{M+1}^{-\delta/2}.
+		d_M(K;H)=e(K,U_M^{\mathrm{sp}})=\lambda_{M+1}^{-\delta/2}.
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	\hyperref[eq:ch17-spectral-rate]{谱尾估计}给出 $e(K,U_M)\le\lambda_{M+1}^{-\delta/2}$, 在第 $M+1$ 根半轴的端点处达到等号.
+	\hyperref[eq:ch17-spectral-rate]{谱尾估计}给出 $e(K,U_M^{\mathrm{sp}})\le\lambda_{M+1}^{-\delta/2}$, 在第 $M+1$ 根半轴的端点处达到等号.
 
-	再看任意维数不超过 $M$ 的子空间 $\mathcal V$. 这里用到\hyperref[thm:courant-fischer]{极小极大原理}证明中的维数论证. 要在 $U_{M+1}$ 中找出与 $\mathcal V$ 正交的向量, 只需令它与 $\mathcal V$ 的一组基逐个正交. 这至多是 $M$ 个齐次线性条件, 未知数却有 $M+1$ 个, 所以可取单位解 $g$. 由椭球公式,
+	再看任意维数不超过 $M$ 的子空间 $\mathcal V$. 这里用到\hyperref[thm:courant-fischer]{极小极大原理}证明中的维数论证. 要在 $U_{M+1}^{\mathrm{sp}}$ 中找出与 $\mathcal V$ 正交的向量, 只需令它与 $\mathcal V$ 的一组基逐个正交. 这至多是 $M$ 个齐次线性条件, 未知数却有 $M+1$ 个, 所以可取单位解 $g$. 由椭球公式,
 	\[
 		\Knorm{g}{s+\delta}^2\le \lambda_{M+1}^\delta\|g\|_{H}^2.
 	\]
@@ -74,7 +74,7 @@
 
 	取 $X=\Ksp{s+\delta}$, 令 $\iota:X\to H$ 为恒等嵌入. 因 $K=\iota B_X$, 结合 \eqref{eq:exact-width} 得
 	\[
-		a_{M+1}(\iota)=\|\iota-P_{U_M}\iota\|_{X\to H}=\lambda_{M+1}^{-\delta/2}.
+		a_{M+1}(\iota)=\|\iota-P_{U_M^{\mathrm{sp}}}\iota\|_{X\to H}=\lambda_{M+1}^{-\delta/2}.
 	\]
 	因 $\delta>0$ 且 $\lambda_j\to\infty$, $\iota$ 是有限秩算子的范数极限, 故为紧算子. 这里 $\lambda_j^{-\delta/2}$ 随 $j$ 不增, 所以首个舍去的乘子就决定了误差. 对\hyperref[eq:spectral-resolvent]{第 7 章预解算子的截断}, 若取实数 $z<\lambda_1$, 也有这样的单调性; 一般的预解点 $z$ 则要在所有舍去的模态中找离 $z$ 最近的特征值. 这里的源空间和目标空间内积不同: 对 $X$ 的正交规范基 $\chi_j=\lambda_j^{-(s+\delta)/2}e_j$, 有
 	\[
@@ -84,7 +84,7 @@
 	事实上, $(\iota^*\iota\chi_j,\chi_k)_X=(\iota\chi_j,\iota\chi_k)_H=\lambda_j^{-\delta}\delta_{jk}$. 因此半轴长的平方恰是 $\iota^*\iota$ 按降序排列的特征值.
 
 \subsection{最优与阶最优}\label{sec:width-order}
-	设 $\dim W_M\le M$. 若对所有 $M\ge1$ 都有 $e(K,W_M)\le C d_M(K;H)$, 其中 $C$ 与 $M$ 无关, 就称这一列空间对 $K$ 是阶最优的. 由 $\lambda_j\asymp j^2$ 和\hyperref[prop:polynomial-rate]{多项式双边估计}, 当 $0\le s<7/2$ 时,
+	设 $\dim \mathcal V_M\le M$. 若对所有 $M\ge1$ 都有 $e(K,\mathcal V_M)\le C d_M(K;H)$, 其中 $C$ 与 $M$ 无关, 就称这一列空间对 $K$ 是阶最优的. 由 $\lambda_j\asymp j^2$ 和\hyperref[prop:polynomial-rate]{多项式双边估计}, 当 $0\le s<7/2$ 时,
 	\[
 		d_M(K;H)\le e(K,E_M)\le C d_M(K;H).
 	\]
@@ -96,12 +96,22 @@
 	\]
 	由\hyperref[eq:krein-spectrum-table]{两支根的次序}, $\lambda_4>\lambda_3$, 而 $\eta$ 与 $\delta$ 无关. 因此对充分大的固定 $\delta$, $E_3$ 并不最优.
 
-	当 $s=2$ 时, \hyperref[cor:integrated-approximation]{积分基的直接截断}给出另一种秩为 $M$ 的逼近. 对 $M\ge2$,
+	三维的反例只能说明某些 $\delta$ 下这两个误差不同. 若固定 $\delta>0$ 再让 $M$ 增大, 误差之比会趋于 $1$ 吗? 称满足 $e(K,\mathcal V_M)/d_M(K;H)\to1$ 的 $M$ 维空间序列为\textbf{渐近最优} (这里宽度为正). \hyperref[sec:sharp-width-ratio]{第 20 章}将证明, 对 $E_M$ 这个比值趋于 $(\pi/2)^\delta$. 所以在 $0\le s<7/2$ 时, 完整初段阶最优, 却不渐近最优.
+
+当 $s=2$ 时, \hyperref[cor:integrated-approximation]{积分基的直接截断}给出另一种秩为 $M$ 的逼近. 对 $M\ge2$,
 	\[
 		a_{M+1}(\iota)\le\|\iota-Q_M\iota\|
 		\le\|\iota-\Pi_M\iota\|\le\sqrt{\beta/\alpha}\,\|\iota-Q_M\iota\|.
 	\]
 	这里都是从 $X$ 到 $H$ 的算子范数. 两个投影都将 $H$ 映满 $E_M$. 由\hyperref[thm:scale-properties]{有限谱和的稠密性}, $\iota X$ 在 $H$ 中稠密, 所以它在两个投影下的像都在 $E_M$ 中稠密, 由有限维性就等于 $E_M$. 这说明两种算法确实都用了 $M$ 个自由度, 即使 $E_M$ 未必包含在 $X$ 中. 两者都达到近似数的阶, 但只有正交投影保证残量与 $E_M$ 正交.
+
+由\hyperref[cor:integrated-sharp-projections]{积分截断与正交投影之差}, 还可以把上式中的固定因子换成趋于 $1$ 的量:
+\[
+	1\le
+	\frac{\|\iota-\Pi_M\iota\|_{X\to H}}{\|\iota-Q_M\iota\|_{X\to H}}
+	\le 1+\frac{c^2}{8M^4}+o(M^{-4}).
+\]
+这里先分别取最坏误差, 再相除, 所以用逐个函数的误差比作上界. 这说明直接截断在给定的 $E_M$ 内几乎和最佳逼近一样好; 换掉 $E_M$ 本身, 才能进一步改善首项常数.
 
 	利用这个正交性, 可以把选择空间的误差和求系数的误差分开. 用\hyperref[thm:integrated-basis]{积分 Legendre 基}写 $T_M a=\sum_{j=0}^{M-1}a_j u_j=Q_M f$. 若将最佳逼近的系数 $a$ 换成 $a+b$, 对 $f\in K$ 有
 	\[
@@ -123,15 +133,15 @@
 	\]
 \end{proposition}
 \begin{proof}
-	任取维数至多为 $M$ 的子空间 $\mathcal V\subset V$. 在 $U_{M+d+1}$ 内同时要求 $g\perp_H \mathcal V$ 和 $Lg=0$, 至多给出 $M+d$ 个条件. 取一个单位解 $g$, 按\hyperref[thm:spectral-width]{宽度公式的证明}将它乘以 $\lambda_{M+d+1}^{-\delta/2}$, 就得到下界.
+	任取维数至多为 $M$ 的子空间 $\mathcal V\subset V$. 在 $U_{M+d+1}^{\mathrm{sp}}$ 内同时要求 $g\perp_H \mathcal V$ 和 $Lg=0$, 至多给出 $M+d$ 个条件. 取一个单位解 $g$, 按\hyperref[thm:spectral-width]{宽度公式的证明}将它乘以 $\lambda_{M+d+1}^{-\delta/2}$, 就得到下界.
 
-	为证上界, 记 $S_M$ 为谱截断, $P_V$ 为 $H$ 到 $V$ 的正交投影. 取 $\mathcal V=P_VU_M$, 则 $\dim \mathcal V\le M$. 对 $f\in K\cap V$,
+	为证上界, 记 $S_M$ 为谱截断, $P_V$ 为 $H$ 到 $V$ 的正交投影. 取 $\mathcal V=P_VU_M^{\mathrm{sp}}$, 则 $\dim \mathcal V\le M$. 对 $f\in K\cap V$,
 	\[
 		\|f-P_VS_Mf\|_H=\|P_V(f-S_Mf)\|_H\le\|f-S_Mf\|_H.
 	\]
 	右端在 $K$ 上的上确界就是 $\lambda_{M+1}^{-\delta/2}$.
 \end{proof}
-	若恰好要求前 $d$ 个谱坐标消失, 则保留接下来的 $M$ 个方向便达到下界. 若要求第 $M+2$ 至第 $M+d+1$ 个坐标消失, 则整个 $U_{M+1}$ 都可用于下界, 所以上界也能取到.
+	若恰好要求前 $d$ 个谱坐标消失, 则保留接下来的 $M$ 个方向便达到下界. 若要求第 $M+2$ 至第 $M+d+1$ 个坐标消失, 则整个 $U_{M+1}^{\mathrm{sp}}$ 都可用于下界, 所以上界也能取到.
 
 	若约束混合了不同的谱坐标, 哪个算子的特征值给出精确宽度? 估计上界时用了目标空间 $H$ 中的投影 $P_V$. 要取到精确值, 应当先在源空间的较强内积下确定允许的方向.
 
