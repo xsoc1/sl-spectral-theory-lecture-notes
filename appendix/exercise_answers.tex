@@ -473,30 +473,45 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第9章 特征值渐近与 Weyl 公式}
 \label{app:answers-ch9}
 
-	\slmanualsolution{constant-potential-phase}{9.1}\textbf{[主线]} 这里 $\alpha'=0$, $\LiouLen=\pi$, $m=M=-1$, 故 $\lambda_*=2$, $C_\theta=\pi$, $C_1=2\pi$.
-	令 $t=\kappa s$, 取 $z(s)=\sin t/\kappa$, 则 $(z',z)=(\cos t,\sin t/\kappa)$. 乘以正数 $\kappa$ 不改辐角, 故 $\theta$ 是 $(\kappa\cos t,\sin t)$ 从零角出发的连续辐角.
-	由\hyperref[eq:const-phase]{常势相位公式~(\ref*{eq:const-phase})}, $\varphi=t$, $|t-\theta|<\pi/2$. 用两向量的行列式与内积计算得
+	\slmanualsolution{constant-potential-phase}{9.1}\textbf{[主线]} 这里 $\alpha'=0$, $\LiouLen=\pi$, 故 $C_\theta=\pi$.
+	取 $Q_0=0$ 时, 缩放所用的频率是 $\sqrt\lambda$. 由 \eqref{eq:phase-integral}, 对 $\lambda\ge1$ 有
+	\[
+		|\theta(\pi,\lambda)-\pi\sqrt\lambda|
+		\le\pi+\frac{\pi}{\sqrt\lambda}\le 2\pi.
+	\]
+	这就是 \eqref{eq:main-estimate} 给出的 $C_1=2\pi$.
+
+	取 $Q_0=-1$ 时, 频率是 $\kappa=\sqrt{\lambda-1}$, 只要 $\lambda>1$ 就可用 \eqref{eq:const-bound}.
+	以下取 $\lambda\ge2$, 使 $\kappa\ge1$. 令 $t=\kappa s$, 则初值解是 $z(s)=\sin t/\kappa$.
+	因 $(z',z)=(\cos t,\sin t/\kappa)$, $\theta$ 是 $(\kappa\cos t,\sin t)$ 从零角出发的连续辐角.
+	由\hyperref[eq:const-phase]{常势相位公式~(\ref*{eq:const-phase})}, $\varphi=t$, $|t-\theta|<\pi/2$.
+	用上述向量与 $(\cos t,\sin t)$ 的行列式和内积得
 	\[
 		|\tan(t-\theta)|=\frac{(\kappa-1)|\sin t\cos t|}{\kappa\cos^2t+\sin^2t}
 		\le \frac{\kappa-1}{2\sqrt\kappa}.
 	\]
-	这里用了 $\kappa\ge1$ 和 $\kappa\cos^2t+\sin^2t\ge2\sqrt\kappa\,|\sin t\cos t|$.
-	取 $t=\arctan\sqrt\kappa\in[0,\kappa\pi]$ 就有等号. 因此
+	这里 $\kappa\cos^2t+\sin^2t\ge2\sqrt\kappa\,|\sin t\cos t|$, 取 $t=\arctan\sqrt\kappa\in[0,\kappa\pi]$ 就有等号. 因此
 	\[
 		\max_{0\le s\le\pi}|\theta(s,\lambda)-\kappa s|
-		=\arctan\frac{\kappa-1}{2\sqrt\kappa}\longrightarrow\frac{\pi}{2}.
+		=\arctan\frac{\kappa-1}{2\sqrt\kappa}
+		\longrightarrow\frac{\pi}{2}\qquad(\lambda\to+\infty).
 	\]
-	所以本题中 \eqref{eq:const-bound} 的统一上界可从 $\pi$ 降到 $\pi/2$, 且不能再小.
-	再用 $\sqrt\lambda-\kappa=1/(\sqrt\lambda+\kappa)$, 可把 $C_1$ 改为 $\pi/2+\pi/(\sqrt2+1)$.
+	所以当 $\lambda\ge2$ 时, $|\theta(s,\lambda)-\kappa s|$ 的最佳统一上界是 $\pi/2$.
+	换回频率 $\sqrt\lambda$ 时还要计入两者之差
+	\[
+		\sqrt\lambda-\kappa=\frac1{\sqrt\lambda+\kappa}\longrightarrow0.
+	\]
 
-	即使只看右端, 误差也不趋于零. 取 $\kappa=j+1/4$, $\lambda=1+\kappa^2$, $j=1,2,\ldots$.
-	在 $s=\pi$ 处, $t=j\pi+\pi/4$, 故 $\tan\theta=1/\kappa$.
+	故在 $\lambda\ge2$ 时, $|\theta(\pi,\lambda)-\pi\sqrt\lambda|$ 还可用 $\pi/2+\pi/(\sqrt2+1)$ 控制.
+
+	取 $\kappa=j+1/4$, $\lambda=1+\kappa^2$, $j=1,2,\ldots$. 在 $s=\pi$ 处, $t=j\pi+\pi/4$, 故 $\tan\theta=1/\kappa$.
 	由 $|t-\theta|<\pi/2$ 选定分支, 得 $\theta(\pi,\lambda)=j\pi+\arctan(1/\kappa)$. 所以沿此序列,
 	\[
 		\theta(\pi,\lambda)-\pi\sqrt\lambda
 		=\arctan\frac{1}{\kappa}-\frac{\pi}{4}-\frac{\pi}{\sqrt\lambda+\kappa}
 		\longrightarrow-\frac{\pi}{4}.
 	\]
+	若改取 $\kappa=j$, 则 $\theta(\pi,\lambda)=j\pi$, 右端误差趋于零. 故右端误差没有极限.
 
 	\slmanualsolution{weyl-equivalence}{9.2}\textbf{[主线]} $N(\lambda_n)$ 是 $\lambda_n$ 最后一次出现的序号, 未必等于 $n$.
 	设 $N(\lambda)\sim A\sqrt\lambda$. 固定 $0<\varepsilon<1$, 对充分大的 $n$ 有 $\lambda_n>0$, 从而
@@ -843,6 +858,7 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			\mu_2-i\mu_3=0,\qquad \mu_2+i\mu_3+\mu_4=0.
 		\]
 		令 $w=i x^2+x^3-2i x^4$, 则两式都成立, 但 $(\mu_2,\mu_3)=(i,1)$. 再要求 $w\perp x^4$ 即可: 此时 $\mu_4=0$, 两式相加和相减分别给出 $\mu_2=\mu_3=0$.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
 		\slsolution{complex-constraint-projection} \textbf{[主线]} 令 $v=(1,i)$, 则 $\|v\|^2=2$, $(e_0,v)=1$, $(e_1,v)=-i$. 因而
 		\[
 			P_Ve_0=\frac12(1,i),\qquad
@@ -854,7 +870,6 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			P_Vq=\frac{z_0-iz_1}{2}(1,i).
 		\]
 		$TR=I$ 保证前者属于 $V$, 并对 $V$ 中的向量保持不变, 但它未必是最近点. 例如 $q=e_0$ 时前者为 $(1,i)$, 而正交投影为 $(1,i)/2$. 相应距离分别为 $1$ 和 $1/\sqrt2$.
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
 		\slsolution{moment-weight-cases} \textbf{[拓展]} 因 $G_{2M}=\operatorname{diag}(\omega_0,\ldots,\omega_{2M})$, 由\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 和\hyperref[thm:diagonal-moments]{定理~\ref*{thm:diagonal-moments}} 的证明得
 		\[
 			d_{2M}^2=\sum_{m=1}^M\frac{m^2}{(2m+1)^{2\beta}},\qquad

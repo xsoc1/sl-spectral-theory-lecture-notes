@@ -197,12 +197,7 @@
 	乘子在原点附近恒为零, 是闭区间上的光滑函数, 因而 $h_\delta\in \Sob{2}(I)$.
 	在 $|x|\ge\delta$ 上乘子的截断因子等于 $1$; 在 $|x|<\delta$ 上 $f_\delta=0$. 因此 $x^Lh_\delta=f_\delta$.
 
-	现在只须逼近 $h_\delta$. 与\hyperref[thm:krein-core-four]{四阶证明 (定理~\ref*{thm:krein-core-four})}一样, 从最高阶导数开始, 取多项式 $s_j\to h_\delta''$ 于 $L^2$, 并置
-	\[
-		r_j(x)=h_\delta(-1)+(x+1)h_\delta'(-1)
-		+\int_{-1}^x(x-t)s_j(t)\,dt.
-	\]
-	则 $r_j''-h_\delta''\to0$ 于 $L^2$, 其低阶误差是二次或一次积分, 由 Cauchy--Schwarz 得 $r_j\to h_\delta$ 于普通 $\Sob{2}$. 乘以固定多项式 $x^L$ 是该 Sobolev 空间上的有界操作, 所以 $b_j=x^Lr_j\to f_\delta$ 于普通 $\Sob{2}$.
+	由\hyperref[cor:sobolev-polynomial-density]{推论~\ref*{cor:sobolev-polynomial-density}} 取多项式 $r_j\to h_\delta$ 于普通 $\Sob{2}$. 固定 $L$ 后, 乘以 $x^L$ 是这个空间上的有界操作, 所以 $b_j=x^Lr_j\to f_\delta$ 于普通 $\Sob{2}$.
 
 	\slproofstep{tail-repair-endpoints}{(iii) 保留因子并修正端点.}
 	多项式 $b_j$ 已含有因子 $x^L$, 却未必满足 Krein 边界条件. 写 $\mathcal Bb_j=(u_j,v_j)^{\mathsf T}$. 迹连续性与 $\mathcal Bf_\delta=0$ 保证 $u_j,v_j\to0$. 用 \eqref{eq:ch16-boundary-matrix} 修正:
@@ -765,4 +760,4 @@
 
 	\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 用有限矩的最小表示范数筛出可表示的初值. 若原族的正交补为 $Z$, 则投影到 $V$ 后恰须补 $\dim(Z\cap V)$ 项, 选法见\hyperref[sec:projected-moments]{\S\ref*{sec:projected-moments}}. 删去无穷多项时, \hyperref[thm:sparse-muntz]{定理~\ref*{thm:sparse-muntz}} 将分奇偶两支考察保留的次数.
 }
-\chapterref{\hyperref[src:jones-ii]{Jones 等人 [\ref*{src:jones-ii}]}, 第 6 节式 (25) 后的问题: 给定边界条件, 怎样判断指定多项式族的稠密性?}
+\chapterref{\hyperref[src:jones-ii]{Jones 等 [\ref*{src:jones-ii}]}, 第 6 节式 (25) 后的问题: 给定边界条件, 怎样判断指定多项式族的稠密性?}

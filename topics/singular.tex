@@ -18,7 +18,7 @@
 	所以对这族解, 有限能量等价于 $b=0$, 也等价于通量 $(1-x^2)y'$ 在端点趋于零.
 \end{example}
 
-	对实系数微分表达式 $\mathcal Ly=-(py')'+qy$, 称 $py'$ 为通量, 记
+	\leavevmode\phantomsection\label{sec:boundary-bracket}对实系数微分表达式 $\mathcal Ly=-(py')'+qy$, 称 $py'$ 为通量, 记
 	\[
 		[u,v]_p(x)=u(x)\overline{p(x)v'(x)}-p(x)u'(x)\overline{v(x)}.
 	\]
@@ -201,7 +201,7 @@
 	在径向 Bessel 方程中, 平方可积有时选出一支解, 有时把两支都留下. 这一区别是否随谱参数改变? 它怎样决定一端要给几个边界条件?
 
 	设 $p,q,r$ 实值, $p,r>0$ 几乎处处, $1/p,q,r$ 在 $(a,b)$ 的每个内部闭区间上可积, 允许无穷端点. 沿用\hyperref[sec:integrable-ivp]{\S\ref*{sec:integrable-ivp}} 的通量 $w_u=pu'$, $Y_u=(u,w_u)^{\mathsf T}$ 和 $\tau u=r^{-1}(-w_u'+qu)$.
-	在 $H=L^2_r(a,b)$ 中记
+	\leavevmode\phantomsection\label{sec:singular-maximal}在 $H=L^2_r(a,b)$ 中记
 	\[
 		\mathcal D_{\max}=\{u\in H:u,w_u\in AC_{\mathrm{loc}}(a,b),\ \tau u\in H\}.
 	\]
@@ -212,8 +212,9 @@
 	\]
 	右端各乘积可积, 故两种配对都有端点极限. 注意 $W_p$ 是双线性的, 而 Green 公式用 $[u,v]_p$.
 
-\subsection{平方可积解与嵌套圆盘}
-	固定内点 $x_0$. 记 $\mathcal N_b(z)$ 为 $\tau y=zy$ 中满足 $\int_{x_0}^b r|y|^2\,dx<\infty$ 的解组成的空间.
+\subsection{平方可积解与嵌套圆盘}\label{sec:weyl-disks}
+	固定内点 $x_0$. 对 $z\in\mathbb C$, 取 $\tau y=zy$ 的两解 $c_z,s_z$, 使 $(Y_{c_z},Y_{s_z})(x_0)=I$.
+	记 $\mathcal N_b(z)$ 为此方程中满足 $\int_{x_0}^b r|y|^2\,dx<\infty$ 的解组成的空间.
 	逐段接续可知, 解由 $Y_y(x_0)$ 唯一确定, 平方可积性不依赖于 $x_0$ 的选择.
 
 \begin{lemma}{Weyl 的两种端点}{weyl-alternative}
@@ -233,21 +234,28 @@
 	若 $\dim\mathcal N_b(z_0)=2$, 取一对基本解作 $u,v$, 则它们在右端属于最大域且 $W_p$ 是非零常数. 这证明了第一种情形. 若 $b$ 为 LP 端, 把上述判据用于 $u,\bar v$ 即知 $W_p(u,\bar v)(b)=0$.
 
 	\slproofstep[subsubsection]{weyl-existence}{从有限端点向外推.}
-	设 $\eta=\operatorname{Im}z>0$. 取 $\tau y=zy$ 的两解 $c_z,s_z$, 使 $(Y_{c_z},Y_{s_z})(x_0)=I$.
-	对 $y_m=c_z+m s_z$ 和 $x_0<t<b$, Green 公式给出
+	设 $\eta=\operatorname{Im}z>0$. 对 $y_m=c_z+m s_z$ 和 $x_0<t<b$, Green 公式给出
 	\[
-		\operatorname{Im}\bigl(w_{y_m}(t)\overline{y_m(t)}\bigr)
+		F_t(m):=\operatorname{Im}\bigl(w_{y_m}(t)\overline{y_m(t)}\bigr)
 		=\operatorname{Im}m-\eta\int_{x_0}^t r|y_m|^2\,dx.
 	\]
-	右边非负的 $m$ 组成闭圆盘 $D_t$. 事实上, 左边是把 Hermite 型 $\operatorname{Im}(w\bar y)$ 从 $(y,w)$ 拉回初值 $(1,m)$.
-	该型的矩阵为 $\frac1{2i}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, 行列式为 $-1/4$.
-	基本解矩阵的行列式恒为 $1$, 故拉回后行列式不变.
-	把右边写成 $A+2\operatorname{Re}(Bm)-C|m|^2$, 则 $C=\eta\int_{x_0}^t r|s_z|^2\,dx>0$, $AC+|B|^2=1/4$.
-	配方得 $|m-\bar B/C|\le1/(2C)$. 圆周上 $y_m(t)=0$ 或 $w_{y_m}(t)/y_m(t)$ 为实数, 恰好对应于在 $t$ 处施加实分离条件.
+	满足 $F_t(m)\ge0$ 的 $m$ 组成闭圆盘 $D_t$. 事实上, 对列向量 $Y=(y,w)^{\mathsf T}$, 有 $\operatorname{Im}(w\bar y)=Y^*JY$, 其中
+	$J=\frac1{2i}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, $\det J=-1/4$.
+	基本解矩阵的行列式恒为 $1$, 故把这个 Hermite 型拉回初值 $(1,m)^{\mathsf T}$ 时, 型的矩阵行列式不变.
+	写 $F_t(m)=A_t+2\operatorname{Re}(B_t m)-C_t|m|^2$, 则 $C_t=\eta\int_{x_0}^t r|s_z|^2\,dx>0$, $A_tC_t+|B_t|^2=1/4$. 配方得
+	\[
+		F_t(m)=C_t\bigl(\rho_t^2-|m-d_t|^2\bigr),\qquad
+		d_t=\frac{\overline{B_t}}{C_t},\qquad \rho_t=\frac1{2C_t}.
+	\]
+	圆周上 $y_m(t)=0$ 或 $w_{y_m}(t)/y_m(t)$ 为实数, 恰好对应于在 $t$ 处施加实分离条件.
+	反过来, 给定一个这样的条件 $L_ty=0$. 因 $\operatorname{Im}(w_{s_z}(t)\overline{s_z(t)})=-C_t<0$, 有 $L_ts_z\ne0$, 故由 $L_ty_m=0$ 唯一确定 $m=-L_tc_z/L_ts_z$.
 
-	随着 $t$ 增大, 积分增加, 圆盘逐个嵌套. 两圆心之距不超过半径之差, 故圆心收敛. 在圆盘不等式中取极限, 再用嵌套性, 交集正是由极限圆心和极限半径确定的闭圆盘.
-	交集中的每个 $m$ 都使 $y_m$ 在右端平方可积, 因为积分不超过 $\operatorname{Im}m/\eta$.
-	LC 时 $s_z$ 平方可积, 极限半径为正; LP 时若交集中有两个不同的 $m$, 就有两个线性无关的平方可积解, 故交集只能是一个点. 这也解释了两种名称. 下半平面取共轭即可.
+	随着 $t$ 增大, 积分增加, 圆盘逐个嵌套. 对 $x_0<t<s<b$, 有 $|d_t-d_s|\le\rho_t-\rho_s$, 故 $\rho_t$ 递减到 $\rho_\infty\ge0$, $d_t$ 收敛到某个 $d_\infty$. 令 $s\uparrow b$, 得 $|d_t-d_\infty|\le\rho_t-\rho_\infty$. 由此及 $|m-d_t|\le\rho_t$ 的极限可知
+	\[
+		D_\infty:=\bigcap_{x_0<t<b}D_t=\{m:|m-d_\infty|\le\rho_\infty\}.
+	\]
+	其中每个 $m$ 都使 $y_m$ 在右端平方可积, 因为积分不超过 $\operatorname{Im}m/\eta$.
+	LC 时 $s_z$ 平方可积, 故 $C_t$ 有有限正极限, $\rho_\infty>0$; LP 时若交集中有两个不同的 $m$, 就有两个线性无关的平方可积解, 故交集只能是一个点. 这也解释了两种名称. 下半平面的解由上半平面的解取共轭得到.
 \end{proof}
 
 	左端作反射 $x\mapsto-x$ 即得同一判别. 正则端的两支解都有界且 $r$ 可积, 按此判别属于 LC.
@@ -301,7 +309,10 @@
 	这里讨论分离条件. 两端均为 LC 时还可以把两对坐标耦合起来, 如正则区间上的周期条件.
 
 \subsection{由端点选择到 Green 核}\label{sec:weyl-data}
-	在内点 $x_0$ 给定位移 $1$, 右端会要求多大的通量? 固定右端的选择: LP 端取平方可积解, LC 端再指定一个实分离条件. 对 $z\notin\mathbb R$, 所选非零解在 $x_0$ 不为零, 否则它就是右半区间上左端固定的自伴问题的非实本征函数. 归一化为 $f_z(x_0)=1$. 记
+	在内点 $x_0$ 给定位移 $1$, 右端会要求多大的通量? 先在 $H_b=L^2_r(x_0,b)$ 中取 $A_bu=\tau u$. 其域由 $(x_0,b)$ 上最大域中满足下列条件的 $u$ 组成: 左端取 $u(x_0)=0$; 右端为 LP 端时不加条件, 为 LC 端时固定一个与谱参数无关的实分离条件, 角为 $\gamma_b$.
+	因 $1/p,q,r$ 在 $x_0$ 的一个右邻域可积, $x_0$ 是 $(x_0,b)$ 的\hyperref[sec:integrable-ivp]{正则端}, 从而是 LC 端. 左端的 Dirichlet 条件恰给一个实分离条件, 故由\hyperref[prop:singular-separated]{命题~\ref*{prop:singular-separated}}知 $A_b$ 自伴.
+
+	对非实 $z$, 在 $\mathcal N_b(z)$ 中按上述右端条件选解, 由该命题的证明恰得一个解方向. 非零解在 $x_0$ 不会为零, 否则它属于 $D(A_b)$, 成为非实本征值 $z$ 的本征函数. 故可唯一地取 $f_z(x_0)=1$. 称此时的通量为\textbf{右 Weyl 系数}:
 	\[
 		m_b(z)=w_{f_z}(x_0),\qquad f_z=c_z+m_b(z)s_z.
 	\]
@@ -312,19 +323,51 @@
 	\]
 	例如均匀弦的右段长 $\ell=b-x_0$, 取 $p=r=1,q=0$, 右端固定. 若 $k^2=z$, 则 $f_z(x)=\sin(k(b-x))/\sin(k\ell)$, 故 $m_b(z)=-k\cot(k\ell)$.
 
-	\phantomsection\label{sec:weyl-analytic}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{虚部与解析性.}\textbf{虚部与解析性.}
-	对非实 $z,\zeta$, 两解满足同一个右端条件或同在 LP 端平方可积, 故 $W_p(f_z,f_\zeta)(b)=0$. 将其导数从 $x_0$ 积到 $b$ 得
+	\leavevmode\phantomsection\label{sec:weyl-circle}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{虚部与极限圆周.}\textbf{虚部与极限圆周.}
+	对非实 $z,\zeta$, 有 $W_p(f_z,f_\zeta)(b)=[f_z,\overline{f_\zeta}]_p(b)=0$: 实系数保证 $\overline{f_\zeta}$ 仍在最大域中, 在 LP 端用零配对, 在 LC 端用 $f_z,\overline{f_\zeta}$ 满足同一个实分离条件. 将双线性的 $W_p(f_z,f_\zeta)$ 的导数从 $x_0$ 积到 $b$ 得
 	\[
 		m_b(z)-m_b(\zeta)=(z-\zeta)\int_{x_0}^b f_z f_\zeta\,r\,dx.
 	\]
-	由实系数与唯一性, $f_{\bar z}=\overline{f_z}$. 取 $\zeta=\bar z$, 得 $\operatorname{Im}m_b(z)=(\operatorname{Im}z)\int_{x_0}^b r|f_z|^2\,dx$. 上半平面内虚部严格为正.
-	令 $A_b$ 是右半区间上左端取 Dirichlet 条件、右端按原条件选出的自伴算子. 因 $f_z-f_\zeta\in D(A_b)$, 由 $(\tau-z)(f_z-f_\zeta)=(z-\zeta)f_\zeta$ 得
+	由实系数、实边界条件与归一化的唯一性, $f_{\bar z}=\overline{f_z}$, $m_b(\bar z)=\overline{m_b(z)}$. 取 $\zeta=\bar z$, 得
 	\[
-		f_z=f_\zeta+(z-\zeta)(A_b-zI)^{-1}f_\zeta.
+		\operatorname{Im}m_b(z)=(\operatorname{Im}z)\int_{x_0}^b r|f_z|^2\,dx.
 	\]
-	在 $\zeta$ 附近, 记 $R_\zeta=(A_b-\zeta I)^{-1}$. 当 $|z-\zeta|\,\|R_\zeta\|<1$ 时, 对 $(I-(z-\zeta)R_\zeta)^{-1}$ 展开几何级数, 就得到 $f_z$ 的 $L^2_r$ 收敛幂级数. 上面的积分是对 $f_z$ 施以连续线性泛函, 所以 $m_b$ 解析.
 
-	\phantomsection\label{sec:weyl-halfline}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{把均匀弦延伸到无穷远.}\textbf{把均匀弦延伸到无穷远.}
+	固定上半平面的 $z$, 记 $\eta=\operatorname{Im}z$. 此时 $\operatorname{Im}m_b(z)>0$. 回到\hyperref[proof:weyl-existence]{嵌套圆盘的构造}, 上式给出
+	\[
+		F_t(m_b(z))=\eta\int_t^b r|f_z|^2\,dx\longrightarrow0.
+	\]
+	故 $m_b(z)\in D_\infty$. 在 LP 端, 它就是唯一的极限点. 在 LC 端, 记 $C_\infty=\lim_{t\uparrow b}C_t\in(0,\infty)$. 对任意 $m\in\mathbb C$, 在配方所得的等式中取极限, 得
+	\[
+		-\frac{[y_m,y_m]_p(b)}{2i}
+		=\lim_{t\uparrow b}F_t(m)
+		=C_\infty\bigl(\rho_\infty^2-|m-d_\infty|^2\bigr).
+	\]
+	因此 $m\in\partial D_\infty$ 当且仅当 $[y_m,y_m]_p(b)=0$, 特别地 $m_b(z)$ 在圆周上.
+	反过来, 对圆周上的 $m$, 因 $W_p(y_m,s_z)=1$, 由\hyperref[sec:endpoint-conditions]{端点行列式公式}知 $(a_b(y_m),b_b(y_m))$ 非零. 零配对表明这对坐标是实向量的复数倍, 从而恰有一个 $\gamma_b\in[0,\pi)$ 使
+	\[
+		a_b(y_m)\cos\gamma_b-b_b(y_m)\sin\gamma_b=0.
+	\]
+	因 $y_m(x_0)=1$, 归一化解的唯一性给出 $f_z=y_m$. 因而在 LC 端, 对固定的 $z$, 边界角 $\gamma_b\in[0,\pi)$ 与圆周上的点 $m_b(z)$ 一一对应. 若 $z$ 在下半平面, 则对 $\bar z$ 作上述构造再取共轭, 极限点或圆周关于实轴反射, 所选的右端条件不变.
+
+	\leavevmode\phantomsection\label{sec:weyl-analytic}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{Weyl 系数的解析性.}\textbf{Weyl 系数的解析性.}
+	回到固定的右端条件. 取 $\zeta\notin\mathbb R$, 令 $h=z-\zeta$, 限定 $|h|<|\operatorname{Im}\zeta|$, 使 $z$ 与 $\zeta$ 留在同一半平面内. 两解 $f_z,f_\zeta$ 都在 $(x_0,b)$ 上的最大域中, 在 $x_0$ 同取值 $1$. 它们的差在 $x_0$ 为零, 在右端仍满足所需的条件, 故 $f_z-f_\zeta\in D(A_b)$. 记 $R_z=(A_b-zI)^{-1}$. 由
+	\[
+		(A_b-zI)(f_z-f_\zeta)=(z-\zeta)f_\zeta
+	\]
+	得 $f_z=f_\zeta+hR_zf_\zeta$. 由\hyperref[proof:weyl-kernel]{满射证明中的估计}, $\|R_\zeta\|\le1/|\operatorname{Im}\zeta|$, 故 $|h|\,\|R_\zeta\|<1$. 将 $(A_b-zI)R_\zeta=I-hR_\zeta$ 左乘 $R_z$, 再展开几何级数, 得到算子范数下的等式
+	\[
+		R_z=R_\zeta(I-hR_\zeta)^{-1}
+		=(I-hR_\zeta)^{-1}R_\zeta
+		=\sum_{n=0}^\infty h^nR_\zeta^{n+1}.
+	\]
+	代入 $f_z$ 的表达式, 即得在 $H_b$ 中收敛的幂级数 $f_z=\sum_{n=0}^\infty h^nR_\zeta^n f_\zeta$. 内积对第一变量线性, 所以 $m_b(z)-m_b(\zeta)$ 的积分表示中用到的是下列连续线性泛函
+	\[
+		g\longmapsto (g,\overline{f_\zeta})_r=\int_{x_0}^b g f_\zeta\,r\,dx,\qquad g\in H_b.
+	\]
+	于是 $m_b(z)=m_b(\zeta)+h(f_z,\overline{f_\zeta})_r$ 在 $\zeta$ 附近有收敛幂级数, 即 $m_b$ 在上下半平面分别解析.
+
+	\leavevmode\phantomsection\label{sec:weyl-halfline}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{把均匀弦延伸到无穷远.}\textbf{把均匀弦延伸到无穷远.}
 	仍取 $p=r=1,q=0$, 在 $[0,\infty)$ 上取 $x_0=0$, 算子 $A_b$ 的左端条件为 $y(0)=0$. 参数为零时常数解在无穷远不平方可积, 故右端是 LP 端. 在上半平面取 $\operatorname{Im}\sqrt z>0$, 则 $f_z(x)=e^{i\sqrt z\,x}$, $m_b(z)=i\sqrt z$.
 	它的虚部怎样给出谱带的大小?
 
@@ -390,7 +433,7 @@
 	$(T_{\mathrm{Leg}}f,y)_{L^2}=(f,g)_{L^2}$. 故 $y\in D(T_{\mathrm{Leg}}^*)=D(T_{\mathrm{Leg}})$.
 \end{proof}
 
-	\phantomsection\label{sec:legendre-classical}\bookmark[level=subsection,dest=\hyperget{currentanchor}{}]{本征方程与非齐次方程.}\textbf{本征方程与非齐次方程.}
+	\leavevmode\phantomsection\label{sec:legendre-classical}\bookmark[level=subsection,dest=\hyperget{currentanchor}{}]{本征方程与非齐次方程.}\textbf{本征方程与非齐次方程.}
 	两端都是 LC 端, 故 $\mathcal Ly=\lambda y$ 的解自动属于最大域. 要求两端能量有限, 就等于要求两端零通量. 此时 $(\mu_n-\lambda)y_n=0$, 因而非零解恰是相应的 $P_n=L_n/L_n(1)$ 的倍数, 在球面上给出\hyperref[exa:legendre-liouville]{例~\ref*{exa:legendre-liouville}}的轴对称角向解 $P_n(\cos\vartheta)$.
 	若 $z$ 不在这列本征值中, 则 $1/(\mu_n-z)$ 和 $\mu_n/(\mu_n-z)$ 均有界, 逐项除以 $\mu_n-z$ 就得到取值于算子域的有界逆. 所以全谱为 $\lambda_{n+1}=n(n+1)$.
 

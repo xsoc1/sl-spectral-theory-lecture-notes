@@ -38,13 +38,13 @@
 	令 $E=\bdytrace\AffSpace$. 仿射函数的两个端值可独立指定, 所以 $1,x$ 的迹张成二维空间 $E$. 又 $S_{\max}$ 在 $\AffSpace$ 上为零, 故\hyperref[eq:lagrange-boundary]{边界配对~(\ref*{eq:lagrange-boundary})}在 $E$ 上恒为零. 由\hyperref[prop:min-max-adjoints]{命题~\ref*{prop:min-max-adjoints}}, $E=E^\omega$, 取 $\bdytrace f\in E$ 就得到自伴实现, 其核为 $\ker S_{\max}=\AffSpace$. 若对称扩张 $T$ 保留这两个零解, 则 $T\subseteq T^*\subseteq S_{\max}$, 且 $E\subseteq\bdytrace D(T)\subseteq E^\omega$, 后一包含由对称性得到. 因而 $\bdytrace D(T)=E$, 域也唯一确定.
 \end{proof}
 
-\begin{definition}{移位 Krein 算子}{}
+\begin{definition}{移位 Krein 算子}{krein-operator}
 	把\hyperref[cor:krein-direct-sum]{推论~\ref*{cor:krein-direct-sum} 中的未移位实现}记为 $A_0$, 称为本区间上的 Krein 算子. 固定 $c>0$, 令 $A_c=A_0+cI$, 即
 	\begin{equation}\label{eq:krein-domain}
 		A_cf=-f''+cf,\qquad
 		D(A_c)=\{f\in \Sob{2}(-1,1):f'(-1)=f'(1)=\Delta f/2\}.
 	\end{equation}
-	\hyperref[src:jones-ii]{Jones 等人 [\ref*{src:jones-ii}]} 记作 $\mathcal{K}_c$. 下标 $c$ 表示移位量, 左定空间的阶数另用 $s$ 表示.
+	\hyperref[src:jones-ii]{Jones 等 [\ref*{src:jones-ii}]} 记作 $\mathcal{K}_c$. 下标 $c$ 表示移位量, 左定空间的阶数另用 $s$ 表示.
 \end{definition}
 
 	移位不改域, $\ker(A_c-cI)=\ker A_0=\AffSpace$, 而由下文的\hyperref[eq:krein-energy]{能量恒等式~(\ref*{eq:krein-energy})} 知 $\ker A_c=\{0\}$. 若先将 $S_{\min}$ 移位, 再保留其伴随的全部零解, 还会得到同一个域吗? 见\hyperref[sec:shifted-extension]{\S\ref*{sec:krein-extension-order} 末尾的比较}.
@@ -138,7 +138,7 @@
 \end{proof}
 
 \section{显式谱与奇偶分解}
-\begin{proposition}[unbreakable]{完整本征函数表}{}
+\begin{proposition}[unbreakable]{完整本征函数表}{krein-eigenfunctions}
 	$A_c$ 的一组完备正交本征函数为
 	\begin{equation}\label{eq:krein-spectrum-table}
 		\{1,x\}\ \cup\ \{\cos(n\pi x):n\ge1\}
@@ -180,7 +180,7 @@
 	式 \eqref{eq:krein-spectrum-table} 中的 $n$ 是分支下标. 按全谱序号 $j$ 计, 上述频率区间给出 $\lambda_j\asymp j^2$ (固定 $c>0$).
 	第 15 章将用\hyperref[eq:ch15-modes]{式~(\ref*{eq:ch15-modes})} 中的归一化模态计算谱系数.
 \section{第一左定空间为什么没有导数边界条件}
-\begin{definition}{Krein 能量型}{}
+\begin{definition}{Krein 能量型}{krein-energy-form}
 	在整个 $\Sob{1}(-1,1)$ 上定义
 	\begin{equation}\label{eq:krein-form}
 		q_c(f,g)=\int_{-1}^1(f'\overline{g'}+cf\overline g)\,dx
@@ -327,9 +327,9 @@
 	由式~\eqref{eq:krein-energy} 知 $A_0$ 非负, 故两端的界均可取到. 若某个 $c>0$ 下对一切 $h$ 都达到同一端的界, 由极化可知两个移位逆相等, 取逆即知扩张相同. 只取一个 $h$ 则不够: 对 $h=(S_{\min}+cI)z$, $z\in D(S_{\min})$, 所有扩张都有 $(T+cI)^{-1}h=z$.
 \end{proof}
 
-	如 (i) 所示, $A_D$ 是由最小算子的能量型闭包确定的 \textbf{Friedrichs 扩张}. 在所有非负自伴扩张中, 对每个正移位都使移位逆最大的称为 \textbf{Krein--von Neumann 扩张}, 这里就是 $A_0$.
+	\leavevmode\phantomsection\label{sec:extremal-names}如 (i) 所示, $A_D$ 是由最小算子的能量型闭包确定的 \textbf{Friedrichs 扩张}. 在所有非负自伴扩张中, 对每个正移位都使移位逆最大的称为 \textbf{Krein--von Neumann 扩张}, 这里就是 $A_0$.
 
-	\phantomsection\label{sec:krein-energy-gap}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{两个解的能量距离.}\textbf{两个解的能量距离.}
+	\leavevmode\phantomsection\label{sec:krein-energy-gap}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{两个解的能量距离.}\textbf{两个解的能量距离.}
 	沿用 (iv) 的 $u,v,z,y$. 移位逆的差还能控制 $u-v$ 的能量. 事实上, 取 $f\in D(T)$, 由\hyperref[prop:min-max-adjoints]{命题~\ref*{prop:min-max-adjoints}}知 $Tf=-f''$. 令 $w=f-P_{\partial}f$, 则 $Tf=-w''$. 由\hyperref[prop:zero-trace-closure]{命题~\ref*{prop:zero-trace-closure}}取 $w_j\in C_c^\infty(-1,1)$ 使 $w_j\to w$ 于 $\Sob{1}$. 由 $w(\pm1)=0$, 有 $(Tf,w)_{L^2}=\Ltwonorm{w'}^2$. 展开 $(T(f-w_j),f-w_j)_{L^2}\ge0$ 得
 	\[
 		(Tf,f)_{L^2}\ge 2\operatorname{Re}(Tf,w_j)_{L^2}-\Ltwonorm{w_j'}^2
@@ -337,7 +337,7 @@
 	\]
 	取 $f=v-z$. 因 $v-z$ 与 $v-u$ 只差仿射函数 $y$, 式~\eqref{eq:krein-derivative-variance} 给出 $q_0(v-z,v-z)=q_0(v-u,v-u)$. 代入 (iv) 的配方, 得 $q_c(u-v,u-v)\le (u,h)_{L^2}-(v,h)_{L^2}$.
 
-	\phantomsection\label{sec:shifted-extension}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{先移位再扩张会怎样?}\textbf{先移位再扩张会怎样?} 固定 $c>0$. 自伴扩张 $B\supseteq S_{\min}+cI$ 满足 $B\ge cI$ 当且仅当 $B=T+cI$, 其中 $T$ 是 $S_{\min}$ 的非负自伴扩张. 因而在这一下界要求下, 对每个 $d>0$, 上述命题取移位量 $c+d$ 就给出
+	\leavevmode\phantomsection\label{sec:shifted-extension}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{先移位再扩张会怎样?}\textbf{先移位再扩张会怎样?} 固定 $c>0$. 自伴扩张 $B\supseteq S_{\min}+cI$ 满足 $B\ge cI$ 当且仅当 $B=T+cI$, 其中 $T$ 是 $S_{\min}$ 的非负自伴扩张. 因而在这一下界要求下, 对每个 $d>0$, 上述命题取移位量 $c+d$ 就给出
 	\[
 		(B+dI)^{-1}\le (A_c+dI)^{-1}.
 	\]
@@ -442,4 +442,4 @@
 	\slquestion{second-leftdef-form} \textbf{[主线]} 对 $f,g\in D(A_c)$ 展开 $(A_cf,A_cg)_{L^2}$, 写出第二左定内积的导数与边界表达式.
 \end{enumerate}
 \chaptersummary{在最小域中加进两个仿射零解, 就确定了未移位的 Krein 边界条件. 再作正移位, 得到同一域上的 $A_c$. 由\hyperref[prop:krein-inverse-order]{命题~\ref*{prop:krein-inverse-order}}, 所有非负自伴扩张的移位逆都介于 Dirichlet 和 Krein 两种实现的移位逆之间. 负边界项扣除平均斜率的能量, 移位则给仿射方向正的权重. 第一左定空间允许全部 $\Sob{1}$ 函数, 第二左定空间则要求两条斜率条件. 因而在第一层可按\hyperref[prop:polynomials-first-scale]{命题~\ref*{prop:polynomials-first-scale}} 正交化全部单项式, 到第二层则须先检验边界相容性.}
-\chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba [\ref*{src:jones-ii}]}, \emph{Krein--Sobolev Orthogonal Polynomials II}, Axioms 14 (2025), 115. 第 1--2 节式 (2)--(4), (7)--(10) 给出能量型, 边界条件和谱表; 第 6 节式 (25) 及其后的内积可与习题~\ref{ex:second-leftdef-form} 对照. 两个极值扩张的一般结论见\hyperref[src:ash-krein]{Ashbaugh 等人 [\ref*{src:ash-krein}]}的定理 2.1 和式 (2.13).}
+\chapterref{\hyperref[src:jones-ii]{Jones 等 [\ref*{src:jones-ii}]}第 1--2 节式 (2)--(4), (7)--(10) 给出能量型, 边界条件和谱表; 第 6 节式 (25) 及其后的内积可与习题~\ref{ex:second-leftdef-form} 对照. 两个极值扩张的一般结论见\hyperref[src:ash-krein]{Ashbaugh 等 [\ref*{src:ash-krein}]}的定理 2.1 和式 (2.13).}

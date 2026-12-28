@@ -90,7 +90,7 @@
 		\mathcal Bx^3=\binom{2}{2},\qquad
 		R_1\binom{u}{v}=\frac{u-v}{4}x^2+\frac{u+v}{4}x^3.
 	\]
-	两个残差向量线性无关, 右式给出 $\mathcal BR_1=I$. 由\hyperref[thm:sobolev-traces]{定理~\ref*{thm:sobolev-traces}}, $\mathcal B:\Sob{j}(I)\to\mathbb C^2$ 连续, 而 $R_1:\mathbb C^2\to\Sob{j}(I)$ 有界. 所以 $I-R_1\mathcal B$ 是到 $\ker\mathcal B$ 的有界投影: 它消去残差, 并保持每个残差为零的函数不变.
+	两个残差向量线性无关, 右式给出 $\mathcal BR_1=I$. 由\hyperref[cor:sobolev-polynomial-density]{端点迹的连续性 (推论~\ref*{cor:sobolev-polynomial-density})}, $\mathcal B:\Sob{j}(I)\to\mathbb C^2$ 连续, 而 $R_1:\mathbb C^2\to\Sob{j}(I)$ 有界. 所以 $I-R_1\mathcal B$ 是到 $\ker\mathcal B$ 的有界投影: 它消去残差, 并保持每个残差为零的函数不变.
 
 	对多项式 $q$, 修正量 $R_1\mathcal Bq=b_0(q)x^2+b_1(q)x^3$ 仍是多项式, 其中
 	\[
@@ -106,12 +106,7 @@
 	\]
 \end{theorem}
 \begin{proof}
-	给定 $f\in\Ksp{2}$, 由\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}} 的证明, 可选多项式 $h_k\to f''$ 于 $L^2(I)$. 匹配左端的值和导数, 令
-	\[
-		q_k(x)=f(-1)+(x+1)f'(-1)+\int_{-1}^x(x-t)h_k(t)\,dt.
-	\]
-	于是 $q_k''=h_k$. 记 $J:L^2(I)\to L^2(I)$, $(Jh)(x)=\int_{-1}^xh(t)\,dt$. 由\hyperref[lem:weak-primitive]{引理~\ref*{lem:weak-primitive}}, $q_k'-f'=J(h_k-f'')$, $q_k-f=J^2(h_k-f'')$. Cauchy--Schwarz 给出 $\Ltwonorm{Jh}\le2\Ltwonorm{h}$, 故 $q_k\to f$ 于 $\Sob{2}(I)$.
-
+	给定 $f\in\Ksp{2}=D(A_c)$, 由\hyperref[cor:sobolev-polynomial-density]{推论~\ref*{cor:sobolev-polynomial-density}} 取多项式 $q_k\to f$ 于 $\Sob{2}(I)$.
 	令 $r_k=q_k-R_1\mathcal Bq_k\in\mathcal P_K$. 因 $\mathcal Bf=0$, 有 $r_k-f=(I-R_1\mathcal B)(q_k-f)\to0$ 于 $\Sob{2}(I)$. 现在 $v_k=r_k-f\in D(A_c)$, 故
 	\[
 		\Knorm{v_k}{2}=\Ltwonorm{-v_k''+cv_k}
@@ -127,7 +122,7 @@
 	\]
 \end{theorem}
 \begin{proof}
-	给定 $f\in\Ksp{3}$, 此时 $f''\in\Sob{1}(I)$. 由\hyperref[prop:polynomials-first-scale]{命题~\ref*{prop:polynomials-first-scale}} 和\hyperref[thm:krein-first-scale]{定理~\ref*{thm:krein-first-scale}} 中的范数等价性, 可取多项式 $h_k\to f''$ 于 $\Sob{1}(I)$. 沿用\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}} 证明中的 $q_k,r_k$. 除了已有的低阶收敛, 还有 $q_k'''=h_k'\to f'''$ 于 $L^2(I)$. 所以 $q_k\to f$ 于 $\Sob{3}(I)$, 作同一有界投影后 $v_k=r_k-f$ 也在 $\Sob{3}(I)$ 中趋于零.
+	给定 $f\in\Ksp{3}=\Sob{3}(I)\cap D(A_c)$, 由\hyperref[cor:sobolev-polynomial-density]{推论~\ref*{cor:sobolev-polynomial-density}} 取多项式 $q_k\to f$ 于 $\Sob{3}(I)$. 与\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}} 中一样, 令 $r_k=q_k-R_1\mathcal Bq_k\in\mathcal P_K$. 同一投影在 $\Sob{3}(I)$ 上也有界且保持 $f$ 不变, 故 $v_k=r_k-f\to0$ 于 $\Sob{3}(I)$.
 
 	因 $v_k\in\Ksp{3}$, 由\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down}} 和式~\eqref{eq:ch14-form},
 	\[
@@ -253,7 +248,6 @@
 \end{proof}
 
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<27\baselineskip\newpage\fi
 \section{习题}
 	\noindent 本节习题解答见附录~\ref{app:answers-ch14}.
 	\begin{enumerate}[label=\slquestionnumber{14.\arabic*},ref=14.\arabic*]
@@ -268,16 +262,14 @@
 		若初值不全为零, 构造一列多项式 $q_j$, 使 $F(q_j)=1$, 而 $q_j$ 同时在 $L^2(I)$ 和 $\Ksp{1}$ 中趋于零. 对 $r=0,1$, 何时存在 $w\in\Ksp{r}$ 使 $F(q)=(q,w)_{r,c}$ 对所有多项式成立?
 	\end{enumerate}
 \begin{slhints}
-	习题~\ref{ex:p5-boundary-image} 先比较 $x^5$ 系数.
-	习题~\ref{ex:growth-initial-terms} 删项后从 $j=3$ 起比较 $d_j/j$ 与 $d_{j-1}/(j-1)$.
-	习题~\ref{ex:sparse-orthogonalization} 比较正交化前后每个有限初段的线性包.
+	习题~\ref{ex:p5-boundary-image} 先看 $x^5$ 项.
+	习题~\ref{ex:growth-initial-terms} 删项后从 $j=3$ 起比较相邻的 $d_j/j$.
+	习题~\ref{ex:sparse-orthogonalization} 比较正交化前后的初段空间.
 	习题~\ref{ex:unbounded-formal-moments} 先求 $F(L_{\mathrm{poly}}X_j)$, 再把非零初值所在一支的单项式缩放到泛函值为 $1$.
 \end{slhints}
 \chaptersummary{
-	\hyperref[sec:direct-density]{\S\ref*{sec:direct-density}} 用 $x^2,x^3$ 修正端点残差, 再由式~\eqref{eq:ch14-algebra} 回到原族的线性包. 第二和第三层只需同一对修正方向. 向低阶传递时, 先用有限谱和逼近目标.
+	第二、三层都用 $x^2,x^3$ \hyperref[sec:direct-density]{修正端点残差}, 由式~\eqref{eq:ch14-algebra} 得原族的线性组合. 借有限谱和即可传到低阶.
 
-	\hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}} 中每个保留的高次成员给出一条相邻关系. 对全族, 式~\eqref{eq:ch14-growth} 的阶乘下界与两层的矩估计一起排除了非零初值. 若直接用 $p_n$ 而非 $A_cp_n$ 作测试, 则得到\hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 的另一套递推. \hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}} 将用形式逆联系二者.
-
-	怎样在同一批有限维空间中取得稳定坐标? \hyperref[thm:integrated-basis]{定理~\ref*{thm:integrated-basis}} 将改用端点数据和二阶导数的 Legendre 展开.
+	\hyperref[sec:moment-choice]{\S\ref*{sec:moment-choice}} 测试 $A_cp_n$, 由\hyperref[eq:ch14-growth]{阶乘增长}与矩估计排除非零初值. \hyperref[sec:moment-entry]{\S\ref*{sec:moment-entry}} 直接测试 $p_n$, \hyperref[prop:formal-transport]{命题~\ref*{prop:formal-transport}} 用形式逆联系两套递推. 怎样为原族的每个初段选取稳定坐标? 见\hyperref[thm:integrated-basis]{定理~\ref*{thm:integrated-basis}}.
 }
-\chapterref{\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba [\ref*{src:jones-ii}]} 第 6 节式 (25) 给出第二左定空间, 该节末尾提出指定多项式族的稠密性问题. 第一左定空间的正交系见该文第 4 节定理 3. 两层的矩方法可对照未刊手稿\hyperref[src:bve-h2]{[\ref*{src:bve-h2}] 第 2--4 节}和\hyperref[src:bve-h3]{[\ref*{src:bve-h3}] 第 2--5 节}.}
+\chapterref{\hyperref[src:jones-ii]{Jones 等 [\ref*{src:jones-ii}]}第 4 节定理 3 给出第一层的正交系, 第 6 节式 (25) 后提出第二层的稠密性问题. 矩方法见未刊手稿\hyperref[src:bve-h2]{[\ref*{src:bve-h2}] 第 2--4 节}和\hyperref[src:bve-h3]{[\ref*{src:bve-h3}] 第 2--5 节}.}

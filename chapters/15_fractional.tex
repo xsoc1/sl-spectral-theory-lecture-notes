@@ -54,11 +54,7 @@
 \section{用四个固定方向修正四个迹}
 
 	把第一层残差记为 $T_1 f=\mathcal Bf$. 再检查 $f^{\prime\prime}$ 的残差, 得到 $T_2:\Sob{4}(I)\to\mathbb C^4$,
-	$T_2 f=(\mathcal Bf,\mathcal B(f''))$, 按顺序收集两组边界残差. 一维迹估计
-	\[
-		|u(t)|\le2^{-1/2}\Ltwonorm{u}+\sqrt2\Ltwonorm{u'},\qquad u\in \Sob{1},\quad -1\le t\le1,
-	\]
-	分别用于 $f,f',f'',f'''$, 可知 $T_2$ 连续. 这里第一项估计 $u$ 的平均值, 第二项估计 $u(t)$ 与平均值之差: 对任意 $y\in I$, $|u(t)-u(y)|\le\sqrt2\Ltwonorm{u'}$.
+	$T_2 f=(\mathcal Bf,\mathcal B(f''))$, 按顺序收集两组边界残差. 由\hyperref[cor:sobolev-polynomial-density]{推论~\ref*{cor:sobolev-polynomial-density}}, $f,f',f'',f'''$ 的端点迹在 $\Sob{4}(I)$ 上都有界, 故 $T_2$ 连续.
 
 \begin{lemma}{四迹修正的多项式右逆}{trace-right-inverse}
 	存在连续线性映射 $R_2:\mathbb C^4\to \Sob{4}$, 其值域包含于 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$, 且 $T_2 R_2=I$.
@@ -106,25 +102,6 @@
 	$(\Ltwonorm{f}^2+\Ltwonorm{Lf}^2)^{1/2}$ 下稠密于 $D(L)$, 就称 $\mathcal C$ 是 $L$ 的图核心. 本节取 $L=A_c^2$. 由于 $A_c\ge cI$, 它的图范数与 $\Ltwonorm{A_c^2f}=\Knorm{f}{4}$ 等价.
 \end{definition}
 
-\begin{lemma}{普通四阶 Sobolev 空间中的多项式逼近}{}
-	对任意 $f\in \Sob{4}(I)$, 存在多项式列 $(r_j)$ 使 $\Sobnorm{r_j-f}{4}\to0$.
-\end{lemma}
-\begin{proof}
-	先在 $L^2$ 中选多项式 $h_j\to f^{(4)}$, 再积分四次, 用 $f$ 在左端点的迹确定积分常数. 令
-	\[
-		r_j(x)=\sum_{\ell=0}^3\frac{f^{(\ell)}(-1)}{\ell!}(x+1)^\ell
-		+\int_{-1}^x\frac{(x-t)^3}{6}h_j(t)\,dt.
-	\]
-	这是多项式. 一维 Sobolev 代表使 $f,f',f'',f'''$ 绝对连续, 因而反复用微积分基本定理, $f$ 也有同样表达式, 只是把 $h_j$ 换成 $f^{(4)}$.
-	设 $w_j=r_j-f$. 则 $w_j^{(4)}=h_j-f^{(4)}$, 其余导数为该误差的有限次积分. 对 $0\le r\le3$,
-	\[
-		w_j^{(r)}(x)=\int_{-1}^x\frac{(x-t)^{3-r}}{(3-r)!}
-		\bigl(h_j(t)-f^{(4)}(t)\bigr)\,dt.
-	\]
-	区间长度有限, 对积分核用 Cauchy--Schwarz, 再对 $x$ 积分, 得
-	$\Ltwonorm{w_j^{(r)}}\le C_r\Ltwonorm{h_j-f^{(4)}}$, 常数只依赖 $r$. 连同四阶导数的收敛性, 得到 $\Sobnorm{w_j}{4}\to0$.
-\end{proof}
-
 \begin{theorem}{四阶相容多项式图核心}{krein-core-four}
 	令 $\mathcal C_4=\mathbb C[x]\cap D(A_c^2)$. 则
 	\[
@@ -136,7 +113,7 @@
 \begin{proof}
 	\slproofstep{graph-core-correct-sobolev}{(i) 修正普通 Sobolev 逼近.}
 	因为 $D(A_c^2)\subset D(A_c)$, 由 \eqref{eq:ch14-algebra} 得 $\mathcal C_4\subset\mathcal P_K$.
-	给定 $f\in D(A_c^2)$, 先取多项式 $r_j\to f$ 于 $\Sob{4}(I)$.
+	给定 $f\in D(A_c^2)$, 由 \eqref{eq:ch15-square-domain} 知 $f\in\Sob{4}(I)$. 由\hyperref[cor:sobolev-polynomial-density]{推论~\ref*{cor:sobolev-polynomial-density}} 取多项式 $r_j\to f$ 于 $\Sob{4}(I)$.
 	用引理~\ref{lem:trace-right-inverse} 的同一个右逆 $R_2$ 定义
 	\[
 		q_j=r_j-R_2 T_2 r_j.
@@ -333,7 +310,7 @@
 	\[
 		\Knorm{u}{s}\le c^{(s-4)/2}\Knorm{u}{4}.
 	\]
-	给定 $f\in \Ksp{s}$ 及 $\varepsilon>0$, 选有限谱和 $f_N$ 使 $\Knorm{f-f_N}{s}<\varepsilon/2$. 有限谱和属于 $\Ksp{4}$. 由图核心定理选 $q\in\mathcal C_4$ 使
+	给定 $f\in \Ksp{s}$ 及 $\varepsilon>0$, 选有限谱和 $f_N$ 使 $\Knorm{f-f_N}{s}<\varepsilon/2$. 有限谱和属于 $\Ksp{4}$. 由\hyperref[thm:krein-core-four]{图核心定理~\ref*{thm:krein-core-four}}选 $q\in\mathcal C_4$ 使
 	$\Knorm{f_N-q}{4}<\varepsilon/(2c^{(s-4)/2})$.
 	于是 $q\in\mathcal P_K$ 且 $\Knorm{f-q}{s}<\varepsilon$. 这证明稠密性. 当 $s\ge7/2$ 时, 再用 \eqref{eq:ch15-threshold} 即得最后的断言.
 \end{proof}
@@ -395,4 +372,4 @@
 
 	\hyperref[prop:polynomial-rate]{第 17 章}将估计这种逼近的误差. 若要越过 $7/2$, \hyperref[thm:all-order-rate]{第 20 章}会根据阶数选择需要消去的残差, 用相容的多项式组合继续逼近.
 }
-\chapterref{由正算子的谱演算定义左定空间, 参阅\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}, arXiv:2408.01514v1, 第 2 节. 关于分数阶空间的不同刻画, 参阅\hyperref[src:chm]{Chandler-Wilde--Hewett--Moiola [\ref*{src:chm}]} 第 2.1 节.}
+\chapterref{由正算子的谱演算定义左定空间, 参阅\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}第 2 节. 关于分数阶空间的不同刻画, 参阅\hyperref[src:chm]{Chandler-Wilde 等 [\ref*{src:chm}]} 第 2.1 节.}
