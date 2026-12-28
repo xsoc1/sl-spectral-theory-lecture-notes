@@ -22,7 +22,9 @@
 	部分和 $\sum_{n=1}^N c_ne_n$ 在型范数下收敛到 $u$, 因而也在 $\Sob{1}$ 中收敛到 $u$. 对一般的 $u\in H$, 有 $u\in V$ 当且仅当 $\sum_n\alpha_n|c_n|^2<\infty$.
 \end{theorem}
 \begin{proof}
-	在 $V$ 中取内积 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$. 由\hyperref[eq:form-lower]{型下界~(\ref*{eq:form-lower})}与迹估计, 对应的范数等价于 $\Sob{1}$ 范数. 记包含映射为 $J:(V,\mathfrak a_\zeta)\to H$. 由\hyperref[prop:form-resolvent]{型域分解 (命题~\ref*{prop:form-resolvent})}及\hyperref[eq:spectral-resolvent]{预解展开~(\ref*{eq:spectral-resolvent})},
+	在 $V$ 中取内积 $\mathfrak a_\zeta=\mathfrak a-\zeta(\cdot,\cdot)_r$. 由\hyperref[eq:form-lower]{型下界~(\ref*{eq:form-lower})}与迹估计, 对应的范数等价于 $\Sob{1}$ 范数.
+
+	记包含映射为 $J:(V,\mathfrak a_\zeta)\to H$. 由\hyperref[prop:form-resolvent]{型域分解 (命题~\ref*{prop:form-resolvent})}及\hyperref[eq:spectral-resolvent]{预解展开~(\ref*{eq:spectral-resolvent})},
 	\[
 		JJ^*e_n=R_\zeta e_n=\alpha_n^{-1}e_n.
 	\]
@@ -309,7 +311,7 @@
 \end{lemma}
 \begin{proof}
 	由\hyperref[thm:sobolev-compact]{一维连续嵌入 (定理~\ref*{thm:sobolev-compact})}与型范数等价性,
-	$|u(t)|\le C\|u\|_{\mathfrak a_\zeta}$. 在 Hilbert 空间 $V$ 中应用\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}}, 得到唯一的 $h_t\in V$ 使 $u(t)=\mathfrak a_\zeta(u,h_t)$.
+	$|u(t)|\le C\|u\|_{\mathfrak a_\zeta}$. 在 Hilbert 空间 $V$ 中应用\hyperref[sec:riesz-representation]{Riesz 表示定理}, 得到唯一的 $h_t\in V$ 使 $u(t)=\mathfrak a_\zeta(u,h_t)$.
 
 	对任意 $f\in H$, 取 $u=J^*f$. 由\hyperref[prop:form-resolvent]{型分解 (命题~\ref*{prop:form-resolvent})}, 它在 $H$ 中的像是 $R_\zeta f$. 取连续代表并用伴随恒等式, 得
 	\[

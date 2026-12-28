@@ -315,7 +315,7 @@
 	第三个空间满足 $\overline{\mathcal E_{\mathrm{proj}}}=V$, 因为原族在整个 $\Ksp{2}$ 中完备. 并且
 	$P_Vp_0+2P_Vp_1=P_V(1+2x)=1+2x$, 所以投影确实保留了筛选丢失的方向. 下一节将给出 $P_Vp_0,P_Vp_1$ 的精确公式.
 
-	在 \eqref{eq:ch16-model-combination} 中, 第一个直和给出多项式的唯一分解, 第二个直和是拓扑直和: 仿射部分为 $f(0)(1+2x)$, 且值迹连续. 由引理~\ref{lem:two-local-traces} 证明中的计算及奇偶性,
+	在 \eqref{eq:ch16-model-combination} 中, 第一个直和给出多项式的唯一分解, 第二个直和是拓扑直和: 仿射部分为 $f(0)(1+2x)$, 且值迹连续. 由\hyperref[exa:sparse-first-pair]{例~\ref*{exa:sparse-first-pair}}及奇偶性,
 	\[
 		(p_4,1+2x)_{2,c}=(p_4,1)_{2,c}=-\frac{14c^2}{15}\ne0.
 	\]
@@ -498,7 +498,7 @@
 	最小的 $C$ 等于 $\|w\|_H$.
 \end{theorem}
 \begin{proof}
-	单项式线性无关, 故可定义线性泛函 $F(\sum a_kx^k)=\sum a_k\overline{\mu_k}$. 所求正是 $F(q)=(q,w)_H$. 由多项式稠密性及\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}}, 这等价于 $F$ 有界, 此时连续延拓及表示向量都唯一, 且 $\|w\|_H=\|F\|$.
+	单项式线性无关, 故可定义线性泛函 $F(\sum a_kx^k)=\sum a_k\overline{\mu_k}$. 所求正是 $F(q)=(q,w)_H$. 由多项式稠密性及\hyperref[sec:riesz-representation]{Riesz 表示定理}, 这等价于 $F$ 有界, 此时连续延拓及表示向量都唯一, 且 $\|w\|_H=\|F\|$.
 \end{proof}
 
 \subsection{非正交单项式的有限矩阵判据}\label{sec:nonorthogonal-moment-test}
@@ -517,7 +517,7 @@
 	对 $M>N$, 同一投影给出 $\|w_M-w_N\|_H^2=d_M^2-d_N^2$, 故 $d_N$ 不减. 因 $\bigcup_N\mathcal P_{\le N}=\mathbb C[x]$, $\sup_N d_N$ 正是式~\eqref{eq:ch16-moment-boundedness} 的最佳常数. 若上确界有限, 由\hyperref[thm:moment-functional]{定理~\ref*{thm:moment-functional}} 得表示向量 $w$, 且 $w_N=P_{\mathcal P_{\le N}}w\to w$; 反之有表示向量时 $d_N\le\|w\|_H$.
 \end{proof}
 
-	逐项估计 $|\mu_k|\le C\|x^k\|_H$ 却不够. 在 $L^2(-1,1)$ 中取 $\mu_0=1$, 其余矩全为零, 逐项可取 $C=1$. 此时 $F(q)=q(0)$. 对\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}} 证明中的 $v_n=1-q_n=(1-x^2)^n$,
+	逐项估计 $|\mu_k|\le C\|x^k\|_H$ 却不够. 在 $L^2(-1,1)$ 中取 $\mu_0=1$, 其余矩全为零, 逐项可取 $C=1$. 此时 $F(q)=q(0)$. 取\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}中的 $q_n$, 令 $v_n=1-q_n=(1-x^2)^n$, 则
 	\[
 		1=|F(v_n)|\le d_{2n}\Ltwonorm{v_n},\qquad \Ltwonorm{v_n}\to0.
 	\]
@@ -668,7 +668,7 @@
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	第一项即 $x^2,x^3\in V^\perp=\operatorname{span}\{v_1,\ldots,v_r\}$, 正是第二项. 再由\hyperref[thm:riesz-representation]{定理~\ref*{thm:riesz-representation}} 的唯一性,
+	第一项即 $x^2,x^3\in V^\perp=\operatorname{span}\{v_1,\ldots,v_r\}$, 正是第二项. 再由\hyperref[sec:riesz-representation]{Riesz 表示定理} 的唯一性,
 	\[
 		x^k=\sum_j a_jv_j\quad\Longleftrightarrow\quad
 		\mu_k=\sum_j\overline{a_j}L_j,\qquad k=2,3.\qedhere
@@ -752,7 +752,7 @@
 	习题~\ref{ex:cofinite-deletion}--\ref{ex:mixed-trace-selection} 先算 $\origtrace p_n$, 再用\hyperref[sec:trace-distance]{正交分解}求距离.
 	习题~\ref{ex:two-moment-constraints} 不要漏掉四次项贡献的矩.
 	习题~\ref{ex:complex-constraint-projection} 注意第二变量中的共轭.
-	习题~\ref{ex:moment-weight-cases} 可用\hyperref[thm:diagonal-moments]{定理~\ref*{thm:diagonal-moments}} 证明中的 $q_N$.
+	习题~\ref{ex:moment-weight-cases} 将\hyperref[thm:diagonal-moments]{对角矩判据}中的表示向量公式截到第 $2M$ 次, 比较所得多项式的范数与泛函值.
 	习题~\ref{ex:one-representable-parity}--\ref{ex:triangular-tail-tests} 先求正交补的一组基, 再写测试矩阵.
 \end{slhints}
 \chaptersummary{

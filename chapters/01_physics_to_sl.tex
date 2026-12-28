@@ -1,5 +1,5 @@
 \chapter{从物理问题到正则 SL 问题}\label{ch:regular-sl}
-\chapterintro{从弦的振动和压杆的屈曲读出权与边界条件, 看它们怎样决定允许的频率和载荷.}{固定两端的弦有哪些振型? 若改用多项式逼近弦的位形, 怎样让两端仍然固定?}
+\chapterintro{从弦的振动读出权和边界条件, 比较两种范数下的端点修正.}{固定两端的弦有哪些振型? 若改用多项式逼近弦的位形, 怎样让两端仍然固定?}
 
 \section{弦的频率与位形的逼近}
 
@@ -11,7 +11,7 @@
 	\begin{equation}
 		-\frac{d}{dx}\left(p(x)\frac{dy}{dx}\right)+q(x)y=\lambda r(x)y.
 	\end{equation}
-	给定两端的支承方式, 哪些 $\lambda$ 允许非零振型 $y$? 在热传导中, 同样的谱参数可以表示衰减率, 在压杆问题中则可以表示载荷.
+	给定两端的支承方式, 哪些 $\lambda$ 允许非零振型 $y$? 在热传导中, 同样的谱参数可以表示衰减率, 在\hyperref[sec:column-model]{压杆问题}中则表示载荷. 只读弦的情形, 可由本节直接转到\hyperref[defn:regular-separated]{正则问题的定义}.
 
 	\textbf{为什么用线密度作权?} 弦的动能为 $\tfrac12\int_a^b r|u_t|^2\,dx$. 先对光滑函数记 $Ly=-(py')'+qy$, $Ay=r^{-1}Ly$. 在 $L^2_r(a,b)$ 中分部积分, 得
 	\begin{equation}
@@ -56,7 +56,7 @@
 
 \section{* 压杆的临界载荷}\label{sec:column-model}
 
-	长为 $l$ 的细直杆两端简支, 即端点不能横移, 可以自由转动, 支座不传递弯矩. 两端各受沿原轴线的压力 $P\ge0$, 杆上没有横向载荷. 直杆始终平衡. 压力多大时才有弯曲的平衡形状?
+	弦的张力在导数项内, 杆的抗弯刚度也在同一位置吗? 长为 $l$ 的细直杆两端简支, 端点不能横移但能自由转动. 沿杆轴施加压力 $P\ge0$, 问何时有非零的平衡挠度 $y$.
 
 \begin{figure}[htbp]
 	\centering
@@ -75,19 +75,14 @@
 	\caption{等刚度简支压杆的第一阶屈曲模态.}
 \end{figure}
 
-	记横向挠度为 $y(x)$, 抗弯刚度 $B=EI$ 在 $[0,l]$ 上连续且为正 ($E$ 为杨氏模量, $I$ 为截面惯性矩). 在 $x$ 处截开, 对左段绕截面形心取矩, 压力的有向力臂为 $y(x)$, 故弯矩 $M=Py$. 取 $y''<0$ 时曲率为正, 按 Euler--Bernoulli 模型, 小斜率下有
-	\[
-		M=B\kappa_{\mathrm b},\qquad
-		\kappa_{\mathrm b}=-\frac{y''}{(1+(y')^2)^{3/2}}\approx-y''.
-	\]
-	于是线性化的挠曲方程为
+	设抗弯刚度 $B=EI$ 连续且为正, 其中 $E$ 为杨氏模量, $I$ 为截面惯性矩. 在 $x$ 处截开, 压力对截面的弯矩是 $Py(x)$. 取 $y''<0$ 时曲率为正, 由弯矩与曲率的关系得 $Py=-By''/(1+(y')^2)^{3/2}$. 小斜率下以 $1$ 代替分母, 得
 	\begin{equation}
 		-y''=P\,\frac1B\,y,\qquad y(0)=y(l)=0.
 	\end{equation}
-	两端的弯矩也随端值消失. 这里载荷 $P$ 是谱参数, 刚度的倒数 $1/B$ 是权. 弦的方程 $-(py')'+qy=\omega^2 r y$ 则以线密度 $r$ 为权, 张力 $p$ 在导数项内.
+	可见谱参数是载荷 $P$, 权却是刚度的倒数 $1/B$. 增大刚度相当于减小权, 见习题~\ref{ex:bending-comparison}.
 
 \begin{remark}{屈曲与临界载荷}{}
-	若 $B$ 为常数, 则 $\lambda=P/B$ 是两端零值问题的谱参数. 由习题~\ref{ex:beam-buckling}, 非零挠度对应的载荷为 $P_n=B(n\pi/l)^2$ ($n=1,2,\ldots$). 因此 $P<P_1$ 时杆只能是直的, 到 $P_1$ 时才有图中的挠曲线 $A\sin(\pi x/l)$. 线性模型不能确定幅值 $A$.
+	常刚度时 $P_n=B(n\pi/l)^2$, $n\ge1$. 最小载荷 $P_1$ 称为临界载荷. 它决定图中的第一阶模态, 幅值则由线性方程留作自由常数.
 \end{remark}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
@@ -195,21 +190,21 @@
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<26\baselineskip\newpage\fi
 \section{习题}
-	\noindent 习题~\ref{ex:beam-buckling}--\ref{ex:dirichlet-neumann} 的解答见附录~\ref{app:answers-ch1}.
+	\noindent 习题~\ref{ex:beam-buckling} 讨论测点, ~\ref{ex:bending-comparison}--\ref{ex:exact-curvature} 供选读压杆模型时练习, 从~\ref{ex:string-separation} 起回到一般方程. 解答见附录~\ref{app:answers-ch1}.
 
 \begin{enumerate}[label=\slquestionnumber{1.\arabic*},ref=1.\arabic*]
-	\slquestion{beam-buckling} \textbf{[基础]} 设 $l>0$, $k\ge0$. 对 $-y''=k^2y$, $y(0)=y(l)=0$, 求容许非零解的全部 $k$ 及相应模态. 若又测得 $y(l/2)=0$, 能否断定 $y\equiv0$? 找出所有中点为零的模态. 若载荷为 $P=Bk^2$ ($B$ 为正常数), 其中最小的载荷是多少?
+	\slquestion{beam-buckling} \textbf{[主线]} 在 $(0,l)$ 上解 $-y''=k^2y$, $k\ge0$, $y(0)=y(l)=0$. 只测量 $y(\xi)$, $0<\xi<l$. 称一个模态在此处不可见, 若它在 $\xi$ 取零. $\xi/l$ 满足什么条件时存在不可见的模态? 求出全部这样的阶数. 中点漏掉的最低阶模态在常刚度 $B$ 的压杆上对应多大载荷?
 	\slquestion{bending-comparison} \textbf{[基础]} 两根压杆的长度均为 $l>0$, 刚度 $B_1,B_2$ 在 $[0,l]$ 上连续且 $0<B_1\le B_2$. 已知各有一个挠曲模态 $y_j\in C^2[0,l]$ 满足
 	\[
 		-y_j''=P_j\,\frac{y_j}{B_j},\qquad y_j(0)=y_j(l)=0,\qquad
 		y_j(x)>0\quad(0<x<l),\quad j=1,2.
 	\]
 	证明对应的载荷满足 $P_1\le P_2$, 并求等号成立的充要条件.
-	\slquestion{exact-curvature} \textbf{[基础]} 设 $y_n(x)=A_n\sin(n\pi x/l)$, $A_n\in\mathbb R$, $l>0$ 固定. 取有向曲率
+	\slquestion{exact-curvature} \textbf{[拓展]} 设 $y_n(x)=A_n\sin(n\pi x/l)$, $A_n\in\mathbb R$, $l>0$ 固定. 取有向曲率
 	\[
 		\kappa_{\mathrm b,n}=-\frac{y_n''}{(1+(y_n')^2)^{3/2}}.
 	\]
-	若 $y_n$ 在 $[0,l]$ 上一致趋于零, $y_n'$ 也必一致趋于零吗? 求曲率公式的分母一致趋于 $1$ 的充要条件. 取 $A_n=\sqrt{2}\,l/(n\pi)$, 比较 $x_n=l/(4n)$ 处的 $-y_n''$ 与 $\kappa_{\mathrm b,n}$.
+	若 $y_n$ 在 $[0,l]$ 上一致趋于零, $y_n'$ 也必一致趋于零吗? 用 $A_n$ 和 $n$ 表示曲率公式的分母一致趋于 $1$ 的充要条件, 并与 $\Ltwonorm{y_n'}\to0$ 比较. 取 $A_n=\sqrt{2}\,l/(n\pi)$, 比较 $x_n=l/(4n)$ 处的 $-y_n''$ 与 $\kappa_{\mathrm b,n}$.
 	\slquestion{string-separation} \textbf{[主线]} 一维弹性体的自由振动满足
 	$r(x)u_{tt}=(p(x)u_x)_x-q(x)u$.
 	令 $u(x,t)=T(t)y(x)$ 为非零解, 分离变量, 导出时间方程和 SL 方程 $-(py')'+qy=\lambda ry$.
@@ -230,9 +225,9 @@
 
 
 \begin{slhints}
-	\ref{ex:beam-buckling} 单独考虑 $k=0$, 再看正弦在中点的值.
+	\ref{ex:beam-buckling} 先排除 $k=0$, 再考察 $n\xi/l$ 何时为整数.
 	\ref{ex:bending-comparison} 将两个方程分别乘以 $y_2,y_1$ 后积分, 比较左端.
-	\ref{ex:exact-curvature} 比较 $y_n$ 与 $y_n'$ 的最大绝对值.
+	\ref{ex:exact-curvature} 对这一族, $\Ltwonorm{y_n'}$ 与 $\|y_n'\|_\infty$ 之比在 $A_n\ne0$ 时不随 $n$ 变化.
 
 	\ref{ex:string-separation} 先取 $T(t_0)\ne0$, 再取 $y(x_0)\ne0$, 避免在零点相除.
 	\ref{ex:dirichlet-rescale} 计算 $Y''(t)=L^2y''(Lt)$, 再看两端的零值条件.

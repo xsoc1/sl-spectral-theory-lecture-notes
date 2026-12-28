@@ -3,21 +3,13 @@
 
 	先看\hyperref[exa:neumann-kernel]{例~\ref*{exa:neumann-kernel}}中的 Neumann 问题 $-u''+\varepsilon u=1$, $\varepsilon>0$. 解 $u=1/\varepsilon$ 随 $\varepsilon\downarrow0$ 发散. 若将右端换成平均值为零的函数, 解还会这样增长吗? 关键在于分出常数模态.
 
-	熟悉紧自伴谱定理的读者可直接从\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}读起.
+	本章直接使用紧自伴谱定理. 若不复习截断估计, 可从\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}读起.
 
 \section{* 紧自伴谱分解与截断误差}\label{sec:compact-review}
-	设 $S$ 是实或复 Hilbert 空间 $H$ 上的有界自伴算子. 记 $Q(u)=(Su,u)$, 则
-	\begin{equation}\label{eq:selfadjoint-norm}
-		\|S\|=\sup_{\|u\|=1}|Q(u)|=:M
-	\end{equation}
-	($H=\{0\}$ 时约定右端为零). 一方面 $M\le\|S\|$. 另一方面, 对 $Su\ne0$ 的单位向量 $u$, 取 $v=Su/\|Su\|$. 由自伴性和平行四边形恒等式,
-	\[
-		4\|Su\|=4\operatorname{Re}(Su,v)=Q(u+v)-Q(u-v)
-		\le4M.
-	\]
+	有限秩算子能否在算子范数下逼近预解算子? 在有限区间上, 第 6 章用\hyperref[lem:continuous-kernel]{连续核的有限秩逼近}证明紧性. 现在改用本征方向, 看误差由哪一个谱值决定.
 
 \begin{theorem}{紧自伴谱分解}{compact-spectral}
-	设 $T$ 是 $H$ 上的紧自伴算子. 则存在有限或可数无穷的正交规范系 $(e_n)$ (允许空系), $Te_n=\mu_ne_n$, $\mu_n\in\mathbb R\setminus\{0\}$, 使
+	设 $T$ 是 Hilbert 空间 $H$ 上的紧自伴算子. 则存在有限或可数无穷的正交规范系 $(e_n)$ (允许空系), $Te_n=\mu_ne_n$, $\mu_n\in\mathbb R\setminus\{0\}$, 使
 	\begin{equation}\label{eq:compact-decomposition}
 		H=\ker T\oplus\overline{\operatorname{span}\{e_n\}},\qquad
 		Tf=\sum_n\mu_n(f,e_n)e_n\quad(f\in H).
@@ -25,19 +17,16 @@
 	非零特征值重数有限. 按重数排列, 使 $s_n=|\mu_n|$ 不增, 若只有有限项则在 $(s_n)$ 末尾补零. 记 $P_N$ 为到前 $N$ 个向量的线性包的正交投影 (不足时全取, $P_0=0$), 则 $\|T-TP_N\|=s_{N+1}\to0$.
 \end{theorem}
 \begin{proof}
-	对非零紧自伴算子 $S$, 由式~\eqref{eq:selfadjoint-norm} 和 $Q$ 的实值性, 可取单位向量列使 $Q(u_j)\to\mu$, $\mu\in\mathbb R$, $|\mu|=\|S\|$. 此时
-	\[
-		\|Su_j-\mu u_j\|^2\le2\mu^2-2\mu Q(u_j)\to0.
-	\]
-	由紧性可取 $Su_j$ 的收敛子列. 因 $\mu\ne0$, 相应的 $u_j$ 收敛到单位向量 $e$, 且 $Se=\mu e$.
+	只回顾紧性起作用的两步. 对任意非零有界自伴算子 $S$ 用熟知的公式
+	\begin{equation}\label{eq:selfadjoint-norm}
+		\|S\|=\sup_{\|u\|=1}|(Su,u)|.
+	\end{equation}
+	若 $S$ 还紧, 取单位向量 $u_j$ 使 $(Su_j,u_j)\to\mu$, $|\mu|=\|S\|$. 由 $\|Su_j-\mu u_j\|^2\le2\mu^2-2\mu(Su_j,u_j)\to0$, 取 $Su_j$ 的收敛子列就得到 $u_j$ 的收敛子列, 极限是单位本征向量.
 
-	从 $N=0$ 开始. 已取 $N$ 个正交规范特征向量时, 自伴性使 $H_N=(I-P_N)H$ 对 $T$ 不变. 限制 $S=T|_{H_N}$ 仍紧且自伴, 且 $\|S\|=\|T-TP_N\|$, 因为 $I-P_N$ 将闭单位球映满 $H_N$ 的闭单位球. 若 $S=0$ 就停止, 否则按上段取 $e_{N+1}\in H_N$, 使 $s_{N+1}=\|S\|$. 随着 $H_N$ 缩小, $s_n$ 不增. 若有无穷项, 则必趋于零, 否则由 $j\ne k$ 时 $\|Te_j-Te_k\|^2=s_j^2+s_k^2$ 知 $(Te_j)$ 无收敛子列.
-
-	故 $TP_N\to T$ 于算子范数, 得到 $Tf$ 的展开. 由 $(Tf,e_n)=\mu_n(f,e_n)$, $Tf=0$ 当且仅当 $f$ 正交于所有 $e_n$, 即得\hyperref[thm:orthogonal-projection]{正交分解}. 若 $Tf=\mu f$, $\mu\ne0$, 则 $(\mu-\mu_n)(f,e_n)=0$. 因此 $f=\mu^{-1}Tf$ 的展开只含 $\mu_n=\mu$ 的有限项, 相应的 $e_n$ 正好构成该特征空间的一组基.
+	在已选向量的正交补上对 $T$ 反复使用这一步. 该补空间因自伴性而不变, 其上限制的范数就是 $\|T-TP_N\|$. 限制为零便停止, 否则取到下一个 $s_{N+1}$. 若一直继续, 则 $s_n\downarrow0$: 否则 $\|Te_j-Te_k\|^2=s_j^2+s_k^2$ ($j\ne k$) 与紧性矛盾. 故 $TP_N\to T$ 于算子范数, 得式~\eqref{eq:compact-decomposition} 中的展开. 比较系数, $\ker T$ 正是所选向量的公共正交补, 而 $Tf=\mu f$, $\mu\ne0$ 时, $f=\mu^{-1}Tf$ 的展开只含 $\mu_n=\mu$ 的有限项. 故每个非零特征值的特征空间都有限维.
 \end{proof}
-
 \begin{example}{两个模相同的特征值}{affine-sign-truncation}
-	把式~\eqref{eq:projection-affine-example} 中的两个正交投影相减, 得 $Tf=\ell_0(f)\,1-\ell_1(f)x$. 因 $T1=1$, $Tx=-x$, 且 $T$ 在 $\operatorname{span}\{1,x\}^\perp$ 上为零, 只留一项时误差仍为 $1$, 两项全取时误差为零.
+	把式~\eqref{eq:projection-affine-example} 中的两个正交投影相减, 得 $Tf=\ell_0(f)\,1-\ell_1(f)x$. 因 $T1=1$, $Tx=-x$, 且 $T$ 在 $\operatorname{span}\{1,x\}^\perp$ 上为零, 只留一项时误差仍为 $1$, 两项全取时误差为零. 对半线上的预解算子, 无论秩取得多大, 有限秩逼近的误差都可能不小于 $1$ (习题~\ref{ex:halfline-resolvent}).
 \end{example}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<17\baselineskip\newpage\fi
@@ -268,24 +257,24 @@
 \begin{definition}{部分和的积分核}{projection-kernel}
 	对\hyperref[defn:sl-projection]{按项截断}所得的部分和 $S_N=P_Nf$, 记
 	\[
-		K_N(x,t)=\sum_{n=1}^N e_n(x)\overline{e_n(t)},\qquad
-		S_N(x)=\int_a^b K_N(x,t)f(t)r(t)\,dt.
+		K_N^{\mathrm{SL}}(x,t)=\sum_{n=1}^N e_n(x)\overline{e_n(t)},\qquad
+		S_N(x)=\int_a^b K_N^{\mathrm{SL}}(x,t)f(t)r(t)\,dt.
 	\]
 	这里 $S_N$ 取连续代表, 而 $f\in H$ 本身只确定到几乎处处相等.
 \end{definition}
 
-	$S_N\to f$ 于 $H$ 时, 在一个固定内点 $x$ 处, 连数列 $(S_N(x))$ 有界也未必能保证. 事实上, 泛函 $f\mapsto S_N(x)$ 在 $H$ 中的\hyperref[thm:riesz-representation]{表示向量 (定理~\ref*{thm:riesz-representation})}是 $K_N(\cdot,x)$, 所以
+	$S_N\to f$ 于 $H$ 时, 在一个固定内点 $x$ 处, 连数列 $(S_N(x))$ 有界也未必能保证. 事实上, 泛函 $f\mapsto S_N(x)$ 在 $H$ 中的\hyperref[sec:riesz-representation]{Riesz 表示向量}是 $K_N^{\mathrm{SL}}(\cdot,x)$, 所以
 	\[
 		\sup_{\Lrnorm{f}\le1}|S_N(x)|^2
-		=\Lrnorm{K_N(\cdot,x)}^2
-		=\sum_{n=1}^N|e_n(x)|^2=K_N(x,x).
+		=\Lrnorm{K_N^{\mathrm{SL}}(\cdot,x)}^2
+		=\sum_{n=1}^N|e_n(x)|^2=K_N^{\mathrm{SL}}(x,x).
 	\]
 	在 $(0,\pi)$ 的\hyperref[exa:sine-cosine-bases]{正弦基}下取 $x=\pi/2$, 每个奇数项贡献 $2/\pi$, 偶数项为零. 泛函范数无界, 故由一致有界原理, 存在同一个 $f\in L^2$ 使 $\sup_N|S_N(\pi/2)|=\infty$. 改动 $f$ 在该点的值也无济于事.
 
 	同一计算还说明一个点值约束在闭包中会怎样变化. 记 $x_0=\pi/2$, $D$ 为有限正弦和构成的空间. 对每个 $N\ge1$,
 	\[
-		v_N=\frac{K_N(\cdot,x_0)}{K_N(x_0,x_0)}\in D,\qquad
-		v_N(x_0)=1,\qquad \Ltwonorm{v_N}^2=\frac1{K_N(x_0,x_0)}\to0.
+		v_N=\frac{K_N^{\mathrm{SL}}(\cdot,x_0)}{K_N^{\mathrm{SL}}(x_0,x_0)}\in D,\qquad
+		v_N(x_0)=1,\qquad \Ltwonorm{v_N}^2=\frac1{K_N^{\mathrm{SL}}(x_0,x_0)}\to0.
 	\]
 	故 $u\mapsto u(x_0)$ 在 $D$ 上关于 $L^2$ 范数无界. 由\hyperref[thm:kernel-dichotomy]{单泛函闭包定理~\ref*{thm:kernel-dichotomy}}, 满足 $u(x_0)=0$ 的有限正弦和仍在 $L^2$ 中稠密. \hyperref[prop:projection-point-error]{命题~\ref*{prop:projection-point-error}} 将在能量单位球上重新计算同一点的误差.
 
@@ -330,17 +319,21 @@
 	这个证明只用 $L^2$ 展开. 若进一步要在指定点代入 Fourier 级数, 则需证明相应的点态收敛; Parseval 在这里提供的是范数等式.
 \end{example}
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<22\baselineskip\newpage\fi
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
 \section{习题}
-	\noindent 习题~\ref{ex:diagonal-compact}--\ref{ex:dirichlet-shift-count} 的解答见附录~\ref{app:answers-ch7}. 习题~\ref{ex:compact-large-eigenspaces} 可与引理~\ref{lem:approx-width} 对读.
+	\noindent 习题~\ref{ex:halfline-resolvent}--\ref{ex:dirichlet-shift-count} 的解答见附录~\ref{app:answers-ch7}. 习题~\ref{ex:compact-large-eigenspaces} 可与引理~\ref{lem:approx-width} 对读.
 \begin{enumerate}[label=\slquestionnumber{7.\arabic*},ref=7.\arabic*]
-	\slquestion{diagonal-compact} \textbf{[基础]} 在 $\ell^2$ 上定义两个对角算子 $T,S$:
+	\slquestion{halfline-resolvent} \textbf{[主线]} 同一个方程 $-u''+u=f$ 在有限区间和半线上有何不同? 在 $(0,\pi)$ 上取两端 Dirichlet 条件, 记解算子为 $R_\pi$. 说明 $R_\pi$ 紧, 求其非零特征值.
+
+	在半线上取 $H=L^2(0,\infty)$, $A_+u=-u''$. 域由满足 $u(0)=0$, $u''\in H$ 且 $u,u'$ 在每个 $[0,b]$ 上绝对连续的 $u\in H$ 组成. 证明
 	\[
-		(Tx)_n=\frac{x_n}{n},\qquad
-		(Sx)_{2n-1}=\frac{x_{2n-1}}{n},\qquad (Sx)_{2n}=x_{2n}\quad(n\ge1).
+		G(x,t)=\tfrac12(e^{-|x-t|}-e^{-x-t}),\qquad
+		R_+ f(x)=\int_0^\infty G(x,t)f(t)\,dt
 	\]
-	证明 $T$ 紧, 求 $\ker T$ 与 $\sigma(T)$, 并写出全部特征值及相应的特征空间. 把 $T$ 换成 $S$, 核与谱是否改变? 比较特征值 $1$ 的重数, 判断 $S$ 是否紧.
-	\slquestion{compact-large-eigenspaces} \textbf{[主线]} 设 $T$ 是 Hilbert 空间 $H$ 上的紧自伴算子, $R:H\to H$ 为有界线性算子. 给定非负整数 $M$, 求 $\operatorname{rank}R\le M$ 时 $\|T-R\|$ 的最小值. 反过来, 给定 $\varepsilon>0$, 证明: 要使 $\|T-R\|<\varepsilon$, $R$ 的最小秩等于 $T$ 在 $|\lambda|\ge\varepsilon$ 范围内的特征值个数 (按重数计). 若改为 $\|T-R\|\le\varepsilon$ 呢? 对习题~\ref{ex:diagonal-compact} 中的 $T$ 算出这两个最小秩.
+	给出 $R_+=(A_++I)^{-1}$, 且 $\|R_+\|=1$. 证明对每个有界有限秩算子 $F:H\to H$ 都有 $\|R_+-F\|\ge1$, 从而 $R_+$ 不紧.
+
+	提示: 先算 $\int_0^\infty G(x,t)\,dt$. 再取 $\eta\in C_c^\infty(0,1)$, $\Ltwonorm{\eta}=1$, 考察零延拓后拉宽并平移所得的 $u_n(x)=n^{-1/2}\eta((x-n^2)/n)$.
+	\slquestion{compact-large-eigenspaces} \textbf{[主线]} 设 $T$ 是 Hilbert 空间 $H$ 上的紧自伴算子, $R:H\to H$ 为有界线性算子. 给定非负整数 $M$, 求 $\operatorname{rank}R\le M$ 时 $\|T-R\|$ 的最小值. 反过来, 给定 $\varepsilon>0$, 证明: 要使 $\|T-R\|<\varepsilon$, $R$ 的最小秩等于 $T$ 在 $|\lambda|\ge\varepsilon$ 范围内的特征值个数 (按重数计). 若改为 $\|T-R\|\le\varepsilon$ 呢? 对习题~\ref{ex:halfline-resolvent} 中的 $R_\pi$ 算出这两个最小秩.
 	\slquestion{parseval-sixth} \textbf{[主线]} 已知\hyperref[ex:quadratic-sine]{习题~\ref*{ex:quadratic-sine}}中 $f(x)=x(\pi-x)$ 的正弦系数为
 	\[
 		b_n=\frac2\pi\int_0^\pi f(x)\sin(nx)\,dx

@@ -4,13 +4,13 @@
 
 	把一根弦的两端固定, 用多项式逼近它的形状. 若近似式在端点处有误差, 减去连接这两个端值的直线, 就能把两端重新固定. 对于张力恒为 $1$ 且没有附加恢复力的弦, 斜率的平方平均误差只会减小或保持不变 (式~\eqref{eq:string-energy}). 若只在平方平均意义下逼近位移, 减去同一条直线却可能破坏收敛.
 
-	这件小事贯穿全书: 边界条件规定哪些函数可用, 范数决定哪些条件在取极限时仍能保留. 选定自伴实现后, 本征函数给出一组自然的坐标. 如果预先指定另一列函数, 怎样判断它们能逼近谁? 若只能保留有限项, 最好的精度是多少?
+	这件小事贯穿全书: 边界条件规定哪些函数可用, 范数决定哪些条件在取极限时仍能保留. 在有限区间的正则问题中, 选定自伴实现后, 本征函数给出一组自然的坐标. 如果预先指定另一列函数, 怎样判断它们能逼近谁? 若只能保留有限项, 最好的精度是多少?
 
 \slsectionstar{读者与先修知识}
 	本书面向系统学过泛函分析的读者. 假定熟悉实变函数、常微分方程, 以及 Banach 与 Hilbert 空间中的对偶、弱收敛、正交投影、基本定理、有界算子的初等谱论和紧自伴谱定理. 一维 Sobolev 空间与迹、无界算子的域和伴随、离散谱演算随问题引入. 不要求预修 PDE、一般谱测度理论或插值理论.
 
 \slsectionstar{两条阅读路线}
-	本书从正则 Sturm--Liouville (SL) 问题出发, 研究正自伴算子生成的左定空间及其中的逼近问题. 两条路线都用\hyperref[sec:legendre-common]{\S\ref*{sec:legendre-common}} 的 Legendre 正交基. 沿第一条路线看端点条件如何选出这组解, 沿第二条路线看它怎样刻画各整数层的加权导数. 星号表示整节或该段可另读, 需要的前文在相应入口说明.
+	从正则 Sturm--Liouville (SL) 问题出发, 可以沿两条路走下去. 在第一条路上, 端点条件选出\hyperref[sec:legendre-common]{Legendre 正交基}; 在第二条路上, 同一组多项式把各整数阶导数的加权平方积分化为谱系数的平方和. 星号标出的内容可另读.
 \begin{center}
 \renewcommand{\arraystretch}{1.36}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.40cm}>{\raggedright\arraybackslash}p{5.75cm}>{\raggedright\arraybackslash}p{5.70cm}@{}}
@@ -18,18 +18,20 @@
 	读法 & 阅读顺序 & 回到弦的问题 \\
 	\hline
 	\textbf{A\quad 经典正则 SL 谱理论}\par 一学期研究生课程 &
-	\hyperref[ch:regular-sl]{第 1--3 章}读方程与零点, \hyperref[sec:point-loss]{第 4--7 章}读自伴性与展开, \hyperref[ch:variational]{第 8--9 章}读变分与渐近. 可续读\hyperref[sec:legendre-zero-flux]{专题一}, 看奇异端点与 Legendre 零通量条件. &
+	\hyperref[ch:regular-sl]{第 1--3 章}读方程与零点, \hyperref[sec:point-loss]{第 4--7 章}读自伴性与展开, \hyperref[ch:variational]{第 8--9 章}读变分与渐近. 接读\hyperref[sec:weyl-endpoints]{专题一}与\hyperref[sec:modern-entry]{\S\ref*{sec:modern-entry}}, 从奇异端点走到连续谱. &
 	怎样从零点认出第几个振型? 张力、密度和端点条件怎样影响频率? \\
 	\hline
 	\textbf{B\quad 左定空间与多项式逼近}\par 研究专题研读 &
-	速览\hyperref[sec:annihilator-test]{第 4--7 章}, 读\hyperref[ch:energy-powers]{第 10--16 章}和\hyperref[ch:approximation-stability]{第 17--20 章}. &
+	从\hyperref[sec:annihilator-test]{第 4--7 章}的正交补与算子域出发, 读\hyperref[ch:energy-powers]{第 10--16 章}的幂域与完备性, 再读\hyperref[ch:approximation-stability]{第 17--20 章}的稳定性与最优误差. &
 	如何同时控制位移与斜率? 若振型和多项式各取同样多的方向, 精度相差多少? \\
 	\hline
 \end{tabular}
 \end{center}
-两条路线在第 19 章会合. 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 若要从 $M$ 个点的位移恢复固定两端的弦, 对移位能量单位球上的最坏平方平均误差, 最佳测点恰是第 $M+1$ 个振型的内部零点. 读完第 9 章, 可直接读\hyperref[sec:nodal-recovery]{第 19.2.4 节}.
+	沿路线 A, \hyperref[sec:weyl-halfline]{半线弦}移位后酉等价于\hyperref[sec:modern-entry]{专题二开头}的乘法模型. 可先读完这一节, 再回到\hyperref[ch:energy-powers]{第 10 章}. 沿路线 B, 第四、五部分选定\hyperref[guide:krein]{移位 Krein 模型}, 固定微分式和边界条件, 比较同一族多项式在不同阶数下的逼近能力.
 
-\clearpage
+	\clearpage
+	\noindent\textbf{两条路线在第 19 章会合.} 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 若要从 $M$ 个点的位移恢复固定两端的弦, 对移位能量单位球上的最坏平方平均误差, 最佳测点恰是第 $M+1$ 个振型的内部零点. 读完第 9 章, 可直接读\hyperref[sec:nodal-recovery]{第 19.2.4 节}.
+
 \slsectionstar{沿一个问题回读}
 	从一列多项式中删去一项, 一定会失去一个方向吗? 在 $(-1,1)$ 上考虑
 	\[
@@ -50,7 +52,7 @@
 	对同一个有限维空间, 换基可以使求系数更稳定, 却不改变最佳逼近误差. \hyperref[sec:gram-comparison]{\S\ref*{sec:gram-comparison}} 固定空间比较坐标, \hyperref[sec:width-svd]{\S\ref*{sec:width-svd}} 固定维数比较空间. 同一项 $p_4$ 在不同范数下有多难找回, 则见\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}.
 
 \slsectionstar{习题与选读}
-	\hyperref[sec:compact-review]{紧自伴谱定理的证明}可略过, 直接读\hyperref[thm:sl-spectral]{正则 SL 谱定理}. 若想知道奇异端点该给几个条件, 从\hyperref[sec:integrable-ivp]{可积系数的正则问题}接读\hyperref[sec:weyl-endpoints]{专题一的 Weyl 圆}. \hyperref[sec:continuous-band]{专题二}继续问怎样从预解式读出一段谱的质量.
+	熟悉\hyperref[sec:compact-review]{紧自伴谱定理}的读者可从\hyperref[thm:sl-spectral]{正则 SL 谱定理}读起. \hyperref[ex:halfline-resolvent]{习题~\ref*{ex:halfline-resolvent}}比较有限弦与半线弦的解算子. 读到\hyperref[prop:continuous-width]{命题~\ref*{prop:continuous-width}}时, 不妨再从谱投影的秩来解释差别.
 	若只需原稀疏族的稠密性, 读\hyperref[sec:direct-density]{两迹修正}即可. 若要判断少了一个成员以后会怎样, 再读\hyperref[sec:moment-choice]{矩递推}和\hyperref[sec:moment-entry]{矩的表示}, 最后对照\hyperref[sec:coordinate-moments]{删项距离}.
 
 	各章习题集中在章末. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.

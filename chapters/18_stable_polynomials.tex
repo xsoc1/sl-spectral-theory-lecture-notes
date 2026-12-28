@@ -273,7 +273,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 			(f'',L_j)_{L^2},&j\ge2.
 		\end{cases}
 	\]
-	这给出第一式, 取 $f=u_i$ 即得双正交性. 对 $Q_Mf\in E_M$ 用第一式, 再由 $Q_M$ 自伴将它移到内积的第二个位置, 便得第二式. 由\hyperref[thm:riesz-representation]{Riesz 表示定理~\ref*{thm:riesz-representation}}, 两个系数泛函之差的范数正是 $\Knorm{(I-Q_M)u_j^\#}{2}$. 对固定的 $u_j^\#$, 由\hyperref[thm:gram-best]{正交投影的收敛性 (定理~\ref*{thm:gram-best})}知这个数趋于零.
+	这给出第一式, 取 $f=u_i$ 即得双正交性. 对 $Q_Mf\in E_M$ 用第一式, 再由 $Q_M$ 自伴将它移到内积的第二个位置, 便得第二式. 由\hyperref[sec:riesz-representation]{Riesz 表示定理}, 两个系数泛函之差的范数正是 $\Knorm{(I-Q_M)u_j^\#}{2}$. 对固定的 $u_j^\#$, 由\hyperref[thm:gram-best]{正交投影的收敛性 (定理~\ref*{thm:gram-best})}知这个数趋于零.
 \end{proof}
 
 	同一个 $Q_M f$, 写成积分基的线性组合时, 每个固定坐标都在整个单位球上一致收敛. 写回原族时, 即使 $f$ 固定, $p_4$ 的系数也\hyperref[lem:moving-p4]{可能无界 (引理~\ref*{lem:moving-p4})}.
@@ -555,7 +555,7 @@ $M=40$ 时, 原族归一化后条件数反而略增. 从 Rayleigh 商看, 最小
 	\]
 	分母非零, 因为 $\ell_{M,n}(p_n)=1$. 对每个固定的 $k$, $R_{M,n}$ 的 $L_k$ 系数从某一项起不变, 而 $\Ltwonorm{R_{M,n}}\to\infty$. 故 $(g_M,L_k)_{L^2}\to0$. 由 $\Ltwonorm{g_M}=1$ 及 Legendre 系的完备性, 先用有限和逼近任意检验向量, 得 $g_M\rightharpoonup0$ 于 $L^2$.
 
-	$J_2:L^2\to L^2$ 的核 $\max\{x-t,0\}$ 在闭正方形上连续, 由\hyperref[thm:resolvent-compact-positive]{连续核的有限秩逼近 (定理~\ref*{thm:resolvent-compact-positive})}知 $J_2$ 紧. 因而 $\Ltwonorm{J_2g_M}\to0$, 于是
+	$J_2:L^2\to L^2$ 的核 $\max\{x-t,0\}$ 在闭正方形上连续, 由\hyperref[lem:continuous-kernel]{连续核的有限秩逼近 (引理~\ref*{lem:continuous-kernel})}知 $J_2$ 紧. 因而 $\Ltwonorm{J_2g_M}\to0$, 于是
 	\[
 		\Knorm{q_M}{2}=\Ltwonorm{-g_M+cJ_2g_M}\to1,\qquad
 		\ell_{M,n}(q_M)=\Ltwonorm{R_{M,n}}.

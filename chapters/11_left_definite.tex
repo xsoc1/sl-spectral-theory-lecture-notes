@@ -10,26 +10,32 @@
 \begin{example}{同一组模态在各层的长度}{}
 	在\hyperref[eq:energy-domain-id]{式~(\ref*{eq:energy-domain-id}) 的正弦模型}中, 写 $e_n(x)=\sqrt{2/\pi}\sin nx$, $u_n=(u,e_n)_{L^2}$. 让 $s$ 依次取 $0,1,2$, 要求 $\sum n^{2s}|u_n|^2<\infty$, 就依次选出 $L^2(0,\pi)$, $\Sobzero{1}(0,\pi)$ 和 $D(A_D)$. 和式分别是 $\Ltwonorm[L^2]{u}^2$, $\Ltwonorm[L^2]{u'}^2$ 和 $\Ltwonorm[L^2]{A_Du}^2$. 每一层中 $e_n$ 仍两两正交, 长度却变为 $n^s$, 故单位向量是 $n^{-s}e_n$.
 \end{example}
-	权重 $n^{2s}$ 就是本征值的 $s$ 次幂. 以下固定复 Hilbert 空间 $H$ 和其中的自伴算子 $A\ge cI$, $c>0$. 假定 $A$ 有完备正交规范本征系 $(e_n)_{n\ge1}$, 且按重数排列时
+	权重 $n^{2s}$ 就是本征值的 $s$ 次幂. 在正弦模型中, 解 $A_Du=f$ 只需将第 $n$ 个系数除以 $n^2$. 对有严格正下界的自伴算子, 即使还没有找到本征函数, 也能证明逆算子存在且有界.
+
+\begin{lemma}{有严格正下界的自伴算子的逆}{positive-inverse}
+	设 $L$ 是复 Hilbert 空间 $H$ 中的自伴算子, $L\ge cI$, $c>0$. 则 $L\colon D(L)\to H$ 是双射, $L^{-1}$ 是 $H$ 上的有界自伴算子, 且
+	\[
+		\|L^{-1}\|\le 1/c,\qquad (L^{-1}h,h)>0\quad(h\ne0).
+	\]
+\end{lemma}
+\begin{proof}
+	对 $u\in D(L)$, 由 $c\|u\|^2\le(Lu,u)\le\|Lu\|\,\|u\|$ 得 $\|Lu\|\ge c\|u\|$. 故 $L$ 单射, 且由\hyperref[lem:selfadjoint-closed]{引理~\ref*{lem:selfadjoint-closed}}知值域闭. 在式~\eqref{eq:range-orthogonal} 中取 $z=0$ 得 $(\operatorname{ran}L)^\perp=\ker L^*=\ker L=\{0\}$, 所以 $L$ 满射.
+
+	任给 $h,k\in H$, 写成 $h=Lu$, $k=Lv$. 则 $\|L^{-1}h\|=\|u\|\le\|h\|/c$, 且
+	\[
+		(L^{-1}h,k)=(u,Lv)=(Lu,v)=(h,L^{-1}k).
+	\]
+	故 $L^{-1}$ 自伴. 若 $h\ne0$, 则 $(L^{-1}h,h)=(u,Lu)\ge c\|u\|^2>0$.
+\end{proof}
+
+	以下固定复 Hilbert 空间 $H$ 和其中的自伴算子 $A\ge cI$, $c>0$. 再假定 $A$ 有完备正交规范本征系 $(e_n)_{n\ge1}$, 且按重数排列时
 	\[
 		Ae_n=\lambda_ne_n,\qquad c\le\lambda_1\le\lambda_2\le\cdots,\qquad\lambda_n\to\infty.
 	\]
 	\hyperref[thm:sl-spectral]{正则 SL 谱定理~\ref*{thm:sl-spectral}}保证第 6--7 章的正则问题经适当移位后满足这些条件. 记 $u_n=(u,e_n)_H$, $P_Nu=\sum_{n=1}^Nu_ne_n$, $\mathcal E=\operatorname{span}\{e_n:n\ge1\}$. $\mathcal E$ 的元素称为有限谱和.
 
 \subsection{从有限谱和恢复算子域}
-	在 $\mathcal E$ 上知道 $Ae_n=\lambda_ne_n$ 还不够. 要由此恢复 $A$, 必须同时控制 $P_Nu$ 和 $AP_Nu$ 的极限.
-\begin{lemma}{自伴算子是闭算子}{selfadjoint-closed}
-	若 $A=A^*$, $v_j\in D(A)$, $v_j\to v$ 且 $Av_j\to w$ 于 $H$, 则 $v\in D(A)$ 且 $Av=w$.
-\end{lemma}
-\begin{proof}
-	要在取极限后辨认定义域, 用任意 $z\in D(A)$ 测试:
-	\[
-		(Az,v)=\lim_j(Az,v_j)=\lim_j(z,Av_j)=(z,w).
-	\]
-	由\hyperref[defn:adjoint-operator]{定义~\ref*{defn:adjoint-operator}}, $v\in D(A^*)$ 且 $A^*v=w$. 自伴性即给出结论.
-\end{proof}
-
-	由此可在当前假设下恢复\hyperref[eq:spectral-domain]{式~(\ref*{eq:spectral-domain}) 的谱系数域}:
+	要从有限谱和恢复 $A$, 必须同时控制 $P_Nu$ 和 $AP_Nu$ 的极限. 在当前假设下仍有\hyperref[eq:spectral-domain]{式~(\ref*{eq:spectral-domain}) 的谱系数域}:
 	\[
 		D(A)=\left\{u\in H:\sum_n\lambda_n^2|u_n|^2<\infty\right\},
 		\qquad Au=\sum_n\lambda_nu_ne_n.
@@ -77,7 +83,7 @@
 
 	复合时先要有 $u\in D(g(A))$. 此时 $g(A)u\in D(m(A))$ 等价于 $\sum_n|m_ng(\lambda_n)u_n|^2<\infty$. 这就给出了复合的定义域, 作用公式由逐项相乘得到.
 \end{proof}
-	例如 $A^{-1}$ 在 $H$ 上有界, 范数为 $\lambda_1^{-1}$. 虽然 $\lambda\lambda^{-1}=\lambda^{-1}\lambda=1$, 两个复合却是
+	例如取乘子 $\lambda^{-1}$, 所得谱幂 $A^{-1}$ 的范数恰为 $\lambda_1^{-1}$. 它正是\hyperref[lem:positive-inverse]{引理~\ref*{lem:positive-inverse}}给出的逆. 事实上, 虽然 $\lambda\lambda^{-1}=\lambda^{-1}\lambda=1$, 两个复合却是
 	\[
 		AA^{-1}=I_H,\qquad A^{-1}A=I_H\big|_{D(A)}.
 	\]
@@ -237,7 +243,7 @@
 	故 $u=\sum_n a_n\phi_n\in D(A_s)$ 是唯一解, 且 $\LDnorm{u}{s}\le d^{-1}\LDnorm{v}{s}$.
 	每个 $\lambda_n$ 又是本征值, 因而这就列出了全部谱点. 取 $s=0$ 即得 $A$ 的谱.
 \end{proof}
-	由\hyperref[proof:leftdef-transport-domain]{定理~\ref*{thm:leftdef-spectrum} 证明 (i) 中的定义域对应关系}, 对任一预解点 $z$ 有
+	由\hyperref[thm:leftdef-spectrum]{定理~\ref*{thm:leftdef-spectrum} 中的酉等价}, 对任一预解点 $z$ 有
 	\[
 		(A_s-zI)^{-1}=U_s^{-1}(A-zI)^{-1}U_s\quad\text{在 }\LDsp{s}\text{ 上}.
 	\]
@@ -281,7 +287,7 @@
 		D(T_{\mathrm{Leg}})=\left\{u\in L^2(J):\sum_{n\ge0}\mu_n^2|u_n|^2<\infty\right\},
 		\qquad T_{\mathrm{Leg}}u=\sum_{n\ge0}\mu_nu_nL_n.
 	\]
-	$T_{\mathrm{Leg}}$ 的域含全部多项式, 在其上与 $\mathcal L$ 一致. 由 $\mu_n\ge0$ 知它对称且非负. 若 $T_{\mathrm{Leg}}^*v=h$, 在伴随恒等式中取 $L_n$, 即得 $\mu_n\overline{v_n}=\overline{h_n}$, 所以 $v\in D(T_{\mathrm{Leg}})$, 这就证明了自伴性 (参看\hyperref[lem:spectral-product]{引理~\ref*{lem:spectral-product}}的证明).
+	$T_{\mathrm{Leg}}$ 的域含全部多项式, 在其上与 $\mathcal L$ 一致. 由 $\mu_n\ge0$ 知它对称且非负. 若 $T_{\mathrm{Leg}}^*v=h$, 在伴随恒等式中取 $L_n$, 即得 $\mu_n\overline{v_n}=\overline{h_n}$, 所以 $v\in D(T_{\mathrm{Leg}})$, 这就证明了自伴性.
 
 	取 $A_{\mathrm{Leg}}=T_{\mathrm{Leg}}+I$. 常数方向的本征值从 $0$ 变成 $1$, 此时 $A_{\mathrm{Leg}}\ge I$, 可用\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties}}构造尺度.
 	次数 $n$ 对应的谱序号是 $n+1$. 由\hyperref[defn:discrete-calculus]{定义~\ref*{defn:discrete-calculus}}, 对 $s\ge0$ 有
@@ -437,11 +443,11 @@
 	\slproofstep[subsubsection]{legendre-energy-one}{绝对连续代表与两层内积.}
 	式 \eqref{eq:legendre-integer-coefficients} 的前两次递推给出 $(1,1)$ 和 $(1,4,1)$.
 	在每个内部紧区间上 $p$ 有正下界, 故由\hyperref[thm:legendre-weighted-scale]{定理~\ref*{thm:legendre-weighted-scale} (ii)}, 前 $m$ 阶弱导数在该区间上都平方可积 ($m=1,2$).
-	由\hyperref[lem:weak-primitive]{引理~\ref*{lem:weak-primitive}}, 第一层的 $u$, 第二层的 $u,u'$ 都有局部绝对连续代表, 在重叠区间上由连续性相符.
+	由\hyperref[lem:weak-primitive]{引理~\ref*{lem:weak-primitive}}, 第一层的 $u$ 有局部绝对连续代表. 对第二层用\hyperref[cor:sobolev-polynomial-density]{推论~\ref*{cor:sobolev-polynomial-density}} ($k=2$), 则 $u,u'$ 都有这样的代表. 各段的代表在重叠的区间上由连续性相符.
 	反之, 对紧支撑测试函数分部积分一次或两次, 即知所列的几乎处处导数也是相应的弱导数, 可用 (iii).
 
 	\slproofstep[subsubsection]{legendre-energy-two}{通量为什么保留零迹?}
-	设 $u\in D(A_{\mathrm{Leg}})$, 令 $w_N=p(S_Nu)'$. 把\hyperref[proof:legendre-weak-limit]{加权导数} $\sqrt p\,(S_Nu)'$ 再乘以有界函数 $\sqrt p$, 并用 $S_Nu$ 在第二层的收敛性, 得到两个 $L^2(J)$ 极限:
+	设 $u\in D(A_{\mathrm{Leg}})$, 令 $w_N=p(S_Nu)'$. 因 $S_Nu\to u$ 于第二层, 由刚得到的第二层内积公式知 $\sqrt p\,(S_Nu)'\to\sqrt p\,u'$ 于 $L^2(J)$. 再用 $\sqrt p$ 有界和 $A_{\mathrm{Leg}}S_Nu\to A_{\mathrm{Leg}}u$, 得到两个 $L^2(J)$ 极限:
 	\[
 		w_N\longrightarrow w=pu',\qquad
 		w_N'=(I-A_{\mathrm{Leg}})S_Nu\longrightarrow u-A_{\mathrm{Leg}}u.
@@ -482,7 +488,7 @@
 \end{proposition}
 \begin{proof}
 	由\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties} (iii)}, $g_n=U_s^{-1}e_n=\lambda_n^{-s/2}e_n$ 是 $\LDsp{s}$ 的正交规范基.
-	若有连续延拓, 由\hyperref[thm:riesz-representation]{Riesz 表示定理}, 其表示向量在这组基下的系数必为
+	若有连续延拓, 由\hyperref[sec:riesz-representation]{Riesz 表示定理}, 其表示向量在这组基下的系数必为
 	$(k_s,g_n)_{\LDsp{s}}=\overline{\ell(g_n)}=\lambda_n^{-s/2}\overline{b_n}$.
 	这列系数平方可和恰是所列条件. 反之, 满足条件时按这些系数合成 $k_s$, 便有 $(e_n,k_s)_{\LDsp{s}}=b_n$. 有限谱和稠密, 故得到唯一延拓. Parseval 等式给出范数, 两列正交系数的 Cauchy--Schwarz 不等式给出绝对收敛.
 
@@ -500,7 +506,7 @@
 	\]
 	恰在 $s>1/2$ 时收敛. 此时把 $|h_n(\pi)|$ 换成 $\|h_n\|_\infty$ 也不改变这个和. 因而由同一 Cauchy--Schwarz 估计, 每个 $u\in\LDsp{s}$ 的余弦级数绝对一致收敛, 其和给出 $u$ 的连续代表. 这才说明延拓的值确实是该代表的端点值.
 
-	在 $s=0$ 时, 前 $N+1$ 个模态上的表示向量正是\hyperref[eq:fourier-curvature-defect]{式~(\ref*{eq:fourier-curvature-defect}) 中的核} $K_N(\cdot,\pi)$, 范数平方为 $(2N+1)/\pi$. 在 $s=1$ 时, 表示向量的频率 $n$ 对应的余弦系数变为 $h_n(\pi)/(1+n^2)$, 可以在能量范数中求和. 第 20 章将用同一判据检验内点处的各阶导数值, 见\hyperref[eq:interior-jet]{式~(\ref*{eq:interior-jet})}.
+	在 $s=0$ 时, 前 $N+1$ 个模态上的表示向量 $k_{0,N+1}=K_N^{\cos}(\cdot,\pi)$ 正是\hyperref[eq:fourier-curvature-defect]{式~(\ref*{eq:fourier-curvature-defect}) 中的余弦核截面}, 范数平方为 $(2N+1)/\pi$. 在 $s=1$ 时, 表示向量的频率 $n$ 对应的余弦系数变为 $h_n(\pi)/(1+n^2)$, 可以在能量范数中求和. 第 20 章将用同一判据检验内点处的各阶导数值, 见\hyperref[eq:interior-jet]{式~(\ref*{eq:interior-jet})}.
 
 	回看定理~\ref{thm:dirichlet-oscillation}. 第一振型 $\sin x$ 在 $(0,\pi)$ 内为正, 却在两端趋于零. 只控制函数值能防止多出零点吗? 习题~\ref{ex:scale-functional-ex} 和~\ref{ex:sine-zero-stability} 将端点导数的连续性与零点数联系起来.
 

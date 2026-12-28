@@ -10,16 +10,17 @@
 	在代数上, $\mathcal P_0$ 在 $\mathcal P$ 中的余维为 $1$. 取闭包后能否找回常数函数 $1$, 取决于用什么范数衡量误差. 本书内积对第一变量线性.
 
 \subsection{在平方平均意义下逼近}
-\begin{proposition}[unbreakable]{删去常数项仍然稠密}{l2-point-loss}
-	在 $L^2(I)$ 中, $\overline{\mathcal P_0}=L^2(I)$.
+\begin{proposition}[unbreakable]{多项式的稠密性与删项}{l2-point-loss}
+	对任意有限区间 $(a,b)$, $\mathbb C[x]$ 在 $L^2(a,b)$ 中稠密. 在 $I=(-1,1)$ 上, 删去常数项后仍有 $\overline{\mathcal P_0}^{\,L^2(I)}=L^2(I)$. 具体地,
+	\[
+		q_n(x)=1-(1-x^2)^n,\qquad q_n\in\mathcal P_0,\qquad
+		\Ltwonorm{1-q_n}\longrightarrow0.
+	\]
 \end{proposition}
 \begin{proof}
-	要使近似多项式在原点取零, 只需从 $1$ 减去一个在原点取值为 $1$ 而在远处很小的多项式. 取
-	\[
-		q_n(x)=1-(1-x^2)^n,\qquad
-		\Ltwonorm{1-q_n}^2=\int_{-1}^1(1-x^2)^{2n}\,dx .
-	\]
-	被积函数不超过 $1$, 除原点外处处趋于零. 由控制收敛定理, $q_n\to1$ 于 $L^2$. 故 $\mathcal P_0$ 的闭包含 $1$, 从而包含 $\mathcal P$. 又 $C[-1,1]$ 在 $L^2(I)$ 中稠密. 由 Weierstrass 逼近定理 (分别逼近实部与虚部) 和 $\Ltwonorm{h}\le\sqrt2\|h\|_\infty$, 多项式也在 $L^2(I)$ 中稠密.
+	$C[a,b]$ 在 $L^2(a,b)$ 中稠密. 对连续函数的实部与虚部分别用 Weierstrass 逼近定理, 再用 $\Ltwonorm{h}\le\sqrt{b-a}\,\|h\|_\infty$, 即得多项式的稠密性.
+
+	要使多项式在原点取零而又逼近 $1$, 可把误差集中在原点附近. 事实上, $q_n(0)=0$, 而 $\Ltwonorm{1-q_n}^2=\int_{-1}^1(1-x^2)^{2n}\,dx$. 被积函数不超过 $1$, 除原点外处处趋于零, 故由控制收敛定理知 $q_n\to1$ 于 $L^2(I)$. 于是 $\mathcal P_0$ 的闭包包含 $1$, 从而包含全部多项式.
 \end{proof}
 	在多项式上, 点值 $\delta_0(p)=p(0)$ 定义明确. 但 $\delta_0(1-q_n)=1$ 而 $\Ltwonorm{1-q_n}\to0$, 所以这个泛函没有到 $L^2(I)$ 的连续延拓.
 
@@ -131,16 +132,11 @@
 	\[
 		(\min r)\Ltwonorm{f}^2\le\Lrnorm{f}^2\le(\max r)\Ltwonorm{f}^2
 	\]
-	可知闭包不变. 为求新内积下的最佳近似, 在 Hilbert 空间 $H$ 中直接用下列定理.
+	可知两种范数给出相同的闭包, 但最佳近似和泛函的表示向量都可能改变.
 
-\begin{theorem}[unbreakable]{正交投影定理 (回顾)}{orthogonal-projection}
-	闭子空间 $M$ 给出 $H=M\oplus M^\perp$. 对 $f\in H$, 其 $M$ 分量 $P_Mf$ 是唯一最佳近似.
-	对任意线性子空间 $N$, 取 $M=\overline N$. 内积的连续性给出 $N^\perp=M^\perp$, 因此 $(N^\perp)^\perp=M=\overline N$.
-\end{theorem}
-\begin{theorem}[unbreakable]{Riesz 表示定理 (回顾)}{riesz-representation}
-	每个 $\ell\in H^*$ 唯一写成 $\ell=(\cdot,g)$, 其中 $g\in H$, $\|\ell\|=\|g\|$.
-\end{theorem}
-	式~\eqref{eq:string-energy} 正是投影定理的一个例子. 在 $L^2(a,b)$ 中把 $e'$ 投影到常数子空间, 得到平均斜率 $d$. 这里投影的是导数. 若改为使位移误差最小, 减去的还会是同一条直线吗?
+	\leavevmode\phantomsection\label{sec:orthogonal-projection}\bookmark[level=subsection,dest=\hyperget{currentanchor}{}]{正交投影.}\textbf{正交投影.} 设 $M$ 是 Hilbert 空间 $H$ 的闭子空间. 在 $H=M\oplus M^\perp$ 中, $f$ 的 $M$ 分量 $P_Mf$ 是 $f$ 在 $M$ 中的唯一最佳近似. 对任意线性子空间 $N$, 取 $M=\overline N$, 由 $N^\perp=M^\perp$ 得 $(N^\perp)^\perp=\overline N$.
+
+	\leavevmode\phantomsection\label{sec:riesz-representation}\bookmark[level=subsection,dest=\hyperget{currentanchor}{}]{Riesz 表示.}\textbf{Riesz 表示.} 每个 $\ell\in H^*$ 都有唯一的表示向量 $g\in H$, 使 $\ell(f)=(f,g)$ 对所有 $f\in H$ 成立, 且 $\|\ell\|=\|g\|$.
 \begin{example}[unbreakable]{相同的约束, 不同的法向量}{weighted-normal}
 	给定 $h\in L^2(a,b)$, 泛函 $\ell(f)=\int_a^b f\bar h\,dx$ 在普通 $L^2$ 中的表示向量为 $h$, 在 $L_r^2$ 中则是 $h/r$. 在后者中, 当 $h\ne0$ 时,
 	\[
@@ -149,6 +145,7 @@
 	约束 $\ell(f)=0$ 未变, 但用于修正误差的法向量随权改变了.
 \end{example}
 
+	式~\eqref{eq:string-energy} 在普通 $L^2(a,b)$ 中把弦的斜率误差 $e'$ 投影到常数子空间, 得到端点连线的斜率 $d$. 若要使位移的平方平均误差最小, 减去的还会是同一条直线吗?
 \begin{example}{仿射投影和两个消失的矩}{}
 	在 $L^2(-1,1)$ 中取 $M=\operatorname{span}\{1,x\}$. 两个方向正交, 范数平方分别为 $2$ 和 $2/3$. 因此
 	\begin{equation}\label{eq:projection-affine-example}
@@ -167,22 +164,24 @@
 	对 $f=x^2$, 式~\eqref{eq:string-fix} 减去的是端点连线 $1$, 这里减去的却是 $1/3$. 前者让余项的两个端值为零, 后者让余项 $h=f-P_Mf$ 满足 $\int_{-1}^1h=\int_{-1}^1xh=0$. 从左端积分两次, 这两个矩决定\hyperref[lem:affine-second-data]{引理~\ref*{lem:affine-second-data}} 中右端的值和导数. 在\hyperref[sec:repeat-primitive]{反复积分构造 (\S\ref*{sec:repeat-primitive})}中, 每次二重积分后都要减去仿射投影, 恢复零矩.
 
 \section{哪些正交条件足以确定极限}\label{sec:annihilator-test}
-\begin{theorem}[unbreakable]{Bessel 不等式, 最佳逼近与完备性判据}{orthogonal-completeness}
-	给定 Hilbert 空间 $H$ 中的任意族 $\mathcal G$, 令 $M=\overline{\operatorname{span}\mathcal G}$. 由正交分解和 Riesz 表示,
+\begin{theorem}[unbreakable]{完备性判据}{orthogonal-completeness}
+	设 $\mathcal G$ 是 Hilbert 空间 $H$ 中的任意族, $M=\overline{\operatorname{span}\mathcal G}$. 由\hyperref[sec:orthogonal-projection]{正交投影定理}和\hyperref[sec:riesz-representation]{Riesz 表示定理},
 	\[
 		M=H \quad\Longleftrightarrow\quad \mathcal G^\perp=\{0\}
 		\quad\Longleftrightarrow\quad
 		\{\ell\in H^*:\ell|_{\mathcal G}=0\}=\{0\}.
 	\]
-	若 $\mathcal G=(e_n)$ 是正交规范系, 对 $f\in H$ 令 $c_n=(f,e_n)$, $P_Nf=\sum_{n=1}^Nc_ne_n$. 由正交投影的勾股等式得
+	若 $\mathcal G=(e_n)_{n\ge1}$ 是正交规范系, 对 $f\in H$ 记 $c_n=(f,e_n)$. 到前 $N$ 项线性包 $M_N$ 的正交投影 $P_Nf=\sum_{n=1}^Nc_ne_n$ 满足
 	\begin{equation}\label{eq:fourier-distance}
 		\|f-P_Nf\|^2=\|f\|^2-\sum_{n=1}^N|c_n|^2,
 		\qquad \sum_{n=1}^\infty|c_n|^2\le\|f\|^2.
 	\end{equation}
-	$P_Nf$ 是前 $N$ 项线性包中的最佳近似. 因 $f-P_Mf\perp M$, 有 $P_Nf=P_NP_Mf$. 给定 $\varepsilon>0$, 由 $M$ 的定义取有限和 $v=\sum_{n=1}^m a_ne_n$ 使 $\|P_Mf-v\|<\varepsilon$. 当 $N\ge m$ 时, 由最佳性得 $\|P_Mf-P_Nf\|\le\|P_Mf-v\|<\varepsilon$, 故 $P_Nf\to P_Mf$. 因此完备性 $M=H$ 等价于对每个 $f\in H$ 都有 Parseval 等式 $\sum_n|c_n|^2=\|f\|^2$.
+	因 $P_Nf=P_NP_Mf$ 且 $\bigcup_N M_N$ 在 $M$ 中稠密, 由最佳逼近性得 $P_Nf\to P_Mf$. 故 $M=H$ 当且仅当对每个 $f\in H$ 都有 Parseval 等式 $\sum_n|c_n|^2=\|f\|^2$.
 \end{theorem}
 
-	现在给稠密子空间 $D\subset H$ 中的向量加上有限个线性条件. 即使每个条件单独看都不连续, 把它们相减却可能得到一个连续泛函 (习题~\ref{ex:paired-point-constraints}). 取闭包时, 要把所有这样的组合一起找出来.
+	Bessel 不等式保证 $c_n\to0$, 却不保证完备性. 从 $\ell^2$ 的标准基删去 $e_1$, 剩余向量的闭线性包是 $\{x:x_1=0\}$, $e_1$ 到它的距离为 $1$. 这里的坐标 $x\mapsto x_1$ 在 $\ell^2$ 中连续, 而多项式的常数项 $p\mapsto p(0)$ 关于 $L^2(-1,1)$ 范数不连续.
+
+	若在稠密子空间 $D\subset H$ 上同时施加几个线性条件, 即使每个条件都不连续, 它们的差也可能连续. 哪些组合在取闭包后仍能限制极限?
 	\begin{lemma}{有限个约束中能连续延拓的组合}{constraint-combinations}
 		设 $H$ 为 Hilbert 空间, $D$ 为其稠密线性子空间, $T:D\to\mathbb C^m$ 线性. 记
 		\[
@@ -196,19 +195,11 @@
 		\]
 	\end{lemma}
 	\begin{proof}
-		由定义, 每个 $g_a$ 都垂直于 $\ker T$. 反过来, 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)_H$ 在 $\operatorname{ran}T$ 上良定义, 因为同像向量的差属于 $\ker T$. 在这个有限维空间中用 Riesz 表示, 得到 $a\in\operatorname{ran}T$ 使 $(Tf,a)_{\mathbb C^m}=(f,g)_H$. 因此 $a\in \mathcal C_T$ 且 $g_a=g$.
+		由定义, 每个 $g_a$ 都垂直于 $\ker T$. 反过来, 若 $g\perp\ker T$, 则 $Tf\mapsto(f,g)_H$ 在 $\operatorname{ran}T$ 上良定义, 因为同像向量的差属于 $\ker T$. 在这个有限维空间中用\hyperref[sec:riesz-representation]{Riesz 表示定理}, 得到 $a\in\operatorname{ran}T$ 使 $(Tf,a)_{\mathbb C^m}=(f,g)_H$. 因此 $a\in \mathcal C_T$ 且 $g_a=g$.
 
 		由于 $D$ 稠密, 表示向量唯一. 等式两边都对第二变量共轭线性, 所以 $a\mapsto g_a$ 线性. 它的核恰为 $(\operatorname{ran}T)^\perp\subset \mathcal C_T$. 由秩与零度公式即得余维.
 	\end{proof}
 	所以 $\overline{\ker T}$ 是这些连续延拓的公共核. 例如, 删去多项式的前若干项会留下几条独立的限制? 先求代数上的条件, 再筛出连续的组合, 两次计数可以不同 (习题~\ref{ex:finite-annihilator}).
-
-\begin{remark}{系数趋零不等于完备}{}
-	Bessel 不等式已给出 $c_n\to0$. 要检验完备性, 须问所有系数都为零时能否推出 $f=0$.
-\end{remark}
-
-\begin{example}{删掉一个方向}{}
-	从 $\ell^2$ 的标准基删去 $e_1$, 剩余向量的闭线性包是 $\{x:x_1=0\}$. 这次丢掉的坐标连续, $e_1$ 到该空间的距离是 $1$.
-\end{example}
 
 \subsection{正交化怎样给出 Legendre 方程}\label{sec:legendre-common}
 	把 $x^n$ 投影到次数低于 $n$ 的多项式空间, 余项只有一个可能的方向. 例如式~\eqref{eq:projection-affine-example} 给出的 $q=x^2-1/3$ 满足 $-((1-x^2)q')'=6q$. 为什么等号左边的微分运算保留了余项的方向?
@@ -222,8 +213,7 @@
 	\]
 \end{lemma}
 \begin{proof}
-	前 $n+1$ 项张成 $\mathbb C[x]_{\le n}$. 因多项式在 $L^2(J)$ 中稠密
-	(见命题~\ref{prop:l2-point-loss} 的证明), 这组向量完备.
+	前 $n+1$ 项张成 $\mathbb C[x]_{\le n}$. 由\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}, 多项式在 $L^2(J)$ 中稠密, 故这组向量完备.
 	由 $\mathcal L u=-pu''+2xu'$ 知 $\mathcal L$ 不提高次数.
 	又因 $p(\pm1)=0$, 对任意多项式 $u,v$ 有
 	\[
@@ -269,7 +259,11 @@
 \noindent 习题~\ref{ex:paired-point-constraints} 和~\ref{ex:finite-annihilator} 连做, 比较约束的条数与闭包的余维. 解答见附录~\ref{app:answers-ch4}.
 \begin{enumerate}[label=\slquestionnumber{4.\arabic*},ref=4.\arabic*]
 	\slquestion{double-orthogonal} \textbf{[基础]} 设 $(e_j)_{j\ge1}$ 为 $\ell^2$ 的标准基, $M_N=\operatorname{span}\{e_j-e_{j+1}:1\le j\le N\}$. 求 $e_1$ 到 $M_N$ 的距离. 各 $M_N$ 中的向量坐标和都为零, 为什么它们的并却稠密?
-	\slquestion{constant-projection} \textbf{[基础]} 在 $L^2_r(a,b)$ 中求 $f$ 到常数子空间的投影, 并写出最佳逼近误差.
+	\slquestion{constant-projection} \textbf{[主线]} 在 $L^2_r(a,b)$ 中求 $f$ 到常数子空间的投影, 并写出最佳逼近误差. 设两根弦的两端均自由, 振型分别满足
+	\[
+		-y''=\lambda r_j y,\qquad y'(a)=y'(b)=0,\qquad j=1,2,
+	\]
+	其中 $r_1,r_2\in C[a,b]$ 均为正. 证明: 两根弦对所有位形 $f\in L^2(a,b)$ 给出相同的零模态分量, 当且仅当两种线密度成比例. 只比较多项式位形是否就够了?
 	\slquestion{orthonormal-weak-zero} \textbf{[基础]} 设 $(e_n)_{n\ge1}$ 是 $H$ 的正交规范基, $P_N$ 是前 $N$ 项的正交投影. 证明 $\|f-P_Nf\|\to0$ 在每个紧集上一致成立. 取 $f=e_{N+1}$ 说明为何不能换成闭单位球.
 	\slquestion{integral-riesz} \textbf{[主线]} 对 $\ell(f)=\int_a^bf(x)\,dx$, 在 $L^2_r$ 中求 Riesz 表示向量和泛函范数.
 	\slquestion{quadratic-sine} \textbf{[主线]} 求 $f(x)=x(\pi-x)$ 的正弦系数 $b_n=\frac2\pi\int_0^\pi f(x)\sin(nx)\,dx$. 仅用本章的结论和这些系数, 能说明哪些收敛性质?

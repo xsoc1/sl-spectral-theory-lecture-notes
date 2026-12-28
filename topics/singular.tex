@@ -255,7 +255,7 @@
 		D_\infty:=\bigcap_{x_0<t<b}D_t=\{m:|m-d_\infty|\le\rho_\infty\}.
 	\]
 	其中每个 $m$ 都使 $y_m$ 在右端平方可积, 因为积分不超过 $\operatorname{Im}m/\eta$.
-	LC 时 $s_z$ 平方可积, 故 $C_t$ 有有限正极限, $\rho_\infty>0$; LP 时若交集中有两个不同的 $m$, 就有两个线性无关的平方可积解, 故交集只能是一个点. 这也解释了两种名称. 下半平面的解由上半平面的解取共轭得到.
+	LC 时 $s_z$ 平方可积, 故 $C_t$ 有有限正极限, $\rho_\infty>0$; LP 时若交集中有两个不同的 $m$, 就有两个线性无关的平方可积解, 故交集只能是一个点. 这也解释了两种名称. 系数与在 $x_0$ 处的初值矩阵都为实, 由初值唯一性, $c_{\bar z}=\overline{c_z}$, $s_{\bar z}=\overline{s_z}$. 因而 $\overline{y_m}=c_{\bar z}+\bar m s_{\bar z}$, 下半平面相应的圆盘由上半平面的圆盘关于实轴反射得到.
 \end{proof}
 
 	左端作反射 $x\mapsto-x$ 即得同一判别. 正则端的两支解都有界且 $r$ 可积, 按此判别属于 LC.
@@ -303,7 +303,7 @@
 	一般地, 取内部闭段 $I_n$ 递增穷尽 $(a,b)$, 令 $h_n=h\mathbf1_{I_n}$, 相应的解为 $f_n$. 由两积分的绝对收敛, $f_n(x)\to f(x)$. 由上述估计和 Fatou 引理, $\|f\|_H\le\liminf_n\|f_n\|_H\le\|h\|_H/|\operatorname{Im}z|$. 所以 $f\in\mathcal D_{\max}$.
 
 	对 $Y_f,Y_\psi$ 取行列式得 $W_p(f,\psi)(x)=-\int_x^b r h\psi\to0$. 若右端为 LC, 则 $f$ 的坐标与 $\psi$ 的非零坐标共线, 故满足右端条件. 左端同理.
-	于是对每个非实 $z$, $A-zI$ 满射且解唯一, 其逆正由式~\eqref{eq:green-state} 的第一分量给出. 取 $z=\pm i$, 按\hyperref[sec:nonreal-range]{命题~\ref*{prop:integrable-regular} 证明中的两个满射点判据}, 先得 $D(A)$ 稠密, 再得 $A=A^*$.
+	于是对每个非实 $z$, $A-zI$ 满射且解唯一, 其逆正由式~\eqref{eq:green-state} 的第一分量给出. 取 $z=\pm i$, 按\hyperref[lem:nonreal-range]{两点满射判据 (引理~\ref*{lem:nonreal-range} (i))}, 先得 $D(A)$ 稠密, 再得 $A=A^*$.
 \end{proof}
 
 	这里讨论分离条件. 两端均为 LC 时还可以把两对坐标耦合起来, 如正则区间上的周期条件.
@@ -355,7 +355,7 @@
 	\[
 		(A_b-zI)(f_z-f_\zeta)=(z-\zeta)f_\zeta
 	\]
-	得 $f_z=f_\zeta+hR_zf_\zeta$. 由\hyperref[proof:weyl-kernel]{满射证明中的估计}, $\|R_\zeta\|\le1/|\operatorname{Im}\zeta|$, 故 $|h|\,\|R_\zeta\|<1$. 将 $(A_b-zI)R_\zeta=I-hR_\zeta$ 左乘 $R_z$, 再展开几何级数, 得到算子范数下的等式
+	得 $f_z=f_\zeta+hR_zf_\zeta$. 由\hyperref[lem:nonreal-range]{非实预解估计 (引理~\ref*{lem:nonreal-range} (ii))}, $\|R_\zeta\|\le1/|\operatorname{Im}\zeta|$, 故 $|h|\,\|R_\zeta\|<1$. 将 $(A_b-zI)R_\zeta=I-hR_\zeta$ 左乘 $R_z$, 再展开几何级数, 得到算子范数下的等式
 	\[
 		R_z=R_\zeta(I-hR_\zeta)^{-1}
 		=(I-hR_\zeta)^{-1}R_\zeta
@@ -368,7 +368,7 @@
 	于是 $m_b(z)=m_b(\zeta)+h(f_z,\overline{f_\zeta})_r$ 在 $\zeta$ 附近有收敛幂级数, 即 $m_b$ 在上下半平面分别解析.
 
 	\leavevmode\phantomsection\label{sec:weyl-halfline}\bookmark[level=subsubsection,dest=\hyperget{currentanchor}{}]{把均匀弦延伸到无穷远.}\textbf{把均匀弦延伸到无穷远.}
-	仍取 $p=r=1,q=0$, 在 $[0,\infty)$ 上取 $x_0=0$, 算子 $A_b$ 的左端条件为 $y(0)=0$. 参数为零时常数解在无穷远不平方可积, 故右端是 LP 端. 在上半平面取 $\operatorname{Im}\sqrt z>0$, 则 $f_z(x)=e^{i\sqrt z\,x}$, $m_b(z)=i\sqrt z$.
+	仍取 $p=r=1,q=0$, 在 $[0,\infty)$ 上取 $x_0=0$, 算子 $A_b$ 的左端条件为 $y(0)=0$. 参数为零时常数解在无穷远不平方可积, 故右端是 LP 端, 不再给条件. 此时 $A_b$ 正是\hyperref[ex:halfline-resolvent]{习题~\ref*{ex:halfline-resolvent}}中的 $A_+$. 在上半平面取 $\operatorname{Im}\sqrt z>0$, 则 $f_z(x)=e^{i\sqrt z\,x}$, $m_b(z)=i\sqrt z$.
 	它的虚部怎样给出谱带的大小?
 
 	这里引用\hyperref[src:egnt-weyl]{Eckhardt 等 [\ref*{src:egnt-weyl}]}的引理 9.1--9.2 和定理 9.3. 在这个左端固定的半线问题中, 取 $c_z(x)=\cos(\sqrt z\,x)$, $s_z(x)=\sin(\sqrt z\,x)/\sqrt z$.
@@ -378,7 +378,9 @@
 		\lim_{\delta\downarrow0}\lim_{\varepsilon\downarrow0}
 		\frac1\pi\int_{\alpha+\delta}^{\beta+\delta}\operatorname{Im}m_b(t+i\varepsilon)\,dt .
 	\]
-	在有界区间上, 当 $0<\varepsilon\le1$ 时被积函数 $\operatorname{Re}\sqrt{t+i\varepsilon}$ 一致有界且趋于 $\sqrt{\max\{t,0\}}$. 依次取极限得 $d\rho(t)=\pi^{-1}\sqrt{\max\{t,0\}}\,dt$. 所以正半轴上每个长度非零的区间都有谱质量, 单点却都没有. 在谱侧令 $x=1+t$, 将函数 $F$ 送到 $\pi^{-1/2}(x-1)^{1/4}F(x-1)$. 换元给出到 $L^2([1,\infty),dx)$ 的酉映射 (乘子几乎处处非零, 反向除回即可). 于是 $A_b+I$ 正是\hyperref[sec:continuous-band]{专题二的乘法模型} $M_x$. 先积分再取极限至关重要: 有限弦的 $-k\cot(k\ell)$ 在实轴上除极点外边值为实数, 只看虚部的几乎处处极限就会漏掉全部本征值.
+	在有界区间上, 当 $0<\varepsilon\le1$ 时被积函数 $\operatorname{Re}\sqrt{t+i\varepsilon}$ 一致有界且趋于 $\sqrt{\max\{t,0\}}$. 依次取极限得 $d\rho(t)=\pi^{-1}\sqrt{\max\{t,0\}}\,dt$. 所以正半轴上每个长度非零的区间都有谱质量, 单点却都没有. 在谱侧令 $x=1+t$, 将函数 $F$ 送到 $\pi^{-1/2}(x-1)^{1/4}F(x-1)$. 换元给出到 $L^2([1,\infty),dx)$ 的酉映射 (乘子几乎处处非零, 反向除回即可). 于是 $A_b+I$ 酉等价于乘法算子 $M_x$, $R_+=(A_b+I)^{-1}$ 则对应于乘以 $1/x$. 先积分再取极限至关重要: 有限弦的 $-k\cot(k\ell)$ 在实轴上除极点外边值为实数, 只看虚部的几乎处处极限就会漏掉全部本征值.
+
+	沿半线弦接读\hyperref[sec:modern-entry]{\S\ref*{sec:modern-entry}}, 可用谱底附近的一段区间解释 $R_+$ 为什么不紧.
 
 \section{零通量选出的 Legendre 算子}\label{sec:legendre-zero-flux}
 	回到 $J=(-1,1)$, $p=1-x^2$, $\mathcal Ly=-(py')'$. 在参数 $0$ 处, \hyperref[exa:legendre-log-pair]{例~\ref*{exa:legendre-log-pair}}的 $1,\psi$ 在两端都平方可积且 $W_p(1,\psi)=1$, 故两端都是 LC 端. 不用重新解方程, 已知每端各需一个分离条件. 哪个条件恰好表示能量有限?
@@ -415,7 +417,7 @@
 	二者都平方可积, 但 $pv'$ 在两端的极限分别为 $-1,1$, $pP_1'$ 却在两端为零. 有限能量选出 $x$ 的倍数, 并不要求普通导数为零.
 \end{example}
 
-	取\hyperref[lem:legendre-polynomial-basis]{引理~\ref*{lem:legendre-polynomial-basis}}中的正交规范基 $L_n$, 记 $\mu_n=n(n+1)$, $y_n=(y,L_n)_{L^2}$. 现在可以把边界条件和谱系数条件直接对照.
+	对\hyperref[lem:legendre-polynomial-basis]{正交规范基 $L_n$}, 记 $\mu_n=n(n+1)$, $y_n=(y,L_n)_{L^2}$.
 
 \begin{theorem}{Legendre 零通量实现与谱系数域}{legendre-zero-flux}
 	令 $T_{\mathrm{Leg}}y=\mathcal Ly$, $D(T_{\mathrm{Leg}})=\{y\in\mathcal D_{\max}:b_{-1}(y)=b_1(y)=0\}$.
@@ -438,7 +440,7 @@
 	若 $z$ 不在这列本征值中, 则 $1/(\mu_n-z)$ 和 $\mu_n/(\mu_n-z)$ 均有界, 逐项除以 $\mu_n-z$ 就得到取值于算子域的有界逆. 所以全谱为 $\lambda_{n+1}=n(n+1)$.
 
 	在 $z=0$ 处, 方程 $T_{\mathrm{Leg}}y=g$ 可解当且仅当 $g_0=0$, 即 $g$ 的均值为零. 此时 $y_0$ 任意, $y_n=g_n/\mu_n$ ($n\ge1$).
-	\hyperref[sec:legendre-scale]{\S\ref*{sec:legendre-scale}} 将把谱权从 $\mu_n$ 变为 $1+\mu_n$, 再问怎样从导数辨认各层空间.
+	如何从导数辨认谱权 $1+\mu_n$ 对应的各层空间? 由\hyperref[ch:energy-powers]{第 10 章}接读\hyperref[sec:legendre-scale]{\S\ref*{sec:legendre-scale}}.
 
 \section{习题}\label{sec:singular-exercises}
 	\noindent 本节习题解答见附录~\ref{app:answers-s1}.
@@ -451,5 +453,5 @@
 	\slquestion{legendre-forcing} \textbf{[拓展]} 对\hyperref[thm:legendre-zero-flux]{定理~\ref*{thm:legendre-zero-flux}}中的零通量实现, 比较 $T_{\mathrm{Leg}}y=1$ 和 $T_{\mathrm{Leg}}y=x$ 的可解性. 对可解的一式写出零均值解.
 \end{enumerate}
 
-\chapterref{可积系数的初值问题、端点分类与分离条件见\hyperref[src:egnt-weyl]{Eckhardt 等 [\ref*{src:egnt-weyl}]}第 2, 4--6 节. 同文第 7--10 节从预解核讲到 Weyl 系数与谱表示. 关于移位后的 Legendre 算子及其左定域, 可参阅\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}第 1 节式 (1.11)--(1.14). 该文式 (1.12) 中的零通量域正是这里的 $D(T_{\mathrm{Leg}})$, 算子为 $T_{\mathrm{Leg}}+I$.}
+\chapterref{\hyperref[src:egnt-weyl]{Eckhardt 等 [\ref*{src:egnt-weyl}]}第 2, 4--6 节论初值与端点, 第 7--10 节论预解核、Weyl 系数与谱表示. \hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}式 (1.11)--(1.14) 论 Legendre 左定域; 式 (1.12) 取 $T_{\mathrm{Leg}}+I$, 域为 $D(T_{\mathrm{Leg}})$.}
 \end{slreading}

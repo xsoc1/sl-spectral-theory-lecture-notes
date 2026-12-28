@@ -31,19 +31,20 @@
 	\end{equation}
 	所以不必逐个寻找 $p_n$ 的系数. 只要近似多项式满足两条边界条件, 它就已经是原族的有限组合. 问题在于怎样消去两个端点的残差而不破坏所需范数下的收敛.
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
 \section{等距下降与两层空间的识别}\label{sec:shift-domains}
 	度量 $f$ 在第二层和第三层的长度, 只需分别计算 $A_cf$ 的 $L^2$ 范数和能量范数.
 
 \begin{lemma}{下降两阶的等距同构}{shift-down}
-	对每个 $r\ge0$, 算子 $A_c:\Ksp{r+2}\to\Ksp{r}$ 是等距线性满射. 因而对任意族 $\mathcal G\subset\Ksp{r+2}$,
+	对每个 $s\ge0$, 算子 $A_c:\Ksp{s+2}\to\Ksp{s}$ 是等距线性满射. 因而对任意族 $\mathcal G\subset\Ksp{s+2}$,
 	\[
-		\overline{\operatorname{span}\mathcal G}^{\,\Ksp{r+2}}=\Ksp{r+2}
+		\overline{\operatorname{span}\mathcal G}^{\,\Ksp{s+2}}=\Ksp{s+2}
 		\quad\Longleftrightarrow\quad
-		\overline{\operatorname{span}A_c\mathcal G}^{\,\Ksp{r}}=\Ksp{r}.
+		\overline{\operatorname{span}A_c\mathcal G}^{\,\Ksp{s}}=\Ksp{s}.
 	\]
 \end{lemma}
 \begin{proof}
-	由\hyperref[thm:krein-resolvent]{定理~\ref*{thm:krein-resolvent}}, $A_c$ 自伴, 下界为 $c>0$, 且有完备正交规范本征系. 对 $U_s f=A_c^{s/2}f$ 用\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties}} (iii), (iv), 得 $A_c=U_r^{-1}U_{r+2}$ 在所述两层之间是酉映射. 它与逆映射都连续, 故把线性包的闭包映为像族线性包的闭包.
+	由\hyperref[thm:krein-resolvent]{定理~\ref*{thm:krein-resolvent}}, $A_c$ 自伴, 下界为 $c>0$, 且有完备正交规范本征系. 记 $U_t f=A_c^{t/2}f$ ($t\ge0$). 由\hyperref[thm:scale-properties]{定理~\ref*{thm:scale-properties}} (iii), (iv), 得 $A_c=U_s^{-1}U_{s+2}$ 在所述两层之间是酉映射. 它与逆映射都连续, 故把线性包的闭包映为像族线性包的闭包.
 \end{proof}
 
 	例如, 对 $g\in L^2(I)$ 和 $q\in\mathcal P_K$,
@@ -158,18 +159,18 @@
 	\]
 	由\hyperref[thm:sparse-density-two]{定理~\ref*{thm:sparse-density-two}}, 余下的族在第二层完备, 当且仅当它还能逼近 $p_4$. \hyperref[thm:cofinite-two-traces]{定理~\ref*{thm:cofinite-two-traces}} 将用原点迹判定这一点. 这里看删项怎样改变正交方程.
 
-	\phantomsection\label{proof:sparse-lower-to-l2}取 $r=0,1$, $f\in\Ksp{r+2}$. 因 $x^4,x^2$ 都不在 $D(A_c)$ 中, 不能把 $(f,p_4)_{r+2,c}$ 拆成两个矩. 由\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down}}, 对保留的指标集 $J\subseteq\mathcal D$,
+	\phantomsection\label{proof:sparse-lower-to-l2}取 $s=0,1$, $f\in\Ksp{s+2}$. 因 $x^4,x^2$ 都不在 $D(A_c)$ 中, 不能把 $(f,p_4)_{s+2,c}$ 拆成两个矩. 由\hyperref[lem:shift-down]{引理~\ref*{lem:shift-down}}, 对保留的指标集 $J\subseteq\mathcal D$,
 	\[
 		f\perp\{p_n:n\in J\}
 		\quad\Longleftrightarrow\quad
-		(w,A_cp_n)_{r,c}=0\quad(n\in J),\qquad w=A_cf.
+		(w,A_cp_n)_{s,c}=0\quad(n\in J),\qquad w=A_cf.
 	\]
-	在 $\Ksp{r}$ 中可以逐项展开 $A_cp_n$. 由\hyperref[sec:annihilator-test]{正交补判据}, 子族完备当且仅当这些方程在 $\Ksp{r}$ 中只有零解.
+	在 $\Ksp{s}$ 中可以逐项展开 $A_cp_n$. 由\hyperref[sec:annihilator-test]{正交补判据}, 子族完备当且仅当这些方程在 $\Ksp{s}$ 中只有零解.
 
 \subsection{从形式微分式得到一阶递推}\label{sec:moment-growth}
 	设 $w$ 满足上述正交方程. 固定 $\varepsilon=0$ (偶支) 或 $1$ (奇支), 对 $j\ge0$ 记
 	\[
-		X_j=x^{2j+\varepsilon},\qquad m_j=(w,X_j)_{r,c},\qquad
+		X_j=x^{2j+\varepsilon},\qquad m_j=(w,X_j)_{s,c},\qquad
 		\gamma_j=(2j+\varepsilon)(2j+\varepsilon-1).
 	\]
 	在 $\mathbb C[x]$ 上令 $L_{\mathrm{poly}}q=cq-q''$. 它在 $\mathcal P_K$ 上与 $A_c$ 一致, 故由式~\eqref{eq:ch14-family},
@@ -181,7 +182,7 @@
 	\end{equation}
 	第二变量共轭线性, 但上式的系数全为实数. 记
 	\[
-		d_j=(w,L_{\mathrm{poly}}X_j)_{r,c}=cm_j-\gamma_jm_{j-1}\quad(j\ge1).
+		d_j=(w,L_{\mathrm{poly}}X_j)_{s,c}=cm_j-\gamma_jm_{j-1}\quad(j\ge1).
 	\]
 	保留 $p_\varepsilon$ 就有 $m_0=0$, 因为 $A_cp_\varepsilon=cX_0$. 对 $j\ge2$, 保留 $p_{2j+\varepsilon}$ 恰好要求 $d_j/j=d_{j-1}/(j-1)$. 例如只删 $p_4$, 偶支就少了 $d_2=2d_1$ 这一式, $d_j/j$ 仍从 $j=2$ 起恒定 (习题~\ref{ex:growth-initial-terms}).
 
@@ -219,18 +220,18 @@
 
 \subsection{第二和第三层的矩证明}\label{sec:moment-second}
 \begin{lemma}[unbreakable]{两个低阶空间中的矩估计}{moments-form}
-	对 $r=0,1$, 多项式在 $\Ksp{r}$ 中稠密, 且对 $w\in\Ksp{r}$ 和 $k\ge0$,
+	对 $s=0,1$, 多项式在 $\Ksp{s}$ 中稠密, 且对 $w\in\Ksp{s}$ 和 $k\ge0$,
 	\[
-		|(w,x^k)_{r,c}|\le\Knorm{w}{r}\Knorm{x^k}{r}
-		\le\Knorm{w}{r}
+		|(w,x^k)_{s,c}|\le\Knorm{w}{s}\Knorm{x^k}{s}
+		\le\Knorm{w}{s}
 		\begin{cases}
-			\sqrt{2/(2k+1)},&r=0,\\
-			\sqrt{(2+2c)(k+1)},&r=1.
+			\sqrt{2/(2k+1)},&s=0,\\
+			\sqrt{(2+2c)(k+1)},&s=1.
 		\end{cases}
 	\]
 \end{lemma}
 \begin{proof}
-	稠密性在 $L^2(I)$ 中见\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}} 的证明, 在 $\Ksp{1}$ 中见\hyperref[prop:polynomials-first-scale]{命题~\ref*{prop:polynomials-first-scale}}. 用 Cauchy--Schwarz 后, 零阶只须算 $\int_{-1}^1x^{2k}\,dx=2/(2k+1)$.
+	稠密性在 $L^2(I)$ 中见\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}, 在 $\Ksp{1}$ 中见\hyperref[prop:polynomials-first-scale]{命题~\ref*{prop:polynomials-first-scale}}. 用 Cauchy--Schwarz 后, 零阶只须算 $\int_{-1}^1x^{2k}\,dx=2/(2k+1)$.
 
 	\phantomsection\label{sec:moment-third}从第三层降到第一层, 还要计入导数. 由式~\eqref{eq:ch14-form}, $\Knorm{1}{1}^2=2c$, 而对 $k\ge1$,
 	\[
@@ -240,7 +241,7 @@
 \end{proof}
 
 \begin{proof}[两层完备性的矩证明]
-	设 $f\in\Ksp{r+2}$ 正交于原族, $r=0,1$. \phantomsection\label{proof:sparse-exclude-free-moments}若 $w=A_cf$ 的某一支有 $m_1\ne0$, 则由式~\eqref{eq:ch14-moment-recurrence} 和\hyperref[lem:moment-growth]{引理~\ref*{lem:moment-growth}},
+	设 $f\in\Ksp{s+2}$ 正交于原族, $s=0,1$. \phantomsection\label{proof:sparse-exclude-free-moments}若 $w=A_cf$ 的某一支有 $m_1\ne0$, 则由式~\eqref{eq:ch14-moment-recurrence} 和\hyperref[lem:moment-growth]{引理~\ref*{lem:moment-growth}},
 	\[
 		|m_j|=|m_1|u_j^{(\varepsilon)}\ge |m_1|(4/c)^{j-1}j!.
 	\]
@@ -259,7 +260,7 @@
 			F(A_cp_n)=0\quad(n\in\mathcal D),\qquad
 			F(x^{2+\varepsilon})=\overline{\alpha_\varepsilon}\quad(\varepsilon=0,1).
 		\]
-		若初值不全为零, 构造一列多项式 $q_j$, 使 $F(q_j)=1$, 而 $q_j$ 同时在 $L^2(I)$ 和 $\Ksp{1}$ 中趋于零. 对 $r=0,1$, 何时存在 $w\in\Ksp{r}$ 使 $F(q)=(q,w)_{r,c}$ 对所有多项式成立?
+		若初值不全为零, 构造一列多项式 $q_j$, 使 $F(q_j)=1$, 而 $q_j$ 同时在 $L^2(I)$ 和 $\Ksp{1}$ 中趋于零. 对 $s=0,1$, 何时存在 $w\in\Ksp{s}$ 使 $F(q)=(q,w)_{s,c}$ 对所有多项式成立?
 	\end{enumerate}
 \begin{slhints}
 	习题~\ref{ex:p5-boundary-image} 先看 $x^5$ 项.

@@ -1,6 +1,8 @@
 \chapter{从能量到算子幂}\label{ch:energy-powers}
 \chapterintro{辨认 Dirichlet 算子的平方根域和整数幂域. 用同一组谱系数比较能量收敛与图范数收敛, 再从余弦截断的边界项算出导数误差.}{能量恒等式 $(A_Du,u)_{L^2}=\Ltwonorm[L^2]{u'}^2$ 的两边是否在同一个域上有意义? 为什么余弦截断能在 $\Sob{1}$ 中逼近一个光滑函数, 却未必能在 $\Sob{2}$ 中逼近它?}
 
+	回到有限弦上, \hyperref[thm:sl-spectral]{本征展开}把平方平均误差写成系数平方和. 若改看弹性能, 同样大小的系数放在不同振型上, 代价相差多少?
+
 \section{一个高频例子}
 \begin{example}{振幅变小并不等于能量变小}{energy-high-mode}
 	在 $(0,\pi)$ 上令 $e_n(x)=\sqrt{2/\pi}\sin nx$, 并取 $u_N=e_N/N$.
@@ -77,7 +79,7 @@
 		J\colon L^2(0,\pi)\longrightarrow\{1\}^{\perp_{L^2}},\qquad
 		Je_n=\sqrt{2/\pi}\cos nx\quad(n\ge1).
 	\]
-	右边是零均值子空间的正交规范基, 所以 $J$ 从有限和唯一延拓为酉映射. 由\hyperref[thm:energy-domain]{上一定理}证明中的系数公式,
+	右边是零均值子空间的正交规范基, 所以 $J$ 从有限和唯一延拓为酉映射. 对 $u\in\Sobzero{1}$, $u'$ 的均值为零, 由分部积分, 第 $n$ 个正频率的余弦系数是 $nu_n$. 因此
 	\[
 		u'=J\Lambda_D^{1/2}u,\qquad
 		(u',v')_{L^2}=(\Lambda_D^{1/2}u,\Lambda_D^{1/2}v)_{L^2}\quad(u,v\in \Sobzero{1}).
@@ -164,20 +166,20 @@
 	\begin{equation}\label{eq:fourier-derivative-switch}
 		\begin{aligned}
 			(C_Nu)'&=S_N(u'),\\
-			(S_Nu)'&=C_N(u')+u(0)K_N(x,0)-u(\pi)K_N(x,\pi),
+			(S_Nu)'&=C_N(u')+u(0)K_N^{\cos}(x,0)-u(\pi)K_N^{\cos}(x,\pi),
 		\end{aligned}
 	\end{equation}
-	其中 $K_N(x,t)=\sum_{n=0}^N h_n(x)h_n(t)$.
+	其中 $K_N^{\cos}(x,t)=\sum_{n=0}^N h_n(x)h_n(t)$. 对 Neumann 问题, 它就是\hyperref[defn:projection-kernel]{定义~\ref*{defn:projection-kernel}}中的 $K_{N+1}^{\mathrm{SL}}$: 频率从 $0$ 起, 谱序号从 $1$ 起.
 \end{lemma}
 \begin{proof}
 	对 $n\ge1$, 有 $e_n'=nh_n$, $h_n'=-ne_n$. 用\hyperref[eq:sobolev-ibp]{分部积分公式~(\ref*{eq:sobolev-ibp})}把导数从 $u$ 移到基函数上. 因 $e_n$ 在两端为零, 得 $(u',e_n)_{L^2}=-n(u,h_n)_{L^2}$. 乘以 $e_n(x)$ 再从 $1$ 加到 $N$ 即得第一式. 换成 $h_n$ 时, 边界项保留下来:
 	\[
 		(u',h_n)_{L^2}=u(\pi)h_n(\pi)-u(0)h_n(0)+n(u,e_n)_{L^2}.
 	\]
-	对常数模态另有 $(u',h_0)_{L^2}=(u(\pi)-u(0))/\sqrt\pi$. 乘以对应的 $h_n(x)$ 后从 $0$ 加到 $N$, 两组端点项分别合成 $u(\pi)K_N(x,\pi)$ 和 $-u(0)K_N(x,0)$. 移项即得第二式.
+	对常数模态另有 $(u',h_0)_{L^2}=(u(\pi)-u(0))/\sqrt\pi$. 乘以对应的 $h_n(x)$ 后从 $0$ 加到 $N$, 两组端点项分别合成 $u(\pi)K_N^{\cos}(x,\pi)$ 和 $-u(0)K_N^{\cos}(x,0)$. 移项即得第二式.
 \end{proof}
 
-	例如 $u(x)=x$ 时, $C_N(u')=1$, 但 $(S_Nu)'$ 的积分必为零. 由 \eqref{eq:fourier-derivative-switch}, $C_N(u')-(S_Nu)'=\pi K_N(x,\pi)$. 这个差的积分等于 $\pi$, 因为 $K_N$ 中只有常数项 $1/\pi$ 的积分不为零.
+	例如 $u(x)=x$ 时, $C_N(u')=1$, 但 $(S_Nu)'$ 的积分必为零. 由 \eqref{eq:fourier-derivative-switch}, $C_N(u')-(S_Nu)'=\pi K_N^{\cos}(x,\pi)$. 这个差的积分等于 $\pi$, 因为 $K_N^{\cos}$ 中只有常数项 $1/\pi$ 的积分不为零.
 
 \begin{example}[unbreakable]{一对相差一次求导的多项式}{fourier-quadratic-pair}
 	取 $f(x)=x^2/2$, $g(x)=x$. 由 $\int_0^\pi x\sin nx\,dx=(-1)^{n+1}\pi/n$ 及\hyperref[lem:fourier-derivative-switch]{交换公式}中的系数关系, 得
@@ -286,14 +288,14 @@
 
 	对任意 $u\in \Sob{2}(0,\pi)$, 记 $\alpha=u'(0)$, $\beta=u'(\pi)$. 连用两次\hyperref[lem:fourier-derivative-switch]{交换公式}, 得
 	\[
-		(C_Nu)''=C_N(u'')+\alpha K_N(\cdot,0)-\beta K_N(\cdot,\pi).
+		(C_Nu)''=C_N(u'')+\alpha K_N^{\cos}(\cdot,0)-\beta K_N^{\cos}(\cdot,\pi).
 	\]
 	这两项边界残差在余弦投影的像空间中, 与 $u''-C_N(u'')$ 正交. 由 $h_n$ 的正交规范性,
 	\[
 		\begin{aligned}
-			\Ltwonorm[L^2]{K_N(\cdot,0)}^2
-			&=\Ltwonorm[L^2]{K_N(\cdot,\pi)}^2=(2N+1)/\pi,\\
-			(K_N(\cdot,0),K_N(\cdot,\pi))_{L^2}
+			\Ltwonorm[L^2]{K_N^{\cos}(\cdot,0)}^2
+			&=\Ltwonorm[L^2]{K_N^{\cos}(\cdot,\pi)}^2=(2N+1)/\pi,\\
+			(K_N^{\cos}(\cdot,0),K_N^{\cos}(\cdot,\pi))_{L^2}
 			&=\biggl(1+2\sum_{n=1}^N(-1)^n\biggr)/\pi=(-1)^N/\pi.
 		\end{aligned}
 	\]
@@ -310,8 +312,8 @@
 
 	回到\hyperref[exa:fourier-quadratic-pair]{二次函数} $f=x^2/2$. 此时 $\alpha=0$, $\beta=\pi$, $C_N(f'')=1$, 于是
 	\begin{equation}\label{eq:fourier-curvature-defect}
-		(C_Nf)''(x)=1-\pi K_N(x,\pi),\qquad
-		\pi K_N(x,\pi)=1+2\sum_{n=1}^N(-1)^n\cos nx.
+		(C_Nf)''(x)=1-\pi K_N^{\cos}(x,\pi),\qquad
+		\pi K_N^{\cos}(x,\pi)=1+2\sum_{n=1}^N(-1)^n\cos nx.
 	\end{equation}
 	此时只剩右端斜率的贡献,
 	\[
@@ -334,7 +336,7 @@
 	上面的估计还给出了一个范数极限. 按第一变量线性的约定取共轭, 将测试函数放在第一位, 得
 	\[
 		\sup_{\Sobnorm{\varphi}{1}\le1}
-		\bigl|(\varphi,K_N(\cdot,\pi))_{L^2}-\varphi(\pi)\bigr|
+		\bigl|(\varphi,K_N^{\cos}(\cdot,\pi))_{L^2}-\varphi(\pi)\bigr|
 		\le\pi^{-1}\Ltwonorm[L^2]{S_Ng-g}\longrightarrow0.
 	\]
 	也就是说, $\varphi\mapsto(C_N\varphi)(\pi)$ 在 $(\Sob{1})^*$ 中趋于右端点值泛函, 它在 $L^2$ 上的范数却是 $\sqrt{(2N+1)/\pi}$. \hyperref[prop:scale-functional]{第 11 章的泛函判据}将给出使端点值连续的全部余弦谱阶数.
@@ -419,7 +421,7 @@
 	\]
 	由于 $u-U_N=w-C_Nw$, 零阶, 一阶和二阶误差分别是 $w-C_Nw$, $w'-S_N(w')$ 和 $w''-C_N(w'')$, 都在 $L^2$ 中趋于零. 又因 $b''$ 是常数, $C_N(b'')=b''$, 故 $w''-C_N(w'')=u''-C_N(u'')$.
 
-	若 $u$ 的两端斜率都为零, 则 $b=0$, 这就证明了未经修正的截断也收敛. 反之, 每个 $C_Nu$ 在两端的斜率都是零. 若 $C_Nu\to u$ 于 $\Sob{2}$, 则由\hyperref[thm:sobolev-traces]{导数迹的连续性 (定理~\ref*{thm:sobolev-traces})}得 $u'(0)=u'(\pi)=0$.
+	若 $u$ 的两端斜率都为零, 则 $b=0$, 这就证明了未经修正的截断也收敛. 反之, 每个 $C_Nu$ 在两端的斜率都是零. 若 $C_Nu\to u$ 于 $\Sob{2}$, 则由\hyperref[cor:sobolev-polynomial-density]{导数迹的连续性 (推论~\ref*{cor:sobolev-polynomial-density})}得 $u'(0)=u'(\pi)=0$.
 \end{proof}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<16\baselineskip\newpage\fi
