@@ -55,7 +55,7 @@
 \title{Sturm--Liouville 谱理论与左定空间\\[.7em]
 	{\Large 从自伴边值问题到受约束的多项式逼近}}
 \author{BVE research / Sturm--Liouville theory}
-\date{第二版\quad v2.6.0\quad 2026-12-28}
+\date{第二版\quad v2.7.0\quad 2026-12-29}
 
 % The two optional readings have independent counters and PDF destinations.
 \newenvironment{slreading}[3]{%
@@ -84,7 +84,7 @@
 	\bookmark[level=part,dest=\hyperget{currentanchor}{}]{目录}%
 }
 \begingroup
-	\linespread{1.12}\selectfont
+	\linespread{1.085}\selectfont
 	\tableofcontents
 \endgroup
 \hypersetup{linkcolor=slLink}
@@ -144,7 +144,13 @@
 \appendix
 % These entries are peers of the parts in the PDF outline only.
 \bookmarksetup{startatroot}
+% A page can contain solutions from two chapters; identify the appendix on both sides.
+\begingroup
+\renewcommand{\chaptermark}[1]{\markboth{附录 \thechapter\quad #1}{附录 \thechapter\quad #1}}
+\renewcommand{\sectionmark}[1]{}
 \input{appendix/exercise_answers}
+\clearpage
+\endgroup
 
 \backmatter
 \bookmarksetup{startatroot}

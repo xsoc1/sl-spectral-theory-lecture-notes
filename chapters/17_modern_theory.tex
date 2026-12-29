@@ -114,7 +114,9 @@
 	部分和的第一坐标为 $a_1+\sum_{n=2}^N1/n$, 无法趋于 $f$ 的第一坐标 $0$. 所以这个 $f$ 没有这样的展开.
 	尽管如此, $\operatorname{span}\{v_1,\ldots,v_N\}=\operatorname{span}\{e_1,\ldots,e_N\}$, 所以最佳有限逼近仍然收敛.
 \end{example}
-	假定每个向量都有唯一展开. 若 $f_k\to f$, 第 $j$ 个系数 $a_j(f_k)$ 是否一定趋于 $a_j(f)$? 单看级数的和, 很难估计其中某一项. 改看两个相邻的部分和, 作差就能取出这一项.
+	在 \hyperref[src:heil]{Heil [\ref*{src:heil}]} 的术语中, 唯一的范数收敛展开定义了基 (定义 4.2(a)); 若还要求坐标泛函连续, 就是 Schauder 基 (定义 4.5). 在 Banach 空间中, 后一条件由前一条件推出 (定理 4.11), 所以本书直接用唯一展开定义 Schauder 基.
+
+怎样从唯一性得到连续性? 若 $f_k\to f$, 第 $j$ 个系数 $a_j(f_k)$ 是否一定趋于 $a_j(f)$? 单看级数的和, 很难估计其中某一项. 改看两个相邻的部分和, 作差就能取出这一项.
 
 \begin{lemma}[unbreakable]{Schauder 基的坐标与部分和投影}{schauder-projections}
 	设 $X$ 为 Banach 空间, $(v_j)$ 为 $X$ 的 Schauder 基, 即每个 $f\in X$ 都有按此顺序唯一的范数收敛展开. 则 $a_j\in X^*$, 且
@@ -531,4 +533,4 @@
 
 	对 $0\le s<7/2$, $\delta>0$, 用 $E_M$ 逼近 $\Ksp{s+\delta}$ 单位球中的函数, 在 $\Ksp{s}$ 中的\hyperref[prop:polynomial-rate]{最坏误差与 $M^{-\delta}$ 同阶}. 先组合再加\hyperref[cor:constrained-rate]{固定有限个连续线性齐次约束}仍保持这个阶. 接下来先保持 $E_M$ 不变, 看能否用一组容易写出的多项式获得稳定坐标.
 }
-\chapterref{基与坐标连续性见 \hyperref[src:heil]{Heil [\ref*{src:heil}]} 定义 4.2(a) 与定理 4.11, Riesz 基判据见定理 11.9(a), (d).}
+\chapterref{基与坐标连续性见 \hyperref[src:heil]{Heil [\ref*{src:heil}]} 定义 4.2(a)、4.5 与定理 4.11, Riesz 基判据见定理 11.9(a), (d).}

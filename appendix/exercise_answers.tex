@@ -948,7 +948,34 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	则 $\Ltwonorm[L^2]{f_j}=1$, $M_x^{-1}f_j=x^{-1}f_j$ 仍两两正交,
 	且范数至少 $1/2$. 因而两两距离至少 $1/\sqrt2$,
 	没有收敛子列. 这里 $0$ 是预解点, 逆算子却不紧. 同一列 $x^{-1}f_j$ 在 $\LDsp{2}$ 中范数为 $1$, 在 $L^2$ 中没有收敛子列, 所以 $\LDsp{2}\hookrightarrow L^2$ 也不紧.
+
+	在不交并上, 谱带 $\{m<L\}$ 选出所有 $n<L$ 的计数坐标. 若 $L>4$, 它还选出半线上的 $[4,L)$, 这段区间与上面一样能给出无穷多个正交方向. 故
+	\[
+		\operatorname{rank}E_m((-\infty,L))=
+		\begin{cases}
+			\lceil L\rceil-1,&0<L\le4,\\
+			\infty,&L>4.
+		\end{cases}
+	\]
+	在 $L=4$ 处秩为 $3$. 若把 $4$ 也收入谱带, 秩变为 $4$: 增加的是计数坐标 $n=4$, 半线上的单点 $x=4$ 不贡献方向.
+
+	在\hyperref[prop:band-rank-width]{命题~\ref*{prop:band-rank-width}}中令 $L=t^{-2/\delta}$, $t>0$. 要使秩不超过 $M$, 最大可取的 $L$ 是 $\min\{M+1,4\}$. 所以
+	\[
+		d_M(B_{s+\delta};\LDsp{s})
+		=\max\{(M+1)^{-\delta/2},4^{-\delta/2}\}.
+	\]
+	只保留前 $M$ 个计数坐标就是到相应坐标子空间的 $\LDsp{s}$ 正交投影. 在\hyperref[sec:multiplier-width]{两端的酉坐标}下, 截断后的误差在剩下的计数坐标上由乘子 $n^{-\delta/2}$ 给出, 在半线上由 $x^{-\delta/2}$ 给出. 两者都不超过上式右端, 所以这种截断对每个 $M$ 都最优.
+
+	特别地, $d_3=d_4=4^{-\delta/2}$, 从第二层嵌入 $L^2$ 时都是 $1/4$. 记 $e_4$ 为只在计数坐标 $n=4$ 处取 $1$, 其余处取零的函数. 只留前三项时, $f=4^{-(s+\delta)/2}e_4$ 的高阶范数为 $1$, 误差恰是 $4^{-\delta/2}$. 再留第四项后, 误差乘子几乎处处严格小于 $4^{-\delta/2}$, 没有向量达到上确界.
+
+	为看清后一个上确界, 取 $\varepsilon>0$, 令 $g=(0,\varepsilon^{-1/2}\mathbf1_{[4,4+\varepsilon)})$, $f=U_{s+\delta}^{-1}g$. 此时 $\LDnorm{f}{s+\delta}=\|g\|_2=1$, 两种截断都给出零, 误差平方为
+	\[
+		\LDnorm{f}{s}^2=\frac1\varepsilon\int_4^{4+\varepsilon}x^{-\delta}\,dx
+		\ge(4+\varepsilon)^{-\delta}.
+	\]
+	令 $\varepsilon\downarrow0$ 即得所求. 若允许至多四维, 这两种截断都最优. 是否存在最坏向量, 却要看选哪一种.
 \end{slreadinganswers}
+
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<11\baselineskip\newpage\fi
 \section{第18章 边界相容多项式与稳定基}

@@ -27,10 +27,12 @@
 	\hline
 \end{tabular}
 \end{center}
-	沿路线 A, \hyperref[sec:weyl-halfline]{半线弦}移位后酉等价于\hyperref[sec:modern-entry]{专题二开头}的乘法模型. 可先读完这一节, 再回到\hyperref[ch:energy-powers]{第 10 章}. 沿路线 B, 第四、五部分选定\hyperref[guide:krein]{移位 Krein 模型}, 固定微分式和边界条件, 比较同一族多项式在不同阶数下的逼近能力.
+	沿路线 A, \hyperref[sec:weyl-halfline]{半线弦}移位后酉等价于\hyperref[sec:modern-entry]{专题二开头}的乘法模型. 由\hyperref[sec:multiplier-width]{谱带的秩}求出有限维逼近的误差后, 可回到\hyperref[ch:energy-powers]{第 10 章}. 沿路线 B, 第四、五部分选定\hyperref[guide:krein]{移位 Krein 模型}, 固定微分式和边界条件, 比较同一族多项式在不同阶数下的逼近能力.
 
 	\clearpage
-	\noindent\textbf{两条路线在第 19 章会合.} 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 若要从 $M$ 个点的位移恢复固定两端的弦, 对移位能量单位球上的最坏平方平均误差, 最佳测点恰是第 $M+1$ 个振型的内部零点. 读完第 9 章, 可直接读\hyperref[sec:nodal-recovery]{第 19.2.4 节}.
+	\noindent\textbf{两条路线在第 19 章会合.} 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 若要从 $M$ 个点的位移恢复固定两端的弦, 对移位能量单位球上的最坏平方平均误差, 最佳测点恰是第 $M+1$ 个振型的内部零点. 读完\hyperref[sec:integrable-oscillation]{\S\ref*{sec:integrable-oscillation} 的振荡定理}, 可回到正则 Dirichlet 问题, 直接读\hyperref[sec:nodal-recovery]{\S\ref*{sec:nodal-recovery}}.
+
+回想开头减去的那条直线. 若在测点之间逐段连线, 就得到了折线插值. 对两端固定的均匀弦, 只用斜率衡量能量时, 折线达到最优误差. 给能量加上位移的平方积分后, \hyperref[sec:shifted-tent]{同样的测点仍然最优, 折线却不再最优}. 选点看振型的零点, 连接读数要看能量的正交分解.
 
 \slsectionstar{沿一个问题回读}
 	从一列多项式中删去一项, 一定会失去一个方向吗? 在 $(-1,1)$ 上考虑
@@ -52,7 +54,7 @@
 	对同一个有限维空间, 换基可以使求系数更稳定, 却不改变最佳逼近误差. \hyperref[sec:gram-comparison]{\S\ref*{sec:gram-comparison}} 固定空间比较坐标, \hyperref[sec:width-svd]{\S\ref*{sec:width-svd}} 固定维数比较空间. 同一项 $p_4$ 在不同范数下有多难找回, 则见\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}.
 
 \slsectionstar{习题与选读}
-	熟悉\hyperref[sec:compact-review]{紧自伴谱定理}的读者可从\hyperref[thm:sl-spectral]{正则 SL 谱定理}读起. \hyperref[ex:halfline-resolvent]{习题~\ref*{ex:halfline-resolvent}}比较有限弦与半线弦的解算子. 读到\hyperref[prop:continuous-width]{命题~\ref*{prop:continuous-width}}时, 不妨再从谱投影的秩来解释差别.
+	熟悉\hyperref[sec:compact-review]{紧自伴谱定理}的读者可从\hyperref[thm:sl-spectral]{正则 SL 谱定理}读起. \hyperref[ex:halfline-resolvent]{习题~\ref*{ex:halfline-resolvent}}比较有限弦与半线弦的解算子. 读到\hyperref[prop:band-rank-width]{命题~\ref*{prop:band-rank-width}}时, 试用\hyperref[ex:noncompact-multiplier]{习题~\ref*{ex:noncompact-multiplier}}判断离散谱与连续谱各在什么时候决定误差.
 	若只需原稀疏族的稠密性, 读\hyperref[sec:direct-density]{两迹修正}即可. 若要判断少了一个成员以后会怎样, 再读\hyperref[sec:moment-choice]{矩递推}和\hyperref[sec:moment-entry]{矩的表示}, 最后对照\hyperref[sec:coordinate-moments]{删项距离}.
 
 	各章习题集中在章末. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.
