@@ -17,7 +17,7 @@
 	$\alpha,\beta,h_a,h_b$ & 非零角: $h_a=\cot\alpha$, $h_b=-\cot\beta$ & \hyperref[rem:flux-angles]{\S1.3.1}, \hyperref[sec:boundary-dictionary]{\S5.3} \\
 	$s,F,Q,\LiouLen$ & 以 $s$ 为自变量, 势 $Q(s)=-(q/r)(x(s))-F_{ss}/F$ & \hyperref[thm:liouville-explicit]{\S2.1.2}, \hyperref[eq:liouville]{\S9.1.2} \\
 	$\theta,\rho,\alpha^\prime,\beta^\prime$ & Pr\"ufer 相位与振幅, 标准形的端点角 & \hyperref[prop:prufer-phase]{\S2.2.1}, \hyperref[sec:liouville-angles]{\S2.1.2}, \hyperref[lem:dirichlet-phase-crossing]{\S7.4} \\
-	$\vartheta,\Theta$ & 缩放相位与通量相位 (连续向量 $(w_u,u)$ 的辐角) & \hyperref[sec:phase-scaled]{\S\ref*{sec:phase-scaled}}, \hyperref[sec:flux-phase-branches]{\S\ref*{sec:flux-phase-branches}} \\
+	$\vartheta,\Theta$ & 缩放相位与通量相位 (连续向量 $(w_u,u)$ 的辐角) & \hyperref[sec:phase-scaled]{\S\ref*{sec:phase-scaled}}, \hyperref[sec:flux-phase-branches]{\S\ref*{sec:flux-phase-branches}}, \hyperref[sec:flux-weyl]{\S\ref*{sec:flux-weyl}} \\
 	$\lambda_n,e_n,N(\lambda)$ & 谱序号 $n$, 单位本征函数, 计数函数 (含等号) & \hyperref[thm:sl-spectral]{\S7.2}, \hyperref[eq:counting]{\S9.3} \\
 	$V_E$ & 以 $|u(-1)|^2+\Ltwonorm{u^\prime}^2$ 为长度平方的能量空间 & \hyperref[sec:anchored-energy]{\S4.1.2} \\
 	$\Sob{k},\Sobzero{1}$ & 弱导数至 $k$ 阶平方可积, 两端零迹的一阶空间 & \hyperref[defn:local-weak-derivatives]{\S5.1}, \hyperref[defn:zero-trace-spaces]{\S5.2} \\
@@ -44,15 +44,15 @@
 	$\origtrace,V_*$ & 原点两迹 $\origtrace f=(f(0),f^\prime(0))$, $V_*=\ker\origtrace$ & \hyperref[eq:ch16-gamma]{\S16.2} \\
 	$\origtrace_L,\mathcal T_{m_0}$ & 前 $L=2m_0-2$ 个原点迹及在 $\mathcal P_K$ 中的核 & \hyperref[sec:origin-jet]{\S16.5.1}, \hyperref[proof:tail-finite-jet]{\S20.4.2} \\
 	$E_M,Q_M,G_M$ & 原族的 $M$ 维初段、正交投影、原坐标 Gram 矩阵 & \hyperref[eq:ch17-gram]{\S17.1}, \hyperref[sec:gram-comparison]{\S18.4.1} \\
-	$d_{M,k},d_{M,4}^{(s)},\ell_{M,k}$ & 删项距离、换范数后的距离与坐标泛函 & \hyperref[sec:coordinate-distance]{\S17.2.2}, \hyperref[sec:critical-deletion]{\S20.4.3} \\
+	$d_{M,k},d_{M,4}^{(s)},\ell_{M,k}$ & 删项距离、换范数后的距离与坐标泛函 & \hyperref[sec:coordinate-distance]{\S17.2.2}, \hyperref[sec:critical-deletion]{\S20.4.3}, \hyperref[sec:one-loss]{\S\ref*{sec:one-loss}} \\
 	$u_n,\Pi_M$ & 积分 Legendre 基与部分和投影 & \hyperref[eq:integrated-polynomials]{\S18.2}, \hyperref[cor:integrated-sharp-projections]{\S18.4.2} \\
 	$U_M^{\mathrm{sp}},d_M(K;H)$ & 前 $M$ 个谱模态的线性包与 Kolmogorov 宽度 & \hyperref[sec:multiplier-width]{\S\ref*{sec:multiplier-width}}, \hyperref[defn:kolmogorov-width]{\S19.1}, \hyperref[eq:exact-width]{\S19.2} \\
 $m,a,W_t$ & 乘子, $a=m^{-\delta/2}$, 谱带空间 $W_t=L^2(\{a>t\},\mu)$ & \hyperref[sec:modern-entry]{\S\ref*{sec:modern-entry}}, \hyperref[sec:multiplier-width]{\S\ref*{sec:multiplier-width}} \\
 	$\iota,s_j(\iota),a_j(\iota)$ & 两层间的恒等嵌入、奇异值、近似数 & \hyperref[sec:width-svd]{\S19.2} \\
-	$N_X,\varepsilon(X),I_X,I_{\mathrm{lin}}$ & 读数、最优恢复误差、最小能量插值与折线插值 & \hyperref[sec:nodal-recovery]{\S19.2.4}, \hyperref[sec:shifted-tent]{移位反例} \\
-	$\beta(E,V),b_M$ & 约束方向投影的最短长度、零约束下的误差 & \hyperref[lem:constraint-angle]{\S19.4.1}, \hyperref[exa:grid-zeros]{\S19.4.2} \\
+	$N_X,\varepsilon(X),I_X,I_{\mathrm{lin}}$ & 读数、最优恢复误差、最小能量插值与折线插值 & \hyperref[sec:nodal-recovery]{\S\ref*{sec:nodal-recovery}}, \hyperref[sec:shifted-tent]{\S\ref*{sec:shifted-tent}}, \hyperref[sec:krein-sampling]{\S\ref*{sec:krein-sampling}} \\
+	$\beta(E,V),b_M$ & 约束方向投影的最短长度、零约束下的误差 & \hyperref[lem:constraint-angle]{\S19.5.1}, \hyperref[exa:grid-zeros]{\S19.5.2} \\
 	$\mathcal C_{2m},W_M(s)$ & 满足 $m$ 层条件的多项式与 $M$ 维试探空间 & \hyperref[eq:all-poly-members]{\S20.1}, \hyperref[thm:all-order-rate]{\S20.3} \\
-	$T_\epsilon^{\mathrm{red}},F_S,U_N$ & 降次变换、按次数选出的空间、隔项空间 & \hyperref[eq:strip-monomial]{\S20.6.1}, \hyperref[sec:retained-distance]{\S20.6} \\
+	$T_\epsilon^{\mathrm{red}},F_S,U_N$ & 降次变换、按次数选出的空间、隔项空间 & \hyperref[eq:strip-monomial]{\S20.6.1}, \hyperref[sec:compare-budget]{\S\ref*{sec:compare-budget}} \\
 	$\kappa_M$ & 新基第 $M$ 项所用的原族非零系数个数 & \hyperref[thm:section-support]{\S20.7.2} \\
 	\hline
 \end{tabular}

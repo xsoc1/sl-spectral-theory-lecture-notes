@@ -356,21 +356,30 @@
 	整数域判据 \eqref{eq:ch15-integer-domain} 给出 $q_6\notin\Ksp{6}$. 尺度的连续包含因此给出 $0\le s\le4$ 时的成员性和 $s\ge6$ 时的出域结论. 图~\ref{fig:fractional-membership} 只画出这些计算能判定的范围. 灰色点线表示仅凭整数阶检验还分不清的部分. \hyperref[thm:residual-threshold]{第 20 章}将继续追踪分部积分的首项, 求出这段中的准确分界.
 \input{figures/fractional_membership}
 
+\subsection{一个函数与一个泛函的两种门槛}\label{sec:two-thresholds}
+$p_4$ 属于哪些层? 在 $\mathcal P_K$ 上, 哪些层的范数能控制四次坐标 $-q''(0)/4$? 前者检验一个向量的成员性, 后者检验一个泛函在各阶单位球上是否有界.
+
+\textbf{固定向量, 看正权.} 频率与 $k$ 同阶、系数绝对值与 $k^{-d}$ 同阶的分支, 要检验 $\sum k^{2s-2d}$. 在\hyperref[prop:fourier-critical-pair]{第 10 章}的正弦和余弦例子中, 端点值和斜率分别给出 $d=1,2$. 本章偶支上的 $x^2,p_4$ 分别给出 $d=2,4$. 消去一层残差, 就能再作两次分部积分, 多除以一个与 $k^2$ 同阶的特征值. 临界阶 $s=d-1/2$ 对应调和级数.
+
+\textbf{固定泛函, 看倒数权.} 对有限谱和上的 $f\mapsto f''(0)$, \hyperref[prop:scale-functional]{对偶判据}要求检验 $\sum_j\lambda_j^{-s}|e_j''(0)|^2$. 在\hyperref[eq:ch15-modes]{余弦支}上, $|e_j''(0)|=(k\pi)^2$, 奇支和两个仿射模态没有贡献. 因此要使 $\sum k^{4-2s}$ 收敛, 须且只须 $s>5/2$. 临界处仍是调和级数, 这次却是在阶数升高后获得连续性.
+
+所以在 $5/2<s<7/2$ 时, $p_4$ 还没有出域, 二阶迹却已连续. 这个迹在多项式上怎样取值? 删去 $p_4$ 后, 是否还留下别的限制? 见\hyperref[thm:fractional-cofinite]{第 20 章的删项分类}.
+
 \section{习题}
 	\noindent 本节习题解答见附录~\ref{app:answers-ch15}.
 	\begin{enumerate}[label=\slquestionnumber{15.\arabic*},ref=15.\arabic*]
 		\slquestion{p5-fractional-coefficient} \textbf{[主线]} 对 $p_5=x^5-2x^3$, 求 $(p_5,e_k^{\mathrm o})_{L^2}$ 的精确表达式, 并独立判断 $s=7/2$ 时的成员性.
 		\slquestion{trace-right-inverse-column} \textbf{[基础]} 求 \eqref{eq:ch15-trace-matrix} 中 $M_{\mathrm{tr}}^{-1}(1,0,0,0)^{\mathsf T}$, 写出其对应的修正多项式. 若 $r_j$ 是多项式, 说明 $r_j-R_2 T_2 r_j$ 为什么仍是多项式.
 		\slquestion{even-polynomial-traces} \textbf{[主线]} 设 $h=ax^6+bx^4+dx^2+e$ 为偶多项式. 求 $h\in\Ksp{4}$ 的全部系数条件, 再求其中属于 $\Ksp{6}$ 的多项式. 用结果解释图~\ref{fig:fractional-membership} 中 $q_6$ 的两项整数阶信息.
-		\slquestion{corrected-x6} \textbf{[主线]} 对四迹修正 $\Pi_{\mathrm{tr}}=I-R_2 T_2$, 计算 $T_2 x^6$, $R_2 T_2 x^6$ 与 $\Pi_{\mathrm{tr}} x^6$. 再求所有次数不超过 $5$ 的平方域相容多项式.
+	\slquestion{corrected-x6} \textbf{[主线]} 记 $\Pi_{\mathrm{tr}}=I-R_2 T_2$. 不再逐项解方程, 利用上一题求 $\Pi_{\mathrm{tr}}x^6$. 在所有首项为 $x^6$ 的六次平方域相容多项式中, 哪一个在普通 $\Sob{4}$ 范数下最接近 $x^6$? 为什么这里不用 $\Ksp{4}$ 范数衡量误差?
 		\slquestion{inverse-x2-threshold} \textbf{[拓展]} 令 $y=A_c^{-1}x^2$ 为 \eqref{eq:ch15-true-inverse} 中的函数. 证明当 $s\ge0$ 时, $y\in\Ksp{s}$ 当且仅当 $s<7/2$. 特别判断它是否在 $D(A_c^2)$ 中.
 	\end{enumerate}
 \begin{slhints}
-	习题~\ref{ex:p5-fractional-coefficient} 可用 $p_5^{(4)}=120x$ 与正频奇模态正交. 习题~\ref{ex:trace-right-inverse-column} 先看矩阵后两行. 习题~\ref{ex:even-polynomial-traces} 逐层检查 $\mathcal Bh,\mathcal B(h''),\mathcal B(h^{(4)})$. 习题~\ref{ex:corrected-x6} 用四迹矩阵的可逆性. 习题~\ref{ex:inverse-x2-threshold} 在 $s\ge2$ 时下降两阶, 再用 $x^2$ 的门槛.
+	习题~\ref{ex:p5-fractional-coefficient} 可用 $p_5^{(4)}=120x$ 与正频奇模态正交. 习题~\ref{ex:trace-right-inverse-column} 先看矩阵后两行. 习题~\ref{ex:even-polynomial-traces} 逐层检查 $\mathcal Bh,\mathcal B(h''),\mathcal B(h^{(4)})$. 习题~\ref{ex:corrected-x6} 用四迹矩阵的可逆性确定两个候选式的差, 再把误差对 $1,x$ 正交化. 习题~\ref{ex:inverse-x2-threshold} 在 $s\ge2$ 时下降两阶, 再用 $x^2$ 的门槛.
 \end{slhints}
 \chaptersummary{
-	非仿射的原族成员满足第一层边界条件, 第二层残差非零. 同奇偶分支上的谱系数绝对值与 $k^{-4}$ 同阶, 故从 $s=7/2$ 起出域. 在此阶数以下, 由谱截断和四迹修正得到完备性.
+	原族非仿射成员的第二层残差非零, 同奇偶分支上的谱系数绝对值与 $k^{-4}$ 同阶, 故从 $s=7/2$ 起出域. 在此以下, 由谱截断和四迹修正得到完备性.
 
-	\hyperref[prop:polynomial-rate]{第 17 章}将估计这种逼近的误差. 若要越过 $7/2$, \hyperref[thm:all-order-rate]{第 20 章}会根据阶数选择需要消去的残差, 用相容的多项式组合继续逼近.
+	见\hyperref[prop:polynomial-rate]{第 17 章的误差估计}和\hyperref[thm:all-order-rate]{第 20 章的高阶相容构造}.
 }
-\chapterref{由正算子的谱演算定义左定空间, 参阅\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}第 2 节. 关于分数阶空间的不同刻画, 参阅\hyperref[src:chm]{Chandler-Wilde 等 [\ref*{src:chm}]} 第 2.1 节.}
+\chapterref{\hyperref[src:fg-hl]{Fischbacher 等 [\ref*{src:fg-hl}]}第 2 节论左定空间; \hyperref[src:chm]{Chandler-Wilde 等 [\ref*{src:chm}]}第 2.1 节论分数阶空间的刻画.}

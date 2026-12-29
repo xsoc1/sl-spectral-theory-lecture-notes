@@ -14,8 +14,8 @@
 	\noindent\textbf{换空间, 维数不变.}
 	\hyperref[sec:width-game]{第 19 章}先让我们自由选择 $M$ 维空间. 第 8 章研究的\hyperref[eq:fh-full]{特征值变分}决定有限维误差如何响应系数变化. 第 9 章的\hyperref[eq:weyl-count]{谱渐近}则决定维数增大时误差的首项. 若没有本征函数可数, 还可以数\hyperref[prop:band-rank-width]{谱带中的独立方向}.
 
-还可以换一种读数. 如果只准测 $M$ 个点的位移, 能否与知道 $M$ 个完整的 Fourier 系数一样准确? 在\hyperref[sec:nodal-recovery]{下一振型的零点}取值以后, 是直接用折线连接这些点, 还是先求\hyperref[proof:nodal-interpolation]{能量最小的插值函数}?
+还可以换一种读数. 如果只准测 $M$ 个点的位移, 能否与知道 $M$ 个完整的 Fourier 系数一样准确? 对两端固定的弦, 最优测点是\hyperref[sec:nodal-recovery]{下一振型的零点}. 改用第 12 章的\hyperref[sec:krein-sampling]{耦合边界条件}, 读数的个数是奇数还是偶数, 竟会影响能否达到宽度.
 
 	\medskip
 	\noindent\textbf{预先指定可用的次数.}
-	\hyperref[thm:all-order-rate]{第 20 章}回到 Krein 模型. 同样多的多项式, 取完整初段和隔项保留, 最高次数更高的一组反而可能收敛得更慢. 请先猜一猜, 此时最难逼近的会是某一个固定的缺项, 还是随维数移动的一组振型?
+	\hyperref[thm:all-order-rate]{第 20 章}回到 Krein 模型. 同样多的多项式, 即使只把 $p_4$ 换成下一个高次成员, \hyperref[sec:compare-budget]{整球的逼近阶}也可能下降. 请先猜一猜, 此时最难逼近的会是某一个固定的缺项, 还是随维数移动的一组振型?

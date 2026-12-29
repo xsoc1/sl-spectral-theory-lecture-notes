@@ -21,7 +21,9 @@
 	\[
 		k_n=\frac{n\pi}{l},\qquad y_n(x)=A\sin\frac{n\pi x}{l},\qquad A\ne0,\quad n=1,2,\ldots.
 	\]
-	$y_n(\xi)=0$ 当且仅当 $n\xi/l$ 是整数. 若 $\xi/l$ 无理, 没有单个模态在此处不可见; 若 $\xi/l=p/q$ 为既约分数, 恰好漏掉所有 $q$ 的正整数倍所对应的模态. 在中点, 最小的这类阶数为 $2$, 对应载荷 $Bk_2^2=4\pi^2B/l^2$. 即使每个模态在测点都可见, 两个模态的线性组合仍可在此相消.
+	$y_n(\xi)=0$ 当且仅当 $n\xi/l$ 是整数. 若 $\xi/l$ 无理, 没有单个模态在此处不可见; 若 $\xi/l=p/q$ 为既约分数, 恰好漏掉所有 $q$ 的正整数倍所对应的模态. 在中点, 最低的不可见模态为第 $2$ 阶. 即使每个模态在测点都可见, 两个模态的线性组合仍可在此相消.
+
+	\textbf{选做.} 由\hyperref[sec:column-model]{压杆的载荷公式}, 对应的载荷为 $Bk_2^2=4\pi^2B/l^2$.
 
 	\slsolution{bending-comparison} \textbf{[基础]} 将第 $j$ 个方程乘以 $y_j$ 后分部积分, 得
 	$P_j\int_0^l y_j^2/B_j\,dx=\int_0^l (y_j')^2\,dx>0$, 因为 $y_j$ 不是常数. 故 $P_j>0$. 再将两个方程分别乘以 $y_2,y_1$, 由两端零值条件得
@@ -826,16 +828,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 			6a+4b+2d=0,\qquad120a+24b=0.
 		\]
 		解得 $b=-5a,d=7a$, 所以全部解为 $h=a q_6+e$. 六阶再要求 $h^{(5)}(1)=720a=0$, 故只有常数. 取 $a=1,e=0$ 就得到 $q_6\in\Ksp{4}\setminus\Ksp{6}$. 再由尺度的包含关系, 得到图~\ref{fig:fractional-membership} 中 $q_6$ 对应的实线和虚线.
-		\slsolution{corrected-x6} \textbf{[主线]} 因 $(x^6)'=6x^5$, $(x^6)''=30x^4$, 有
+		\slsolution{corrected-x6} \textbf{[主线]} 上一题给出 $q_6=x^6-5x^4+7x^2\in\Ksp{4}$. 因 $x^6-q_6$ 属于 $\operatorname{span}\{x^2,x^3,x^4,x^5\}$, 由\hyperref[lem:trace-right-inverse]{$T_2$ 在该四维空间上的单射性}知 $R_2T_2x^6=x^6-q_6$, 故 $\Pi_{\mathrm{tr}}x^6=q_6$.
+
+		任意两个首项为 $x^6$ 的相容多项式之差至多五次. 四迹矩阵可逆, 故这个差只能是仿射函数. 对 $q_6+a+bx$, 误差为 $d-a-bx$, 其中 $d=5x^4-7x^2$. 在普通 $\Sob{4}$ 内积中, 偶部和奇部正交, 最优时 $b=0$. 减去常数只影响零阶项, 故
 		\[
-			T_2 x^6=(6,-6,120,-120)^{\mathsf T}.
+			a=\frac12\int_{-1}^1d(x)\,dx=1-\frac73=-\frac43.
 		\]
-		四迹矩阵的后两行先给出修正多项式的 $x^4,x^5$ 系数为 $5,0$, 前两行再给出 $x^2,x^3$ 系数为 $-7,0$. 因而
-		\[
-			R_2 T_2 x^6=5x^4-7x^2,\qquad
-			\Pi_{\mathrm{tr}} x^6=x^6-5x^4+7x^2=q_6.
-		\]
-		任意次数不超过 $5$ 的多项式可唯一写成 $a+bx+\sum_{j=2}^5a_jx^j$. 前两项的四迹为零, 后四项的迹矩阵 $M_{\mathrm{tr}}$ 可逆, 所以 $T_2 f=0$ 等价于 $a_2=\cdots=a_5=0$. 所求空间正是 $\operatorname{span}\{1,x\}$. 在次数 $6$ 处才出现上面的非仿射例子.
+		最近的是 $q_6-4/3$. 四迹修正保证相容, 未使普通 $\Sob{4}$ 误差最小. 因 $x^6$ 的两端斜率不同, 它不在 $D(A_c)$ 中, 所以这些差都不属于 $\Ksp{4}$.
 		\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
 		\slsolution{inverse-x2-threshold} \textbf{[拓展]} 由算子逆的定义, $y\in\Ksp{2}$ 且 $A_cy=x^2$. 对 $s\ge2$, 下降两阶的系数判据给出
 		\[
@@ -909,11 +908,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 \section{第17章 从完备性到构造与近似}
 \label{app:answers-ch17}
 \begin{enumerate}[label=\slsolutionnumber{17.\arabic*},ref=17.\arabic*]
-	\slsolution{gram-constant-example} \textbf{[基础]} 常数方向的投影系数为 $(-14/15)/2=-7/15$. 误差平方是
+	\slsolution{gram-constant-example} \textbf{[基础]} 由\hyperref[exa:gram-p4]{例~\ref*{exa:gram-p4}}, $(p_4+t,1)_{2,1}=-14/15+2t$, 故 $t=7/15$ 时两向量正交. 由勾股恒等式,
 	\[
-		\Knorm[1]{p_4+7/15}{2}^2=\frac{1402}{45}-\frac{(-14/15)^2}{2}=\frac{768}{25}.
+		\Knorm[1]{p_4+t}{2}^2
+		=\frac{1402}{45}-\frac{(-14/15)^2}{2}+2(t-7/15)^2
+		=\frac{768}{25}+2(t-7/15)^2.
 	\]
-	二维 Gram 矩阵的非对角元非零. 对目标 $p_4$, 右端为第二列, 所以解为 $(0,1)^{\mathsf T}$, 误差为零. 逐项公式则错误地保留一个 $-7/15$ 的常数项.
+	最小值为 $768/25$. 对任意实数 $t$, 都有 $p_4=(-t)\cdot1+(p_4+t)$. 常数坐标是 $-t$, 最佳逼近误差始终为零.
 	\slsolution{moving-gram-coordinates} \textbf{[主线]} 由于 $e_n=v_n-v_1$ ($2\le n\le N$), 前 $N$ 个向量张成 $\operatorname{span}\{e_1,\ldots,e_N\}$, 所以最佳逼近为
 	\[
 		q_N=\sum_{n=2}^N\frac1n e_n
@@ -1135,6 +1136,12 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\qquad x_{i-1}\le x\le x_i,\quad 1\le i\le M+1.
 	\]
 	在各段内部, 通量 $(1+x)\widehat u'(x)$ 为常数.
+
+	\slsolution{keep-optimal-nodes} \textbf{[主线]} 在 $[0,L]$ 上取 $p=r=1$, $q=\zeta=0$. 两个最优测点在 $L/3,2L/3$, 不含中点. 若保留中点再加一点, 必有一段仍长 $L/2$, 最坏误差仍是 $L/(2\pi)$. 两段各加一个中点, 误差才降到 $L/(4\pi)$.
+
+	\textup{(i)} 一般情形的两组最优位置是第 $M+1$ 和第 $M+2$ 个振型的内部零点. 由\hyperref[cor:adjacent-nodes]{严格交错}, 两组没有公共点.
+
+	\textup{(ii)} 旧网格把区间分成 $M+1$ 段, 每段第一特征值都是 $\lambda_{M+1}$. 新增至多 $M$ 个点, 至少有一段未分割, 该段的第一振型补零仍给出原来的误差下界. 忽略新增的读数又能达到原上界. 若每段各加一个内点, 每个新区间的第一 Dirichlet 特征值都严格增大: 在旧段的型域中增加一个零点条件, 若最低值不变, 新段第一振型补零后就达到旧段的最小 Rayleigh 商, 却在旧段内部有零点, 与\hyperref[thm:dirichlet-oscillation]{振荡定理}矛盾. 由\hyperref[thm:nodal-sampling]{固定测点的误差公式}, 新误差严格变小. 因此最少要加 $M+1$ 个点.
 \end{enumerate}
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
@@ -1208,6 +1215,13 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\Knorm{b_N-p_4}{2}=2\Ltwonorm{A_cw_N}\asymp N^{-1/4}.
 	\]
 	次数不超过 $2N+2$ 的原族成员共 $2N+1$ 个, 其中包括 $p_4$. 由\hyperref[thm:coordinate-growth]{第 18 章的删项估计}, 在同一次数限制下用其余成员作最佳逼近, 误差 $d_{2N+1,4}\asymp_c N^{-1/2}$. 上述局部修正恢复了逼近, 却没有达到最佳阶. 若再用\hyperref[ex:gram-coordinate-entry]{习题~\ref*{ex:gram-coordinate-entry}}和距离的倒数公式, 便有 $d_{2N+1,4}\sim4\sqrt{\pi/(2N+1)}$.
+
+	删去常数项对应 $q(0)=0$. 由\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}, 这条限制在 $L^2$ 闭包中消失. 删去 $p_4$ 对应 $q''(0)=0$, 它在第二层消失, 在第三层却保留下来. 固定在第二层量误差, 由\hyperref[prop:polynomial-rate]{完整初段估计}和\hyperref[thm:one-loss]{删去四次成员后的整球估计}, 对第三层闭单位球 $K_1$ 有
+	\[
+		e(K_1,E_M)\asymp M^{-1},\qquad
+		e(K_1,F_{M+1,4})\asymp M^{-1/2}.
+	\]
+	两个空间的维数都是 $M$. 删项后仍能逐个逼近, 但补入下一个高次成员不足以恢复整球的误差阶.
 	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<21\baselineskip\newpage\fi
 	\slsolution{moving-block} \textbf{[拓展]} 记最佳误差为 $e_{\ell,N}$. 只有偶支参与逼近 $p_6$. 由 \eqref{eq:retained-log},
 	\[

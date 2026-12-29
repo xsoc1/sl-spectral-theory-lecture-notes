@@ -517,13 +517,25 @@
 	对 $M>N$, 同一投影给出 $\|w_M-w_N\|_H^2=d_M^2-d_N^2$, 故 $d_N$ 不减. 因 $\bigcup_N\mathcal P_{\le N}=\mathbb C[x]$, $\sup_N d_N$ 正是式~\eqref{eq:ch16-moment-boundedness} 的最佳常数. 若上确界有限, 由\hyperref[thm:moment-functional]{定理~\ref*{thm:moment-functional}} 得表示向量 $w$, 且 $w_N=P_{\mathcal P_{\le N}}w\to w$; 反之有表示向量时 $d_N\le\|w\|_H$.
 \end{proof}
 
-	逐项估计 $|\mu_k|\le C\|x^k\|_H$ 却不够. 在 $L^2(-1,1)$ 中取 $\mu_0=1$, 其余矩全为零, 逐项可取 $C=1$. 此时 $F(q)=q(0)$. 取\hyperref[prop:l2-point-loss]{命题~\ref*{prop:l2-point-loss}}中的 $q_n$, 令 $v_n=1-q_n=(1-x^2)^n$, 则
-	\[
-		1=|F(v_n)|\le d_{2n}\Ltwonorm{v_n},\qquad \Ltwonorm{v_n}\to0.
-	\]
-	故 $d_{2n}\to\infty$, 没有一个 $L^2$ 函数能表示全部矩.
+逐项估计 $|\mu_k|\le C\|x^k\|_H$ 却不够. 在 $L^2(-1,1)$ 中令 $\mu_0=1$, 其余矩全为零, 逐项可取 $C=1$. 但 $F(q)=q(0)$, 取\hyperref[prop:l2-point-loss]{第 4 章}的 $v_N=(1-x^2)^N$, 则 $1=|F(v_N)|\le d_{2N}\Ltwonorm{v_N}$. 因 $\Ltwonorm{v_N}\to0$, 表示范数必趋于无穷.
 
-	\hyperref[sec:coordinate-moments]{\S\ref*{sec:coordinate-moments}} 将把单项式换成 $p_0,p_1,p_4,\ldots$, 令泛函只在 $p_4$ 上取 $1$, 在其余成员上取 $0$. 每个含 $p_4$ 的有限初段中, 最小表示范数的倒数就是删去 $p_4$ 后逼近它的最小误差.
+\begin{example}{从 Green 公式读出四次坐标}{missing-four-functional}
+	\hyperref[sec:moment-choice]{第 14 章}删去 $p_4$ 后, 少了对 $A_cp_4$ 的检验. 能否找到一个泛函, 只在这一项上取非零值? 由\hyperref[eq:ch16-green-representation]{原点值的表示式~(\ref*{eq:ch16-green-representation})}, 对多项式 $h$ 定义
+	\[
+		F(h)=h(0)-c(h,g_0)_{L^2}.
+	\]
+	若 $q\in\mathcal P_K$, 则 $(A_cq,g_0)_{L^2}=q(0)$, 故
+	\[
+		F(A_cq)=-q''(0)=4[p_4]q.
+	\]
+	这里 $[p_4]q$ 是 $q$ 在原族有限展开中的四次坐标: 只有 $p_4$ 含二次项, 系数为 $-2$.
+
+	取 $q=1$ 得 $F(1)=0$. 对 $j\ge1$, $|F(x^j)|\le c\Ltwonorm{g_0}\Ltwonorm{x^j}$. 每个单项式都通过了检验, 而 $F(v_N)\to1$, 所以 $F$ 关于 $L^2$ 范数无界.
+
+	若只在 $A_c\mathcal P_K$ 上测试呢? 上面的公式在 $\Ksp{1}$ 上定义了一个连续泛函, 因为这一层控制点值和 $L^2$ 范数. 由\hyperref[thm:sparse-density-three]{第三层稠密性}和\hyperref[lem:shift-down]{等距下降}, $A_c\mathcal P_K$ 在 $\Ksp{1}$ 中稠密. 若在像空间上有 $|F(h)|\le C\Ltwonorm{h}$, 按第一层范数取极限就能把这个估计传给每个 $v_N$, 矛盾.
+
+	因此同一个坐标在原族的线性包上, 关于第三层范数有界, 关于第二层范数却无界. 在第二层中, 把四次坐标 $q\mapsto[p_4]q$ 限制到含 $p_4$ 的初段 $E_M$ ($M\ge3$) 上, 它的范数随 $M$ 增长得多快? \hyperref[sec:coordinate-moments]{第 17 章}将把这个范数写成删项距离的倒数.
+\end{example}
 
 \subsection{端点残差怎样经过形式逆}\label{sec:moment-sources}
 	取形式初值 $\mu_0=0,\mu_2=1$. 测试 $p_4$ 得 $\mu_4=2$, 测试 $A_cp_4$ 却得 $\mu_4=2+12/c$. 前一递推使 $\mu_{2j+\varepsilon}/j$ 恒定, 后一递推使 $d_j/j$ 恒定 (式~\eqref{eq:ch14-coeff-difference}). 两者怎样联系?
@@ -739,7 +751,7 @@
 		\slquestion{mixed-trace-selection} \textbf{[主线]} 给定 $\tau\in\mathbb C$, 取 $V_\tau=\{f\in\Ksp{2}:f'(0)=\tau f(0)\}$ 和 $u_\tau=1+\tau x$. 求 $N_{V_\tau}$, 筛选族的闭线性包及其在 $V_\tau$ 中的余维. 求 $u_\tau$ 到这个闭线性包的距离, 它在 $\tau=0$ 处连续吗? 若先组合再加约束呢?
 		\slquestion{two-moment-constraints} \textbf{[拓展]} 在单项式为标准正交基的系数空间中, 取 $v_1=x^2+i x^3$, $v_2=x^2-i x^3+x^4$. 两者在 $\operatorname{span}\{x^2,x^3\}$ 上的正交投影线性无关. 若 $w\perp v_1,v_2$, 能否推出 $\mu_2(w)=\mu_3(w)=0$? 若不能, 构造反例并补一个约束使结论成立.
 		\slquestion{complex-constraint-projection} \textbf{[主线]} 在 $\mathbb C^2$ 中取原族 $e_0=(1,0),e_1=(0,1)$ 和 $V=\mathbb C(1,i)$. 完整计算三种操作得到的子空间以及 $P_Ve_0,P_Ve_1$. 若用 $T(z_0,z_1)=z_1-iz_0$ 与 $Ry=(0,y)$ 作有限约束修正, 比较 $q-RTq$ 和正交投影 $P_Vq$.
-	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<14\baselineskip\newpage\fi
+	\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<25\baselineskip\newpage\fi
 		\slquestion{moment-weight-cases} \textbf{[拓展]} 在权为 $\omega_k=(k+1)^{2\beta}$ 的对角模型中, 取形式矩 $\mu_0=\mu_1=0$, $\mu_{2m}=m$, $\mu_{2m+1}=0$ ($m\ge1$). 对 $\beta=1,3/2,2$, 求实现 $\mu_0,\ldots,\mu_{2M}$ 所需的最小范数 $d_{2M}$ 随 $M$ 的增长阶. 哪些情形能表示全部矩? 写出表示向量, 或构造多项式列证明形式泛函无界.
 		\slquestion{one-representable-parity} \textbf{[拓展]} 取 $\omega_0=\omega_1=1$, 且对 $m\ge1$ 定义
 		\[

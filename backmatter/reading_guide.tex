@@ -5,35 +5,35 @@
 \endgroup
 
 \slsectionstar{从一个函数族出发}
-	在\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}中, 重新分配弦的质量, 一维宽度增大而高频首项减小. 这两个判断分别来自\hyperref[sec:width-variation]{单个模态的变分 (\S\ref*{sec:width-variation})}和\hyperref[thm:regular-width-constant]{等效弦长 (定理~\ref*{thm:regular-width-constant})}.
+	在\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}中, 重新分配弦的质量, 一维宽度增大而高频首项减小. 前者看\hyperref[sec:width-variation]{单个模态的变分}, 后者看\hyperref[thm:regular-width-constant]{等效弦长}.
 
-\hyperref[ex:string-samples]{习题~\ref*{ex:string-samples}}中的最佳测点等分的是 $s=\log(1+x)$, 回到原坐标就不再等距. 确定测点靠的是\hyperref[thm:nodal-sampling]{下一振型的内部零点 (定理~\ref*{thm:nodal-sampling})}, 由读数恢复整根弦则要看能量.
+	正则 Dirichlet 弦的最佳测点是\hyperref[thm:nodal-sampling]{下一振型的内部零点}, 它们按\hyperref[thm:flux-weyl]{等效弦长趋于均匀分布}. \hyperref[ex:string-samples]{习题~\ref*{ex:string-samples}}中等分的是 $s=\log(1+x)$, 不是 $x$.
 
-在均匀弦 $p=r=1$, $q=0$ 上, 零移位时最小能量插值是折线. 这与第 1 章修正端值、第 12 章计算能量用到的是同一事实: 割线的斜率是导数的平均值. 改取 $\zeta=-\sigma<0$, 最佳测点仍然等距, 但要逐段解 $-v''+\sigma v=0$ 才得到最小能量插值. \hyperref[sec:shifted-tent]{沿用折线会使最坏误差严格增大}.
+	两端固定的均匀弦上, 取 $p=r=1$, $q=0$. 零移位时折线最优. \hyperref[sec:shifted-tent]{加入位移能量}后, 测点不变, 插值法要改. 若从\hyperref[thm:krein-sampling]{Krein 第一层单位球}恢复位移, 两个外段相连, 只有奇数个测点能达到同维宽度.
 
 若试探函数已经指定, 还能达到谱空间的误差吗? 从 $p_4=x^4-2x^2$ 看这三层问题.
 \begin{center}
 \begin{tikzpicture}[every node/.style={align=center,font=\small}]
-	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (a) at (0,0) {具体模型\\边界与算子幂域\\谱系数与成员门槛};
-	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (b) at (4.6,0) {一般判据\\矩表示与正交障碍\\筛选, 组合与投影};
-	\node[draw,rounded corners,text width=3.4cm,minimum height=1.5cm] (d) at (9.2,0) {构造与近似\\有限投影与迹修正\\稳定性与误差};
+	\node[draw=slDef,text=slDef,rounded corners,text width=3.8cm,minimum height=1.55cm] (a) at (0,0) {具体模型\\$p_4=x^4-2x^2$\\在哪些层可以用?};
+	\node[draw=slProp,text=slProp,rounded corners,text width=3.8cm,minimum height=1.55cm] (b) at (4.85,0) {一般判据\\$[p_4]q=-q''(0)/4$\\何时能连续读出?};
+	\node[draw=slThm,text=slThm,rounded corners,text width=3.8cm,minimum height=1.55cm] (d) at (9.7,0) {构造与近似\\把 $p_4$ 换成高次成员\\整球误差怎样变?};
 	\draw[->] (a)--(b);\draw[->] (b)--(d);
 \end{tikzpicture}
 \end{center}
-	\textbf{具体模型.} $p_4$ 满足 Krein 边界条件, $A_cp_4$ 却不满足. 因此 $p_4$ 属于 $\Ksp{2}$, 不属于 $\Ksp{4}$. 把 $p_6$ 与 $p_4$ 按什么比例组合, 才能消去下一层残差? \hyperref[exa:q6-cancellation]{第 15 章}算出了系数 $7/2$, \hyperref[thm:residual-threshold]{第 20 章}则给出了组合 $q_6$ 的分数阶门槛 $11/2$.
+	\textbf{具体模型.} $p_4$ 满足 Krein 边界条件, $A_cp_4$ 却不满足. \hyperref[exa:q6-cancellation]{组合 $q_6=p_6-\tfrac72 p_4$} 消去下一层残差, \hyperref[thm:residual-threshold]{成员门槛}从 $7/2$ 提高到 $11/2$.
 
-\textbf{一般判据.} 其余成员能否逼近 $p_4$? 矩递推的解要能\hyperref[thm:moment-functional]{由向量表示 (定理~\ref*{thm:moment-functional})}. 从代数限制出发, 则要找出\hyperref[lem:constraint-combinations]{可连续延拓的组合}. 在第二层删去有限项时, 只须检查\hyperref[thm:cofinite-two-traces]{原点处的两个迹 (定理~\ref*{thm:cofinite-two-traces})}.
+	\textbf{一般判据.} \hyperref[exa:missing-four-functional]{四次坐标}由二阶迹给出. 在原族仍属空间的范围内, \hyperref[eq:interior-jet]{倒数谱权}说明这个坐标恰在 $s>5/2$ 时连续.
 
-\textbf{构造与近似.} 在 $\Ksp{2}$ 中删去 $p_4$ 后余下的族仍稠密. 提取 $p_4$ 系数的泛函在原族的线性包上不连续, 在含 $p_4$ 的有限初段上却连续, \hyperref[sec:coordinate-distance]{范数恰为删项距离的倒数 (\S\ref*{sec:coordinate-distance})}.
+	\textbf{构造与近似.} 在第二层, 四次坐标在 $E_M$ ($M\ge3$) 上的\hyperref[sec:coordinate-distance]{范数是删项距离的倒数}. 换入下一个高次成员, 维数仍为 $M$, 逼近第三层单位球的\hyperref[sec:compare-budget]{最坏误差}由 $M^{-1}$ 阶变为 $M^{-1/2}$ 阶.
 
 \slsectionstar{改变阶数, 改变坐标, 改变空间}
 	固定 $c>0$. 原稀疏族在 $0\le s<7/2$ 时完备. 其中 \hyperref[eq:ch15-density-window]{$3<s<7/2$ 的稠密性~(\ref*{eq:ch15-density-window})}由四阶图核心经谱截断得到. 对 $s\ge7/2$, 原族的非仿射成员都已出域, 但\hyperref[thm:all-order-rate]{按阶数选择相容组合 (定理~\ref*{thm:all-order-rate})}仍能得到完备的多项式族.
 
-	用 $\Ksp{2}$ 范数时, $p_4$ 的\hyperref[thm:coordinate-growth]{有限坐标泛函范数 (定理~\ref*{thm:coordinate-growth})}与 $\sqrt M$ 同阶. 到 $s=5/2$, 这个范数只按 $\sqrt{\log M}$ 增长, \hyperref[cor:critical-p-four]{删项距离 (推论~\ref*{cor:critical-p-four})}仍趋于零. 改用 $\Ksp{3}$ 范数, $f\mapsto f''(0)$ 已连续, 删去 $p_4$ 就会留下超平面 $f''(0)=0$. 相比之下, \hyperref[thm:fractional-cofinite]{删去 $p_5$ (定理~\ref*{thm:fractional-cofinite})} 在整个 $0\le s<7/2$ 范围内都保持稠密性. 因而在这个范围内, 无论怎样重排和逐项非零缩放, 原族都不是 Schauder 基或 Riesz 基.
+	在第二层, $E_M$ ($M\ge3$) 上的\hyperref[thm:coordinate-growth]{四次坐标范数}与 $\sqrt M$ 同阶. 改用 $5/2$ 阶范数, 它只按\hyperref[cor:critical-p-four]{$\sqrt{\log M}$ 增长}. 到第三层, 删去 $p_4$ 就留下超平面 $f''(0)=0$. 但\hyperref[thm:fractional-cofinite]{删去 $p_5$} 在 $0\le s<7/2$ 始终保持稠密性. 在此范围内, 原族无论怎样重排或逐项非零缩放都不是 Schauder 基或 Riesz 基.
 
-	在第二左定空间中, \hyperref[thm:integrated-basis]{积分 Legendre 基 (定理~\ref*{thm:integrated-basis})}保留每个 $E_M$, 直接截断与正交投影的\hyperref[cor:integrated-sharp-projections]{最坏相对损失 (推论~\ref*{cor:integrated-sharp-projections})}仅为 $M^{-4}$ 阶. 若换成同维谱空间, \hyperref[sec:sharp-width-ratio]{误差的首项常数 (\S\ref*{sec:sharp-width-ratio})}就会改变. 对高出 $\delta>0$ 阶的单位球, 两个空间的最坏误差之比趋于 $(\pi/2)^\delta$.
+	在第二层, \hyperref[thm:integrated-basis]{积分 Legendre 基}保留每个 $E_M$. 直接截断与正交投影相比, \hyperref[cor:integrated-sharp-projections]{最坏相对损失}仅为 $M^{-4}$ 阶. 对高出 $\delta>0$ 阶的单位球, $E_M$ 与同维谱初段的\hyperref[sec:sharp-width-ratio]{最坏误差之比}却趋于 $(\pi/2)^\delta$.
 
-	在\hyperref[ex:four-orders-deletion]{习题 20.6}中, 同一个 $p_4$ 把这几步连了起来: 二阶能用其余成员逼近, 但具体构造未必达到最佳阶; 到三阶留下一个连续约束; 到 $7/2$ 阶, 则要区分单项筛选与相容组合.
+	删去 $p_4$ 后, 在第二层逼近 $5/2$ 阶单位球. 固定一个正频余弦模态只能看到 $M^{-1/2}$ 阶, 同向叠加二阶迹却得到\hyperref[sec:two-logs]{整球误差首项 $\sqrt{(\log M)/M}$}.
 
 	由\hyperref[cor:finite-codim-selection]{筛选分类 (推论~\ref*{cor:finite-codim-selection})}, 第二层中的三个超平面 $f(0)=0$, $f^\prime(0)=2f(0)$ 和 $\int f=0$, 筛选后分别还差零个、一个和无穷多个方向.
 
@@ -61,7 +61,7 @@ $\Gamma$ 为 Euler 的 Gamma 函数. 临界系数不含 $c$, 但这是固定 $c>
 在 $[-1,0]$ 上取含两端的 $\lfloor\alpha M\rfloor$ 个等距节点, $0<\alpha<1$ 固定. 让目标与试探多项式都在这些点为零. 对\hyperref[sec:growing-constraints]{最坏误差 (\S\ref*{sec:growing-constraints})} $b_M$, \hyperref[ex:left-grid-fraction]{习题~\ref*{ex:left-grid-fraction}}证明了 $1/\pi<\alpha<1$ 时 $b_M\asymp1$. \hyperref[src:a15-threshold]{A15 [\ref*{src:a15-threshold}]} 的定理 2 把指定节点补成角变量中的插值网格, 证明 $0<\alpha\le1/\pi$ 时 $b_M\to0$. 临界点属于收敛的一侧. 这一步用紧性从光滑目标过渡到整个球, 尚未给出临界收敛速度.
 
 \slsectionstar{文献归属与书外延伸}\phantomsection\label{guide:extensions}
-	\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba 的论文 [\ref*{src:jones-ii}]}提出了第二左定空间中的稀疏多项式问题. 第 14--16 章中关于稠密性、门槛与两迹分类的证明改写自\hyperref[guide:manuscripts]{书末所列的未刊研究手稿}. 第 17--20 章把删项与坐标, 稳定构造与宽度联系起来, 相应论证直接在书内展开.
+	\hyperref[src:jones-ii]{Jones--Littlejohn--Quintero Roba [\ref*{src:jones-ii}]}提出第二左定空间的稀疏多项式问题. 第 14--16 章的稠密性、门槛与两迹分类改写自\hyperref[guide:manuscripts]{未刊研究手稿}. 第 17--20 章在书内推导稳定性与误差估计.
 
 	一般谱测度, 插值空间的识别和扩张理论可沿\hyperref[sec:modern-entry]{\S\ref*{sec:modern-entry} 的阅读路线}继续学习. 换一种取矩方法可能得到三阶递推, 这时要另行考察最小解的可表示性. 若令 $c\downarrow0$, 仿射模态的特征值趋于零, 必须先决定保留核, 限制到核的正交补, 还是改用图范数.
 

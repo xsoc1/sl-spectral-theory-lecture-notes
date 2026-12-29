@@ -55,7 +55,7 @@
 \title{Sturm--Liouville 谱理论与左定空间\\[.7em]
 	{\Large 从自伴边值问题到受约束的多项式逼近}}
 \author{BVE research / Sturm--Liouville theory}
-\date{第二版\quad v2.7.0\quad 2026-12-29}
+\date{第二版\quad v2.8.0\quad 2026-12-29}
 
 % The two optional readings have independent counters and PDF destinations.
 \newenvironment{slreading}[3]{%
@@ -102,15 +102,18 @@
 \let\cleardoublepage\clearpage
 \mainmatter
 
+\AddToHookNext{cmd/@endpart/before}{\input{frontmatter/part-one}}
 \part{弦、边界条件与相位}
 \input{chapters/01_physics_to_sl}
 \input{chapters/02_standard_prufer}
 
 \addtocontents{toc}{\protect\clearpage}
+\AddToHookNext{cmd/@endpart/before}{\input{frontmatter/part-two}}
 \part{零点、正交与展开}
 \input{chapters/03_oscillation}
 \input{chapters/04_fourier}
 
+\AddToHookNext{cmd/@endpart/before}{\input{frontmatter/part-three}}
 \part{自伴实现、变分与谱渐近}
 \input{chapters/05_self_adjoint}
 \input{chapters/06_green}

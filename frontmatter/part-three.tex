@@ -1,0 +1,17 @@
+\vspace{2.2em}
+	\phantomsection\label{guide:spectrum}
+	\bookmark[level=chapter,dest=\hyperget{currentanchor}{}]{为什么没有遗漏振型?}
+	\begin{center}
+		\large\bfseries 为什么没有遗漏振型?
+	\end{center}
+	从左端出发解方程, 右端条件选出一列参数. 即使能把这些参数逐个排好, 还有一个问题: 若某个位形同全部振型都正交, 它是否一定为零?
+
+	\medskip
+	\noindent\textbf{从边值问题到紧算子.}
+	\hyperref[ch:sobolev-domains]{第 5 章}分清求位移时要施加的条件和计算能量时要保留的条件. \hyperref[ch:green-resolvent]{第 6 章}给定外力求位移, 用两端的解写出 Green 核. \hyperref[thm:sl-spectral]{第 7 章}对这个紧的预解算子作谱分解. 它的核空间只有零向量, 于是上述问题就有了答案.
+
+	\medskip
+	\noindent\textbf{从展开到估计.}
+	用前 $M$ 个振型逼近整根弦, 剩余的能量如何限制位移误差? \hyperref[thm:form-parseval]{第 8 章}把能量写成带权平方和, \hyperref[ch:weyl]{第 9 章}估计这些权增长得多快. 从同一个相位还可以读出, 当振动频率升高时, 弦上的零点会集中在哪里.
+
+	若把弦的一端移到无穷远, 哪一步会失效? \hyperref[sec:weyl-halfline]{专题一的半线弦}与\hyperref[sec:multiplier-width]{专题二的谱带}可接在一起读.

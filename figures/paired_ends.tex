@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+	\foreach \d in {0,7.95}{
+		\begin{scope}[shift={(\d,0)}]
+			\draw[slRem!75,->] (-3.53,0)--(3.63,0) node[right] {$x$};
+			\foreach \t/\z in {-1/-1,1/1}{
+				\draw[slRem!50,densely dashed] ({3.2*\t},-1.02)--({3.2*\t},1.02);
+				\node[below,slRem] at ({3.2*\t},-1.09) {$\z$};
+				\draw[slRem!50,densely dashed] ({1.6*\t},-1.02)--({1.6*\t},1.02);
+				\node[below] at ({1.6*\t},-1.09) {$\z/2$};
+			}
+		\end{scope}
+	}
+	\node at (0,1.49) {第三振型 $\cos(\pi x)$};
+	\draw[slDef,line width=1.04pt,domain=-1:1,samples=97] plot ({3.2*\x},{cos(180*\x)});
+	\fill[slDef] (-3.2,-1) circle[radius=1.9pt] (3.2,-1) circle[radius=1.9pt];
+	\node[slDef] at (0,-.7) {$\Delta u=0$};
+	\begin{scope}[shift={(7.95,0)}]
+		\node at (0,1.49) {中间一段静止的位形 $v$};
+		\draw[slEx,line width=1.13pt,domain=-1:-.5,samples=29] plot ({3.2*\x},{-cos(180*\x)});
+		\draw[slEx,line width=1.13pt] (-1.6,0)--(1.6,0);
+		\draw[slEx,line width=1.13pt,domain=.5:1,samples=29] plot ({3.2*\x},{cos(180*\x)});
+		\fill[slEx] (-3.2,1) circle[radius=1.9pt] (3.2,-1) circle[radius=1.9pt];
+		\node[slEx] at (0,-.7) {$\Delta v=-2$};
+	\end{scope}
+	\foreach \d in {0,7.95}{
+		\begin{scope}[shift={(\d,0)}]
+			\foreach \t in {-1,1}{\fill[slThm] ({1.6*\t},0) circle[radius=2.4pt];}
+		\end{scope}
+	}
+\end{tikzpicture}

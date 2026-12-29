@@ -10,29 +10,29 @@
 	本书面向系统学过泛函分析的读者. 假定熟悉实变函数、常微分方程, 以及 Banach 与 Hilbert 空间中的对偶、弱收敛、正交投影、基本定理、有界算子的初等谱论和紧自伴谱定理. 一维 Sobolev 空间与迹、无界算子的域和伴随、离散谱演算随问题引入. 不要求预修 PDE、一般谱测度理论或插值理论.
 
 \slsectionstar{两条阅读路线}
-	从正则 Sturm--Liouville (SL) 问题出发, 可以沿两条路走下去. 在第一条路上, 端点条件选出\hyperref[sec:legendre-common]{Legendre 正交基}; 在第二条路上, 同一组多项式把各整数阶导数的加权平方积分化为谱系数的平方和. 星号标出的内容可另读.
+两条路线都从自伴边值问题出发. 路线 A 研究方程怎样选出振型, 路线 B 研究预先选定的函数怎样逼近位形. 星号标出的内容可另读.
 \begin{center}
 \renewcommand{\arraystretch}{1.36}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.40cm}>{\raggedright\arraybackslash}p{5.75cm}>{\raggedright\arraybackslash}p{5.70cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.42cm}>{\raggedright\arraybackslash}p{5.25cm}>{\raggedright\arraybackslash}p{5.18cm}@{}}
 	\hline
 	读法 & 阅读顺序 & 回到弦的问题 \\
 	\hline
-	\textbf{A\quad 经典正则 SL 谱理论}\par 一学期研究生课程 &
+	\textbf{A\enspace 经典正则 SL 谱理论}\par 一学期研究生课程 &
 	\hyperref[ch:regular-sl]{第 1--3 章}读方程与零点, \hyperref[sec:point-loss]{第 4--7 章}读自伴性与展开, \hyperref[ch:variational]{第 8--9 章}读变分与渐近. 接读\hyperref[sec:weyl-endpoints]{专题一}与\hyperref[sec:modern-entry]{\S\ref*{sec:modern-entry}}, 从奇异端点走到连续谱. &
 	怎样从零点认出第几个振型? 张力、密度和端点条件怎样影响频率? \\
 	\hline
-	\textbf{B\quad 左定空间与多项式逼近}\par 研究专题研读 &
+	\textbf{B\enspace 左定空间与多项式逼近}\par 研究专题研读 &
 	从\hyperref[sec:annihilator-test]{第 4--7 章}的正交补与算子域出发, 读\hyperref[ch:energy-powers]{第 10--16 章}的幂域与完备性, 再读\hyperref[ch:approximation-stability]{第 17--20 章}的稳定性与最优误差. &
 	如何同时控制位移与斜率? 若振型和多项式各取同样多的方向, 精度相差多少? \\
 	\hline
 \end{tabular}
 \end{center}
-	沿路线 A, \hyperref[sec:weyl-halfline]{半线弦}移位后酉等价于\hyperref[sec:modern-entry]{专题二开头}的乘法模型. 由\hyperref[sec:multiplier-width]{谱带的秩}求出有限维逼近的误差后, 可回到\hyperref[ch:energy-powers]{第 10 章}. 沿路线 B, 第四、五部分选定\hyperref[guide:krein]{移位 Krein 模型}, 固定微分式和边界条件, 比较同一族多项式在不同阶数下的逼近能力.
+沿路线 A, 可将\hyperref[sec:weyl-halfline]{半线弦}接到\hyperref[sec:multiplier-width]{专题二的谱带判据}, 再回到\hyperref[ch:energy-powers]{第 10 章}. 沿路线 B, 读到第 19 章时, 请先回看\hyperref[thm:form-parseval]{型展开}、\hyperref[thm:courant-fischer]{极小极大原理}与\hyperref[lem:green-evaluation]{点值表示}. 研究系数变化和高频误差时, 再用\hyperref[eq:fh-full]{第 8 章的变分公式}和\hyperref[eq:weyl-count]{第 9 章的 Weyl 公式}.
 
 	\clearpage
-	\noindent\textbf{两条路线在第 19 章会合.} 重新分配弦的质量, 一维逼近与高维逼近的最优误差会同向变化吗? 见\hyperref[sec:regular-width]{第 19.2.2 节}和\hyperref[ex:width-string]{习题~\ref*{ex:width-string}}. 若要从 $M$ 个点的位移恢复固定两端的弦, 对移位能量单位球上的最坏平方平均误差, 最佳测点恰是第 $M+1$ 个振型的内部零点. 读完\hyperref[sec:integrable-oscillation]{\S\ref*{sec:integrable-oscillation} 的振荡定理}, 可回到正则 Dirichlet 问题, 直接读\hyperref[sec:nodal-recovery]{\S\ref*{sec:nodal-recovery}}.
+\noindent\textbf{两条路线在第 19 章会合.} 两端固定的弦上, 只测 $M$ 个点, 怎样使整个能量球上的最坏位移误差最小? 读完\hyperref[cor:separated-oscillation]{振荡定理}, 就可在正则 Dirichlet 问题中看出\hyperref[sec:nodal-recovery]{下一振型的零点为什么最优}. 若已有的测点不能移动, 情形又如何? 见\hyperref[ex:keep-optimal-nodes]{习题~\ref*{ex:keep-optimal-nodes}}.
 
-回想开头减去的那条直线. 若在测点之间逐段连线, 就得到了折线插值. 对两端固定的均匀弦, 只用斜率衡量能量时, 折线达到最优误差. 给能量加上位移的平方积分后, \hyperref[sec:shifted-tent]{同样的测点仍然最优, 折线却不再最优}. 选点看振型的零点, 连接读数要看能量的正交分解.
+把读数逐段连成折线, 对两端固定、只用斜率衡量能量的均匀弦恰好最优. 给能量加上位移的平方积分后, \hyperref[sec:shifted-tent]{同样的测点仍然最优, 折线却不再最优}. 若再把两端耦合起来, 在\hyperref[thm:krein-sampling]{移位 Krein 模型}中, 只有测点个数为奇数时, 最好的点值恢复才达到同维宽度.
 
 \slsectionstar{沿一个问题回读}
 	从一列多项式中删去一项, 一定会失去一个方向吗? 在 $(-1,1)$ 上考虑
@@ -51,12 +51,12 @@
 
 	\medskip
 	\noindent\textbf{换一组坐标能改进什么?}
-	对同一个有限维空间, 换基可以使求系数更稳定, 却不改变最佳逼近误差. \hyperref[sec:gram-comparison]{\S\ref*{sec:gram-comparison}} 固定空间比较坐标, \hyperref[sec:width-svd]{\S\ref*{sec:width-svd}} 固定维数比较空间. 同一项 $p_4$ 在不同范数下有多难找回, 则见\hyperref[sec:critical-deletion]{\S\ref*{sec:critical-deletion}}.
+对同一个空间, 换基能稳定坐标, 却不改变最佳误差. 见\hyperref[sec:gram-comparison]{\S\ref*{sec:gram-comparison}}. 若从原族初段中删去 $p_4$, 再补入下一个高次成员, 维数没变, \hyperref[sec:one-loss]{整球的逼近阶}却可能下降.
 
 \slsectionstar{习题与选读}
 	熟悉\hyperref[sec:compact-review]{紧自伴谱定理}的读者可从\hyperref[thm:sl-spectral]{正则 SL 谱定理}读起. \hyperref[ex:halfline-resolvent]{习题~\ref*{ex:halfline-resolvent}}比较有限弦与半线弦的解算子. 读到\hyperref[prop:band-rank-width]{命题~\ref*{prop:band-rank-width}}时, 试用\hyperref[ex:noncompact-multiplier]{习题~\ref*{ex:noncompact-multiplier}}判断离散谱与连续谱各在什么时候决定误差.
-	若只需原稀疏族的稠密性, 读\hyperref[sec:direct-density]{两迹修正}即可. 若要判断少了一个成员以后会怎样, 再读\hyperref[sec:moment-choice]{矩递推}和\hyperref[sec:moment-entry]{矩的表示}, 最后对照\hyperref[sec:coordinate-moments]{删项距离}.
+只问原族是否稠密, 读\hyperref[sec:direct-density]{两迹修正}即可. 若要追踪删去 $p_4$ 的影响, 可沿\hyperref[sec:moment-choice]{矩递推}、\hyperref[exa:missing-four-functional]{四次坐标}和\hyperref[sec:coordinate-distance]{删项距离}回读.
 
 	各章习题集中在章末. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.
 
-	主线在\hyperref[cor:finite-codim-selection]{第 20.5 节}收束. 其后的两个选读问题是: 隔项保留会让整个单位球的逼近慢多少? 若要保持每个初段不变, 稳定换基至少要用多少个原成员?
+主线到\hyperref[sec:compare-budget]{第 20.5 节末的同维比较}为止. 接着可选读\hyperref[sec:alternate-ball]{隔项保留的整球误差}和\hyperref[sec:stable-support]{稳定换基的项数下界}.

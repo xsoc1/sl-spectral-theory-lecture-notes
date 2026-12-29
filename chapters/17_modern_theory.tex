@@ -250,7 +250,7 @@
 	\]
 	对坐标表示式取共轭即得一解 $z_{M,k}$. 其余解与它相差一个垂直于 $E_M$ 的向量, 故最小范数为 $1/d_{M,k}$.
 
-	这与\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 用的是同一条正交分解. 取 $N=M-1$, 把单项式换成 $p_{\nu_1},\ldots,p_{\nu_M}$. 若 $k=\nu_j$, 矩数据就是第 $j$ 个标准基向量, 与引理中 $d_N$ 对应的是删项距离的倒数. 例如 $p_4$ 排在第三位, 这个范数就是 Gram 逆矩阵第三个对角元的平方根 (习题~\ref{ex:gram-coordinate-entry}).
+	这与\hyperref[lem:finite-moment-gram]{引理~\ref*{lem:finite-moment-gram}} 用的是同一条正交分解. 取 $N=M-1$, 把单项式换成 $p_{\nu_1},\ldots,p_{\nu_M}$. 若 $k=\nu_j$, 矩数据就是第 $j$ 个标准基向量, 与引理中 $d_N$ 对应的是删项距离的倒数. 例如\hyperref[exa:missing-four-functional]{四次坐标 $q\mapsto-q^{\prime\prime}(0)/4$}对应排在第三位的 $p_4$, 这个范数就是 Gram 逆矩阵第三个对角元的平方根 (习题~\ref{ex:gram-coordinate-entry}).
 
 	\textbf{删去常数.} 所有其余成员在 $0$ 处为零, 所以 $\ell_{M,0}(q)=q(0)$.
 	由\hyperref[thm:cofinite-two-traces]{两迹分类 (定理~\ref*{thm:cofinite-two-traces})}, $\bigcup_M F_{M,0}$ 的闭包是 $\{f:f(0)=0\}=r_0^\perp$. 这里 $r_0$ 是\hyperref[prop:trace-projection]{值迹的表示向量 (命题~\ref*{prop:trace-projection})}, $\Knorm{r_0}{2}^2=\sigma_0$.
@@ -515,7 +515,7 @@
 \section{习题}
 \noindent 本节习题解答见附录~\ref{app:answers-ch17}.
 \begin{enumerate}[label=\slquestionnumber{17.\arabic*},ref=17.\arabic*]
-	\slquestion{gram-constant-example} \textbf{[基础]} 在 $\Ksp[1]{2}$ 中求 $p_4$ 到常数空间的最佳逼近及误差平方. 再解释为什么把试探空间扩大为 $\operatorname{span}\{1,p_4\}$ 后, 应求解 Gram 方程而不是逐项套用正交系公式.
+	\slquestion{gram-constant-example} \textbf{[基础]} 沿用\hyperref[exa:gram-p4]{例~\ref*{exa:gram-p4}}的内积. 在 $\operatorname{span}\{1,p_4\}$ 中改用 $1,p_4+t$ 作基, $t\in\mathbb R$. 哪个 $t$ 使两向量正交? 求 $\|p_4+t\|_{2,1}^2$ 的最小值. 把 $p_4$ 写回这组基, 说明为什么常数坐标能取任意实数, 最佳逼近误差却不变.
 	\slquestion{moving-gram-coordinates} \textbf{[主线]} 在 $\ell^2$ 中取 $v_1=e_1$, $v_n=e_1+e_n$ ($n\ge2$), 写出 $f=\sum_{n\ge2}n^{-1}e_n$ 到前 $N$ 个 $v_n$ 的最佳逼近, 并写出它在 $v_1,\ldots,v_N$ 中的系数. 哪个系数不收敛? 为什么向量仍然收敛?
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<15\baselineskip\newpage\fi
 	\slquestion{schauder-rescaling} \textbf{[主线]} 证明 $v_n=ne_n$ 是 $\ell^2$ 的 Schauder 基, 但不满足 Riesz 上界. 对 $e_n/n$ 则是哪一侧统一界失败? 这两个例子说明归一化之前的尺度检查有什么作用?
