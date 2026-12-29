@@ -117,7 +117,6 @@
 	因此要在新区间上比较特征值, 必须同时带上变换后的边界角.
 \end{proof}
 
-
 \section{Pr\"ufer 相位的一致估计}
 
 \subsection{相位方程与左端初值}
@@ -646,7 +645,7 @@
 	\]
 	所以一侧的载荷在另一侧不产生位移. 原谱是 $(n\pi)^2$, 固定中点后的两段各有谱 $(2n\pi)^2$. 阈值为 $\pi^2$ 时, 计数从 $1$ 降到 $0$; 阈值为 $4\pi^2$ 时, 两个计数都是 $2$. 预解算子之差的秩为 $1$, 计数差却不必处处为 $1$. 原来的偶数号模态恰在中点为零, 所以两列谱有公共值.
 
-	现在撤去内支点, 改在固定内点 $t$ 测量位移. 在只用读数 $u(t)$ 的方法中, 把刚才减去的那一项 $u(t)G_\zeta(\cdot,t)/G_\zeta(t,t)$ 作为整根弦的近似位移, 能否使能量单位球上的 $L^2_r$ 最坏误差最小? 图~\ref{fig:nodal-string} 显示了中点测量所丢失的信息. 若可以测量 $M$ 个点的位移, 又该怎样选点? 见\hyperref[sec:nodal-recovery]{\S\ref*{sec:nodal-recovery}} 的\hyperref[thm:nodal-sampling]{定理~\ref*{thm:nodal-sampling}}.
+	现在撤去内支点, 在 $t$ 处测量位移. 把刚才减去的 $u(t)G_\zeta(\cdot,t)/G_\zeta(t,t)$ 作为近似, 能否使能量球上的最坏 $L^2_r$ 误差最小? 图~\ref{fig:nodal-string} 显示中点测量所丢失的信息. \hyperref[thm:nodal-sampling]{定理~\ref*{thm:nodal-sampling}}将由此选出最佳测点, \hyperref[fig:sampling-norms]{图~\ref*{fig:sampling-norms}}则比较两种误差下的选择.
 
 \begin{figure}[H]
 	\centering
@@ -1156,7 +1155,6 @@
 	\slquestion{dn-count-bound} \textbf{[拓展]} 在假设 (A) 下, 在两端 Neumann 问题与两端 Dirichlet 问题之间插入左 Dirichlet 右 Neumann 问题. 证明每次只加一个端点约束, 计数至多减少 $1$. 用维数论证推出 $\lambda_n^N\le\lambda_n^D\le\lambda_{n+2}^N$ ($n\ge1$).
 	\slquestion{moving-constant-potential} \textbf{[主线]} 在 $[0,t]$ 上考察两端取 Dirichlet 条件的方程 $-u''-4u=\lambda u$. 在最低特征值过零处, 求它对 $t$ 的导数, 再求满足左端条件的非零解的第一个正零点对 $\lambda$ 的导数.
 \end{enumerate}
-
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<10\baselineskip\newpage\fi
 \begin{slhints}

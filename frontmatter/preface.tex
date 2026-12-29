@@ -30,9 +30,9 @@
 沿路线 A, 可将\hyperref[sec:weyl-halfline]{半线弦}接到\hyperref[sec:multiplier-width]{专题二的谱带判据}, 再回到\hyperref[ch:energy-powers]{第 10 章}. 沿路线 B, 读到第 19 章时, 请先回看\hyperref[thm:form-parseval]{型展开}、\hyperref[thm:courant-fischer]{极小极大原理}与\hyperref[lem:green-evaluation]{点值表示}. 研究系数变化和高频误差时, 再用\hyperref[eq:fh-full]{第 8 章的变分公式}和\hyperref[eq:weyl-count]{第 9 章的 Weyl 公式}.
 
 	\clearpage
-\noindent\textbf{两条路线在第 19 章会合.} 两端固定的弦上, 只测 $M$ 个点, 怎样使整个能量球上的最坏位移误差最小? 读完\hyperref[cor:separated-oscillation]{振荡定理}, 就可在正则 Dirichlet 问题中看出\hyperref[sec:nodal-recovery]{下一振型的零点为什么最优}. 若已有的测点不能移动, 情形又如何? 见\hyperref[ex:keep-optimal-nodes]{习题~\ref*{ex:keep-optimal-nodes}}.
+\noindent\textbf{两条路线在第 19 章会合.} 在两端固定、只计斜率能量的均匀弦上, 中点漏掉了所有偶数号振型. 它为何恰好是最佳单测点? 用\hyperref[cor:separated-oscillation]{振荡定理}和能量展开, 可在正则 Dirichlet 问题中找出使最坏 $L^2_r$ 误差最小的 $M$ 个测点: \hyperref[sec:nodal-recovery]{下一振型的内部零点}. 若旧测点不能移动, 见\hyperref[ex:keep-optimal-nodes]{习题~\ref*{ex:keep-optimal-nodes}}.
 
-把读数逐段连成折线, 对两端固定、只用斜率衡量能量的均匀弦恰好最优. 给能量加上位移的平方积分后, \hyperref[sec:shifted-tent]{同样的测点仍然最优, 折线却不再最优}. 若再把两端耦合起来, 在\hyperref[thm:krein-sampling]{移位 Krein 模型}中, 只有测点个数为奇数时, 最好的点值恢复才达到同维宽度.
+在两端固定的均匀弦上, 只计入斜率能量时, 连接读数的折线最优. 加入位移能量后, \hyperref[sec:shifted-tent]{测点不变, 插值法却要改}. 换成\hyperref[thm:krein-sampling]{移位 Krein 模型}, 最优点值恢复恰在测点数为奇数时达到同维宽度. 两端固定的变密度弦若只计斜率能量, 改量最大偏差时, \hyperref[sec:uniform-recovery]{连最优测点也可能改变}.
 
 \slsectionstar{沿一个问题回读}
 	从一列多项式中删去一项, 一定会失去一个方向吗? 在 $(-1,1)$ 上考虑
@@ -55,8 +55,8 @@
 
 \slsectionstar{习题与选读}
 	熟悉\hyperref[sec:compact-review]{紧自伴谱定理}的读者可从\hyperref[thm:sl-spectral]{正则 SL 谱定理}读起. \hyperref[ex:halfline-resolvent]{习题~\ref*{ex:halfline-resolvent}}比较有限弦与半线弦的解算子. 读到\hyperref[prop:band-rank-width]{命题~\ref*{prop:band-rank-width}}时, 试用\hyperref[ex:noncompact-multiplier]{习题~\ref*{ex:noncompact-multiplier}}判断离散谱与连续谱各在什么时候决定误差.
-只问原族是否稠密, 读\hyperref[sec:direct-density]{两迹修正}即可. 若要追踪删去 $p_4$ 的影响, 可沿\hyperref[sec:moment-choice]{矩递推}、\hyperref[exa:missing-four-functional]{四次坐标}和\hyperref[sec:coordinate-distance]{删项距离}回读.
+原稀疏族在第二、第三层的稠密性只需\hyperref[sec:direct-density]{两迹修正}. \hyperref[sec:lower-transfer]{向低阶传递}覆盖 $0\le s\le3$, 而 $3<s<7/2$ 要另用\hyperref[thm:sparse-window]{四阶图核心}. 追踪删去 $p_4$ 的影响, 可沿\hyperref[sec:moment-choice]{矩递推}、\hyperref[exa:missing-four-functional]{四次坐标}和\hyperref[sec:coordinate-distance]{删项距离}回读.
 
 	各章习题集中在章末. “基础”供自检, “主线”训练后文直接用到的方法, “拓展”讨论适用范围. 题号可在原题与\hyperref[app:answers]{附录 A} 之间往返. 专题题号以 S1, S2 开头. 术语索引列出正文页码.
 
-主线到\hyperref[sec:compare-budget]{第 20.5 节末的同维比较}为止. 接着可选读\hyperref[sec:alternate-ball]{隔项保留的整球误差}和\hyperref[sec:stable-support]{稳定换基的项数下界}.
+主线读到\hyperref[sec:compare-budget]{第 20.5 节末的同维比较}. 表中完整初段的首项常数和隔项保留的误差阶可先看结论, 证明分别见\hyperref[sec:sharp-width-ratio]{\S\ref*{sec:sharp-width-ratio}} 和\hyperref[sec:alternate-ball]{\S\ref*{sec:alternate-ball}}. 若关心换基时每一步要用多少项, 再读\hyperref[sec:stable-support]{第~\ref*{sec:stable-support} 节}.

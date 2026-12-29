@@ -904,7 +904,6 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		前两行的核为 $\mathbb C(1,-1,1)$, 因而只加入前两项时, 正交补为 $\mathbb C(1-x+x^2)$. 加上第三行后 $\det M_Z=2\ne0$, 所有障碍都被消除, 增广族在整个系数 Hilbert 空间中完备.
 	\end{enumerate}
 
-
 \section{第17章 从完备性到构造与近似}
 \label{app:answers-ch17}
 \begin{enumerate}[label=\slsolutionnumber{17.\arabic*},ref=17.\arabic*]
@@ -976,7 +975,6 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 	\]
 	令 $\varepsilon\downarrow0$ 即得所求. 若允许至多四维, 这两种截断都最优. 是否存在最坏向量, 却要看选哪一种.
 \end{slreadinganswers}
-
 
 \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<11\baselineskip\newpage\fi
 \section{第18章 边界相容多项式与稳定基}
@@ -1136,6 +1134,12 @@ $u$ 的相邻零点为 $0,\pi$. 在两点之间 $v/u$ 的虚部为 $-x$, 因而 
 		\qquad x_{i-1}\le x\le x_i,\quad 1\le i\le M+1.
 	\]
 	在各段内部, 通量 $(1+x)\widehat u'(x)$ 为常数.
+
+	由\hyperref[prop:uniform-recovery]{一致误差公式}, 现在应当等分 $\tau(x)=\int_0^x(1+t)^{-1}\,dt$. 本题中 $pr=1$, 恰有 $\tau(x)=s(x)$. 所以最优位置和插值公式都不变, 最小的最坏一致误差为
+	\[
+		\frac12\sqrt{\frac{\log 2}{M+1}}.
+	\]
+	保持张力不变, 改取任意连续正密度, 既不改变能量球, 也不改变一致范数, 所以后一问题的最优测点和误差都不变.
 
 	\slsolution{keep-optimal-nodes} \textbf{[主线]} 在 $[0,L]$ 上取 $p=r=1$, $q=\zeta=0$. 两个最优测点在 $L/3,2L/3$, 不含中点. 若保留中点再加一点, 必有一段仍长 $L/2$, 最坏误差仍是 $L/(2\pi)$. 两段各加一个中点, 误差才降到 $L/(4\pi)$.
 
